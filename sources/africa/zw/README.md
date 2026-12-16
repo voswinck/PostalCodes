@@ -5,6 +5,12 @@
 - [Up: Africa index](../README.md)
 - [Global source taxonomy](../../README.md)
 
+## Free/global reference sources
+
+- **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
+- **Geoapify:** no current country archive is listed for ZW on the [download page](https://www.geoapify.com/download-postal-codes/); keep the global service as a monitored reference.
+- **DataHub:** [postal-code collection](https://datahub.io/collections/postal-codes-datasets) — useful as a global discovery/schema reference; verify the concrete country artifact and redistribution licence before use. See the [DataHub source note](../../international/datahub-postal-codes.md).
+
 - **ISO 3166-1 alpha-2:** `ZW`
 - **Taxonomy folder:** `africa/zw`
 - **Postal system:** No active postal-code system recorded

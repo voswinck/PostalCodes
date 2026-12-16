@@ -5,6 +5,7 @@
 - **Kind:** public bulk download
 - **Adapter:** `geonames-postal`
 - **Data:** `https://download.geonames.org/export/zip/`
+- **Current baseline coverage:** 125 country/territory ZIPs (checked 2026-12-16)
 - **Format/specification:** `https://download.geonames.org/export/zip/readme.txt`
 - **Licence:** Creative Commons Attribution 4.0
 - **Required attribution:** GeoNames geographical database, <https://www.geonames.org/>
@@ -19,6 +20,11 @@ The source does **not** provide HASC, statistical keys, postal-level population,
 national telephone area codes, or guaranteed ISO administrative codes.
 The country population in `countryInfo.txt` is intentionally not copied to
 postal rows.
+
+Use the exact `<ISO2>.zip` file as a free CC BY 4.0 baseline where that ISO
+appears in the download index. Full-code archives are separate for CA, GB and
+NL. GB full data contains Royal Mail material and must not be treated as
+ordinary CC BY data.
 
 ## Known restrictions
 

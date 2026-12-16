@@ -6,6 +6,12 @@
 - [Continent index](../../README.md)
 - [Global source taxonomy](../../../README.md)
 
+## Free/global reference sources
+
+- **GeoNames postal baseline:** [GT.zip](https://download.geonames.org/export/zip/GT.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
+- **Geoapify:** no current country archive is listed for GT on the [download page](https://www.geoapify.com/download-postal-codes/); keep the global service as a monitored reference.
+- **DataHub:** [postal-code collection](https://datahub.io/collections/postal-codes-datasets) — useful as a global discovery/schema reference; verify the concrete country artifact and redistribution licence before use. See the [DataHub source note](../../../international/datahub-postal-codes.md).
+
 - **ISO 3166-1 alpha-2:** `GT`
 - **Taxonomy folder:** `americas/central/gt`
 - **Postal system:** Active or referenced postal system

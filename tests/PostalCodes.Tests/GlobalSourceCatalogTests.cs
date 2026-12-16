@@ -39,6 +39,7 @@ public sealed class GlobalSourceCatalogTests
 
             var text = File.ReadAllText(readme);
             text.Should().NotContain("Retrieval: Research pending");
+            text.Should().Contain("## Free/global reference sources");
             missing.AddRange(required.Where(heading =>
                 !text.Contains(heading, StringComparison.Ordinal))
                 .Select(heading => $"{readme}: {heading}"));
@@ -62,6 +63,23 @@ public sealed class GlobalSourceCatalogTests
 
         inventory.Should().HaveCount(248);
         missing.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void GlobalFreeSourceCoverageMatchesVerifiedDirectory()
+    {
+        var root = FindRepositoryRoot();
+        var rows = File.ReadAllLines(
+                Path.Combine(root, "sources", "international", "global-source-coverage.csv"))
+            .Skip(1)
+            .Select(ParseCsv)
+            .ToArray();
+
+        rows.Should().HaveCount(248);
+        rows.Count(row => row[2].Length > 0).Should().Be(125);
+        rows.Count(row => row[4].Length > 0).Should().Be(4);
+        rows.Should().OnlyContain(row =>
+            row[6] == "https://datahub.io/collections/postal-codes-datasets");
     }
 
     private static List<string> ParseCsv(string line)

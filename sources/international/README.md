@@ -5,9 +5,12 @@
 - [Up: Source taxonomy](../README.md)
 
 - [Global coverage research](global-coverage.md)
+- [GeoNames postal-code baseline](geonames.md)
+- [Geoapify free postal-code downloads](geoapify-postal-codes.md)
+- [DataHub postal-code collection](datahub-postal-codes.md)
+- [Global free-source coverage matrix](global-source-coverage.csv)
 - [Country inventory](country-inventory.csv)
 - [Implementation status](implementation-status.csv)
-- [GeoNames postal](geonames.md)
 - [GeoNames places](geonames-main.md)
 - [ISO 3166](iso-3166.md)
 - [Official statistics](official-statistics.md)

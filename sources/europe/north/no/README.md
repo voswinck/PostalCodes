@@ -6,6 +6,12 @@
 - [Continent index](../../README.md)
 - [Global source taxonomy](../../../README.md)
 
+## Free/global reference sources
+
+- **GeoNames postal baseline:** [NO.zip](https://download.geonames.org/export/zip/NO.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
+- **Geoapify free archive:** [country download portal](https://www.geoapify.com/data-share/postcodes/) — currently listed for this country; source-specific licence and attribution apply. See the [Geoapify source note](../../../international/geoapify-postal-codes.md).
+- **DataHub:** [postal-code collection](https://datahub.io/collections/postal-codes-datasets) — useful as a global discovery/schema reference; verify the concrete country artifact and redistribution licence before use. See the [DataHub source note](../../../international/datahub-postal-codes.md).
+
 - **ISO 3166-1 alpha-2:** `NO`
 - **Taxonomy folder:** `europe/north/no`
 - **Postal system:** Active or referenced postal system
