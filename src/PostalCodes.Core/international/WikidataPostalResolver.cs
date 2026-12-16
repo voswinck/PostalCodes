@@ -1,0 +1,142 @@
+using System.Net;
+using System.Text.Json;
+
+namespace PostalCodes.Core;
+
+public sealed record WikidataPostalResolution(
+    string CountryIso,
+    string PostalCode,
+    string? City,
+    string? StateIso,
+    decimal? Latitude,
+    decimal? Longitude,
+    long? Population,
+    string WikipediaUrl,
+    string Evidence);
+
+public sealed class WikidataPostalResolver(HttpClient httpClient)
+{
+    private const string Endpoint = "https://query.wikidata.org/sparql";
+
+    public async Task<IReadOnlyList<WikidataPostalResolution>> ResolveAsync(
+        string countryIso,
+        CancellationToken cancellationToken)
+    {
+        if (countryIso.Length != 2)
+            throw new ArgumentException("A two-letter ISO country is required.", nameof(countryIso));
+        var query = $$"""
+            SELECT ?item ?postal ?itemLabel ?stateIso ?population
+                   ?coord ?article WHERE {
+              ?country wdt:P297 "{{countryIso.ToUpperInvariant()}}".
+              ?item wdt:P17 ?country;
+                    wdt:P281 ?postal.
+              OPTIONAL { ?item wdt:P1082 ?population. }
+              OPTIONAL { ?item wdt:P625 ?coord. }
+              OPTIONAL { ?item wdt:P131 ?state.
+                         ?state wdt:P300 ?stateIso. }
+              OPTIONAL {
+                ?article schema:about ?item;
+                         schema:isPartOf <https://en.wikipedia.org/>.
+              }
+              SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+            }
+            LIMIT 100000
+            """;
+        var url = Endpoint + "?format=json&query=" + Uri.EscapeDataString(query);
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.UserAgent.ParseAdd(
+            "PostalCodesIngest/1.0 (+Wikidata postal enrichment)");
+        request.Headers.Accept.ParseAdd("application/sparql-results+json");
+        using var response = await httpClient.SendAsync(request, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            if (response.StatusCode is HttpStatusCode.TooManyRequests
+                or HttpStatusCode.GatewayTimeout)
+                return [];
+            throw new InvalidOperationException(
+                $"Wikidata query returned HTTP {(int)response.StatusCode} for {countryIso}.");
+        }
+
+        using var document = await JsonDocument.ParseAsync(
+            await response.Content.ReadAsStreamAsync(cancellationToken),
+            cancellationToken: cancellationToken);
+        var bindings = document.RootElement
+            .GetProperty("results")
+            .GetProperty("bindings");
+        var results = new List<WikidataPostalResolution>();
+        foreach (var binding in bindings.EnumerateArray())
+        {
+            var postal = StringValue(binding, "postal");
+            if (string.IsNullOrWhiteSpace(postal)) continue;
+            var normalized = PostalCodeValidator.NormalizePostalCode(postal);
+            if (normalized.Length == 0) continue;
+            var point = StringValue(binding, "coord");
+            decimal? latitude = null;
+            decimal? longitude = null;
+            if (TryParsePoint(point, out var parsedLongitude, out var parsedLatitude))
+            {
+                longitude = parsedLongitude;
+                latitude = parsedLatitude;
+            }
+            long? population = null;
+            if (long.TryParse(
+                    StringValue(binding, "population"),
+                    System.Globalization.NumberStyles.Integer,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out var parsedPopulation)
+                && parsedPopulation >= 0)
+                population = parsedPopulation;
+            var itemUrl = StringValue(binding, "item") ?? "";
+            var article = StringValue(binding, "article");
+            var sourceUrl = string.IsNullOrWhiteSpace(article) ? itemUrl : article;
+            results.Add(new WikidataPostalResolution(
+                countryIso,
+                normalized,
+                EmptyToNull(StringValue(binding, "itemLabel")),
+                EmptyToNull(StringValue(binding, "stateIso")),
+                latitude,
+                longitude,
+                population,
+                sourceUrl,
+                itemUrl));
+        }
+
+        return results
+            .GroupBy(result => result.PostalCode, StringComparer.Ordinal)
+            .Select(group => group
+                .OrderByDescending(result => result.Population ?? -1)
+                .ThenBy(result => result.City, StringComparer.Ordinal)
+                .First())
+            .ToArray();
+    }
+
+    private static bool TryParsePoint(
+        string? value, out decimal longitude, out decimal latitude)
+    {
+        longitude = 0;
+        latitude = 0;
+        if (value is null) return false;
+        var match = System.Text.RegularExpressions.Regex.Match(
+            value, @"^Point\((?<lon>-?\d+(?:\.\d+)?) (?<lat>-?\d+(?:\.\d+)?)\)$",
+            System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        return match.Success
+            && decimal.TryParse(
+                match.Groups["lon"].Value,
+                System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out longitude)
+            && decimal.TryParse(
+                match.Groups["lat"].Value,
+                System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out latitude);
+    }
+
+    private static string? StringValue(JsonElement binding, string name) =>
+        binding.TryGetProperty(name, out var value)
+            ? value.GetProperty("value").GetString()
+            : null;
+
+    private static string? EmptyToNull(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+}

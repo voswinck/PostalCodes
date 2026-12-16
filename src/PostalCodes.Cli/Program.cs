@@ -23,6 +23,7 @@ static async Task<int> RunAsync(string[] args)
             "list-sources" => ListSources(options),
             "probe-source" => await ProbeSourceAsync(options),
             "run" => await IngestAsync(options),
+            "run-detail" => await IngestDetailAsync(options),
             "ingest-fr-references" => await IngestFrenchReferencesAsync(options),
             "ingest-fr-area-codes" => await IngestFrenchAreaCodesAsync(options),
             "ingest-de-references" => await IngestGermanReferencesAsync(options),
@@ -34,6 +35,8 @@ static async Task<int> RunAsync(string[] args)
             "ingest-nanpa-area-codes" => await IngestNanpaAreaCodesAsync(options),
             "ingest-geonames-places" => await IngestGeoNamesPlacesAsync(options),
             "ingest-geonames-global" => await IngestGeoNamesGlobalAsync(options),
+            "improve-global-quality" => await ImproveGlobalQualityAsync(options),
+            "register-country-databases" => await RegisterCountryDatabasesAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
             "ingest-gb-local-geonames" => await IngestGbLocalGeoNamesAsync(options),
             "ingest-postal-codes-net" => await IngestPostalCodesNetAsync(options),
@@ -233,6 +236,58 @@ static async Task<int> IngestAsync(IReadOnlyDictionary<string, string> options)
     Console.WriteLine($"Written: {result.RecordsInsertedOrUpdated:N0}");
     Console.WriteLine($"Rejected: {result.RecordsRejected:N0}");
     Console.WriteLine($"Duration: {result.Duration}");
+    return 0;
+}
+
+static async Task<int> IngestDetailAsync(IReadOnlyDictionary<string, string> options)
+{
+    var manifestPath = options.TryGetValue("manifest", out var explicitManifest)
+        ? explicitManifest
+        : FindManifest(
+            GetOption(options, "sources", "sources"),
+            RequireOption(options, "source"));
+    var source = SourceManifestLoader.Load(manifestPath);
+    if (source.Adapter is "codepoint-open" or DoogalPostcodeAdapter.Name or OnspdAdapter.Name)
+        source.Settings["archive"] = RequireOption(options, "archive");
+    var countries = GetOption(options, "countries", string.Join(',', source.Countries))
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var request = new IngestRequest(
+        countries,
+        GetOption(options, "cache", Path.Combine("cache", "detail", source.Id)),
+        GetBooleanOption(options, "force-download"));
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+detail postcode tier)");
+    using var osHttp = new HttpClient(
+        new HttpClientHandler { AllowAutoRedirect = false })
+    {
+        Timeout = TimeSpan.FromMinutes(20)
+    };
+    var adapters = new ISourceAdapter[]
+    {
+        new GeoNamesPostalAdapter(http),
+        new FrenchPostalDatasetAdapter(http),
+        new SwisstopoPostalAdapter(http),
+        new JapanPostAdapter(http),
+        new CensusZctaAdapter(http),
+        new NamPostAdapter(http),
+        new OsPostcodeAdapter(osHttp),
+        new CodePointOpenAdapter(),
+        new DoogalPostcodeAdapter(),
+        new OnspdAdapter()
+    };
+    if (!adapters.Any(adapter =>
+            adapter.AdapterId.Equals(source.Adapter, StringComparison.OrdinalIgnoreCase)))
+        throw new NotSupportedException(
+            $"No detail adapter is registered for '{source.Adapter}'.");
+    await using var repository =
+        new SqlServerDetailIngestionRepository(GetConnectionString(options));
+    var result = await new IngestionEngine(repository, adapters)
+        .RunAsync(source, request, CancellationToken.None);
+    Console.WriteLine(
+        $"Detail run: {result.RunId}; source={result.SourceId}; "
+        + $"read={result.RecordsRead:N0}; written={result.RecordsInsertedOrUpdated:N0}; "
+        + $"rejected={result.RecordsRejected:N0}; duration={result.Duration}");
     return 0;
 }
 
@@ -473,6 +528,52 @@ static async Task<int> IngestGeoNamesGlobalAsync(IReadOnlyDictionary<string, str
         + $"empty: {scans.Count(scan => scan.Status == "EmptyArchive"):N0}; "
         + $"failed: {scans.Count(scan => scan.Status == "Failed"):N0}");
     Console.WriteLine($"Report: {Path.GetFullPath(report)}");
+    return 0;
+}
+
+static async Task<int> ImproveGlobalQualityAsync(IReadOnlyDictionary<string, string> options)
+{
+    var countries = GetOption(options, "countries", string.Empty)
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var googleMaximumCalls = int.TryParse(
+        GetOption(options, "google-max-calls", "0"), out var parsed)
+        ? parsed
+        : throw new ArgumentException("--google-max-calls must be an integer.");
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+global postal quality improvement)");
+    var service = new GlobalQualityImprovementService(
+        http, GetConnectionString(options));
+    var runs = await service.RunAsync(
+        countries, googleMaximumCalls, CancellationToken.None);
+    foreach (var run in runs)
+    {
+        Console.WriteLine(
+            $"{run.CountryIso}: {run.Status}; wikidata={run.WikidataResolutions:N0}; "
+            + $"google candidates={run.GoogleCandidates:N0}; "
+            + $"google resolved={run.GoogleResolutions:N0}");
+    }
+    Console.WriteLine(
+        $"Completed: {runs.Count:N0}; failures="
+        + $"{runs.Count(run => run.Status != "Completed"):N0}; "
+        + $"Google hard cap={GlobalQualityImprovementService.GoogleCallBudget:N0}.");
+    return runs.Any(run => run.Status != "Completed") ? 1 : 0;
+}
+
+static async Task<int> RegisterCountryDatabasesAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    var countries = RequireOption(options, "countries")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var router = new SqlServerCountryDatabaseRouter(GetConnectionString(options));
+    foreach (var country in countries)
+    {
+        await router.EnsureCountryDatabaseAsync(
+            country, CancellationToken.None);
+    }
+    await router.RebuildGlobalViewAsync(CancellationToken.None);
+    Console.WriteLine($"Registered {countries.Length:N0} country databases.");
     return 0;
 }
 
@@ -760,6 +861,9 @@ static void PrintHelp()
            run (--source <id> | --manifest <path>) [--countries US,DE]
                [--connection <connection-string>] [--cache <directory>]
                [--force-download] [--archive <local-source-zip>]
+           run-detail (--source <id> | --manifest <path>) [--countries US,DE]
+               [--connection <country-database-connection-string>]
+               [--cache <directory>] [--force-download] [--archive <local-source-zip>]
            ingest-fr-references [--connection <connection-string>]
                [--cache <directory>] [--force-download]
            ingest-fr-area-codes [--connection <connection-string>]
@@ -781,6 +885,10 @@ static void PrintHelp()
            ingest-geonames-global [--countries US,DE] [--max-records 50000]
                [--connection <connection-string>] [--cache <directory>]
                [--report <csv-path>] [--force-download]
+           improve-global-quality [--countries US,CA] [--google-max-calls 12000]
+               [--connection <connection-string>]
+           register-country-databases --countries US,CA
+               [--connection <control-database-connection-string>]
            ingest-gb-wikipedia [--connection <connection-string>]
                [--cache <directory>] [--reuse-cache <existing-Wikipedia-cache>]
            ingest-gb-local-geonames --file <licensed-local-GB-full-file>

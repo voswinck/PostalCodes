@@ -1,0 +1,17 @@
+id: geonames-ca-full-detail
+name: GeoNames Canada full postcode detail
+adapter: geonames-postal
+provider: GeoNames
+url: https://download.geonames.org/export/zip/CA_full.csv.zip
+documentation: https://download.geonames.org/export/zip/readme.txt
+license: Creative Commons Attribution 4.0; verify upstream Canadian full-code terms
+attribution: GeoNames geographical database, https://www.geonames.org/
+priority: 20
+enabled: true
+countries:
+  - CA
+settings:
+  baseUrl: https://download.geonames.org/export/zip/
+  fullCodeCountries: CA
+  countryInfoUrl: https://download.geonames.org/export/dump/countryInfo.txt
+  maxCacheAgeHours: "24"

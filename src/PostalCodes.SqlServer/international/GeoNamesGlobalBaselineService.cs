@@ -53,6 +53,15 @@ public sealed class GeoNamesGlobalBaselineService
             .ToArray();
         if (countries.Length == 0)
             throw new InvalidDataException("No matching GeoNames country archives were found.");
+        if (requestedCountries.Count > 0)
+        {
+            foreach (var requestedCountry in requestedCountries
+                         .Except(countries, StringComparer.OrdinalIgnoreCase))
+            {
+                await _router.EnsureCountryDatabaseAsync(
+                    requestedCountry, cancellationToken);
+            }
+        }
 
         var scans = new List<GeoNamesCountryScan>(countries.Length);
         foreach (var country in countries)

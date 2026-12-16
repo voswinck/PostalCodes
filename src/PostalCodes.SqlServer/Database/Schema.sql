@@ -113,6 +113,82 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'geo.PostalCodeResolution', N'U') IS NULL
+BEGIN
+    CREATE TABLE geo.PostalCodeResolution
+    (
+        ResolutionId bigint IDENTITY(1,1) NOT NULL
+            CONSTRAINT PK_PostalCodeResolution PRIMARY KEY,
+        CountryIso char(2) NOT NULL,
+        PostalCodeNormalized nvarchar(40) NOT NULL,
+        City nvarchar(200) NULL,
+        StateIso nvarchar(20) NULL,
+        Latitude decimal(9,6) NULL,
+        Longitude decimal(9,6) NULL,
+        Population bigint NULL,
+        PopulationYear int NULL,
+        PopulationGeography nvarchar(200) NULL,
+        SourceId nvarchar(80) NOT NULL,
+        Confidence nvarchar(20) NOT NULL,
+        PrecisionScore int NOT NULL,
+        Evidence nvarchar(max) NOT NULL,
+        SourceUrl nvarchar(2048) NOT NULL,
+        RetrievedAtUtc datetimeoffset(7) NOT NULL,
+        CreatedAtUtc datetime2(7) NOT NULL
+            CONSTRAINT DF_PostalCodeResolution_Created DEFAULT (SYSUTCDATETIME()),
+        CONSTRAINT UQ_PostalCodeResolution_Source_Key
+            UNIQUE (CountryIso, PostalCodeNormalized, SourceId)
+    );
+    CREATE INDEX IX_PostalCodeResolution_Winner
+        ON geo.PostalCodeResolution(CountryIso, PostalCodeNormalized,
+            PrecisionScore DESC, RetrievedAtUtc DESC);
+END;
+GO
+
+IF OBJECT_ID(N'geo.PostalCodeDetail', N'U') IS NULL
+BEGIN
+    CREATE TABLE geo.PostalCodeDetail
+    (
+        DetailId bigint IDENTITY(1,1) NOT NULL
+            CONSTRAINT PK_PostalCodeDetail PRIMARY KEY,
+        CountryIso char(2) NOT NULL,
+        PostalCodeNormalized nvarchar(40) NOT NULL,
+        PostalCode nvarchar(40) NOT NULL,
+        City nvarchar(200) NULL,
+        StateIso nvarchar(20) NULL,
+        SuburbOrAddress nvarchar(500) NULL,
+        Latitude decimal(9,6) NULL,
+        Longitude decimal(9,6) NULL,
+        StatKey nvarchar(80) NULL,
+        Population bigint NULL,
+        CountryCallingCode nvarchar(10) NULL,
+        AreaCode nvarchar(20) NULL,
+        Admin1Code nvarchar(80) NULL,
+        Admin1Name nvarchar(200) NULL,
+        Admin2Code nvarchar(80) NULL,
+        Admin2Name nvarchar(200) NULL,
+        Admin3Code nvarchar(80) NULL,
+        Admin3Name nvarchar(200) NULL,
+        CoordinateSource nvarchar(100) NULL,
+        SourceId nvarchar(80) NOT NULL,
+        SourceRecordKey char(64) NOT NULL,
+        SourceUrl nvarchar(2048) NOT NULL,
+        RetrievedAtUtc datetimeoffset(7) NOT NULL,
+        UpdatedAtUtc datetime2(7) NOT NULL
+            CONSTRAINT DF_PostalCodeDetail_Updated DEFAULT (SYSUTCDATETIME()),
+        CONSTRAINT UQ_PostalCodeDetail_Source_Record
+            UNIQUE (CountryIso, SourceId, SourceRecordKey)
+    );
+    CREATE INDEX IX_PostalCodeDetail_Base
+        ON geo.PostalCodeDetail(CountryIso, PostalCodeNormalized, SourceId)
+        INCLUDE (City, StateIso, Latitude, Longitude, SuburbOrAddress);
+    CREATE COLUMNSTORE INDEX CX_PostalCodeDetail_Analytics
+        ON geo.PostalCodeDetail
+            (CountryIso, PostalCodeNormalized, SourceId, City, StateIso,
+             Latitude, Longitude, StatKey, Population, RetrievedAtUtc);
+END;
+GO
+
 IF OBJECT_ID(N'geo.RoyalMailPostcodeCity', N'U') IS NULL
 BEGIN
     CREATE TABLE geo.RoyalMailPostcodeCity
@@ -1011,14 +1087,15 @@ SELECT
                  WHEN observation.StateIso LIKE N'DE-%' THEN observation.StateIso
                  ELSE CONCAT(N'DE-', observation.StateIso)
             END
-        ELSE COALESCE(gb.SpecificIsoCode, ieCounty.CountyIso, postalState.StateIso, observation.StateIso)
+        ELSE COALESCE(gb.SpecificIsoCode, ieCounty.CountyIso,
+            resolution.StateIso, postalState.StateIso, observation.StateIso)
     END AS StateIso,
     observation.PostalCode,
     COALESCE(enclave.City, postalNet.City, plz.City, royalMail.City, doogalCity.City,
-        city.City, postalCity.City, observation.City, gb.PostcodeAreaLabel) AS City,
+        city.City, resolution.City, postalCity.City, observation.City, gb.PostcodeAreaLabel) AS City,
     COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, doogal.Road) AS [Suburb/Address],
-    COALESCE(postalCoordinates.Latitude, observation.Latitude) AS Latitude,
-    COALESCE(postalCoordinates.Longitude, observation.Longitude) AS Longitude,
+    COALESCE(resolution.Latitude, postalCoordinates.Latitude, observation.Latitude) AS Latitude,
+    COALESCE(resolution.Longitude, postalCoordinates.Longitude, observation.Longitude) AS Longitude,
     observation.Hasc,
     observation.HascRegionName,
     COALESCE(ukStat.StatKey, doogal.StatKey, city.StatKey, observation.StatKey, gb.AuthorityGss) AS StatKey,
@@ -1050,7 +1127,7 @@ SELECT
          ELSE city.PopulationGeography END AS PopulationGeography,
     observation.TimeZone,
     COALESCE(enclave.City, postalNet.City, plz.City, royalMail.City, doogalCity.City,
-        city.City, postalCity.City, observation.City, gb.PostcodeAreaLabel) AS LeadingCity,
+        city.City, resolution.City, postalCity.City, observation.City, gb.PostcodeAreaLabel) AS LeadingCity,
     followUp.FollowUpCities,
     COALESCE(enclave.CountryCallingCode, area.CountryCallingCode, observation.CountryCallingCode) AS CountryCallingCode,
     CASE
@@ -1070,7 +1147,8 @@ SELECT
     END AS InternationalAreaCode,
     COALESCE(enclave.AreaCode, area.AreaCode, observation.AreaCode) AS AreaCode,
     observation.CoordinateAccuracy,
-    COALESCE(postalCoordinates.CoordinateSource, observation.CoordinateSource) AS CoordinateSource,
+    COALESCE(resolution.SourceId, postalCoordinates.CoordinateSource,
+        observation.CoordinateSource) AS CoordinateSource,
     observation.CoordinateAddressCount,
     observation.SourceId,
     COALESCE(enclave.SourceUrl, postalNet.SourceUrl, plz.SourceUrl, royalMail.SourceUrl, doogalCity.SourceUrl, observation.SourceUrl) AS SourceUrl,
@@ -1087,6 +1165,20 @@ SELECT
               AND postalNet.DistrictPopulation IS NULL AND doogal.Population IS NOT NULL
          THEN snapshot.SourceUrl END AS PopulationSourceUrl
 FROM observations AS observation
+OUTER APPLY
+(
+    SELECT TOP (1) candidate.City, candidate.StateIso,
+        candidate.Latitude, candidate.Longitude, candidate.SourceId
+    FROM geo.PostalCodeResolution AS candidate
+    WHERE candidate.CountryIso = observation.CountryIso
+      AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+    ORDER BY candidate.PrecisionScore DESC,
+             CASE candidate.Confidence
+                 WHEN 'high' THEN 3 WHEN 'medium' THEN 2 WHEN 'low' THEN 1 ELSE 0
+             END DESC,
+             candidate.RetrievedAtUtc DESC,
+             candidate.ResolutionId DESC
+) AS resolution
 OUTER APPLY
 (
     SELECT TOP (1) alternative.City
