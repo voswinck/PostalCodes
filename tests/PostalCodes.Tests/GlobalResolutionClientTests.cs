@@ -68,16 +68,74 @@ public sealed class GlobalResolutionClientTests
         rows[0].WikipediaUrl.Should().Contain("wikipedia.org");
     }
 
+    [Fact]
+    public async Task WikipediaResolverExtractsCoordinateAndPopulationEvidence()
+    {
+        const string json = """
+            {
+              "batchcomplete":true,
+              "query":{"pages":[{
+                "pageid":1,
+                "title":"Example",
+                "extract":"The municipality had a population of 12,345 people.",
+                "coordinates":[{"lat":47.1,"lon":8.2}]
+              }]}
+            }
+            """;
+        using var http = new HttpClient(new StubHandler(Response(json)));
+
+        var result = await new WikipediaPlaceResolver(http)
+            .ResolveAsync("Example", CancellationToken.None);
+
+        result.Should().NotBeNull();
+        result!.Population.Should().Be(12345);
+        result.Latitude.Should().Be(47.1m);
+        result.Longitude.Should().Be(8.2m);
+        result.PageUrl.Should().Contain("curid=1");
+    }
+
+    [Fact]
+    public async Task WikidataEntityFallbackRequiresExactPostalClaim()
+    {
+        const string search = """
+            {"search":[{"id":"Q1","label":"Example"}]}
+            """;
+        const string entity = """
+            {"entities":{"Q1":{
+              "claims":{
+                "P281":[{"mainsnak":{"datavalue":{"value":"8001"}}}],
+                "P625":[{"mainsnak":{"datavalue":{"value":{"latitude":47.1,"longitude":8.2}}}}],
+                "P1082":[{"mainsnak":{"datavalue":{"value":"12345"}}}]
+              },
+              "sitelinks":{"enwiki":{"title":"Example","url":"https://en.wikipedia.org/wiki/Example"}}
+            }}}
+            """;
+        var handler = new StubHandler(
+            Response(search), Response(entity), Response(
+                """{"batchcomplete":true,"query":{"pages":[{"pageid":1,"title":"Example","extract":"Population 12,345."}]}}"""));
+        using var http = new HttpClient(handler);
+        var resolver = new WikidataEntityPostalResolver(
+            http, new WikipediaPlaceResolver(http));
+
+        var exact = await resolver.ResolveAsync(
+            "CH", "8001", "Example", CancellationToken.None);
+        exact.Should().NotBeNull();
+        exact!.City.Should().Be("Example");
+        exact.Population.Should().Be(12345);
+        exact.WikipediaUrl.Should().Contain("wikipedia.org");
+    }
+
     private static HttpResponseMessage Response(string json) =>
         new(HttpStatusCode.OK)
         {
             Content = new StringContent(json, Encoding.UTF8, "application/json")
         };
 
-    private sealed class StubHandler(HttpResponseMessage response) : HttpMessageHandler
+    private sealed class StubHandler(params HttpResponseMessage[] responses) : HttpMessageHandler
     {
+        private readonly Queue<HttpResponseMessage> queue = new(responses);
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken) =>
-            Task.FromResult(response);
+            Task.FromResult(queue.Dequeue());
     }
 }

@@ -17,13 +17,14 @@ public sealed class GlobalQualityImprovementService(
     HttpClient httpClient,
     string controlConnectionString)
 {
-    public const int GoogleCallBudget = 12_000;
+    public const int GoogleCallBudget = 10_000;
     private readonly SqlServerCountryDatabaseRouter _router =
         new(controlConnectionString);
 
     public async Task<IReadOnlyList<GlobalQualityRun>> RunAsync(
         IReadOnlyCollection<string> requestedCountries,
         int googleMaximumCalls,
+        bool skipWikidata,
         CancellationToken cancellationToken)
     {
         if (googleMaximumCalls < 0 || googleMaximumCalls > GoogleCallBudget)
@@ -58,7 +59,7 @@ public sealed class GlobalQualityImprovementService(
             countries,
             new ParallelOptions
             {
-                MaxDegreeOfParallelism = 4,
+                MaxDegreeOfParallelism = 1,
                 CancellationToken = cancellationToken
             },
             async (country, token) =>
@@ -66,14 +67,137 @@ public sealed class GlobalQualityImprovementService(
             var connection = countryConnections[country.CountryIso];
             int wikiCount = 0;
             string? status = null;
+            if (skipWikidata)
+            {
+                wikiResults[country.CountryIso] =
+                    new WikidataCountryResult(connection, 0, null);
+                return;
+            }
             try
             {
-                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-                timeout.CancelAfter(TimeSpan.FromSeconds(45));
-                var wiki = await wikidata.ResolveAsync(
-                    country.CountryIso, timeout.Token);
+                using var sparqlTimeout =
+                    CancellationTokenSource.CreateLinkedTokenSource(token);
+                sparqlTimeout.CancelAfter(TimeSpan.FromSeconds(45));
+                var candidates = await SelectWikidataCandidatesAsync(
+                    connection, 250, token);
+                var wiki = new List<WikidataPostalResolution>();
+                try
+                {
+                    foreach (var batch in candidates
+                                 .Select(candidate => candidate.PostalCode).Chunk(50))
+                    {
+                        wiki.AddRange(await wikidata.ResolveAsync(
+                            country.CountryIso, batch, sparqlTimeout.Token));
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    status = "SPARQL unavailable; used Wikidata EntityData/Wikipedia fallback";
+                }
+                catch (HttpRequestException)
+                {
+                    status = "SPARQL unavailable; used Wikidata EntityData/Wikipedia fallback";
+                }
+                catch (InvalidOperationException)
+                {
+                    status = "SPARQL unavailable; used Wikidata EntityData/Wikipedia fallback";
+                }
+                var entityFallback =
+                    new WikidataEntityPostalResolver(
+                        httpClient, new WikipediaPlaceResolver(httpClient));
+                using var fallbackTimeout =
+                    CancellationTokenSource.CreateLinkedTokenSource(token);
+                fallbackTimeout.CancelAfter(TimeSpan.FromMinutes(5));
+                var unresolved = candidates
+                    .Where(candidate => !wiki.Any(item =>
+                        item.PostalCode == PostalCodeValidator.NormalizePostalCode(
+                            candidate.PostalCode)))
+                    .Take(25);
+                foreach (var candidate in unresolved)
+                {
+                    var entity = await entityFallback.ResolveAsync(
+                        country.CountryIso,
+                        candidate.PostalCode,
+                        candidate.City,
+                        fallbackTimeout.Token);
+                    if (entity is not null)
+                    {
+                        wiki.Add(entity);
+                    }
+                    else if (!string.IsNullOrWhiteSpace(candidate.City))
+                    {
+                        var page = await new WikipediaPlaceResolver(httpClient)
+                            .ResolveAsync(candidate.City, fallbackTimeout.Token);
+                        if (page is not null)
+                        {
+                            wiki.Add(new WikidataPostalResolution(
+                                country.CountryIso,
+                                PostalCodeValidator.NormalizePostalCode(
+                                    candidate.PostalCode),
+                                page.Title,
+                                null,
+                                page.Latitude,
+                                page.Longitude,
+                                page.Population,
+                                page.PageUrl,
+                                JsonSerializer.Serialize(new
+                                {
+                                    wikipediaPage = page.PageUrl,
+                                    extract = page.Extract,
+                                    postalMatchedFromRawCandidate = true
+                                }),
+                                "wikipedia-postal"));
+                        }
+                    }
+                    await Task.Delay(250, fallbackTimeout.Token);
+                }
+                if (wiki.Count > 0)
+                {
+                    var wikipedia = new WikipediaPlaceResolver(httpClient);
+                    var confirmed = new List<WikidataPostalResolution>();
+                    foreach (var resolution in wiki.GroupBy(
+                                 item => item.City, StringComparer.OrdinalIgnoreCase)
+                                 .Select(group => group.First()))
+                    {
+                        if (string.IsNullOrWhiteSpace(resolution.City))
+                            continue;
+                        try
+                        {
+                            var page = await wikipedia.ResolveAsync(
+                                resolution.City, fallbackTimeout.Token);
+                            if (page is null) continue;
+                            foreach (var item in wiki.Where(item =>
+                                         string.Equals(
+                                             item.City, resolution.City,
+                                             StringComparison.OrdinalIgnoreCase)))
+                            {
+                                confirmed.Add(item with
+                                {
+                                    Latitude = item.Latitude ?? page.Latitude,
+                                    Longitude = item.Longitude ?? page.Longitude,
+                                    Population = item.Population ?? page.Population,
+                                    WikipediaUrl = page.PageUrl,
+                                    Evidence = JsonSerializer.Serialize(new
+                                    {
+                                        wikidataItem = item.Evidence,
+                                        wikipediaPage = page.PageUrl,
+                                        extract = page.Extract
+                                    })
+                                });
+                            }
+                        }
+                        catch (OperationCanceledException)
+                        {
+                            break;
+                        }
+                    }
+                    wiki.Clear();
+                    wiki.AddRange(confirmed);
+                }
                 wikiCount = await PublishWikidataAsync(
-                    connection, wiki, timeout.Token);
+                    connection, wiki, cancellationToken);
+                if (status is not null)
+                    status = $"Completed; {status}; published {wikiCount:N0} fallback resolutions";
             }
             catch (OperationCanceledException)
             {
@@ -187,6 +311,7 @@ public sealed class GlobalQualityImprovementService(
             item.Latitude,
             item.Longitude,
             item.Population,
+            SourceId = item.SourceId,
             SourceUrl = item.WikipediaUrl,
             item.Evidence
         }));
@@ -238,6 +363,40 @@ public sealed class GlobalQualityImprovementService(
         while (await reader.ReadAsync(cancellationToken))
             postcodes.Add(reader.GetString(1));
         return postcodes;
+    }
+
+    private static async Task<List<WikipediaCandidate>> SelectWikidataCandidatesAsync(
+        string connectionString,
+        int limit,
+        CancellationToken cancellationToken)
+    {
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = new SqlCommand(
+            """
+            SELECT TOP (@Limit) PostalCode, PostalCodeNormalized, City
+            FROM
+            (
+                SELECT MAX(PostalCode) AS PostalCode,
+                       PostalCodeNormalized,
+                       MAX(COALESCE(City, N'')) AS City,
+                       COUNT(DISTINCT NULLIF(LTRIM(RTRIM(City)), N'')) AS CityVariants,
+                       COUNT_BIG(*) AS ObservationCount,
+                       MAX(CASE WHEN StateIso IS NULL THEN 1 ELSE 0 END) AS MissingState
+                FROM geo.PostalCodeObservation
+                GROUP BY PostalCodeNormalized
+            ) AS keyset
+            WHERE CityVariants > 1 OR MissingState = 1
+            ORDER BY CityVariants DESC, ObservationCount DESC, PostalCodeNormalized;
+            """,
+            connection);
+        command.Parameters.Add("@Limit", SqlDbType.Int).Value = limit;
+        var candidates = new List<WikipediaCandidate>();
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+            candidates.Add(new WikipediaCandidate(
+                reader.GetString(0), reader.IsDBNull(2) ? null : reader.GetString(2)));
+        return candidates;
     }
 
     private static async Task PublishGoogleAsync(
@@ -311,13 +470,11 @@ public sealed class GlobalQualityImprovementService(
                 VALUES (source.MonthKey, source.Provider, 0, SYSUTCDATETIME());
             UPDATE quality.ExternalCallUsage
             SET CallCount += 1,
-                EstimatedCostUsd =
-                    CASE WHEN CallCount + 1 <= 10000 THEN 0
-                         ELSE ((CallCount + 1) - 10000) * 0.005 END,
+                EstimatedCostUsd = 0,
                 LastCallAtUtc = SYSUTCDATETIME(),
                 UpdatedAtUtc = SYSUTCDATETIME()
             WHERE MonthKey = @MonthKey AND Provider = N'google-geocoding'
-              AND CallCount < 12000;
+              AND CallCount < 10000;
             DECLARE @Reserved int = @@ROWCOUNT;
             COMMIT TRANSACTION;
             SELECT @Reserved;
@@ -361,18 +518,24 @@ public sealed class GlobalQualityImprovementService(
             CountryIso char(2), PostalCodeNormalized nvarchar(40),
             City nvarchar(200), StateIso nvarchar(20),
             Latitude decimal(9,6), Longitude decimal(9,6),
-            Population bigint, SourceUrl nvarchar(2048), Evidence nvarchar(max)
+            Population bigint, SourceId nvarchar(80),
+            SourceUrl nvarchar(2048), Evidence nvarchar(max)
         );
         MERGE geo.PostalCodeResolution AS target
         USING #Wikidata AS source
         ON target.CountryIso = source.CountryIso
            AND target.PostalCodeNormalized = source.PostalCodeNormalized
-           AND target.SourceId = N'wikidata-postal'
+           AND target.SourceId = source.SourceId
         WHEN MATCHED THEN UPDATE SET
             City = source.City, StateIso = source.StateIso,
             Latitude = source.Latitude, Longitude = source.Longitude,
             Population = source.Population,
-            Confidence = N'medium', PrecisionScore = 85,
+            Confidence = CASE WHEN source.SourceId = N'wikipedia-confirmed-wikidata'
+                              THEN N'high' ELSE N'medium' END,
+            PrecisionScore = CASE
+                WHEN source.SourceId = N'wikipedia-confirmed-wikidata' THEN 90
+                WHEN source.SourceId = N'wikipedia-postal' THEN 75
+                ELSE 85 END,
             Evidence = source.Evidence, SourceUrl = source.SourceUrl,
             RetrievedAtUtc = SYSUTCDATETIME()
         WHEN NOT MATCHED AND EXISTS
@@ -387,7 +550,12 @@ public sealed class GlobalQualityImprovementService(
         VALUES
             (source.CountryIso, source.PostalCodeNormalized, source.City,
              source.StateIso, source.Latitude, source.Longitude,
-             source.Population, N'wikidata-postal', N'medium', 85,
+             source.Population, source.SourceId,
+             CASE WHEN source.SourceId = N'wikipedia-confirmed-wikidata'
+                  THEN N'high' ELSE N'medium' END,
+             CASE WHEN source.SourceId = N'wikipedia-confirmed-wikidata' THEN 90
+                  WHEN source.SourceId = N'wikipedia-postal' THEN 75
+                  ELSE 85 END,
              source.Evidence, source.SourceUrl, SYSUTCDATETIME());
         SELECT CAST(@@ROWCOUNT AS int);
         """;
@@ -396,4 +564,7 @@ public sealed class GlobalQualityImprovementService(
         string ConnectionString,
         int Resolutions,
         string? Status);
+    private sealed record WikipediaCandidate(
+        string PostalCode,
+        string? City);
 }

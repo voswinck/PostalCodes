@@ -1,5 +1,4 @@
 using System.Data;
-using System.Text.Json;
 using Microsoft.Data.SqlClient;
 using PostalCodes.Core;
 
@@ -38,54 +37,112 @@ public sealed class SqlServerDetailIngestionRepository(
             .GroupBy(record => record.SourceRecordKey, StringComparer.Ordinal)
             .Select(group => group.Last())
             .ToArray();
-        var payload = JsonSerializer.Serialize(unique);
+        using var table = CreateIncomingTable();
+        foreach (var record in unique)
+        {
+            table.Rows.Add(
+                record.CountryIso, record.PostalCodeNormalized, record.PostalCode,
+                (object?)record.City ?? DBNull.Value,
+                (object?)record.StateIso ?? DBNull.Value,
+                (object?)record.SuburbOrAddress ?? DBNull.Value,
+                (object?)record.Latitude ?? DBNull.Value,
+                (object?)record.Longitude ?? DBNull.Value,
+                (object?)record.StatKey ?? DBNull.Value,
+                (object?)record.Population ?? DBNull.Value,
+                (object?)record.CountryCallingCode ?? DBNull.Value,
+                (object?)record.AreaCode ?? DBNull.Value,
+                (object?)record.Admin1Code ?? DBNull.Value,
+                (object?)record.Admin1Name ?? DBNull.Value,
+                (object?)record.Admin2Code ?? DBNull.Value,
+                (object?)record.Admin2Name ?? DBNull.Value,
+                (object?)record.Admin3Code ?? DBNull.Value,
+                (object?)record.Admin3Name ?? DBNull.Value,
+                (object?)record.CoordinateSource ?? DBNull.Value,
+                record.SourceRecordKey, record.SourceUrl, record.RetrievedAtUtc);
+        }
         await using var connection = new SqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
-        await using var command = new SqlCommand(UpsertSql, connection)
+        using var transaction = connection.BeginTransaction();
+        try
         {
-            CommandTimeout = 600
-        };
-        command.Parameters.Add("@SourceId", SqlDbType.NVarChar, 80).Value = source.Id;
-        command.Parameters.Add("@Payload", SqlDbType.NVarChar, -1).Value = payload;
-        return Convert.ToInt64(
-            await command.ExecuteScalarAsync(cancellationToken),
-            System.Globalization.CultureInfo.InvariantCulture);
+            await using var create = new SqlCommand(StageSql, connection, transaction);
+            await create.ExecuteNonQueryAsync(cancellationToken);
+            using (var bulk = new SqlBulkCopy(
+                       connection, SqlBulkCopyOptions.Default, transaction)
+                   {
+                       DestinationTableName = "#PostalCodeDetailIncoming",
+                       BulkCopyTimeout = 300
+                   })
+            {
+                foreach (DataColumn column in table.Columns)
+                    bulk.ColumnMappings.Add(column.ColumnName, column.ColumnName);
+                await bulk.WriteToServerAsync(table, cancellationToken);
+            }
+            await using var merge = new SqlCommand(UpsertSql, connection, transaction)
+            {
+                CommandTimeout = 600
+            };
+            merge.Parameters.Add("@SourceId", SqlDbType.NVarChar, 80).Value =
+                source.Id;
+            var count = Convert.ToInt64(
+                await merge.ExecuteScalarAsync(cancellationToken),
+                System.Globalization.CultureInfo.InvariantCulture);
+            await transaction.CommitAsync(cancellationToken);
+            return count;
+        }
+        catch
+        {
+            await transaction.RollbackAsync(CancellationToken.None);
+            throw;
+        }
     }
+
+    private static DataTable CreateIncomingTable()
+    {
+        var table = new DataTable();
+        table.Columns.Add("CountryIso", typeof(string));
+        table.Columns.Add("PostalCodeNormalized", typeof(string));
+        table.Columns.Add("PostalCode", typeof(string));
+        table.Columns.Add("City", typeof(string));
+        table.Columns.Add("StateIso", typeof(string));
+        table.Columns.Add("SuburbOrAddress", typeof(string));
+        table.Columns.Add("Latitude", typeof(decimal));
+        table.Columns.Add("Longitude", typeof(decimal));
+        table.Columns.Add("StatKey", typeof(string));
+        table.Columns.Add("Population", typeof(long));
+        table.Columns.Add("CountryCallingCode", typeof(string));
+        table.Columns.Add("AreaCode", typeof(string));
+        table.Columns.Add("Admin1Code", typeof(string));
+        table.Columns.Add("Admin1Name", typeof(string));
+        table.Columns.Add("Admin2Code", typeof(string));
+        table.Columns.Add("Admin2Name", typeof(string));
+        table.Columns.Add("Admin3Code", typeof(string));
+        table.Columns.Add("Admin3Name", typeof(string));
+        table.Columns.Add("CoordinateSource", typeof(string));
+        table.Columns.Add("SourceRecordKey", typeof(string));
+        table.Columns.Add("SourceUrl", typeof(string));
+        table.Columns.Add("RetrievedAtUtc", typeof(DateTimeOffset));
+        return table;
+    }
+
+    private const string StageSql = """
+        SELECT TOP (0)
+            CountryIso, PostalCodeNormalized, PostalCode, City, StateIso,
+            SuburbOrAddress, Latitude, Longitude, StatKey, Population,
+            CountryCallingCode, AreaCode, Admin1Code, Admin1Name,
+            Admin2Code, Admin2Name, Admin3Code, Admin3Name, CoordinateSource,
+            SourceRecordKey, SourceUrl, RetrievedAtUtc
+        INTO #PostalCodeDetailIncoming
+        FROM geo.PostalCodeDetail;
+        CREATE UNIQUE CLUSTERED INDEX IX_PostalCodeDetailIncoming
+            ON #PostalCodeDetailIncoming(CountryIso, SourceRecordKey);
+        """;
 
     private const string UpsertSql = """
         SET XACT_ABORT ON;
         SET NOCOUNT ON;
-        BEGIN TRANSACTION;
-        WITH incoming AS
-        (
-            SELECT
-                JSON_VALUE(value, '$.CountryIso') AS CountryIso,
-                JSON_VALUE(value, '$.PostalCodeNormalized') AS PostalCodeNormalized,
-                JSON_VALUE(value, '$.PostalCode') AS PostalCode,
-                JSON_VALUE(value, '$.City') AS City,
-                JSON_VALUE(value, '$.StateIso') AS StateIso,
-                JSON_VALUE(value, '$.SuburbOrAddress') AS SuburbOrAddress,
-                TRY_CONVERT(decimal(9,6), JSON_VALUE(value, '$.Latitude')) AS Latitude,
-                TRY_CONVERT(decimal(9,6), JSON_VALUE(value, '$.Longitude')) AS Longitude,
-                JSON_VALUE(value, '$.StatKey') AS StatKey,
-                TRY_CONVERT(bigint, JSON_VALUE(value, '$.Population')) AS Population,
-                JSON_VALUE(value, '$.CountryCallingCode') AS CountryCallingCode,
-                JSON_VALUE(value, '$.AreaCode') AS AreaCode,
-                JSON_VALUE(value, '$.Admin1Code') AS Admin1Code,
-                JSON_VALUE(value, '$.Admin1Name') AS Admin1Name,
-                JSON_VALUE(value, '$.Admin2Code') AS Admin2Code,
-                JSON_VALUE(value, '$.Admin2Name') AS Admin2Name,
-                JSON_VALUE(value, '$.Admin3Code') AS Admin3Code,
-                JSON_VALUE(value, '$.Admin3Name') AS Admin3Name,
-                JSON_VALUE(value, '$.CoordinateSource') AS CoordinateSource,
-                JSON_VALUE(value, '$.SourceRecordKey') AS SourceRecordKey,
-                JSON_VALUE(value, '$.SourceUrl') AS SourceUrl,
-                TRY_CONVERT(datetimeoffset, JSON_VALUE(value, '$.RetrievedAtUtc'))
-                    AS RetrievedAtUtc
-            FROM OPENJSON(@Payload)
-        )
         MERGE geo.PostalCodeDetail WITH (HOLDLOCK) AS target
-        USING incoming AS source
+        USING #PostalCodeDetailIncoming AS source
         ON target.CountryIso = source.CountryIso
            AND target.SourceId = @SourceId
            AND target.SourceRecordKey = source.SourceRecordKey
@@ -118,8 +175,6 @@ public sealed class SqlServerDetailIngestionRepository(
              source.Admin3Code, source.Admin3Name, source.CoordinateSource,
              @SourceId, source.SourceRecordKey, source.SourceUrl,
              source.RetrievedAtUtc);
-        DECLARE @count bigint = @@ROWCOUNT;
-        COMMIT TRANSACTION;
-        SELECT @count;
+        SELECT CAST(@@ROWCOUNT AS bigint);
         """;
 }

@@ -12,7 +12,8 @@ public sealed record WikidataPostalResolution(
     decimal? Longitude,
     long? Population,
     string WikipediaUrl,
-    string Evidence);
+    string Evidence,
+    string SourceId = "wikidata-postal");
 
 public sealed class WikidataPostalResolver(HttpClient httpClient)
 {
@@ -21,12 +22,33 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
     public async Task<IReadOnlyList<WikidataPostalResolution>> ResolveAsync(
         string countryIso,
         CancellationToken cancellationToken)
+        => await ResolveAsync(countryIso, [], cancellationToken);
+
+    public async Task<IReadOnlyList<WikidataPostalResolution>> ResolveAsync(
+        string countryIso,
+        IReadOnlyCollection<string> postalCodes,
+        CancellationToken cancellationToken)
     {
         if (countryIso.Length != 2)
             throw new ArgumentException("A two-letter ISO country is required.", nameof(countryIso));
+        var postalValues = postalCodes.Count == 0
+            ? ""
+            : "VALUES ?postal { "
+              + string.Join(
+                  " ",
+                  postalCodes
+                      .Select(postal => postal.Replace("\"", "", StringComparison.Ordinal))
+                      .Select(postal => $"\"{postal}\""))
+              + " }";
         var query = $$"""
+            PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+            PREFIX wd: <http://www.wikidata.org/entity/>
+            PREFIX schema: <http://schema.org/>
+            PREFIX wikibase: <http://wikiba.se/ontology#>
+            PREFIX bd: <http://www.bigdata.com/rdf#>
             SELECT ?item ?postal ?itemLabel ?stateIso ?population
                    ?coord ?article WHERE {
+              {{postalValues}}
               ?country wdt:P297 "{{countryIso.ToUpperInvariant()}}".
               ?item wdt:P17 ?country;
                     wdt:P281 ?postal.
@@ -42,8 +64,15 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
             }
             LIMIT 100000
             """;
-        var url = Endpoint + "?format=json&query=" + Uri.EscapeDataString(query);
-        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        using var content = new FormUrlEncodedContent(
+        [
+            new KeyValuePair<string, string>("format", "json"),
+            new KeyValuePair<string, string>("query", query)
+        ]);
+        using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint)
+        {
+            Content = content
+        };
         request.Headers.UserAgent.ParseAdd(
             "PostalCodesIngest/1.0 (+Wikidata postal enrichment)");
         request.Headers.Accept.ParseAdd("application/sparql-results+json");

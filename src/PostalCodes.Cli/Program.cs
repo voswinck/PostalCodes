@@ -546,7 +546,10 @@ static async Task<int> ImproveGlobalQualityAsync(IReadOnlyDictionary<string, str
     var service = new GlobalQualityImprovementService(
         http, GetConnectionString(options));
     var runs = await service.RunAsync(
-        countries, googleMaximumCalls, CancellationToken.None);
+        countries,
+        googleMaximumCalls,
+        GetBooleanOption(options, "skip-wikidata"),
+        CancellationToken.None);
     foreach (var run in runs)
     {
         Console.WriteLine(
@@ -556,9 +559,10 @@ static async Task<int> ImproveGlobalQualityAsync(IReadOnlyDictionary<string, str
     }
     Console.WriteLine(
         $"Completed: {runs.Count:N0}; failures="
-        + $"{runs.Count(run => run.Status != "Completed"):N0}; "
+        + $"{runs.Count(run => !run.Status.StartsWith("Completed", StringComparison.Ordinal)):N0}; "
         + $"Google hard cap={GlobalQualityImprovementService.GoogleCallBudget:N0}.");
-    return runs.Any(run => run.Status != "Completed") ? 1 : 0;
+    return runs.Any(run =>
+        !run.Status.StartsWith("Completed", StringComparison.Ordinal)) ? 1 : 0;
 }
 
 static async Task<int> RegisterCountryDatabasesAsync(
@@ -886,7 +890,7 @@ static void PrintHelp()
                [--connection <connection-string>] [--cache <directory>]
                [--report <csv-path>] [--force-download]
            improve-global-quality [--countries US,CA] [--google-max-calls 12000]
-               [--connection <connection-string>]
+               [--skip-wikidata] [--connection <connection-string>]
            register-country-databases --countries US,CA
                [--connection <control-database-connection-string>]
            ingest-gb-wikipedia [--connection <connection-string>]
