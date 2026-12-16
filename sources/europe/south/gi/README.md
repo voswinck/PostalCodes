@@ -65,6 +65,13 @@ n/a
 
 `Gibraltar postcode GX11 1AA`
 
+## Country split baseline run
+
+- Database: `PostalCodes_GI`
+- GeoNames archive: 1 records; 1 unique postcodes; 1 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 7; ranked 1, candidates 1
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

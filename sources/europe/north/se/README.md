@@ -55,15 +55,22 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-PostNord (`postnord.se`, 403 to my probe); LantmÃ¤teriet open address data; GN SE
+PostNord (`postnord.se`, 403 to my probe); Lantmäteriet open address data; GN SE
 
 ## Licence and ingestion note
 
-PostNord's list is a paid product; LantmÃ¤teriet partly open
+PostNord's list is a paid product; Lantmäteriet partly open
 
 ## Follow-up search
 
-`PostNord postnummerregister licens Ã¶ppna data`
+`PostNord postnummerregister licens öppna data`
+
+## Country split baseline run
+
+- Database: `PostalCodes_SE`
+- GeoNames archive: 18887 records; 18887 unique postcodes; 18887 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

@@ -63,7 +63,7 @@ unknown
 
 ## Follow-up search
 
-`Nicaragua cÃ³digo postal lista`
+`Nicaragua código postal lista`
 
 ## Implementation record
 

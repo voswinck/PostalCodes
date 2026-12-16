@@ -63,7 +63,14 @@ Free CSV, Japan Post terms say free use; verify
 
 ## Follow-up search
 
-`éƒµä¾¿ç•ªå·ãƒ‡ãƒ¼ã‚¿ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ æ—¥æœ¬éƒµä¾¿`
+`郵便番号データダウンロード æ—¥æœ¬éƒµä¾¿`
+
+## Country split baseline run
+
+- Database: `PostalCodes_JP`
+- GeoNames archive: 146883 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
 
 ## Implementation record
 

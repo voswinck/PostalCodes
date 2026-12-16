@@ -43,7 +43,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 - **Russia:** `europe/east/ru` is a transcontinental choice.
 - **Overseas territories:** each goes under its geographic continent, not under its sovereign state. Examples: `GF` under americas/south, `RE` and `YT` under africa, `PF`, `NC` and `WF` under oceania.
 - **Combined code ranges:** US territories (AS, GU, MH, FM, MP, PW, PR, VI, UM) use US ZIP codes, so they share a source with US. The French DOM-TOMs use the French La Poste base, with the 97xxx/98xxx prefixes.
-- **Territories under another system:** Ã…land shares the Finnish system (22xxx), SJ shares the Norwegian one, and the Crown dependencies share the UK PAF format. Cases like these may need a parent-country dataset filtered by prefix.
+- **Territories under another system:** Åland shares the Finnish system (22xxx), SJ shares the Norwegian one, and the Crown dependencies share the UK PAF format. Cases like these may need a parent-country dataset filtered by prefix.
 
 ## 2. Cross-cutting findings
 
@@ -81,58 +81,58 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 
 | ISO | Territory | Folder | Wiki | Primary source (access) | Gran. | Licence / note | Conf. | Search query |
 |---|---|---|---|---|---|---|---|---|
-| AX | Ã…land | europe/north/ax | R | Posti postal code dataset (`posti.fi`), filter 22xxx; GN AX | S | Posti CSV is free for use, terms to confirm | M | `Posti postinumerotiedosto avoin data` |
-| AD | Andorra | europe/south/ad | A | GN AD; Andorra Post (`correus.ad`) | A (parish) | GN CC BY | M | `Andorra codi postal parrÃ²quia llista` |
+| AX | Åland | europe/north/ax | R | Posti postal code dataset (`posti.fi`), filter 22xxx; GN AX | S | Posti CSV is free for use, terms to confirm | M | `Posti postinumerotiedosto avoin data` |
+| AD | Andorra | europe/south/ad | A | GN AD; Andorra Post (`correus.ad`) | A (parish) | GN CC BY | M | `Andorra codi postal parròquia llista` |
 | AL | Albania | europe/south/al | A | GN AL; Posta Shqiptare (`postashqiptare.al`) | A | GN CC BY | M | `Albania postal codes list Posta Shqiptare` |
-| AT | Austria | europe/central/at | A | Ã–sterreichische Post (`post.at`, 404 on guessed path), Statistik Austria Gemeinde/PLZ list; GN AT | S | Post's PLZ list is free to download, terms unverified | M | `Ã–sterreichische Post PLZ Verzeichnis Download` |
+| AT | Austria | europe/central/at | A | Österreichische Post (`post.at`, 404 on guessed path), Statistik Austria Gemeinde/PLZ list; GN AT | S | Post's PLZ list is free to download, terms unverified | M | `Österreichische Post PLZ Verzeichnis Download` |
 | BE | Belgium | europe/west/be | A | bpost postal-code CSV (`bpost.be`, 404 on guessed path); GN BE | S (municipality) | bpost publishes free reference file, terms unverified | M | `bpost postcodes belgique csv open data` |
-| BA | Bosnia and Herzegovina | europe/south/ba | A | BH PoÅ¡ta (`posta.ba`); no GN | S | unknown | L | `BH PoÅ¡ta poÅ¡tanski brojevi spisak` |
-| BG | Bulgaria | europe/east/bg | A | Bulgarian Posts (`bgpost.bg`); GN BG | S | GN CC BY | M | `Ð‘ÑŠÐ»Ð³Ð°Ñ€ÑÐºÐ¸ Ð¿Ð¾Ñ‰Ð¸ Ð¿Ð¾Ñ‰ÐµÐ½ÑÐºÐ¸ ÐºÐ¾Ð´Ð¾Ð²Ðµ ÑÐ¿Ð¸ÑÑŠÐº` |
-| HR | Croatia | europe/south/hr | A | HP Hrvatska poÅ¡ta (`posta.hr`); GN HR | S | GN CC BY | M | `Hrvatska poÅ¡ta popis poÅ¡tanskih brojeva` |
+| BA | Bosnia and Herzegovina | europe/south/ba | A | BH Pošta (`posta.ba`); no GN | S | unknown | L | `BH Pošta poštanski brojevi spisak` |
+| BG | Bulgaria | europe/east/bg | A | Bulgarian Posts (`bgpost.bg`); GN BG | S | GN CC BY | M | `Български пощи пощенски кодове списък` |
+| HR | Croatia | europe/south/hr | A | HP Hrvatska pošta (`posta.hr`); GN HR | S | GN CC BY | M | `Hrvatska pošta popis poštanskih brojeva` |
 | CY | Cyprus | asia/cy (see ambiguity) | A | Cyprus Post (`cypruspost.post`); GN CY | S | GN CC BY | M | `Cyprus Post postal codes list` |
-| CZ | Czechia | europe/central/cz | A | ÄŒeskÃ¡ poÅ¡ta "BalÃ­kovna/RUIAN" open dataset (`ceskaposta.cz`); RÃšIAN via ÄŒÃšZK (`ruian.cuzk.cz`) | S, U (via RUIAN) | RÃšIAN is open data under CC BY 4.0 per ÄŒÃšZK, to confirm | M | `RÃšIAN PSÄŒ otevÅ™enÃ¡ data ÄŒÃšZK` |
+| CZ | Czechia | europe/central/cz | A | Česká pošta "Balíkovna/RUIAN" open dataset (`ceskaposta.cz`); RÚIAN via ČÚZK (`ruian.cuzk.cz`) | S, U (via RUIAN) | RÚIAN is open data under CC BY 4.0 per ČÚZK, to confirm | M | `RÚIAN PSČ otevřená data ČÚZK` |
 | DK | Denmark | europe/north/dk | A | DAWA (`dawa.dk`), Danish Agency for Data Supply; the API returns postnumre | S | Open data, free, licence terms on dawa.dk | M | `DAWA postnumre API Danmarks Adresser` |
-| EE | Estonia | europe/north/ee | R | Omniva/Eesti Post (`omniva.ee`) and Maa-amet ADS (`xgis.maaamet.ee`) address system | U (ADS) | Maa-amet data is open | M | `Maa-amet aadressiandmete sÃ¼steem sihtnumber` |
-| FO | Faroe Islands | europe/north/fo | A | Postverk FÃ¸roya (`postverk.fo`); GN FO | S | GN CC BY | M | `Faroe Islands postal codes list Postverk` |
+| EE | Estonia | europe/north/ee | R | Omniva/Eesti Post (`omniva.ee`) and Maa-amet ADS (`xgis.maaamet.ee`) address system | U (ADS) | Maa-amet data is open | M | `Maa-amet aadressiandmete süsteem sihtnumber` |
+| FO | Faroe Islands | europe/north/fo | A | Postverk Føroya (`postverk.fo`); GN FO | S | GN CC BY | M | `Faroe Islands postal codes list Postverk` |
 | FI | Finland | europe/north/fi | A | Posti postal code file (`posti.fi`); Statistics Finland postal-code area boundaries (`stat.fi`) | S, A (areas) | Statistics Finland boundaries CC BY 4.0, to confirm | M | `Tilastokeskus postinumeroalueet paikkatietoaineisto` |
 | FR | France | europe/west/fr | A | `https://www.data.gouv.fr/fr/datasets/base-officielle-des-codes-postaux/` (HTTP 200); La Poste dataset on the same portal; BAN (`adresse.data.gouv.fr`) | S (commune), U (BAN) | Licence Ouverte / ODbL on the La Poste dataset, to confirm | H | `base officielle des codes postaux La Poste data.gouv` |
 | DE | Germany | europe/central/de | A | Deutsche Post has no free official list; open route is OSM-derived or the federal geodata portal; GN DE | S | OSM data is ODbL; GN CC BY | M | `Deutschland Postleitzahlen Open Data Gebiete` |
 | GI | Gibraltar | europe/south/gi | A | Gibraltar Post (`royalgibraltar.post`) single code GX11 1AA; GN GI | single | n/a | H | `Gibraltar postcode GX11 1AA` |
 | GR | Greece | europe/south/gr | A | ELTA (`elta.gr`) and ELSTAT; no GN | S | unknown | L | `Î•Î›Î¤Î‘ Ï„Î±Ï‡Ï…Î´ÏÎ¿Î¼Î¹ÎºÎ¿Î¯ ÎºÏŽÎ´Î¹ÎºÎµÏ‚ Î»Î¯ÏƒÏ„Î±` |
 | GG | Guernsey | europe/north/gg | O | Guernsey Post (`guernseypost.com`); GN GG | U | UK PAF format; GN GG | M | `Guernsey postcodes list GY` |
-| HU | Hungary | europe/central/hu | A | Magyar Posta (`posta.hu`) irÃ¡nyÃ­tÃ³szÃ¡m list; GN HU | S | GN CC BY | M | `Magyar Posta irÃ¡nyÃ­tÃ³szÃ¡m tÃ¶rzs letÃ¶ltÃ©s` |
-| IS | Iceland | europe/north/is | A | ÃslandspÃ³stur/PÃ³sturinn (`postur.is`) and Registers Iceland HMS (`hms.is`); GN IS | S | HMS data open | M | `PÃ³sturinn pÃ³stnÃºmeraskrÃ¡ opin gÃ¶gn` |
+| HU | Hungary | europe/central/hu | A | Magyar Posta (`posta.hu`) irányítószám list; GN HU | S | GN CC BY | M | `Magyar Posta irányítószám törzs letöltés` |
+| IS | Iceland | europe/north/is | A | Íslandspóstur/Pósturinn (`postur.is`) and Registers Iceland HMS (`hms.is`); GN IS | S | HMS data open | M | `Pósturinn póstnúmeraskrá opin gögn` |
 | IE | Ireland | europe/north/ie | A | Eircode (`eircode.ie`, HTTP 200): commercial licensed database. Open fallback: Eircode routing keys via GN IE (routing keys only) | U (licensed), A (routing key) | Full Eircode is a paid licence; do not redistribute | H | `Eircode database licence routing key open data` |
 | IM | Isle of Man | europe/north/im | O | Isle of Man Post Office; GN IM | U | UK PAF format; GN IM | M | `Isle of Man postcodes IM list` |
 | IT | Italy | europe/south/it | A | Poste Italiane (`poste.it`, HTTP 200) CAP; ISTAT comuni list; GN IT | S | ISTAT is CC BY 4.0, to confirm | M | `Poste Italiane CAP elenco ISTAT comuni open data` |
-| XK | Kosovo | europe/south/xk | A | Posta e KosovÃ«s (`postakosoves.com`); no GN | S | unknown | L | `Posta e KosovÃ«s kodet postare lista` |
+| XK | Kosovo | europe/south/xk | A | Posta e Kosovës (`postakosoves.com`); no GN | S | unknown | L | `Posta e Kosovës kodet postare lista` |
 | LV | Latvia | europe/north/lv | A | Latvijas Pasts (`pasts.lv`) and VARIS (`data.gov.lv`) address register | U (VARIS) | Open data | M | `data.gov.lv pasta indeksi VARIS` |
 | LI | Liechtenstein | europe/central/li | A | Liechtensteinische Post; share Swiss data (`post.ch` PLZ) | S | see CH | M | `Liechtenstein Postleitzahlen 9485` |
-| LT | Lithuania | europe/north/lt | A | Lietuvos paÅ¡tas (`post.lt`) and RegistrÅ³ centras address register | U (register) | Open data via `data.gov.lt` | M | `Lietuvos paÅ¡to kodai atviri duomenys` |
+| LT | Lithuania | europe/north/lt | A | Lietuvos paštas (`post.lt`) and RegistrÅ³ centras address register | U (register) | Open data via `data.gov.lt` | M | `Lietuvos pašto kodai atviri duomenys` |
 | LU | Luxembourg | europe/west/lu | A | POST Luxembourg and `data.public.lu` code postal dataset; GN LU | S | Luxembourg open data portal, licence per dataset | M | `data.public.lu codes postaux` |
 | MT | Malta | europe/south/mt | A | MaltaPost (`maltapost.com`); GN MT (first letters only) | U (licensed) | full list is MaltaPost proprietary | M | `MaltaPost postcode finder database licence` |
-| MD | Moldova | europe/east/md | A | PoÈ™ta Moldovei (`posta.md`); GN MD | S | GN CC BY | M | `PoÈ™ta Moldovei coduri poÈ™tale` |
+| MD | Moldova | europe/east/md | A | Poșta Moldovei (`posta.md`); GN MD | S | GN CC BY | M | `Poșta Moldovei coduri poștale` |
 | MC | Monaco | europe/west/mc | A | La Poste Monaco; single code range 980xx; GN MC | A | n/a | H | `Monaco code postal 98000` |
-| ME | Montenegro | europe/south/me | R | PoÅ¡ta Crne Gore (`posta.me`); no GN | S | unknown | L | `PoÅ¡ta Crne Gore poÅ¡tanski brojevi` |
+| ME | Montenegro | europe/south/me | R | Pošta Crne Gore (`posta.me`); no GN | S | unknown | L | `Pošta Crne Gore poštanski brojevi` |
 | NL | Netherlands | europe/west/nl | A | PDOK BAG addresses (`pdok.nl`), CC0; GN NL (4-digit only, plus `_full`) | U | BAG is open data (CC0 per PDOK, to confirm); postcode areas from CBS | H | `PDOK BAG postcode huisnummer download CC0` |
-| MK | North Macedonia | europe/south/mk | A | PoÅ¡ta na Severna Makedonija (`posta.com.mk`); GN MK | S | GN CC BY | M | `ÐŸÐ¾ÑˆÑ‚Ð° Ð½Ð° ÐœÐ°ÐºÐµÐ´Ð¾Ð½Ð¸Ñ˜Ð° Ð¿Ð¾ÑˆÑ‚ÐµÐ½ÑÐºÐ¸ ÐºÐ¾Ð´Ð¾Ð²Ð¸` |
+| MK | North Macedonia | europe/south/mk | A | Pošta na Severna Makedonija (`posta.com.mk`); GN MK | S | GN CC BY | M | `Пошта на Македонија поштенски кодови` |
 | NO | Norway | europe/north/no | A | Posten Norge (`posten.no`) Postnummerregister, free file (CSV/ISO 8859); Kartverket | S, A | Posten free with terms, to confirm | H | `Posten postnummerregister last ned` |
-| PL | Poland | europe/central/pl | A | Poczta Polska (`pocztapolska.pl`, HTTP 200) PNA (Krajowy Rejestr Adresowy); GUGiK/TERYT | U (PNA), S | PNA is a paid licence; TERYT is open | H | `Poczta Polska PNA baza kodÃ³w pocztowych licencja` |
-| PT | Portugal | europe/south/pt | A | CTT (`ctt.pt`) codigos postais, a paid licence; GN PT; Geoapi open source | U (CTT), S | CTT PT7 dataset licensed; do not redistribute | M | `CTT cÃ³digos postais base de dados licenÃ§a` |
-| RO | Romania | europe/east/ro | A | PoÈ™ta RomÃ¢nÄƒ (`posta-romana.ro`); GN RO; INS | S | GN CC BY | M | `PoÈ™ta RomÃ¢nÄƒ coduri poÈ™tale bazÄƒ de date` |
-| RU | Russia | europe/east/ru | A | Russian Post (`pochta.ru`) postal index lists; GN RU | U | GN CC BY | M | `ÐŸÐ¾Ñ‡Ñ‚Ð° Ð Ð¾ÑÑÐ¸Ð¸ ÑÐ¿Ñ€Ð°Ð²Ð¾Ñ‡Ð½Ð¸Ðº Ð¿Ð¾Ñ‡Ñ‚Ð¾Ð²Ñ‹Ñ… Ð¸Ð½Ð´ÐµÐºÑÐ¾Ð²` |
+| PL | Poland | europe/central/pl | A | Poczta Polska (`pocztapolska.pl`, HTTP 200) PNA (Krajowy Rejestr Adresowy); GUGiK/TERYT | U (PNA), S | PNA is a paid licence; TERYT is open | H | `Poczta Polska PNA baza kodów pocztowych licencja` |
+| PT | Portugal | europe/south/pt | A | CTT (`ctt.pt`) codigos postais, a paid licence; GN PT; Geoapi open source | U (CTT), S | CTT PT7 dataset licensed; do not redistribute | M | `CTT códigos postais base de dados licença` |
+| RO | Romania | europe/east/ro | A | Poșta Română (`posta-romana.ro`); GN RO; INS | S | GN CC BY | M | `Poșta Română coduri poștale bazÄƒ de date` |
+| RU | Russia | europe/east/ru | A | Russian Post (`pochta.ru`) postal index lists; GN RU | U | GN CC BY | M | `Почта России справочник почтовых индексов` |
 | SM | San Marino | europe/south/sm | A | Poste San Marino; code 47890-47899; GN SM | A | n/a | H | `San Marino CAP 47890` |
-| RS | Serbia | europe/south/rs | A | PoÅ¡ta Srbije (`posta.rs`); GN RS | S | GN CC BY | M | `PoÅ¡ta Srbije poÅ¡tanski brojevi` |
-| SK | Slovakia | europe/central/sk | A | SlovenskÃ¡ poÅ¡ta (`posta.sk`) PSÄŒ list; GN SK | S | GN CC BY | M | `SlovenskÃ¡ poÅ¡ta zoznam PSÄŒ` |
-| SI | Slovenia | europe/central/si | A | PoÅ¡ta Slovenije (`posta.si`) plus GURS RPE register; GN SI | U (RPE), S | RPE is open data (`e-prostor.gov.si`) | M | `PoÅ¡ta Slovenije poÅ¡tne Å¡tevilke seznam GURS RPE` |
-| ES | Spain | europe/south/es | A | Correos (`correos.es`, HTTP 200): no free official full dataset (the code-to-street file is a paid product). Open fallback: INE / CNIG; GN ES | S, A | Do not scrape Correos. GN is CC BY | M | `Correos cÃ³digos postales datos abiertos CNIG` |
+| RS | Serbia | europe/south/rs | A | Pošta Srbije (`posta.rs`); GN RS | S | GN CC BY | M | `Pošta Srbije poštanski brojevi` |
+| SK | Slovakia | europe/central/sk | A | Slovenská pošta (`posta.sk`) PSČ list; GN SK | S | GN CC BY | M | `Slovenská pošta zoznam PSČ` |
+| SI | Slovenia | europe/central/si | A | Pošta Slovenije (`posta.si`) plus GURS RPE register; GN SI | U (RPE), S | RPE is open data (`e-prostor.gov.si`) | M | `Pošta Slovenije poštne številke seznam GURS RPE` |
+| ES | Spain | europe/south/es | A | Correos (`correos.es`, HTTP 200): no free official full dataset (the code-to-street file is a paid product). Open fallback: INE / CNIG; GN ES | S, A | Do not scrape Correos. GN is CC BY | M | `Correos códigos postales datos abiertos CNIG` |
 | SJ | Svalbard and Jan Mayen | europe/north/sj | O | Norwegian Posten; Svalbard codes 9170-9178; GN SJ | S | see NO | M | `Svalbard postnummer 9170` |
-| SE | Sweden | europe/north/se | A | PostNord (`postnord.se`, 403 to my probe); LantmÃ¤teriet open address data; GN SE | U, S | PostNord's list is a paid product; LantmÃ¤teriet partly open | M | `PostNord postnummerregister licens Ã¶ppna data` |
+| SE | Sweden | europe/north/se | A | PostNord (`postnord.se`, 403 to my probe); Lantmäteriet open address data; GN SE | U, S | PostNord's list is a paid product; Lantmäteriet partly open | M | `PostNord postnummerregister licens öppna data` |
 | CH | Switzerland | europe/central/ch | A | Swiss Post "Match" PLZ file (`post.ch`) and opendata.swiss PLZ dataset; GN CH | S | Swiss Post publishes a free PLZ directory with terms, to confirm | M | `opendata.swiss PLZ Verzeichnis Post` |
-| UA | Ukraine | europe/east/ua | A | Ukrposhta (`ukrposhta.ua`) address classifier; GN UA | S | GN CC BY | M | `Ð£ÐºÑ€Ð¿Ð¾ÑˆÑ‚Ð° Ð¿Ð¾ÑˆÑ‚Ð¾Ð²Ñ– Ñ–Ð½Ð´ÐµÐºÑÐ¸ Ð±Ð°Ð·Ð°` |
+| UA | Ukraine | europe/east/ua | A | Ukrposhta (`ukrposhta.ua`) address classifier; GN UA | S | GN CC BY | M | `Укрпошта поштові індекси база` |
 | GB | United Kingdom | europe/north/gb | O | Royal Mail PAF is paid. Open fallback: ONS Postcode Directory (`geoportal.statistics.gov.uk`, HTTP 200) and `data.gov.uk` (HTTP 200); Code-Point Open (Ordnance Survey) | U (ONSPD, Code-Point Open) | ONSPD under OGL v3 with Royal Mail and OS caveats; contains Royal Mail data, so check the notice | H | `ONS Postcode Directory download licence Royal Mail` |
 | VA | Vatican City | europe/south/va | A | Vatican Post; code 00120 | single | n/a | H | `Vatican City postal code 00120` |
-| BY | Belarus | europe/east/by | R | Belpochta (`belpost.by`); GN BY | S | GN CC BY | M | `Ð‘ÐµÐ»Ð¿Ð¾Ñ‡Ñ‚Ð° Ð¿Ð¾Ñ‡Ñ‚Ð¾Ð²Ñ‹Ðµ Ð¸Ð½Ð´ÐµÐºÑÑ‹ ÑÐ¿Ñ€Ð°Ð²Ð¾Ñ‡Ð½Ð¸Ðº` |
+| BY | Belarus | europe/east/by | R | Belpochta (`belpost.by`); GN BY | S | GN CC BY | M | `Белпочта почтовые индексы справочник` |
 
 ### 3.2 Asia
 
@@ -140,7 +140,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 |---|---|---|---|---|---|---|---|---|
 | AF | Afghanistan | asia/af | A | Afghan Post; no GN; only a format description | A | unknown | L | `Afghanistan postal codes list Afghan Post` |
 | AM | Armenia | asia/am | A | HayPost (`haypost.am`); GN AM | S | GN CC BY | M | `HayPost postal codes Armenia list` |
-| AZ | Azerbaijan | asia/az | A | AzerpoÃ§t (`azerpost.az`); GN AZ | S | GN CC BY | M | `AzÉ™rpoÃ§t poÃ§t indekslÉ™ri siyahÄ±` |
+| AZ | Azerbaijan | asia/az | A | Azerpoçt (`azerpost.az`); GN AZ | S | GN CC BY | M | `Azərpoçt poçt indeksləri siyahÄ±` |
 | BH | Bahrain | asia/bh | R | Bahrain Post; no GN | A | unknown | L | `Bahrain postal code format NNN NNNN list` |
 | BD | Bangladesh | asia/bd | O | Bangladesh Post Office (`bdpost.gov.bd`); GN BD | S | GN CC BY | M | `Bangladesh Post postcode list` |
 | BT | Bhutan | asia/bt | A | Bhutan Post; GN missing | S | unknown | L | `Bhutan Post postal code list` |
@@ -154,9 +154,9 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | IR | Iran | asia/ir | A | Iran Post (`post.ir`) | U | the national postcode lookup is a service, not a download | L | `Iran Post postal code database` |
 | IQ | Iraq | asia/iq | A | Iraq Post; no GN | A | unknown | L | `Iraq postal codes list` |
 | IL | Israel | asia/il | A | Israel Post (`israelpost.co.il`) zip-code finder; GN missing | U | the finder is a web service; ToS to review | M | `Israel Post zip code database download` |
-| JP | Japan | asia/jp | A | Japan Post `https://www.post.japanpost.jp/zipcode/download.html` (HTTP 200); GN JP | U, S | Free CSV, Japan Post terms say free use; verify | H | `éƒµä¾¿ç•ªå·ãƒ‡ãƒ¼ã‚¿ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ æ—¥æœ¬éƒµä¾¿` |
+| JP | Japan | asia/jp | A | Japan Post `https://www.post.japanpost.jp/zipcode/download.html` (HTTP 200); GN JP | U, S | Free CSV, Japan Post terms say free use; verify | H | `郵便番号データダウンロード æ—¥æœ¬éƒµä¾¿` |
 | JO | Jordan | asia/jo | R | Jordan Post; GN missing | S | unknown | L | `Jordan Post postal code list` |
-| KZ | Kazakhstan | asia/kz | R | Kazpost (`post.kz`); GN missing | U | unknown | L | `ÐšÐ°Ð·Ð¿Ð¾Ñ‡Ñ‚Ð° Ð¿Ð¾Ñ‡Ñ‚Ð¾Ð²Ñ‹Ðµ Ð¸Ð½Ð´ÐµÐºÑÑ‹ ÑÐ¿Ð¸ÑÐ¾Ðº` |
+| KZ | Kazakhstan | asia/kz | R | Kazpost (`post.kz`); GN missing | U | unknown | L | `Казпочта почтовые индексы список` |
 | KP | North Korea | asia/kp | R | No code system | none | see section 5 | M | n/a |
 | KR | South Korea | asia/kr | A | Korea Post (`epost.go.kr`, HTTP 200) road-name zip code DB; juso.go.kr; GN KR | U | Korea Post provides a free zip-code database download with terms; verify | H | `ìš°íŽ¸ë²ˆí˜¸ DB ë‹¤ìš´ë¡œë“œ ìš°ì²´êµ­ ë„ë¡œëª…ì£¼ì†Œ` |
 | KW | Kuwait | asia/kw | R | Kuwait Post; GN missing | S | unknown | L | `Kuwait postal code list` |
@@ -178,15 +178,15 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | SG | Singapore | asia/sg | A | Singapore Post (`singpost.com`); data.gov.sg / OneMap; GN SG | U | data.gov.sg Singapore Open Data Licence, verify; `mti.gov.sg` returned 200 | M | `OneMap SG postal code open data` |
 | LK | Sri Lanka | asia/lk | A | Sri Lanka Post; GN LK | S | GN CC BY | M | `Sri Lanka Post postal codes list` |
 | SY | Syria | asia/sy | R | no code system | none | see section 5 | M | n/a |
-| TW | Taiwan | asia/tw | A | Chunghwa Post (`post.gov.tw`) 3+2/3+3 zip files; data.gov.tw | S, U | Open data on data.gov.tw, check licence | M | `ä¸­è¯éƒµæ”¿ éƒµéžå€è™Ÿ è³‡æ–™ä¸‹è¼‰ æ”¿åºœè³‡æ–™é–‹æ”¾å¹³è‡º` |
+| TW | Taiwan | asia/tw | A | Chunghwa Post (`post.gov.tw`) 3+2/3+3 zip files; data.gov.tw | S, U | Open data on data.gov.tw, check licence | M | `ä¸­è¯éƒµæ”¿ 郵遞區號 è³‡æ–™ä¸‹è¼‰ æ”¿åºœè³‡æ–™é–‹æ”¾å¹³è‡º` |
 | TJ | Tajikistan | asia/tj | R | Tajik Post; GN missing | S | unknown | L | `Tajik postal codes list` |
 | TH | Thailand | asia/th | A | Thailand Post (`thailandpost.com`); GN TH | S | GN CC BY | M | `Thailand Post à¸£à¸«à¸±à¸ªà¹„à¸›à¸£à¸©à¸“à¸µà¸¢à¹Œ à¸‚à¹‰à¸­à¸¡à¸¹à¸¥` |
 | TL | Timor-Leste | asia/tl | R | no code system | none | see section 5 | M | n/a |
-| TR | TÃ¼rkiye | asia/tr | A | PTT (`ptt.gov.tr`) posta kodu; GN TR | S | GN CC BY | M | `PTT posta kodu listesi` |
+| TR | Türkiye | asia/tr | A | PTT (`ptt.gov.tr`) posta kodu; GN TR | S | GN CC BY | M | `PTT posta kodu listesi` |
 | TM | Turkmenistan | asia/tm | R | Turkmenpost; GN missing | S | unknown | L | `Turkmenistan postal codes list` |
 | AE | United Arab Emirates | asia/ae | R | no code system (GN lists AE, treat as unverified) | none | see section 5 | M | n/a |
 | UZ | Uzbekistan | asia/uz | R | O'zbekiston Pochtasi; GN missing | S | unknown | L | `Uzbekistan postal codes list` |
-| VN | Vietnam | asia/vn | A | VNPost (`vnpost.vn`) mÃ£ bÆ°u chÃ­nh; GN VN | S, U | GN CC BY | M | `VNPost mÃ£ bÆ°u chÃ­nh quá»‘c gia danh sÃ¡ch` |
+| VN | Vietnam | asia/vn | A | VNPost (`vnpost.vn`) mã bưu chính; GN VN | S, U | GN CC BY | M | `VNPost mã bưu chính quá»‘c gia danh sách` |
 | YE | Yemen | asia/ye | R | no code system | none | see section 5 | M | n/a |
 | IO | British Indian Ocean Territory | asia/io | R | UK format `BBND 1ZZ`; GN IO | single | n/a | H | `BIOT postcode BBND 1ZZ` |
 | CX | Christmas Island | asia/cx | R | Australia Post, uses AU 6798; GN CX | A | see AU | M | `Christmas Island postcode 6798` |
@@ -196,14 +196,14 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 
 | ISO | Territory | Folder | Wiki | Primary source | Gran. | Licence / note | Conf. | Search query |
 |---|---|---|---|---|---|---|---|---|
-| DZ | Algeria | africa/dz | A | AlgÃ©rie Poste; GN DZ | S | GN CC BY | M | `AlgÃ©rie Poste code postal liste` |
-| CV | Cape Verde | africa/cv | R | Correios de Cabo Verde; GN missing | S | unknown | L | `Cabo Verde cÃ³digo postal lista` |
+| DZ | Algeria | africa/dz | A | Algérie Poste; GN DZ | S | GN CC BY | M | `Algérie Poste code postal liste` |
+| CV | Cape Verde | africa/cv | R | Correios de Cabo Verde; GN missing | S | unknown | L | `Cabo Verde código postal lista` |
 | EG | Egypt | africa/eg | R | Egypt Post (`egyptpost.gov.eg`); GN missing | S | unknown | L | `Egypt Post postal codes list` |
 | SZ | Eswatini | africa/sz | A | Eswatini Post; GN missing | A | unknown | L | `Eswatini Post postal codes` |
 | ET | Ethiopia | africa/et | R | Ethiopian Postal Service; GN missing | S | unknown | L | `Ethiopia postal codes list` |
 | GH | Ghana | africa/gh | A | GhanaPostGPS (`ghanapostgps.com`) | U | Licensed API | M | `GhanaPostGPS digital address API licence` |
 | GN | Guinea | africa/gn | R | Guinea Post; GN missing | A | unknown | L | `Guinea postal codes` |
-| GW | Guinea-Bissau | africa/gw | R | Correios GuinÃ©-Bissau; GN missing | A | unknown | L | `GuinÃ©-Bissau cÃ³digo postal` |
+| GW | Guinea-Bissau | africa/gw | R | Correios Guiné-Bissau; GN missing | A | unknown | L | `Guiné-Bissau código postal` |
 | KE | Kenya | africa/ke | R | Posta Kenya; GN KE | S | GN CC BY | M | `Posta Kenya postal codes list` |
 | LS | Lesotho | africa/ls | R | Lesotho Post; GN missing | A | unknown | L | `Lesotho postal codes list` |
 | LR | Liberia | africa/lr | R | Liberia Postal Service; GN missing | A | unknown | L | `Liberia postal codes` |
@@ -211,11 +211,11 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | MW | Malawi | africa/mw | R | Malawi Post; GN MW | S | GN CC BY | M | `Malawi Post postal codes` |
 | MU | Mauritius | africa/mu | A | Mauritius Post (`mauritiuspost.mu`); GN missing | S | unknown | L | `Mauritius Post postcodes list` |
 | MA | Morocco | africa/ma | R | Barid Al-Maghrib; GN MA | S | GN CC BY | M | `Barid Al-Maghrib code postal liste` |
-| MZ | Mozambique | africa/mz | R | Correios de MoÃ§ambique; GN missing | S | unknown | L | `MoÃ§ambique cÃ³digo postal lista` |
+| MZ | Mozambique | africa/mz | R | Correios de Moçambique; GN missing | S | unknown | L | `Moçambique código postal lista` |
 | NA | Namibia | africa/na | A | NamPost; GN missing | S | unknown | L | `NamPost postal codes` |
 | NE | Niger | africa/ne | R | Niger Poste; GN missing | A | unknown | L | `Niger code postal` |
 | NG | Nigeria | africa/ng | A | NIPOST postcode (`nipost.gov.ng`); GN missing | S | unknown | L | `NIPOST postcode list` |
-| SN | Senegal | africa/sn | R | La Poste SÃ©nÃ©gal; GN missing | S | unknown | L | `SÃ©nÃ©gal code postal liste` |
+| SN | Senegal | africa/sn | R | La Poste Sénégal; GN missing | S | unknown | L | `Sénégal code postal liste` |
 | SO | Somalia | africa/so | R | Somali Post; GN missing | A | unknown | L | `Somalia postal codes` |
 | ZA | South Africa | africa/za | A | SAPO postal code lookup (`postoffice.co.za`); GN ZA | S | GN CC BY; official data restricted | M | `South African Post Office postal code list` |
 | SD | Sudan | africa/sd | R | Sudan Post; GN missing | S | unknown | L | `Sudan postal codes` |
@@ -223,7 +223,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | TN | Tunisia | africa/tn | A | La Poste Tunisienne (`poste.tn`); GN missing | S | unknown | L | `La Poste Tunisienne code postal liste` |
 | ZM | Zambia | africa/zm | R | Zampost; GN missing | S | unknown | L | `Zambia postal codes` |
 | SH | Saint Helena | africa/sh | R | UK format `STHL 1ZZ`-style; official source unknown | single | n/a | L | `Saint Helena postcode format` |
-| RE | RÃ©union | africa/re | A | La Poste base, 974xx; GN RE | S | see FR | H | see FR |
+| RE | Réunion | africa/re | A | La Poste base, 974xx; GN RE | S | see FR | H | see FR |
 | YT | Mayotte | africa/yt | A | La Poste base, 976xx; GN YT | S | see FR | H | see FR |
 
 ### 3.4 Americas
@@ -240,37 +240,37 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | BM | Bermuda | americas/north/bm | A | Bermuda Post Office; GN BM | S | GN CC BY | M | `Bermuda postal codes list` |
 | BO | Bolivia | americas/south/bo | R | no code system | none | see section 5 | M | n/a |
 | BQ | Caribbean Netherlands | americas/north/bq | R | no code system | none | see section 5 | M | n/a |
-| BR | Brazil | americas/south/br | A | Correios CEP (DNE) via `correios.com.br` (HTTP 200); IBGE | U (DNE), A | DNE is a paid licence; IBGE is open. GN only covers major codes | M | `Correios DNE base de CEP licenÃ§a` |
+| BR | Brazil | americas/south/br | A | Correios CEP (DNE) via `correios.com.br` (HTTP 200); IBGE | U (DNE), A | DNE is a paid licence; IBGE is open. GN only covers major codes | M | `Correios DNE base de CEP licença` |
 | VG | British Virgin Islands | americas/north/vg | A | BVI Postal Service; format VGNNNN | S | n/a | L | `BVI postal codes VG1110` |
 | CA | Canada | americas/north/ca | A | Canada Post (`canadapost.ca`) PCCF/postal database is commercial. Open fallback: Statistics Canada FSA boundaries (`www12.statcan.gc.ca`, 403 to my probe); GN CA, first part only | A (FSA), U (paid) | Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post | H | `Statistics Canada forward sortation area boundary file` |
 | KY | Cayman Islands | americas/north/ky | A | Cayman Islands Postal Service; no GN | S | unknown | L | `Cayman Islands postal codes KY1` |
-| CL | Chile | americas/south/cl | A | Correos de Chile (`correos.cl`); GN CL (first digits only) | S | full data restricted | M | `Correos de Chile cÃ³digos postales base` |
-| CO | Colombia | americas/south/co | A | 4-72 (`4-72.com.co`) codigo postal; GN CO | S | GN CC BY | M | `4-72 cÃ³digo postal Colombia lista` |
-| CR | Costa Rica | americas/central/cr | A | Correos de Costa Rica; GN CR | S | GN CC BY | M | `Correos de Costa Rica cÃ³digo postal lista` |
-| CU | Cuba | americas/north/cu | R | Correos de Cuba; GN missing | S | unknown | L | `Cuba cÃ³digo postal lista` |
+| CL | Chile | americas/south/cl | A | Correos de Chile (`correos.cl`); GN CL (first digits only) | S | full data restricted | M | `Correos de Chile códigos postales base` |
+| CO | Colombia | americas/south/co | A | 4-72 (`4-72.com.co`) codigo postal; GN CO | S | GN CC BY | M | `4-72 código postal Colombia lista` |
+| CR | Costa Rica | americas/central/cr | A | Correos de Costa Rica; GN CR | S | GN CC BY | M | `Correos de Costa Rica código postal lista` |
+| CU | Cuba | americas/north/cu | R | Correos de Cuba; GN missing | S | unknown | L | `Cuba código postal lista` |
 | DM | Dominica | americas/north/dm | R | no code system | none | see section 5 | M | n/a |
-| DO | Dominican Republic | americas/north/do | R | Inposdom (`inposdom.gob.do`); GN DO | S | GN CC BY | M | `Inposdom cÃ³digo postal lista` |
-| EC | Ecuador | americas/south/ec | A | Correos del Ecuador; GN EC | S | GN CC BY | M | `Correos del Ecuador cÃ³digo postal lista` |
-| SV | El Salvador | americas/central/sv | R | Correos de El Salvador; GN missing | S | unknown | L | `El Salvador cÃ³digo postal lista` |
+| DO | Dominican Republic | americas/north/do | R | Inposdom (`inposdom.gob.do`); GN DO | S | GN CC BY | M | `Inposdom código postal lista` |
+| EC | Ecuador | americas/south/ec | A | Correos del Ecuador; GN EC | S | GN CC BY | M | `Correos del Ecuador código postal lista` |
+| SV | El Salvador | americas/central/sv | R | Correos de El Salvador; GN missing | S | unknown | L | `El Salvador código postal lista` |
 | FK | Falkland Islands | americas/south/fk | R | UK format `FIQQ 1ZZ`; GN FK | single | n/a | H | `Falkland Islands postcode FIQQ 1ZZ` |
 | GF | French Guiana | americas/south/gf | A | La Poste base, 973xx; GN GF | S | see FR | H | see FR |
 | GL | Greenland | americas/north/gl | A | Post Greenland (`post.gl`); GN GL | S | GN CC BY | M | `Post Greenland postnumre` |
 | GD | Grenada | americas/north/gd | R | no code system | none | see section 5 | M | n/a |
 | GP | Guadeloupe | americas/north/gp | A | La Poste base, 971xx; GN GP | S | see FR | H | see FR |
-| GT | Guatemala | americas/central/gt | A | El Correo de Guatemala; GN GT | S | GN CC BY | M | `Guatemala cÃ³digo postal lista` |
+| GT | Guatemala | americas/central/gt | A | El Correo de Guatemala; GN GT | S | GN CC BY | M | `Guatemala código postal lista` |
 | GY | Guyana | americas/south/gy | R | no code system | none | see section 5 | M | n/a |
-| HT | Haiti | americas/north/ht | R | Haiti Post; GN HT | S | GN CC BY | M | `HaÃ¯ti code postal liste` |
-| HN | Honduras | americas/central/hn | R | Honducor; GN HN | S | GN CC BY | M | `Honduras cÃ³digo postal lista` |
+| HT | Haiti | americas/north/ht | R | Haiti Post; GN HT | S | GN CC BY | M | `Haïti code postal liste` |
+| HN | Honduras | americas/central/hn | R | Honducor; GN HN | S | GN CC BY | M | `Honduras código postal lista` |
 | JM | Jamaica | americas/north/jm | A | Jamaica Post (`jamaicapost.gov.jm`); no GN | A | unknown | L | `Jamaica Post postal zones list` |
 | MQ | Martinique | americas/north/mq | A | La Poste base, 972xx; GN MQ | S | see FR | H | see FR |
-| MX | Mexico | americas/north/mx | A | SEPOMEX catÃ¡logo nacional de cÃ³digos postales (`correosdemexico.gob.mx`); GN MX | S | Free download from Correos de MÃ©xico, terms to confirm; `sepomex.gob.mx` not checked | H | `SEPOMEX catÃ¡logo nacional de cÃ³digos postales descarga` |
+| MX | Mexico | americas/north/mx | A | SEPOMEX catálogo nacional de códigos postales (`correosdemexico.gob.mx`); GN MX | S | Free download from Correos de México, terms to confirm; `sepomex.gob.mx` not checked | H | `SEPOMEX catálogo nacional de códigos postales descarga` |
 | MS | Montserrat | americas/north/ms | A | single code MSR 1110-1350; GN missing | A | n/a | L | `Montserrat postcode MSR` |
-| NI | Nicaragua | americas/central/ni | A | Correos de Nicaragua; GN missing | S | unknown | L | `Nicaragua cÃ³digo postal lista` |
-| PA | Panama | americas/central/pa | A | Correos de PanamÃ¡; GN PA | S | GN CC BY | M | `PanamÃ¡ cÃ³digo postal lista` |
-| PY | Paraguay | americas/south/py | O | Correo Paraguayo; GN PY | S | GN CC BY | M | `Correo Paraguayo cÃ³digo postal lista` |
-| PE | Peru | americas/south/pe | O | Serpost (`serpost.com.pe`); GN PE | S | GN CC BY | M | `Serpost cÃ³digo postal lista` |
+| NI | Nicaragua | americas/central/ni | A | Correos de Nicaragua; GN missing | S | unknown | L | `Nicaragua código postal lista` |
+| PA | Panama | americas/central/pa | A | Correos de Panamá; GN PA | S | GN CC BY | M | `Panamá código postal lista` |
+| PY | Paraguay | americas/south/py | O | Correo Paraguayo; GN PY | S | GN CC BY | M | `Correo Paraguayo código postal lista` |
+| PE | Peru | americas/south/pe | O | Serpost (`serpost.com.pe`); GN PE | S | GN CC BY | M | `Serpost código postal lista` |
 | PR | Puerto Rico | americas/north/pr | A | USPS ZIP; Census ZCTA; GN PR | A (ZCTA) | see US | H | see US |
-| BL | Saint BarthÃ©lemy | americas/north/bl | A | La Poste 97133 | single | see FR | H | see FR |
+| BL | Saint Barthélemy | americas/north/bl | A | La Poste 97133 | single | see FR | H | see FR |
 | KN | St Kitts and Nevis | americas/north/kn | R | no postal-code system in practice; KN format | none | see section 5 | L | `St Kitts Nevis postal code` |
 | LC | Saint Lucia | americas/north/lc | R | Saint Lucia postal code LC format | A | unknown | L | `Saint Lucia postal code LC` |
 | MF | Saint Martin (FR) | americas/north/mf | A | La Poste 97150 | single | see FR | H | see FR |
@@ -282,9 +282,9 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | TC | Turks and Caicos | americas/north/tc | R | UK format `TKCA 1ZZ`; GN TC | single | n/a | H | `Turks and Caicos postcode TKCA 1ZZ` |
 | US | United States | americas/north/us | O | USPS ZIP (no free full dataset); Census ZCTA boundaries (`census.gov`, HTTP 200); HUD USPS crosswalk; GN US | A (ZCTA), U (paid) | Census data is public domain; USPS data is licensed | H | `Census ZCTA cartographic boundary files` |
 | VI | US Virgin Islands | americas/north/vi | R | USPS ZIP, see US; GN VI | A | see US | H | see US |
-| CW | CuraÃ§ao | americas/north/cw | R | no code system | none | see section 5 | M | n/a |
-| UY | Uruguay | americas/south/uy | R | Correo Uruguayo; GN UY | S | GN CC BY | M | `Correo Uruguayo cÃ³digo postal lista` |
-| VE | Venezuela | americas/south/ve | R | IPOSTEL (`ipostel.gob.ve`); GN missing | S | unknown | L | `Ipostel cÃ³digo postal lista` |
+| CW | Curaçao | americas/north/cw | R | no code system | none | see section 5 | M | n/a |
+| UY | Uruguay | americas/south/uy | R | Correo Uruguayo; GN UY | S | GN CC BY | M | `Correo Uruguayo código postal lista` |
+| VE | Venezuela | americas/south/ve | R | IPOSTEL (`ipostel.gob.ve`); GN missing | S | unknown | L | `Ipostel código postal lista` |
 | GS | South Georgia | americas/south/gs | R | UK format `SIQQ 1ZZ`; GN GS | single | n/a | H | `South Georgia postcode SIQQ 1ZZ` |
 
 ### 3.5 Oceania
@@ -302,7 +302,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | MH | Marshall Islands | oceania/mh | R | USPS ZIP, see US; GN MH | A | see US | H | see US |
 | FM | Micronesia | oceania/fm | R | USPS ZIP, see US; GN FM | A | see US | H | see US |
 | NR | Nauru | oceania/nr | R | no code system | none | see section 5 | M | n/a |
-| NC | New Caledonia | oceania/nc | A | OPT-NC (`opt.nc`) 988xx; GN NC | S | GN CC BY | M | `OPT Nouvelle-CalÃ©donie code postal liste` |
+| NC | New Caledonia | oceania/nc | A | OPT-NC (`opt.nc`) 988xx; GN NC | S | GN CC BY | M | `OPT Nouvelle-Calédonie code postal liste` |
 | NZ | New Zealand | oceania/nz | A | NZ Post (`nzpost.co.nz`) postcode finder; LINZ NZ Addresses; GN NZ | U | LINZ address data is CC BY 4.0, to confirm; NZ Post file is licensed | M | `LINZ NZ addresses postcode open data` |
 | NU | Niue | oceania/nu | R | no code system (GN lists NU) | none | see section 5 | M | n/a |
 | NF | Norfolk Island | oceania/nf | R | Australia Post 2899; GN NF | A | see AU | M | `Norfolk Island postcode 2899` |

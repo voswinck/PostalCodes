@@ -64,6 +64,13 @@ GN CC BY
 
 `Cyprus Post postal codes list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_CY`
+- GeoNames archive: 1127 records; 1125 unique postcodes; 1127 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 335; ranked 1.127, candidates 6.855
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

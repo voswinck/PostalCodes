@@ -65,6 +65,13 @@ UK PAF format; GN GG
 
 `Guernsey postcodes list GY`
 
+## Country split baseline run
+
+- Database: `PostalCodes_GG`
+- GeoNames archive: 14 records; 10 unique postcodes; 14 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 7; ranked 14, candidates 13
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

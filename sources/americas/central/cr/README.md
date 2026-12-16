@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Correos de Costa Rica cÃ³digo postal lista`
+`Correos de Costa Rica código postal lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_CR`
+- GeoNames archive: 473 records; 473 unique postcodes; 473 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

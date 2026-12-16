@@ -63,7 +63,14 @@ Do not scrape Correos. GN is CC BY
 
 ## Follow-up search
 
-`Correos cÃ³digos postales datos abiertos CNIG`
+`Correos códigos postales datos abiertos CNIG`
+
+## Country split baseline run
+
+- Database: `PostalCodes_ES`
+- GeoNames archive: 37867 records; 11150 unique postcodes; 37867 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

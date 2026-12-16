@@ -69,6 +69,13 @@ see US
 
 `ingest-nanpa-area-codes` imports active NANPA definitions. This country has a country-wide NANP area code or overlay set, so assignments are safe once postal observations exist. US/Canada are intentionally excluded from ZIP/FSA assignment because NANPA provides no postal geography.
 
+## Country split baseline run
+
+- Database: `PostalCodes_VI`
+- GeoNames archive: 16 records; 16 unique postcodes; 16 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: census-zcta: read 6, written 6, rejected 0; GeoNames places: 8; ranked 22, candidates 4; NANPA definitions 476, postcode assignments 22
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

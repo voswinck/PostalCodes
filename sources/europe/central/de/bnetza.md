@@ -1,4 +1,4 @@
-# German Bundesnetzagentur area codes
+﻿# German Bundesnetzagentur area codes
 
 | Property | Value |
 |---|---|

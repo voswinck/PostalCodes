@@ -65,6 +65,13 @@ see CH
 
 `Liechtenstein Postleitzahlen 9485`
 
+## Country split baseline run
+
+- Database: `PostalCodes_LI`
+- GeoNames archive: 13 records; 13 unique postcodes; 13 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: swisstopo-plz: read 20, written 13, rejected 0; GeoNames places: 16; ranked 26, candidates 19
+
 ## Implementation record
 
 - Retrieval: Implemented through swisstopo-plz; official CSV ZIP fetched and cached

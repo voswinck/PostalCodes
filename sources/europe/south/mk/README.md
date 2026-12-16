@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-PoÅ¡ta na Severna Makedonija (`posta.com.mk`); GN MK
+Pošta na Severna Makedonija (`posta.com.mk`); GN MK
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`ÐŸÐ¾ÑˆÑ‚Ð° Ð½Ð° ÐœÐ°ÐºÐµÐ´Ð¾Ð½Ð¸Ñ˜Ð° Ð¿Ð¾ÑˆÑ‚ÐµÐ½ÑÐºÐ¸ ÐºÐ¾Ð´Ð¾Ð²Ð¸`
+`Пошта на Македонија поштенски кодови`
+
+## Country split baseline run
+
+- Database: `PostalCodes_MK`
+- GeoNames archive: 220 records; 220 unique postcodes; 220 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

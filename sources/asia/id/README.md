@@ -64,6 +64,13 @@ GN CC BY
 
 `Pos Indonesia kode pos database`
 
+## Country split baseline run
+
+- Database: `PostalCodes_ID`
+- GeoNames archive: 81058 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

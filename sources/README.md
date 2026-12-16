@@ -59,10 +59,11 @@ restricted, record the official area/boundary product and use an openly
 redistributable postcode fallback with an explicit provenance boundary.
 
 See [the researched global coverage catalog](international/global-coverage.md)
-and [the country inventory CSV](international/country-inventory.csv). The
-inventory contains 248 unique ISO 3166-1 alpha-2 entries derived from 254
-Wikipedia table rows; duplicate rows describe multiple formats for DE, PY, PT
-and SG.
+and [the country inventory CSV](international/country-inventory.csv). The active/reference inventory contains 187 ISO 3166-1 alpha-2 entries.
+Sixty-one territories from the Wikipedia-derived 248-entry research inventory
+were removed because they have no active postal-code system and no verified
+ingestible postal dataset. The broader historical research remains available
+in the global coverage report, but it is not linked as a country folder.
 
 The current machine-readable rollout state is in
 [implementation-status.csv](international/implementation-status.csv). A

@@ -64,6 +64,13 @@ GN CC BY
 
 `HayPost postal codes Armenia list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_AM`
+- GeoNames archive: 772 records; 772 unique postcodes; 772 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

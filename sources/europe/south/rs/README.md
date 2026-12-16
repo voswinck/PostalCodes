@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-PoÅ¡ta Srbije (`posta.rs`); GN RS
+Pošta Srbije (`posta.rs`); GN RS
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`PoÅ¡ta Srbije poÅ¡tanski brojevi`
+`Pošta Srbije poštanski brojevi`
+
+## Country split baseline run
+
+- Database: `PostalCodes_RS`
+- GeoNames archive: 1155 records; 1149 unique postcodes; 1155 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

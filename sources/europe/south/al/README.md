@@ -65,6 +65,13 @@ GN CC BY
 
 `Albania postal codes list Posta Shqiptare`
 
+## Country split baseline run
+
+- Database: `PostalCodes_AL`
+- GeoNames archive: 494 records; 489 unique postcodes; 494 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 417; ranked 494, candidates 3.915
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

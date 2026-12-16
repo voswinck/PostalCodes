@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Correos del Ecuador cÃ³digo postal lista`
+`Correos del Ecuador código postal lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_EC`
+- GeoNames archive: 1225 records; 1225 unique postcodes; 1225 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

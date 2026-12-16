@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Ð‘ÐµÐ»Ð¿Ð¾Ñ‡Ñ‚Ð° Ð¿Ð¾Ñ‡Ñ‚Ð¾Ð²Ñ‹Ðµ Ð¸Ð½Ð´ÐµÐºÑÑ‹ ÑÐ¿Ñ€Ð°Ð²Ð¾Ñ‡Ð½Ð¸Ðº`
+`Белпочта почтовые индексы справочник`
+
+## Country split baseline run
+
+- Database: `PostalCodes_BY`
+- GeoNames archive: 3133 records; 3123 unique postcodes; 3132 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

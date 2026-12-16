@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-PoÅ¡ta Slovenije (`posta.si`) plus GURS RPE register; GN SI
+Pošta Slovenije (`posta.si`) plus GURS RPE register; GN SI
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ RPE is open data (`e-prostor.gov.si`)
 
 ## Follow-up search
 
-`PoÅ¡ta Slovenije poÅ¡tne Å¡tevilke seznam GURS RPE`
+`Pošta Slovenije poštne številke seznam GURS RPE`
+
+## Country split baseline run
+
+- Database: `PostalCodes_SI`
+- GeoNames archive: 556 records; 556 unique postcodes; 556 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 5.912; ranked 556, candidates 1.007
 
 ## Implementation record
 

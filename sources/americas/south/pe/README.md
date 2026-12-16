@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Serpost cÃ³digo postal lista`
+`Serpost código postal lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_PE`
+- GeoNames archive: 96943 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
 
 ## Implementation record
 

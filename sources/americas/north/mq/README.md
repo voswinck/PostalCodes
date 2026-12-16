@@ -65,6 +65,13 @@ see FR
 
 `see FR`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MQ`
+- GeoNames archive: 100 records; 95 unique postcodes; 100 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: french-postal-code: read 35, written 35, rejected 0; GeoNames places: 22; ranked 135, candidates 289
+
 ## Implementation record
 
 - Retrieval: Implemented through rench-postal-code; official French postal cities dataset fetched

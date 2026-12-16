@@ -65,6 +65,13 @@ Licence Ouverte / ODbL on the La Poste dataset, to confirm
 
 `base officielle des codes postaux La Poste data.gouv`
 
+## Country split baseline run
+
+- Database: `PostalCodes_FR`
+- GeoNames archive: 51611 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

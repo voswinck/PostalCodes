@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-Ã–sterreichische Post (`post.at`, 404 on guessed path), Statistik Austria Gemeinde/PLZ list; GN AT
+Österreichische Post (`post.at`, 404 on guessed path), Statistik Austria Gemeinde/PLZ list; GN AT
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ Post's PLZ list is free to download, terms unverified
 
 ## Follow-up search
 
-`Ã–sterreichische Post PLZ Verzeichnis Download`
+`Österreichische Post PLZ Verzeichnis Download`
+
+## Country split baseline run
+
+- Database: `PostalCodes_AT`
+- GeoNames archive: 18890 records; 2500 unique postcodes; 18890 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

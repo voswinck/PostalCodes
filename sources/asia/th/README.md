@@ -64,6 +64,13 @@ GN CC BY
 
 `Thailand Post à¸£à¸«à¸±à¸ªà¹„à¸›à¸£à¸©à¸“à¸µà¸¢à¹Œ à¸‚à¹‰à¸­à¸¡à¸¹à¸¥`
 
+## Country split baseline run
+
+- Database: `PostalCodes_TH`
+- GeoNames archive: 903 records; 771 unique postcodes; 903 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

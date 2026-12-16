@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-PoÈ™ta RomÃ¢nÄƒ (`posta-romana.ro`); GN RO; INS
+Poșta Română (`posta-romana.ro`); GN RO; INS
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`PoÈ™ta RomÃ¢nÄƒ coduri poÈ™tale bazÄƒ de date`
+`Poșta Română coduri poștale bazÄƒ de date`
+
+## Country split baseline run
+
+- Database: `PostalCodes_RO`
+- GeoNames archive: 37915 records; 37914 unique postcodes; 37915 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

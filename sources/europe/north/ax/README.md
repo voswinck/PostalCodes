@@ -1,4 +1,4 @@
-﻿# Ã…land postal sources
+﻿# Åland postal sources
 
 ## Navigation
 
@@ -64,6 +64,13 @@ Posti CSV is free for use, terms to confirm
 ## Follow-up search
 
 `Posti postinumerotiedosto avoin data`
+
+## Country split baseline run
+
+- Database: `PostalCodes_AX`
+- GeoNames archive: 37 records; 37 unique postcodes; 37 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 23; ranked 37, candidates 121
 
 ## Implementation record
 

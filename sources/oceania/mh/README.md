@@ -64,6 +64,13 @@ see US
 
 `see US`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MH`
+- GeoNames archive: 2 records; 2 unique postcodes; 2 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 25; ranked 2, candidates 0
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

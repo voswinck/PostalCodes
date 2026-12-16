@@ -64,6 +64,13 @@ see US
 
 `see US`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MP`
+- GeoNames archive: 3 records; 3 unique postcodes; 3 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 14; ranked 3, candidates 4; NANPA definitions 476, postcode assignments 3
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

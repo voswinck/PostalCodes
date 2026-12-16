@@ -64,6 +64,13 @@ GN CC BY
 
 `Barid Al-Maghrib code postal liste`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MA`
+- GeoNames archive: 1325 records; 1325 unique postcodes; 1325 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

@@ -1,4 +1,4 @@
-﻿# RÃ©union postal sources
+﻿# Réunion postal sources
 
 ## Navigation
 
@@ -63,6 +63,13 @@ see FR
 ## Follow-up search
 
 `see FR`
+
+## Country split baseline run
+
+- Database: `PostalCodes_RE`
+- GeoNames archive: 152 records; 151 unique postcodes; 152 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: french-postal-code: read 37, written 37, rejected 0; GeoNames places: 28; ranked 189, candidates 172
 
 ## Implementation record
 

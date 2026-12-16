@@ -1,4 +1,4 @@
-﻿# Saint BarthÃ©lemy postal sources
+﻿# Saint Barthélemy postal sources
 
 ## Navigation
 

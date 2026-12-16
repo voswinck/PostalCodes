@@ -69,6 +69,13 @@ Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post
 
 2026-12-16 live probe: 10,000 records, 9,980 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: bounded 10,000-row sample of the FSA/full-file fallback. No telephone area-code or population data are present.
 
+## Country split baseline run
+
+- Database: `PostalCodes_CA`
+- GeoNames archive: 1657 records; 1653 unique postcodes; 1657 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold; NANPA definitions 476, postcode assignments 0
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

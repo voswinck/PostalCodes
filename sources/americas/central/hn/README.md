@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Honduras cÃ³digo postal lista`
+`Honduras código postal lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_HN`
+- GeoNames archive: 38 records; 37 unique postcodes; 38 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

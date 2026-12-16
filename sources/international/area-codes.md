@@ -1,4 +1,4 @@
-# Telephone area-code enrichment
+﻿# Telephone area-code enrichment
 
 Postal delivery geography and telephone-numbering geography are independent.
 No verified official global, US or German source directly maps postal codes to

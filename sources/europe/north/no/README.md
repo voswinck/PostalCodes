@@ -65,6 +65,13 @@ Posten free with terms, to confirm
 
 `Posten postnummerregister last ned`
 
+## Country split baseline run
+
+- Database: `PostalCodes_NO`
+- GeoNames archive: 5132 records; 5132 unique postcodes; 5132 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

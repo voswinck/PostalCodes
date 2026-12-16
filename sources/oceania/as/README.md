@@ -64,6 +64,13 @@ see US
 
 `see US`
 
+## Country split baseline run
+
+- Database: `PostalCodes_AS`
+- GeoNames archive: 1 records; 1 unique postcodes; 1 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 51; ranked 1, candidates 1; NANPA definitions 476, postcode assignments 1
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

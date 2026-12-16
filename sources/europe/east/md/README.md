@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-PoÈ™ta Moldovei (`posta.md`); GN MD
+Poșta Moldovei (`posta.md`); GN MD
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`PoÈ™ta Moldovei coduri poÈ™tale`
+`Poșta Moldovei coduri poștale`
+
+## Country split baseline run
+
+- Database: `PostalCodes_MD`
+- GeoNames archive: 1753 records; 1215 unique postcodes; 1753 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 232; ranked 1.753, candidates 188
 
 ## Implementation record
 

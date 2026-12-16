@@ -1,4 +1,4 @@
-# Implementation plan
+﻿# Implementation plan
 
 ## Phase 1 — platform and baseline (implemented)
 

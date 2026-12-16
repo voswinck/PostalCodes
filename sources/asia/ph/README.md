@@ -64,6 +64,13 @@ GN CC BY
 
 `PHLPost zip codes list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_PH`
+- GeoNames archive: 2317 records; 2190 unique postcodes; 2317 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

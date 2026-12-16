@@ -64,6 +64,13 @@ GN CC BY
 
 `Mongol Post postal codes list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MN`
+- GeoNames archive: 354 records; 354 unique postcodes; 354 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 54; ranked 354, candidates 652
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

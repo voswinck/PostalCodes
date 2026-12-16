@@ -65,6 +65,13 @@ ISTAT is CC BY 4.0, to confirm
 
 `Poste Italiane CAP elenco ISTAT comuni open data`
 
+## Country split baseline run
+
+- Database: `PostalCodes_IT`
+- GeoNames archive: 18415 records; 4736 unique postcodes; 18415 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

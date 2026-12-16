@@ -1,4 +1,4 @@
-﻿# TÃ¼rkiye postal sources
+﻿# Türkiye postal sources
 
 ## Navigation
 
@@ -63,6 +63,13 @@ GN CC BY
 ## Follow-up search
 
 `PTT posta kodu listesi`
+
+## Country split baseline run
+
+- Database: `PostalCodes_TR`
+- GeoNames archive: 36307 records; 2953 unique postcodes; 36307 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

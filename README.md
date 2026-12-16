@@ -88,6 +88,12 @@ dotnet run --project src\PostalCodes.Cli -- run `
 # Global GeoNames baseline (GB is excluded for licence reasons)
 dotnet run --project src\PostalCodes.Cli -- run --source geonames-postal
 
+# Split every standard GeoNames ISO archive below the row threshold into
+# PostalCodes_<ISO>; register it in devdb and rebuild geo.vwGlobalPostalCode
+dotnet run --project src\PostalCodes.Cli -- ingest-geonames-global `
+  --max-records 50000 `
+  --report artifacts\geonames-global-ingest-report.csv
+
 # Re-rank after official statistical places have been imported
 dotnet run --project src\PostalCodes.Cli -- rank-cities --countries DE,US
 

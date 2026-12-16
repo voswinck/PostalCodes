@@ -63,7 +63,7 @@ unknown
 
 ## Follow-up search
 
-`Ipostel cÃ³digo postal lista`
+`Ipostel código postal lista`
 
 ## Implementation record
 

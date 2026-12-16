@@ -64,6 +64,13 @@ data.gov.sg Singapore Open Data Licence, verify; `mti.gov.sg` returned 200
 
 `OneMap SG postal code open data`
 
+## Country split baseline run
+
+- Database: `PostalCodes_SG`
+- GeoNames archive: 121154 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

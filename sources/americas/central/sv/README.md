@@ -63,7 +63,7 @@ unknown
 
 ## Follow-up search
 
-`El Salvador cÃ³digo postal lista`
+`El Salvador código postal lista`
 
 ## Implementation record
 

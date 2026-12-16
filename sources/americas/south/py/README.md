@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Correo Paraguayo cÃ³digo postal lista`
+`Correo Paraguayo código postal lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_PY`
+- GeoNames archive: 8644 records; 2887 unique postcodes; 8644 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

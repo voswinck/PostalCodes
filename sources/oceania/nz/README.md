@@ -64,6 +64,13 @@ LINZ address data is CC BY 4.0, to confirm; NZ Post file is licensed
 
 `LINZ NZ addresses postcode open data`
 
+## Country split baseline run
+
+- Database: `PostalCodes_NZ`
+- GeoNames archive: 1738 records; 1737 unique postcodes; 1738 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

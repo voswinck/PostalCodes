@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`4-72 cÃ³digo postal Colombia lista`
+`4-72 código postal Colombia lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_CO`
+- GeoNames archive: 3681 records; 3681 unique postcodes; 3681 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

@@ -44,6 +44,23 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'ingest.CountryDatabase', N'U') IS NULL
+BEGIN
+    CREATE TABLE ingest.CountryDatabase
+    (
+        CountryIso char(2) NOT NULL
+            CONSTRAINT PK_CountryDatabase PRIMARY KEY,
+        DatabaseName sysname NOT NULL
+            CONSTRAINT UQ_CountryDatabase_Name UNIQUE,
+        IsActive bit NOT NULL CONSTRAINT DF_CountryDatabase_Active DEFAULT (1),
+        CreatedAtUtc datetime2(7) NOT NULL
+            CONSTRAINT DF_CountryDatabase_Created DEFAULT (SYSUTCDATETIME()),
+        UpdatedAtUtc datetime2(7) NOT NULL
+            CONSTRAINT DF_CountryDatabase_Updated DEFAULT (SYSUTCDATETIME())
+    );
+END;
+GO
+
 IF OBJECT_ID(N'geo.PostalCodeObservation', N'U') IS NULL
 BEGIN
     CREATE TABLE geo.PostalCodeObservation
@@ -681,6 +698,17 @@ IF NOT EXISTS
     CREATE INDEX IX_PostalCodeObservation_Winner
         ON geo.PostalCodeObservation(CountryIso, PostalCodeNormalized)
         INCLUDE (SourceId, CoordinateAddressCount, RetrievedAtUtc, City);
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1 FROM sys.indexes
+    WHERE object_id = OBJECT_ID(N'geo.PostalCodeObservation')
+      AND name = N'IX_PostalCodeObservation_Source_Country_Postcode'
+)
+    CREATE INDEX IX_PostalCodeObservation_Source_Country_Postcode
+        ON geo.PostalCodeObservation(SourceId, CountryIso, PostalCodeNormalized)
+        INCLUDE (ObservationId, City, StateIso, Latitude, Longitude, RetrievedAtUtc);
 GO
 
 IF NOT EXISTS

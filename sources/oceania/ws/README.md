@@ -64,6 +64,13 @@ GN CC BY
 
 `Samoa postal codes WS`
 
+## Country split baseline run
+
+- Database: `PostalCodes_WS`
+- GeoNames archive: 1 records; 1 unique postcodes; 1 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 163; ranked 1, candidates 0
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

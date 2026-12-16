@@ -55,15 +55,22 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-ÄŒeskÃ¡ poÅ¡ta "BalÃ­kovna/RUIAN" open dataset (`ceskaposta.cz`); RÃšIAN via ÄŒÃšZK (`ruian.cuzk.cz`)
+Česká pošta "Balíkovna/RUIAN" open dataset (`ceskaposta.cz`); RÚIAN via ČÚZK (`ruian.cuzk.cz`)
 
 ## Licence and ingestion note
 
-RÃšIAN is open data under CC BY 4.0 per ÄŒÃšZK, to confirm
+RÚIAN is open data under CC BY 4.0 per ČÚZK, to confirm
 
 ## Follow-up search
 
-`RÃšIAN PSÄŒ otevÅ™enÃ¡ data ÄŒÃšZK`
+`RÚIAN PSČ otevřená data ČÚZK`
+
+## Country split baseline run
+
+- Database: `PostalCodes_CZ`
+- GeoNames archive: 15507 records; 2694 unique postcodes; 15507 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

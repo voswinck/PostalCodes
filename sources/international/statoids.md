@@ -1,4 +1,4 @@
-# Statoids and HASC
+﻿# Statoids and HASC
 
 | Property | Value |
 |---|---|

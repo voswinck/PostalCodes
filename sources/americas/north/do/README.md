@@ -63,11 +63,18 @@ GN CC BY
 
 ## Follow-up search
 
-`Inposdom cÃ³digo postal lista`
+`Inposdom código postal lista`
 
 ## Telephone implementation
 
 `ingest-nanpa-area-codes` imports active NANPA definitions. This country has a country-wide NANP area code or overlay set, so assignments are safe once postal observations exist. US/Canada are intentionally excluded from ZIP/FSA assignment because NANPA provides no postal geography.
+
+## Country split baseline run
+
+- Database: `PostalCodes_DO`
+- GeoNames archive: 544 records; 207 unique postcodes; 544 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold; NANPA definitions 476, postcode assignments 1.632
 
 ## Implementation record
 

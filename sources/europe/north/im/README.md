@@ -65,6 +65,13 @@ UK PAF format; GN IM
 
 `Isle of Man postcodes IM list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_IM`
+- GeoNames archive: 87 records; 9 unique postcodes; 87 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 7; ranked 87, candidates 10
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

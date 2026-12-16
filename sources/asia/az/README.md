@@ -54,7 +54,7 @@ Candidates are cross-references, not blanket legal approval. Lookup sites, rate-
 
 ## Recommended starting point
 
-AzerpoÃ§t (`azerpost.az`); GN AZ
+Azerpoçt (`azerpost.az`); GN AZ
 
 ## Licence and ingestion note
 
@@ -62,7 +62,14 @@ GN CC BY
 
 ## Follow-up search
 
-`AzÉ™rpoÃ§t poÃ§t indekslÉ™ri siyahÄ±`
+`Azərpoçt poçt indeksləri siyahÄ±`
+
+## Country split baseline run
+
+- Database: `PostalCodes_AZ`
+- GeoNames archive: 1186 records; 1186 unique postcodes; 1186 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

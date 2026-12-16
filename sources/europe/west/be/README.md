@@ -65,6 +65,13 @@ bpost publishes free reference file, terms unverified
 
 `bpost postcodes belgique csv open data`
 
+## Country split baseline run
+
+- Database: `PostalCodes_BE`
+- GeoNames archive: 2785 records; 1147 unique postcodes; 2785 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

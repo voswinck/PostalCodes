@@ -65,6 +65,13 @@ Statistics Finland boundaries CC BY 4.0, to confirm
 
 `Tilastokeskus postinumeroalueet paikkatietoaineisto`
 
+## Country split baseline run
+
+- Database: `PostalCodes_FI`
+- GeoNames archive: 3576 records; 3576 unique postcodes; 3576 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

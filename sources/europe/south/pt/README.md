@@ -63,7 +63,14 @@ CTT PT7 dataset licensed; do not redistribute
 
 ## Follow-up search
 
-`CTT cÃ³digos postais base de dados licenÃ§a`
+`CTT códigos postais base de dados licença`
+
+## Country split baseline run
+
+- Database: `PostalCodes_PT`
+- GeoNames archive: 206942 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
 
 ## Implementation record
 

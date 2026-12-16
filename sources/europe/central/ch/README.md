@@ -65,6 +65,13 @@ Swiss Post publishes a free PLZ directory with terms, to confirm
 
 `opendata.swiss PLZ Verzeichnis Post`
 
+## Country split baseline run
+
+- Database: `PostalCodes_CH`
+- GeoNames archive: 4526 records; 3358 unique postcodes; 4487 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: swisstopo-plz: read 5.699, written 4.061, rejected 0; GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through swisstopo-plz; official CSV ZIP fetched and cached

@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-BH PoÅ¡ta (`posta.ba`); no GN
+BH Pošta (`posta.ba`); no GN
 
 ## Licence and ingestion note
 
@@ -63,7 +63,7 @@ unknown
 
 ## Follow-up search
 
-`BH PoÅ¡ta poÅ¡tanski brojevi spisak`
+`BH Pošta poštanski brojevi spisak`
 
 ## Implementation record
 

@@ -65,6 +65,13 @@ Full CPA data is licensed
 
 `Correo Argentino CPA base de datos licencia`
 
+## Country split baseline run
+
+- Database: `PostalCodes_AR`
+- GeoNames archive: 20260 records; 1976 unique postcodes; 20260 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

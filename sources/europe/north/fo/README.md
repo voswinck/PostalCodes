@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-Postverk FÃ¸roya (`postverk.fo`); GN FO
+Postverk Føroya (`postverk.fo`); GN FO
 
 ## Licence and ingestion note
 
@@ -64,6 +64,13 @@ GN CC BY
 ## Follow-up search
 
 `Faroe Islands postal codes list Postverk`
+
+## Country split baseline run
+
+- Database: `PostalCodes_FO`
+- GeoNames archive: 130 records; 130 unique postcodes; 130 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 117; ranked 130, candidates 167
 
 ## Implementation record
 

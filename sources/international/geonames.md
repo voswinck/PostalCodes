@@ -1,4 +1,4 @@
-# GeoNames postal-code dump
+﻿# GeoNames postal-code dump
 
 - **Source ID:** `geonames-postal`
 - **Provider:** GeoNames

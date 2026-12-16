@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Ð‘ÑŠÐ»Ð³Ð°Ñ€ÑÐºÐ¸ Ð¿Ð¾Ñ‰Ð¸ Ð¿Ð¾Ñ‰ÐµÐ½ÑÐºÐ¸ ÐºÐ¾Ð´Ð¾Ð²Ðµ ÑÐ¿Ð¸ÑÑŠÐº`
+`Български пощи пощенски кодове списък`
+
+## Country split baseline run
+
+- Database: `PostalCodes_BG`
+- GeoNames archive: 5304 records; 4359 unique postcodes; 5304 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

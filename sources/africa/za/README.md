@@ -64,6 +64,13 @@ GN CC BY; official data restricted
 
 `South African Post Office postal code list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_ZA`
+- GeoNames archive: 3920 records; 3266 unique postcodes; 3920 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

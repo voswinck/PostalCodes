@@ -62,7 +62,7 @@ Open data on data.gov.tw, check licence
 
 ## Follow-up search
 
-`ä¸­è¯éƒµæ”¿ éƒµéžå€è™Ÿ è³‡æ–™ä¸‹è¼‰ æ”¿åºœè³‡æ–™é–‹æ”¾å¹³è‡º`
+`ä¸­è¯éƒµæ”¿ 郵遞區號 è³‡æ–™ä¸‹è¼‰ æ”¿åºœè³‡æ–™é–‹æ”¾å¹³è‡º`
 
 ## Implementation record
 

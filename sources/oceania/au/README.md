@@ -65,6 +65,13 @@ ABS data is CC BY 4.0, to confirm. POA is an approximation of postcodes
 
 `ABS postal area POA digital boundary file`
 
+## Country split baseline run
+
+- Database: `PostalCodes_AU`
+- GeoNames archive: 18566 records; 3170 unique postcodes; 18559 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

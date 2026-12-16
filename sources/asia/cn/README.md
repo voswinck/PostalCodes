@@ -64,6 +64,13 @@ Full China Post code list is restricted. GN partial
 
 `ä¸­å›½é‚®æ”¿ç¼–ç  æŸ¥è¯¢ æ•°æ®`
 
+## Country split baseline run
+
+- Database: `PostalCodes_CN`
+- GeoNames archive: 2352 records; 2349 unique postcodes; 2352 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

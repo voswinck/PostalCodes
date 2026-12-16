@@ -65,6 +65,13 @@ ONSPD under OGL v3 with Royal Mail and OS caveats; contains Royal Mail data, so 
 
 `ONS Postcode Directory download licence Royal Mail`
 
+## Country split baseline run
+
+- Database: `PostalCodes_GB`
+- GeoNames archive: 27450 records; 3002 unique postcodes; 27450 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

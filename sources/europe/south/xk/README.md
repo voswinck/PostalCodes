@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-Posta e KosovÃ«s (`postakosoves.com`); no GN
+Posta e Kosovës (`postakosoves.com`); no GN
 
 ## Licence and ingestion note
 
@@ -63,7 +63,7 @@ unknown
 
 ## Follow-up search
 
-`Posta e KosovÃ«s kodet postare lista`
+`Posta e Kosovës kodet postare lista`
 
 ## Implementation record
 

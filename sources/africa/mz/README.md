@@ -54,7 +54,7 @@ Candidates are cross-references, not blanket legal approval. No-source and restr
 
 ## Recommended starting point
 
-Correios de MoÃ§ambique; GN missing
+Correios de Moçambique; GN missing
 
 ## Licence and ingestion note
 
@@ -62,7 +62,7 @@ unknown
 
 ## Follow-up search
 
-`MoÃ§ambique cÃ³digo postal lista`
+`Moçambique código postal lista`
 
 ## Implementation record
 

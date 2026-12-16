@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-ÃslandspÃ³stur/PÃ³sturinn (`postur.is`) and Registers Iceland HMS (`hms.is`); GN IS
+Íslandspóstur/Pósturinn (`postur.is`) and Registers Iceland HMS (`hms.is`); GN IS
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ HMS data open
 
 ## Follow-up search
 
-`PÃ³sturinn pÃ³stnÃºmeraskrÃ¡ opin gÃ¶gn`
+`Pósturinn póstnúmeraskrá opin gögn`
+
+## Country split baseline run
+
+- Database: `PostalCodes_IS`
+- GeoNames archive: 195 records; 195 unique postcodes; 195 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

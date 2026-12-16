@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-HP Hrvatska poÅ¡ta (`posta.hr`); GN HR
+HP Hrvatska pošta (`posta.hr`); GN HR
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Hrvatska poÅ¡ta popis poÅ¡tanskih brojeva`
+`Hrvatska pošta popis poštanskih brojeva`
+
+## Country split baseline run
+
+- Database: `PostalCodes_HR`
+- GeoNames archive: 6774 records; 309 unique postcodes; 6774 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-SlovenskÃ¡ poÅ¡ta (`posta.sk`) PSÄŒ list; GN SK
+Slovenská pošta (`posta.sk`) PSČ list; GN SK
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`SlovenskÃ¡ poÅ¡ta zoznam PSÄŒ`
+`Slovenská pošta zoznam PSČ`
+
+## Country split baseline run
+
+- Database: `PostalCodes_SK`
+- GeoNames archive: 5233 records; 3480 unique postcodes; 5233 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

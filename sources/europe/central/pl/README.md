@@ -63,7 +63,14 @@ PNA is a paid licence; TERYT is open
 
 ## Follow-up search
 
-`Poczta Polska PNA baza kodÃ³w pocztowych licencja`
+`Poczta Polska PNA baza kodów pocztowych licencja`
+
+## Country split baseline run
+
+- Database: `PostalCodes_PL`
+- GeoNames archive: 72899 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
 
 ## Implementation record
 

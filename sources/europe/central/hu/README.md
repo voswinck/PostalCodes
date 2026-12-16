@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-Magyar Posta (`posta.hu`) irÃ¡nyÃ­tÃ³szÃ¡m list; GN HU
+Magyar Posta (`posta.hu`) irányítószám list; GN HU
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Magyar Posta irÃ¡nyÃ­tÃ³szÃ¡m tÃ¶rzs letÃ¶ltÃ©s`
+`Magyar Posta irányítószám törzs letöltés`
+
+## Country split baseline run
+
+- Database: `PostalCodes_HU`
+- GeoNames archive: 3571 records; 3046 unique postcodes; 3571 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

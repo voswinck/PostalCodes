@@ -54,7 +54,7 @@ Candidates are cross-references, not blanket legal approval. No-source and restr
 
 ## Recommended starting point
 
-Correios GuinÃ©-Bissau; GN missing
+Correios Guiné-Bissau; GN missing
 
 ## Licence and ingestion note
 
@@ -62,7 +62,7 @@ unknown
 
 ## Follow-up search
 
-`GuinÃ©-Bissau cÃ³digo postal`
+`Guiné-Bissau código postal`
 
 ## Implementation record
 

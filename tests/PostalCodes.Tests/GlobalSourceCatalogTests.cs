@@ -61,7 +61,7 @@ public sealed class GlobalSourceCatalogTests
             }
         }
 
-        inventory.Should().HaveCount(248);
+        inventory.Should().HaveCount(187);
         missing.Should().BeEmpty();
     }
 
@@ -75,11 +75,43 @@ public sealed class GlobalSourceCatalogTests
             .Select(ParseCsv)
             .ToArray();
 
-        rows.Should().HaveCount(248);
-        rows.Count(row => row[2].Length > 0).Should().Be(125);
+        rows.Should().HaveCount(187);
+        rows.Count(row => row[2].Length > 0).Should().Be(119);
         rows.Count(row => row[4].Length > 0).Should().Be(4);
         rows.Should().OnlyContain(row =>
             row[6] == "https://datahub.io/collections/postal-codes-datasets");
+    }
+
+    [Fact]
+    public void MarkdownDoesNotContainKnownMojibake()
+    {
+        var root = FindRepositoryRoot();
+        var markers = new[]
+        {
+            "Ã", "Â", "â€", "Ð", "Ñ", "É™", "È™",
+            "Æ°", "Æ¡", "Å¡", "Å¾", "ÄŒ", "Äœ", "\uFFFD"
+        };
+        var failures = Directory.EnumerateFiles(
+                root, "*.md", SearchOption.AllDirectories)
+            .Where(path =>
+                path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")
+                    == false
+                && path.Contains(
+                    $"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")
+                    == false)
+            .SelectMany(path =>
+            {
+                var bytes = File.ReadAllBytes(path);
+                var text = new System.Text.UTF8Encoding(
+                    encoderShouldEmitUTF8Identifier: false,
+                    throwOnInvalidBytes: true).GetString(bytes);
+                return markers
+                    .Where(marker => text.Contains(marker, StringComparison.Ordinal))
+                    .Select(marker => $"{path}: {marker}");
+            })
+            .ToArray();
+
+        failures.Should().BeEmpty();
     }
 
     private static List<string> ParseCsv(string line)

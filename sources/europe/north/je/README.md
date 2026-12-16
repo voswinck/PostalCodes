@@ -65,6 +65,13 @@ UK/Royal Mail terms may apply; verify Jersey Post terms before redistribution.
 
 `Jersey Post postcode database licence`
 
+## Country split baseline run
+
+- Database: `PostalCodes_JE`
+- GeoNames archive: 5 records; 4 unique postcodes; 5 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 5; ranked 5, candidates 1
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

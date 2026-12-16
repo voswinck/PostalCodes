@@ -55,15 +55,22 @@ Candidates are cross-references, not blanket legal approval. Public postal looku
 
 ## Recommended starting point
 
-SEPOMEX catÃ¡logo nacional de cÃ³digos postales (`correosdemexico.gob.mx`); GN MX
+SEPOMEX catálogo nacional de códigos postales (`correosdemexico.gob.mx`); GN MX
 
 ## Licence and ingestion note
 
-Free download from Correos de MÃ©xico, terms to confirm; `sepomex.gob.mx` not checked
+Free download from Correos de México, terms to confirm; `sepomex.gob.mx` not checked
 
 ## Follow-up search
 
-`SEPOMEX catÃ¡logo nacional de cÃ³digos postales descarga`
+`SEPOMEX catálogo nacional de códigos postales descarga`
+
+## Country split baseline run
+
+- Database: `PostalCodes_MX`
+- GeoNames archive: 144655 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
 
 ## Implementation record
 

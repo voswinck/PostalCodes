@@ -4,7 +4,6 @@
 
 - [Up: Americas postal sources](../README.md)
 
-- [Belize (BZ)](bz/README.md)
 - [Costa Rica (CR)](cr/README.md)
 - [El Salvador (SV)](sv/README.md)
 - [Guatemala (GT)](gt/README.md)

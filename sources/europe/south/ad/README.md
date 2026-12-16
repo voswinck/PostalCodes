@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Andorra codi postal parrÃ²quia llista`
+`Andorra codi postal parròquia llista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_AD`
+- GeoNames archive: 7 records; 7 unique postcodes; 7 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 46; ranked 7, candidates 7
 
 ## Implementation record
 

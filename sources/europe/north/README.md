@@ -4,7 +4,7 @@
 
 - [Up: Europe postal sources](../README.md)
 
-- [Ã…land (AX)](ax/README.md)
+- [Åland (AX)](ax/README.md)
 - [Denmark (DK)](dk/README.md)
 - [Estonia (EE)](ee/README.md)
 - [Faroe Islands (FO)](fo/README.md)

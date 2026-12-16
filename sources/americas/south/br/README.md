@@ -64,11 +64,18 @@ DNE is a paid licence; IBGE is open. GN only covers major codes
 
 ## Follow-up search
 
-`Correios DNE base de CEP licenÃ§a`
+`Correios DNE base de CEP licença`
 
 ## GeoNames fallback validation
 
 2026-12-16 live probe: 5,525 records, 5,525 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: complete partial GeoNames major-code archive. No telephone area-code or population data are present.
+
+## Country split baseline run
+
+- Database: `PostalCodes_BR`
+- GeoNames archive: 5525 records; 5525 unique postcodes; 5525 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`ÐŸÐ¾Ñ‡Ñ‚Ð° Ð Ð¾ÑÑÐ¸Ð¸ ÑÐ¿Ñ€Ð°Ð²Ð¾Ñ‡Ð½Ð¸Ðº Ð¿Ð¾Ñ‡Ñ‚Ð¾Ð²Ñ‹Ñ… Ð¸Ð½Ð´ÐµÐºÑÐ¾Ð²`
+`Почта России справочник почтовых индексов`
+
+## Country split baseline run
+
+- Database: `PostalCodes_RU`
+- GeoNames archive: 43538 records; 43538 unique postcodes; 43538 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

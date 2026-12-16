@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-PoÅ¡ta Crne Gore (`posta.me`); no GN
+Pošta Crne Gore (`posta.me`); no GN
 
 ## Licence and ingestion note
 
@@ -63,7 +63,7 @@ unknown
 
 ## Follow-up search
 
-`PoÅ¡ta Crne Gore poÅ¡tanski brojevi`
+`Pošta Crne Gore poštanski brojevi`
 
 ## Implementation record
 

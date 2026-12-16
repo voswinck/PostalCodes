@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Correo Uruguayo cÃ³digo postal lista`
+`Correo Uruguayo código postal lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_UY`
+- GeoNames archive: 1964 records; 122 unique postcodes; 1964 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 174; ranked 1.964, candidates 0
 
 ## Implementation record
 

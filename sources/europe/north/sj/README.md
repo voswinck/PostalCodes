@@ -65,6 +65,13 @@ see NO
 
 `Svalbard postnummer 9170`
 
+## Country split baseline run
+
+- Database: `PostalCodes_SJ`
+- GeoNames archive: 8 records; 8 unique postcodes; 8 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 9; ranked 8, candidates 24
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

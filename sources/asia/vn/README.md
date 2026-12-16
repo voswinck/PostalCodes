@@ -54,7 +54,7 @@ Candidates are cross-references, not blanket legal approval. Lookup sites, rate-
 
 ## Recommended starting point
 
-VNPost (`vnpost.vn`) mÃ£ bÆ°u chÃ­nh; GN VN
+VNPost (`vnpost.vn`) mã bưu chính; GN VN
 
 ## Licence and ingestion note
 
@@ -62,7 +62,14 @@ GN CC BY
 
 ## Follow-up search
 
-`VNPost mÃ£ bÆ°u chÃ­nh quá»‘c gia danh sÃ¡ch`
+`VNPost mã bưu chính quá»‘c gia danh sách`
+
+## Country split baseline run
+
+- Database: `PostalCodes_VN`
+- GeoNames archive: 14 records; 14 unique postcodes; 14 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

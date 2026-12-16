@@ -65,6 +65,13 @@ Open data
 
 `data.gov.lv pasta indeksi VARIS`
 
+## Country split baseline run
+
+- Database: `PostalCodes_LV`
+- GeoNames archive: 6101 records; 697 unique postcodes; 6101 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

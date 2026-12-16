@@ -1,4 +1,4 @@
-# GeoNames main gazetteer
+﻿# GeoNames main gazetteer
 
 ## Implemented path
 

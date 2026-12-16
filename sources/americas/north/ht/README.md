@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`HaÃ¯ti code postal liste`
+`Haïti code postal liste`
+
+## Country split baseline run
+
+- Database: `PostalCodes_HT`
+- GeoNames archive: 236 records; 230 unique postcodes; 236 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

@@ -1,4 +1,4 @@
-# Repeatable scrape and enrichment run
+﻿# Repeatable scrape and enrichment run
 
 A scrape run has explicit phases. A later phase never changes the raw postal or
 statistics snapshot in place; it creates versioned matches that can be reviewed

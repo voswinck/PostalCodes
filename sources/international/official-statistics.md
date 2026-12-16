@@ -1,4 +1,4 @@
-# Official statistical-place sources
+﻿# Official statistical-place sources
 
 The statistical source determines what "population" means. It must include a
 stable geographic key and reference year before it is allowed to rank a city.

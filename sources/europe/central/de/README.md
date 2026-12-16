@@ -65,6 +65,13 @@ OSM data is ODbL; GN CC BY
 
 `Deutschland Postleitzahlen Open Data Gebiete`
 
+## Country split baseline run
+
+- Database: `PostalCodes_DE`
+- GeoNames archive: 23296 records; 10815 unique postcodes; 23296 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

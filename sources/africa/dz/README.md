@@ -54,7 +54,7 @@ Candidates are cross-references, not blanket legal approval. No-source and restr
 
 ## Recommended starting point
 
-AlgÃ©rie Poste; GN DZ
+Algérie Poste; GN DZ
 
 ## Licence and ingestion note
 
@@ -62,7 +62,14 @@ GN CC BY
 
 ## Follow-up search
 
-`AlgÃ©rie Poste code postal liste`
+`Algérie Poste code postal liste`
+
+## Country split baseline run
+
+- Database: `PostalCodes_DZ`
+- GeoNames archive: 15951 records; 3162 unique postcodes; 15951 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

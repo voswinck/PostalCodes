@@ -65,6 +65,13 @@ GN CC BY
 
 `Post Greenland postnumre`
 
+## Country split baseline run
+
+- Database: `PostalCodes_GL`
+- GeoNames archive: 33 records; 33 unique postcodes; 33 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 94; ranked 33, candidates 28
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

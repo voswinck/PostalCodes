@@ -65,6 +65,13 @@ Open data, free, licence terms on dawa.dk
 
 `DAWA postnumre API Danmarks Adresser`
 
+## Country split baseline run
+
+- Database: `PostalCodes_DK`
+- GeoNames archive: 1159 records; 1159 unique postcodes; 1159 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

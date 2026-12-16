@@ -69,6 +69,13 @@ Census data is public domain; USPS data is licensed
 
 2026-12-16 live probe: 10,000 records, 10,000 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: bounded 10,000-row sample. No telephone area-code or population data are present.
 
+## Country split baseline run
+
+- Database: `PostalCodes_US`
+- GeoNames archive: 41490 records; 41488 unique postcodes; 41490 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames source plus official US Census ZCTA 2025: 33,653 rows, 0 rejected; population remains place-bound/tie-break only.
+
 ## Implementation record
 
 - Retrieval: Implemented through census-zcta; 2025 Gazetteer and 2020 ZCTA-place relationship downloaded and joined

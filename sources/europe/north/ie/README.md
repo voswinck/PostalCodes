@@ -65,6 +65,13 @@ Full Eircode is a paid licence; do not redistribute
 
 `Eircode database licence routing key open data`
 
+## Country split baseline run
+
+- Database: `PostalCodes_IE`
+- GeoNames archive: 139 records; 139 unique postcodes; 139 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

@@ -65,6 +65,13 @@ Luxembourg open data portal, licence per dataset
 
 `data.public.lu codes postaux`
 
+## Country split baseline run
+
+- Database: `PostalCodes_LU`
+- GeoNames archive: 4519 records; 4330 unique postcodes; 4519 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 480; ranked 4.519, candidates 6.902
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

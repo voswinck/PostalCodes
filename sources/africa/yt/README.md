@@ -64,6 +64,13 @@ see FR
 
 `see FR`
 
+## Country split baseline run
+
+- Database: `PostalCodes_YT`
+- GeoNames archive: 21 records; 11 unique postcodes; 21 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: french-postal-code: read 18, written 18, rejected 0; GeoNames places: 72; ranked 39, candidates 20
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

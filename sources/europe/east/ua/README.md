@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Ð£ÐºÑ€Ð¿Ð¾ÑˆÑ‚Ð° Ð¿Ð¾ÑˆÑ‚Ð¾Ð²Ñ– Ñ–Ð½Ð´ÐµÐºÑÐ¸ Ð±Ð°Ð·Ð°`
+`Укрпошта поштові індекси база`
+
+## Country split baseline run
+
+- Database: `PostalCodes_UA`
+- GeoNames archive: 29571 records; 26579 unique postcodes; 29571 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

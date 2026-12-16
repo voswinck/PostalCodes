@@ -63,7 +63,7 @@ unknown
 
 ## Follow-up search
 
-`Cuba cÃ³digo postal lista`
+`Cuba código postal lista`
 
 ## Implementation record
 

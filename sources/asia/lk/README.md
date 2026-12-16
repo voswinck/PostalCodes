@@ -64,6 +64,13 @@ GN CC BY
 
 `Sri Lanka Post postal codes list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_LK`
+- GeoNames archive: 1837 records; 1833 unique postcodes; 1837 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

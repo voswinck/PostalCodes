@@ -65,6 +65,13 @@ full list is MaltaPost proprietary
 
 `MaltaPost postcode finder database licence`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MT`
+- GeoNames archive: 73 records; 73 unique postcodes; 73 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 82; ranked 73, candidates 71
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

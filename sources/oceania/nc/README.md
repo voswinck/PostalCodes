@@ -62,7 +62,14 @@ GN CC BY
 
 ## Follow-up search
 
-`OPT Nouvelle-CalÃ©donie code postal liste`
+`OPT Nouvelle-Calédonie code postal liste`
+
+## Country split baseline run
+
+- Database: `PostalCodes_NC`
+- GeoNames archive: 52 records; 50 unique postcodes; 52 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: french-postal-code: read 50, written 50, rejected 0; GeoNames places: 65; ranked 102, candidates 209
 
 ## Implementation record
 

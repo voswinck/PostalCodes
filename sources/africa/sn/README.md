@@ -54,7 +54,7 @@ Candidates are cross-references, not blanket legal approval. No-source and restr
 
 ## Recommended starting point
 
-La Poste SÃ©nÃ©gal; GN missing
+La Poste Sénégal; GN missing
 
 ## Licence and ingestion note
 
@@ -62,7 +62,7 @@ unknown
 
 ## Follow-up search
 
-`SÃ©nÃ©gal code postal liste`
+`Sénégal code postal liste`
 
 ## Implementation record
 

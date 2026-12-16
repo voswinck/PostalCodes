@@ -63,7 +63,14 @@ full data restricted
 
 ## Follow-up search
 
-`Correos de Chile cÃ³digos postales base`
+`Correos de Chile códigos postales base`
+
+## Country split baseline run
+
+- Database: `PostalCodes_CL`
+- GeoNames archive: 346 records; 346 unique postcodes; 346 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

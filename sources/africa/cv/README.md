@@ -62,7 +62,7 @@ unknown
 
 ## Follow-up search
 
-`Cabo Verde cÃ³digo postal lista`
+`Cabo Verde código postal lista`
 
 ## Implementation record
 

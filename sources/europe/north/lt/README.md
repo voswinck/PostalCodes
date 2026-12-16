@@ -55,7 +55,7 @@ Candidates are cross-references, not blanket legal approval. Shared and country-
 
 ## Recommended starting point
 
-Lietuvos paÅ¡tas (`post.lt`) and RegistrÅ³ centras address register
+Lietuvos paštas (`post.lt`) and RegistrÅ³ centras address register
 
 ## Licence and ingestion note
 
@@ -63,7 +63,14 @@ Open data via `data.gov.lt`
 
 ## Follow-up search
 
-`Lietuvos paÅ¡to kodai atviri duomenys`
+`Lietuvos pašto kodai atviri duomenys`
+
+## Country split baseline run
+
+- Database: `PostalCodes_LT`
+- GeoNames archive: 21870 records; 2023 unique postcodes; 21870 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

@@ -64,6 +64,13 @@ GN CC BY
 
 `Malawi Post postal codes`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MW`
+- GeoNames archive: 491 records; 491 unique postcodes; 491 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

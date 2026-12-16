@@ -63,7 +63,14 @@ Maa-amet data is open
 
 ## Follow-up search
 
-`Maa-amet aadressiandmete sÃ¼steem sihtnumber`
+`Maa-amet aadressiandmete süsteem sihtnumber`
+
+## Country split baseline run
+
+- Database: `PostalCodes_EE`
+- GeoNames archive: 5398 records; 5293 unique postcodes; 5398 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

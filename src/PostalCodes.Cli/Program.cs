@@ -33,6 +33,7 @@ static async Task<int> RunAsync(string[] args)
             "ingest-uk-area-codes" => await IngestUkAreaCodesAsync(options),
             "ingest-nanpa-area-codes" => await IngestNanpaAreaCodesAsync(options),
             "ingest-geonames-places" => await IngestGeoNamesPlacesAsync(options),
+            "ingest-geonames-global" => await IngestGeoNamesGlobalAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
             "ingest-gb-local-geonames" => await IngestGbLocalGeoNamesAsync(options),
             "ingest-postal-codes-net" => await IngestPostalCodesNetAsync(options),
@@ -436,6 +437,45 @@ static async Task<int> IngestGeoNamesPlacesAsync(IReadOnlyDictionary<string, str
     return 0;
 }
 
+static async Task<int> IngestGeoNamesGlobalAsync(IReadOnlyDictionary<string, string> options)
+{
+    var requested = GetOption(options, "countries", string.Empty)
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Select(country => country.ToUpperInvariant())
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var maximum = long.TryParse(
+        GetOption(options, "max-records", "50000"),
+        out var parsedMaximum)
+        && parsedMaximum > 0
+            ? parsedMaximum
+            : throw new ArgumentException("--max-records must be a positive integer.");
+    var cache = GetOption(
+        options, "cache", Path.Combine("cache", "geonames-global-baseline"));
+    var report = GetOption(
+        options, "report", Path.Combine(
+            "artifacts", "geonames-global-ingest-report.csv"));
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+global GeoNames baseline split ingestion)");
+    var service = new GeoNamesGlobalBaselineService(
+        http, GetConnectionString(options));
+    var scans = await service.RunAsync(
+        requested,
+        maximum,
+        cache,
+        report,
+        GetBooleanOption(options, "force-download"),
+        CancellationToken.None);
+    await service.FinalizeAsync(scans, CancellationToken.None);
+    Console.WriteLine(
+        $"Scanned: {scans.Count:N0}; ingested: {scans.Count(scan => scan.Status == "Ingested"):N0}; "
+        + $"over limit: {scans.Count(scan => scan.Status == "OverLimit"):N0}; "
+        + $"empty: {scans.Count(scan => scan.Status == "EmptyArchive"):N0}; "
+        + $"failed: {scans.Count(scan => scan.Status == "Failed"):N0}");
+    Console.WriteLine($"Report: {Path.GetFullPath(report)}");
+    return 0;
+}
+
 static async Task<int> IngestGbLocalGeoNamesAsync(IReadOnlyDictionary<string, string> options)
 {
     await new LocalGbGeoNamesIngestionService(GetConnectionString(options)).RunAsync(
@@ -738,6 +778,9 @@ static void PrintHelp()
                [--cache <directory>] [--force-download]
            ingest-geonames-places --countries US,DE [--connection <connection-string>]
                [--cache <directory>] [--force-download]
+           ingest-geonames-global [--countries US,DE] [--max-records 50000]
+               [--connection <connection-string>] [--cache <directory>]
+               [--report <csv-path>] [--force-download]
            ingest-gb-wikipedia [--connection <connection-string>]
                [--cache <directory>] [--reuse-cache <existing-Wikipedia-cache>]
            ingest-gb-local-geonames --file <licensed-local-GB-full-file>

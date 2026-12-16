@@ -65,6 +65,13 @@ n/a
 
 `Monaco code postal 98000`
 
+## Country split baseline run
+
+- Database: `PostalCodes_MC`
+- GeoNames archive: 29 records; 1 unique postcodes; 29 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 12; ranked 29, candidates 0
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

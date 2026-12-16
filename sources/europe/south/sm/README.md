@@ -65,6 +65,13 @@ n/a
 
 `San Marino CAP 47890`
 
+## Country split baseline run
+
+- Database: `PostalCodes_SM`
+- GeoNames archive: 26 records; 10 unique postcodes; 26 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 17; ranked 26, candidates 18
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

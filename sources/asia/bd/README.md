@@ -64,6 +64,13 @@ GN CC BY
 
 `Bangladesh Post postcode list`
 
+## Country split baseline run
+
+- Database: `PostalCodes_BD`
+- GeoNames archive: 1349 records; 1349 unique postcodes; 1349 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

@@ -64,6 +64,13 @@ OGD India licence (GODL-India), to confirm
 
 `data.gov.in all India pincode directory`
 
+## Country split baseline run
+
+- Database: `PostalCodes_IN`
+- GeoNames archive: 155570 records; 0 unique postcodes; 0 written; 0 rejected.
+- Status: OverLimit.
+- Enrichment/result: Above 50.000-row full-ingestion threshold.
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

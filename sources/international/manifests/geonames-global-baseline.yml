@@ -1,0 +1,17 @@
+id: geonames-global-baseline
+name: GeoNames standard-country global postal baseline
+adapter: geonames-postal
+description: Standard ISO-country archives only; country databases exclude CA_full, NL_full and GB_full variants.
+provider: GeoNames
+url: https://download.geonames.org/export/zip/
+documentation: https://download.geonames.org/export/zip/readme.txt
+license: Creative Commons Attribution 4.0
+attribution: GeoNames geographical database, https://www.geonames.org/
+priority: 100
+enabled: true
+countries: []
+settings:
+  baseUrl: https://download.geonames.org/export/zip/
+  fullCodeCountries: ""
+  countryInfoUrl: https://download.geonames.org/export/dump/countryInfo.txt
+  maxCacheAgeHours: "24"

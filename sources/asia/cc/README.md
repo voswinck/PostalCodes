@@ -64,6 +64,13 @@ see AU
 
 `Cocos Islands postcode 6799`
 
+## Country split baseline run
+
+- Database: `PostalCodes_CC`
+- GeoNames archive: 1 records; 1 unique postcodes; 1 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places: 2; ranked 1, candidates 0
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

@@ -63,7 +63,14 @@ GN CC BY
 
 ## Follow-up search
 
-`Guatemala cÃ³digo postal lista`
+`Guatemala código postal lista`
+
+## Country split baseline run
+
+- Database: `PostalCodes_GT`
+- GeoNames archive: 548 records; 548 unique postcodes; 548 written; 0 rejected.
+- Status: Ingested.
+- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
 ## Implementation record
 

@@ -1,4 +1,4 @@
-# Postal and enrichment data sources
+﻿# Postal and enrichment data sources
 
 Last researched: 2026-12-11
 
