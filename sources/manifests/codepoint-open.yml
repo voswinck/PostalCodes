@@ -1,0 +1,12 @@
+id: codepoint-open
+name: OS Code-Point Open GB postcode units
+adapter: codepoint-open
+provider: Ordnance Survey
+url: https://www.ordnancesurvey.co.uk/products/code-point-open
+documentation: https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/code-point-open/code-point-open-technical-specification
+license: Open Government Licence v3.0
+attribution: Contains Ordnance Survey data, Royal Mail data and National Statistics data; copyright and database rights as stated in the supplied archive.
+priority: 20
+enabled: true
+countries:
+  - GB

@@ -1,0 +1,14 @@
+id: os-ni-postcodes
+name: OS NGD NI Postcode Unit Points (licensed exploration)
+adapter: os-ngd-postcodes
+provider: Ordnance Survey, Ordnance Survey of Northern Ireland and Royal Mail
+url: https://docs.os.uk/osngd/data-structure/administrative-and-statistical-units/ni-postcodes
+documentation: https://docs.os.uk/os-apis/accessing-os-apis/os-downloads-api/getting-started/automating-os-premium-data-downloads
+license: OS Data Exploration Licence; separate NI entitlement required; restricted evaluation only
+attribution: Ordnance Survey, Ordnance Survey of Northern Ireland and Royal Mail; use the acknowledgements supplied with the package
+priority: 20
+enabled: true
+countries:
+  - GB
+settings:
+  region: NI

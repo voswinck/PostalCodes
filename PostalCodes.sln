@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2084150C-0628-4750-AC83-6157E392ADC5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PostalCodes.Core", "src\PostalCodes.Core\PostalCodes.Core.csproj", "{1358DD4D-BB59-4DE5-BD1F-BC3DE2A742EF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PostalCodes.SqlServer", "src\PostalCodes.SqlServer\PostalCodes.SqlServer.csproj", "{B318AFA8-BA55-4434-A66E-15D5E2BF4ECE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PostalCodes.Cli", "src\PostalCodes.Cli\PostalCodes.Cli.csproj", "{6699F8FD-7444-4D67-B4F7-0D5064D69C05}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0B93B736-D8EB-4EBA-BC72-A9C48AB1FB91}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PostalCodes.Tests", "tests\PostalCodes.Tests\PostalCodes.Tests.csproj", "{DB8840E8-C3C0-4233-8E7D-2C2BF364213F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1358DD4D-BB59-4DE5-BD1F-BC3DE2A742EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1358DD4D-BB59-4DE5-BD1F-BC3DE2A742EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1358DD4D-BB59-4DE5-BD1F-BC3DE2A742EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1358DD4D-BB59-4DE5-BD1F-BC3DE2A742EF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B318AFA8-BA55-4434-A66E-15D5E2BF4ECE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B318AFA8-BA55-4434-A66E-15D5E2BF4ECE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B318AFA8-BA55-4434-A66E-15D5E2BF4ECE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B318AFA8-BA55-4434-A66E-15D5E2BF4ECE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6699F8FD-7444-4D67-B4F7-0D5064D69C05}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6699F8FD-7444-4D67-B4F7-0D5064D69C05}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6699F8FD-7444-4D67-B4F7-0D5064D69C05}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6699F8FD-7444-4D67-B4F7-0D5064D69C05}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB8840E8-C3C0-4233-8E7D-2C2BF364213F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB8840E8-C3C0-4233-8E7D-2C2BF364213F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB8840E8-C3C0-4233-8E7D-2C2BF364213F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB8840E8-C3C0-4233-8E7D-2C2BF364213F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{1358DD4D-BB59-4DE5-BD1F-BC3DE2A742EF} = {2084150C-0628-4750-AC83-6157E392ADC5}
+		{B318AFA8-BA55-4434-A66E-15D5E2BF4ECE} = {2084150C-0628-4750-AC83-6157E392ADC5}
+		{6699F8FD-7444-4D67-B4F7-0D5064D69C05} = {2084150C-0628-4750-AC83-6157E392ADC5}
+		{DB8840E8-C3C0-4233-8E7D-2C2BF364213F} = {0B93B736-D8EB-4EBA-BC72-A9C48AB1FB91}
+	EndGlobalSection
+EndGlobal

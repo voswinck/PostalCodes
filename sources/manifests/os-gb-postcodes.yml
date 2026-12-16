@@ -1,0 +1,14 @@
+id: os-gb-postcodes
+name: OS NGD GB Postcode Unit Points (licensed exploration)
+adapter: os-ngd-postcodes
+provider: Ordnance Survey and Royal Mail
+url: https://docs.os.uk/osngd/data-structure/administrative-and-statistical-units/gb-postcodes
+documentation: https://docs.os.uk/os-apis/accessing-os-apis/os-downloads-api/getting-started/automating-os-premium-data-downloads
+license: OS Data Exploration Licence; restricted, time-limited evaluation only
+attribution: Ordnance Survey Crown copyright and database rights; Royal Mail database rights; use the acknowledgements supplied with the package
+priority: 20
+enabled: true
+countries:
+  - GB
+settings:
+  region: GB

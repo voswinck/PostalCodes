@@ -1,0 +1,19 @@
+id: geonames-postal
+name: GeoNames Postal Code Dump
+adapter: geonames-postal
+description: Global postal-code centroids and administrative names from daily country archives.
+provider: GeoNames
+url: https://download.geonames.org/export/zip/
+documentation: https://download.geonames.org/export/zip/readme.txt
+license: Creative Commons Attribution 4.0
+attribution: GeoNames geographical database, https://www.geonames.org/
+priority: 100
+enabled: true
+countries: []
+excludeCountries:
+  - GB
+settings:
+  baseUrl: https://download.geonames.org/export/zip/
+  fullCodeCountries: CA,NL
+  countryInfoUrl: https://download.geonames.org/export/dump/countryInfo.txt
+  maxCacheAgeHours: "24"
