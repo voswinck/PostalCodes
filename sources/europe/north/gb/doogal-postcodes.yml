@@ -1,0 +1,12 @@
+id: doogal-postcodes
+name: Doogal UK statistical postcode reference
+adapter: doogal-postcodes
+provider: Doogal
+url: https://www.doogal.co.uk/files/postcodes.zip
+documentation: https://www.doogal.co.uk/PostcodeFAQ
+license: Reuse with attribution; verify all underlying source terms before public redistribution
+attribution: Doogal; includes ONS, census, Ordnance Survey, Royal Mail and Wikipedia-derived material as documented by Doogal
+priority: 110
+enabled: true
+countries:
+  - GB

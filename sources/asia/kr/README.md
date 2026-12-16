@@ -1,0 +1,70 @@
+﻿# South Korea postal sources
+
+## Navigation
+
+- [Up: Asia index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `KR`
+- **Taxonomy folder:** `asia/kr`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** U
+- **Research confidence:** H
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| EPOST-DB | Korea Post zipcode_DB.zip | https://www.epost.go.kr/search/areacd/zipcode_DB.zip | txt zip | zone number;sido;sigungu;road;lot | not stated on page; business use allowed | H |
+| EPOST-CHG | Korea Post changes DB | https://www.epost.go.kr/search/areacd/areacd_chgaddr_DB.zip | txt zip | changed addresses | as above | H |
+| JUSO-API | Road-name address API | https://business.juso.go.kr/addrlink/main.do | json API | zipNo;roadAddr;siNm;sggNm | KOGL (unverified) | M |
+| GN-ZIP | GeoNames KR | https://download.geonames.org/export/zip/KR.zip | tsv | zip;place;admin1;lat;lon | CC BY 4.0 | H |
+| GN-DUMP | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TXT zip | place; admin; latlon; population | CC BY 4.0 | H |
+
+Candidates are cross-references, not blanket legal approval. Lookup sites, rate-limited APIs and restricted national address databases are recorded but not scraped in bulk.
+
+## Recommended starting point
+
+Korea Post (`epost.go.kr`, HTTP 200) road-name zip code DB; juso.go.kr; GN KR
+
+## Licence and ingestion note
+
+Korea Post provides a free zip-code database download with terms; verify
+
+## Follow-up search
+
+`ìš°íŽ¸ë²ˆí˜¸ DB ë‹¤ìš´ë¡œë“œ ìš°ì²´êµ­ ë„ë¡œëª…ì£¼ì†Œ`
+
+## Implementation record
+
+- Retrieval: Implemented through geonames-postal; remote archive fetched successfully
+- Parsing: Implemented by GeoNamesPostalAdapter`n- Test fixture: Existing adapter unit tests plus live country archive probe
+- Live sample test: 2026-12-16, 10000 records (bounded 10,000-row sample), 9627 unique postcodes, 0 invalid; 100% city, 100% coordinates; StateIso provider value coverage 10.000/10.000 (100,00%); 0% area code, 0% population
+- Blocked fields: Telephone area code and population require independent sources; provider subdivision must be cross-walked to ISO 3166-2
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

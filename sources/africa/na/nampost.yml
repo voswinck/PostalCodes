@@ -1,0 +1,12 @@
+id: nampost
+name: NamPost region and postcode table
+adapter: nampost
+provider: NamPost
+url: https://www.nampost.com.na/postal/postal-codes
+documentation: https://www.nampost.com.na/postal/postal-codes
+license: Terms not stated; public table is cached with attribution and requires redistribution review
+attribution: NamPost
+priority: 10
+enabled: true
+countries:
+  - NA

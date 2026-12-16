@@ -5,6 +5,15 @@ namespace PostalCodes.Tests;
 
 public sealed class GeoNamesPostalAdapterTests
 {
+    [Fact]
+    public void CountryCallingCode_DropsTerritoryAreaCodes()
+    {
+        GeoNamesPostalAdapter.NormalizeCountryCallingCode("1-787 and 1-939")
+            .Should().Be("+1");
+        GeoNamesPostalAdapter.NormalizeCountryCallingCode("44-1534")
+            .Should().Be("+44");
+    }
+
     [Theory]
     [InlineData("AB10 1AB", "SCT", "S12000033", "GB", "GB-SCT", "S12000033")]
     [InlineData("BT1 1AA", "NIR", "N09000003", "GB", "GB-NIR", "N09000003")]

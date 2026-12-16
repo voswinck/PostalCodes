@@ -1,0 +1,12 @@
+id: japan-post
+name: Japan Post official postcode locality file
+adapter: japan-post
+provider: Japan Post
+url: https://www.post.japanpost.jp/service/search/zipcode/download/
+documentation: https://www.post.japanpost.jp/zipcode/dl/readme.html
+license: Official free download; verify current redistribution terms
+attribution: Japan Post
+priority: 10
+enabled: true
+countries:
+  - JP

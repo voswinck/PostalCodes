@@ -1,0 +1,70 @@
+﻿# Guam postal sources
+
+## Navigation
+
+- [Up: Oceania index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `GU`
+- **Taxonomy folder:** `oceania/gu`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `R`
+- **Granularity:** A
+- **Research confidence:** H
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| geonames-gu | GeoNames | https://download.geonames.org/export/zip/GU.zip | TSV zip | postcode;place;latlon | CC BY 4.0 | H |
+| hud-usps | HUD | https://www.huduser.gov/portal/dataset/uspszip-api.html | JSON API | ZIP to county/tract | token; coverage unverified | L |
+| geonames-postal | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
+| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
+| libphonenumber | libphonenumber | https://github.com/google/libphonenumber | metadata | national calling codes | Apache 2.0 | H |
+
+Candidates are cross-references, not blanket legal approval. Inactive countries remain record-only; do not ingest conflicting GeoNames rows without an explicit correction rule.
+
+## Recommended starting point
+
+USPS ZIP, see US; GN GU
+
+## Licence and ingestion note
+
+see US
+
+## Follow-up search
+
+`see US`
+
+## Implementation record
+
+- Retrieval: Implemented through geonames-postal; remote archive fetched successfully
+- Parsing: Implemented by GeoNamesPostalAdapter`n- Test fixture: Existing adapter unit tests plus live country archive probe
+- Live sample test: 2026-12-16, 21 records (complete country archive), 21 unique postcodes, 0 invalid; 100% city, 100% coordinates; StateIso provider value coverage 21/21 (100,00%); 0% area code, 0% population
+- Blocked fields: Telephone area code and population require independent sources; provider subdivision must be cross-walked to ISO 3166-2
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

@@ -1,0 +1,71 @@
+﻿# Australia postal sources
+
+## Navigation
+
+- [Up: Oceania index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `AU`
+- **Taxonomy folder:** `oceania/au`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** A (POA)
+- **Research confidence:** H
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| geonames-au | GeoNames | https://download.geonames.org/export/zip/AU.zip | TSV zip | place;state;latlon | CC BY 4.0 | H |
+| g-naf | Geoscape | https://data.gov.au/data/api/3/action/package_show?id=geocoded-national-address-file-g-naf | PSV zip | postcode;locality;state;address coordinates | CC BY 4.0 plus EULA | H |
+| abs-poa | Australian Bureau of Statistics | https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files/POA_2021_AUST_GDA2020_SHP.zip | SHP | postcode area;centroid | CC BY 4.0 terms to verify | M |
+| australianpostcodes | Matthew Proctor community mirror | https://raw.githubusercontent.com/matthewproctor/australianpostcodes/master/australian_postcodes.csv | CSV | postcode;locality;state;latlon | licence undeclared | M |
+| auspost-paf | Australia Post | https://auspost.com.au/business/marketing-and-communications/access-data-and-insights/address-data/postcode-data | licensed | postcode;place;unit address | restricted | H |
+| geonames-postal | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
+
+Candidates are cross-references, not blanket legal approval. Inactive countries remain record-only; do not ingest conflicting GeoNames rows without an explicit correction rule.
+
+## Recommended starting point
+
+Australia Post PAF is paid. Open fallback: ABS POA digital boundaries (`abs.gov.au`, HTTP 200); GN AU
+
+## Licence and ingestion note
+
+ABS data is CC BY 4.0, to confirm. POA is an approximation of postcodes
+
+## Follow-up search
+
+`ABS postal area POA digital boundary file`
+
+## Implementation record
+
+- Retrieval: Implemented through geonames-postal; remote archive fetched successfully
+- Parsing: Implemented by GeoNamesPostalAdapter`n- Test fixture: Existing adapter unit tests plus live country archive probe
+- Live sample test: 2026-12-16, 10000 records (bounded 10,000-row sample), 1436 unique postcodes, 0 invalid; 100% city, 100% coordinates; StateIso provider value coverage 10.000/10.000 (100,00%); 0% area code, 0% population
+- Blocked fields: Telephone area code and population require independent sources; provider subdivision must be cross-walked to ISO 3166-2
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

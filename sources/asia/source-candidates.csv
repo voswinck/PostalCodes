@@ -1,0 +1,41 @@
+﻿country_iso2,source_id,source_name,type,url,format,key_fields,place,state_iso,latlon,phone,population,granularity,licence,cadence,auth_rate,confidence,status,verified
+*,GN-DUMP,GeoNames gazetteer,open fallback,https://download.geonames.org/export/dump/,txt/zip,geonameid;name;admin1;lat;lon;population,Y,P,Y,N,Y,locality,CC BY 4.0,daily,none,H,ready,Y
+*,WIKIDATA-ISO,Wikidata ISO 3166-2 and area codes,open fallback,https://query.wikidata.org/sparql,SPARQL JSON,P300;P1082;P473,N,Y,N,P,P,n/a,CC0,continuous,UA required; rate-limited,M,candidate,N
+*,LIBPHONENUMBER,libphonenumber geocoding,open fallback,https://github.com/google/libphonenumber/tree/master/resources/geocoding,txt,prefix->description,N,N,N,Y,N,n/a,Apache-2.0,release-based,none,M,candidate,N
+*,ITU-E164,ITU national numbering plans,official,https://www.itu.int/oth/T0202.aspx,pdf/html,numbering plan,N,N,N,P,N,n/a,ITU terms,irregular,none,M,reference,N
+*,OSM,OpenStreetMap addr:postcode,open fallback,https://download.geofabrik.de/asia.html,pbf,addr:postcode,P,N,Y,N,N,unit,ODbL,daily,none,L,fallback,N
+AM,GN-ZIP,GeoNames AM,open fallback,https://download.geonames.org/export/zip/AM.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+AZ,GN-ZIP,GeoNames AZ,open fallback,https://download.geonames.org/export/zip/AZ.zip,tsv,postcode (AZ prefix);place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+BD,GN-ZIP,GeoNames BD,open fallback,https://download.geonames.org/export/zip/BD.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+CC,GN-ZIP,GeoNames CC,open fallback,https://download.geonames.org/export/zip/CC.zip,tsv,single row 6799,Y,N,P,N,N,area,CC BY 4.0,daily,none,M,ready,Y
+CN,GN-ZIP,GeoNames CN,open fallback,https://download.geonames.org/export/zip/CN.zip,tsv,postcode (ends 00);place;admin1;lat;lon,P,P,P,N,N,area,CC BY 4.0,daily,none,M,partial,Y
+CN,CHINAPOST,China Post postcode lookup,official,https://www.chinapost.com.cn/,html lookup,postcode,L,N,N,N,N,area,restricted,n/a,none,L,lookup-only,Y
+CX,GN-ZIP,GeoNames CX,open fallback,https://download.geonames.org/export/zip/CX.zip,tsv,single row 6798,Y,N,P,N,N,area,CC BY 4.0,daily,none,M,ready,Y
+CY,GN-ZIP,GeoNames CY,open fallback,https://download.geonames.org/export/zip/CY.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+ID,GN-ZIP,GeoNames ID,open fallback,https://download.geonames.org/export/zip/ID.zip,tsv,postcode;kelurahan;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+IN,GN-ZIP,GeoNames IN,open fallback,https://download.geonames.org/export/zip/IN.zip,tsv,pincode;office;state;district;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,H,ready,Y
+IN,DATAGOVIN-AIPD,All India Pincode Directory (India Post),official,https://data.gov.in/,csv/json API,circlename;regionname;divisionname;officename;pincode;district;statename;latitude;longitude,Y,P,P,N,N,locality,GODL-India (unverified),periodic,API key required,H,candidate,N
+IN,POSTALPINCODE,api.postalpincode.in,unofficial API,https://api.postalpincode.in/pincode/110001,json,Name;Circle;District;Division;Region;State;Pincode,L,P,N,N,N,locality,unclear,unknown,none; no SLA,L,fallback,Y
+IO,GN-ZIP,GeoNames IO,open fallback,https://download.geonames.org/export/zip/IO.zip,tsv,single row BBND 1ZZ,Y,N,P,N,N,single,CC BY 4.0,daily,none,H,ready,Y
+JP,JPOST-UTF8,Japan Post ken_all UTF-8,official,https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip,csv zip,jis_code;old_zip;zip7;kana;kanji pref/city/town;flags,Y,Y,N,N,N,locality,free download; no explicit licence seen,monthly (latest 2026-11-30),none,H,ready,Y
+JP,JPOST-ROMAN,Japan Post roman,official,https://www.post.japanpost.jp/service/search/zipcode/download/roman/KEN_ALL_ROME.zip,csv zip,zip;roman pref/city/town,Y,Y,N,N,N,locality,as above,monthly,none,H,ready,N
+JP,JPOST-JIGYOSYO,Japan Post business codes,official,https://www.post.japanpost.jp/service/search/zipcode/download/jigyosyo/index-zip.html,csv zip,business zip,Y,Y,N,N,N,unit,as above,monthly,none,H,candidate,N
+JP,JPOST-API,Postal code and digital address API,official,https://www.post.japanpost.jp/service/search/zipcode/download/,json API,zip;kanji;kana;roman,Y,Y,N,N,N,unit,free; registration,auto,registration,M,candidate,N
+JP,GN-ZIP,GeoNames JP,open fallback,https://download.geonames.org/export/zip/JP.zip,tsv,zip;place;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,lat/lon source,Y
+KR,EPOST-DB,Korea Post zipcode_DB.zip,official,https://www.epost.go.kr/search/areacd/zipcode_DB.zip,txt zip,zone number;sido;sigungu;road;lot,Y,Y,N,N,N,unit,not stated on page; business use allowed,monthly (2026-12-08),none,H,ready,Y
+KR,EPOST-CHG,Korea Post changes DB,official,https://www.epost.go.kr/search/areacd/areacd_chgaddr_DB.zip,txt zip,changed addresses,Y,Y,N,N,N,unit,as above,monthly,none,H,ready,N
+KR,JUSO-API,Road-name address API,official,https://business.juso.go.kr/addrlink/main.do,json API,zipNo;roadAddr;siNm;sggNm,Y,Y,N,N,N,unit,KOGL (unverified),continuous,API key,M,candidate,Y
+KR,GN-ZIP,GeoNames KR,open fallback,https://download.geonames.org/export/zip/KR.zip,tsv,zip;place;admin1;lat;lon,Y,P,P,N,N,unit,CC BY 4.0,daily,none,H,lat/lon source,Y
+LK,GN-ZIP,GeoNames LK,open fallback,https://download.geonames.org/export/zip/LK.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+MN,GN-ZIP,GeoNames MN,open fallback,https://download.geonames.org/export/zip/MN.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+MY,GN-ZIP,GeoNames MY,open fallback,https://download.geonames.org/export/zip/MY.zip,tsv,postcode;place;admin1 (JHR-style);lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+PH,GN-ZIP,GeoNames PH,open fallback,https://download.geonames.org/export/zip/PH.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+PK,GN-ZIP,GeoNames PK,open fallback,https://download.geonames.org/export/zip/PK.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+SA,SPL-NA,Saudi National Address (SPL),official,https://splonline.com.sa/,web/API,5-digit + 4 add-on,L,N,N,N,N,unit,restricted; terms unverified,continuous,account/API key,M,lookup-only,Y
+SG,GN-ZIP,GeoNames SG,open fallback,https://download.geonames.org/export/zip/SG.zip,tsv,postcode;street;lat;lon,Y (street),N,P,N,N,unit,CC BY 4.0,daily,none,M,ready,Y
+SG,ONEMAP,OneMap search API,official,https://www.onemap.gov.sg/apidocs/,json API,SEARCHVAL;POSTAL;LATITUDE;LONGITUDE,L,N,Y,N,N,unit,SG Open Data Licence (unverified),continuous,token (401 without),M,lookup-only,Y
+TH,GN-ZIP,GeoNames TH,open fallback,https://download.geonames.org/export/zip/TH.zip,tsv,postcode;place;admin1;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+TR,GN-ZIP,GeoNames TR,open fallback,https://download.geonames.org/export/zip/TR.zip,tsv,postcode;place;admin1;admin2;lat;lon,Y,P,P,N,N,locality,CC BY 4.0,daily,none,M,ready,Y
+TW,CHP-3PLUS3,Chunghwa Post 3+3 download page,official,https://www.post.gov.tw/post/internet/Download/index.jsp?ID=2288,csv/xls,zip3;zip33;county;township;road,Y,P,N,N,N,locality+unit,GODL v1 (data.gov.tw),irregular,Web Service application,M,candidate,Y
+TW,DATAGOV-3PLUS3,data.gov.tw 3+3 dataset,official,https://data.gov.tw/dataset/150689,csv/Web Service,zip33,Y,P,N,N,N,locality+unit,GODL v1,metadata updated 2026-11-18,application form,M,candidate,Y
+VN,GN-ZIP,GeoNames VN,open fallback,https://download.geonames.org/export/zip/VN.zip,tsv,14 rows only,Y,P,P,N,N,area,CC BY 4.0,daily,none,L,unusable,Y

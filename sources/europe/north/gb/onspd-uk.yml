@@ -1,0 +1,15 @@
+id: onspd-uk
+name: ONS Postcode Directory February 2026
+adapter: onspd-uk
+provider: Office for National Statistics
+url: https://geoportal.statistics.gov.uk/datasets/ons-postcode-directory-february-2026-for-the-uk/about
+documentation: https://www.ons.gov.uk/methodology/geography/licences
+license: Open Government Licence v3.0, except where otherwise stated
+attribution: Office for National Statistics; contains Ordnance Survey and Royal Mail data; preserve supplied postcode-product acknowledgements
+priority: 120
+enabled: true
+countries:
+  - GB
+  - GG
+  - JE
+  - IM

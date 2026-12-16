@@ -1,0 +1,70 @@
+﻿# Morocco postal sources
+
+## Navigation
+
+- [Up: Africa index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `MA`
+- **Taxonomy folder:** `africa/ma`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `R`
+- **Granularity:** S
+- **Research confidence:** M
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| GN-MA | GeoNames | https://download.geonames.org/export/zip/MA.zip | TSV | 1325 unique; admin1 region 01-12 | CC BY 4.0 | medium |
+| DGMA-AGENCIES | Poste Maroc via data.gov.ma | https://data.gov.ma/data/api/3/action/package_show?id=code-postal-des-agences-barid-al-maghrib | XLS/XLSX | agency postcodes | ODbL | medium |
+| X-GNZ | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; admin; latlon | CC BY 4.0 | high |
+| X-GNG | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TSV zip | place; latlon; population | CC BY 4.0 | high |
+| X-WD | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | medium |
+
+Candidates are cross-references, not blanket legal approval. No-source and restricted entries remain explicit blockers; do not scrape public finders without permission.
+
+## Recommended starting point
+
+Barid Al-Maghrib; GN MA
+
+## Licence and ingestion note
+
+GN CC BY
+
+## Follow-up search
+
+`Barid Al-Maghrib code postal liste`
+
+## Implementation record
+
+- Retrieval: Implemented through geonames-postal; remote archive fetched successfully
+- Parsing: Implemented by GeoNamesPostalAdapter`n- Test fixture: Existing adapter unit tests plus live country archive probe
+- Live sample test: 2026-12-16, 1325 records (complete country archive), 1325 unique postcodes, 0 invalid; 100% city, 100% coordinates; StateIso provider value coverage 1.325/1.325 (100,00%); 0% area code, 0% population
+- Blocked fields: Telephone area code and population require independent sources; provider subdivision must be cross-walked to ISO 3166-2
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

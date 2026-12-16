@@ -1,0 +1,72 @@
+﻿# Namibia postal sources
+
+## Navigation
+
+- [Up: Africa index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `NA`
+- **Taxonomy folder:** `africa/na`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** S
+- **Research confidence:** L
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| NAMPOST-HTML | NamPost | https://www.nampost.com.na/postal/postal-codes | HTML table | place,postcode by region | not stated | medium |
+| NAMPOST-PDF | NamPost | https://www.nampost.com.na/uploads/documents/cd93d1d6a58287b5b1e5739815c6c628baa1e657.pdf | PDF | same | not stated | medium |
+| X-GNZ | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; admin; latlon | CC BY 4.0 | high |
+| X-GNG | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TSV zip | place; latlon; population | CC BY 4.0 | high |
+| X-WD | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | medium |
+
+Candidates are cross-references, not blanket legal approval. No-source and restricted entries remain explicit blockers; do not scrape public finders without permission.
+
+## Recommended starting point
+
+NamPost; GN missing
+
+## Licence and ingestion note
+
+unknown
+
+## Follow-up search
+
+`NamPost postal codes`
+
+## Implementation record
+
+- Retrieval: Implemented through `nampost`; public official region table fetched and cached
+ampost; public official region table fetched and cached
+- Parsing: Implemented by NamPostPostalParser; every row maps to an ISO 3166-2 Namibia region
+- Test fixture: HTML table and StateIso mapping test
+- Live sample test: 2026-12-16, 149 records/149 unique postcodes, 0 invalid, 100% city and StateIso
+- Blocked fields: Coordinates require OSM/Wikidata/geocoder evidence; telephone and population require independent sources
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

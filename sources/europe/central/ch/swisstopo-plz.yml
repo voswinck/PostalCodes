@@ -1,0 +1,15 @@
+id: swisstopo-plz
+name: swisstopo official postcode locality directory
+adapter: swisstopo-plz
+provider: Federal Office of Topography swisstopo
+url: https://www.swisstopo.admin.ch/en/official-directory-of-towns-and-cities
+documentation: https://www.swisstopo.admin.ch/en/official-directory-of-towns-and-cities
+license: Swiss federal geodata terms with attribution; verify current redistribution conditions
+attribution: swisstopo, official directory of towns and cities
+priority: 10
+enabled: true
+countries:
+  - CH
+  - LI
+settings:
+  maxCacheAgeDays: "7"

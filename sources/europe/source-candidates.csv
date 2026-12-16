@@ -1,0 +1,67 @@
+﻿country,priority,source_id,source_name,url,url_status,format,covers,granularity,licence,cadence,auth_rate,confidence,impl_status
+ALL,1,G1,GeoNames postal,https://download.geonames.org/export/zip/allCountries.zip,200,TSV zip,place|latlon|admin(non-ISO),locality,CC BY 4.0,monthly,none,M,researched
+ALL,2,G2,Eurostat TERCET postcode-NUTS,https://gisco-services.ec.europa.eu/tercet/flat-files,200,CSV zip,NUTS3->state,locality,CC BY 4.0 (check),annual,none,M,researched
+ALL,3,G3,Wikidata SPARQL,https://query.wikidata.org/sparql,not probed,JSON,iso3166-2|phone|pop|latlon,locality,CC0,live,UA required,M,researched
+ALL,4,G4,GISCO LAU,https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units,not probed,GeoJSON/CSV,pop,locality,CC BY 4.0 (check),annual,none,M,researched
+AT,1,AT-BEV,BEV Adressregister,https://www.bev.gv.at/,unverified,CSV,place|latlon|state,unit,CC BY 4.0 (check),quarterly,none,M,researched
+AT,2,AT-STAT,Statistik Austria,https://data.statistik.gv.at,200,CSV,gemeinde|pop,locality,CC BY 4.0,annual,none,M,researched
+AT,3,AT-POST,Austrian Post PLZ,https://www.post.at,path 404,xlsx,place,locality,restricted,irregular,unknown,L,researched
+CH,1,CH-SWISSTOPO,swisstopo Ortschaftenverzeichnis PLZ,https://data.geo.admin.ch/ch.swisstopo-vd.ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz_2056.csv.zip,200,CSV zip,place|canton|coords(LV95),locality,OGD with attribution,regular,none,H,researched
+CH,2,CH-POST,Swiss Post plz_verzeichnis,https://opendata.swiss/en/dataset/plz_verzeichnis,200,CSV,place|canton,locality,OGD,daily,none,H,researched
+LI,1,LI-SWISSTOPO,swisstopo file (FL rows),same as CH-SWISSTOPO,200,CSV,place|coords,locality,OGD,regular,none,M,researched
+CZ,1,CZ-RUIAN,RUIAN VFR,https://vdp.cuzk.gov.cz/vdp/ruian/vymennyformat,200,XML/CSV,place|coords(S-JTSK)|kraj,unit,CC BY 4.0 (check),monthly,none,M,researched
+CZ,2,CZ-POST,Czech Post PSC,https://www.ceskaposta.cz,path ERR,CSV,place,locality,unknown,irregular,unknown,L,researched
+DE,1,DE-OSM,suche-postleitzahl.org,https://www.suche-postleitzahl.org/downloads,not probed,CSV/GeoJSON,place|polygons,area,ODbL,regular,none,M,doc-only
+DE,2,DE-BNETZA,BNetzA Ortsnetzkennzahlen,https://www.bundesnetzagentur.de,not probed,CSV,phone,area,open (check),regular,none,M,doc-only
+HU,1,HU-KSH,KSH Helysegnevtar,https://www.ksh.hu/apps/hntr.main,not probed,web/CSV,postcode|county,locality,open (check),annual,none,M,researched
+HU,2,HU-POSTA,Magyar Posta,https://www.posta.hu,200,lookup,place,locality,lookup-only,live,none,L,researched
+PL,1,PL-TERYT,TERYT,https://dane.gov.pl/pl/dataset/1681,200,XML/CSV,voivodeship|gmina,locality,open,monthly,none,H,researched
+PL,2,PL-PNA,Poczta Polska PNA,https://www.pocztapolska.pl,503,CSV,postcode|place,unit,restricted (check),irregular,unknown,M,researched
+SI,1,SI-GURS,GURS RPE,https://www.e-prostor.gov.si,unverified,GML/CSV,place|coords|municipality,unit,CC BY 4.0 (check),regular,none,M,researched
+SI,2,SI-POSTA,Posta Slovenije,https://www.posta.si,200,lookup,place,locality,lookup-only,live,none,L,researched
+SK,1,SK-POSTA,Slovenska posta,https://www.posta.sk,200,lookup/xlsx,place,locality,unknown,irregular,none,L,researched
+BG,1,BG-EKATTE,NSI EKATTE,https://www.nsi.bg,not probed,CSV,place|oblast|pop,locality,open,annual,none,M,researched
+BY,1,BY-BELPOST,Belpochta,https://www.belpost.by,200,lookup,place,locality,lookup-only,live,none,L,researched
+MD,1,MD-POSTA,Posta Moldovei,https://www.posta.md,308,lookup,place,locality,lookup-only,live,none,L,researched
+RO,1,RO-SIRUTA,INS SIRUTA,https://insse.ro,not probed,CSV,place|county,locality,open,annual,none,M,researched
+RO,2,RO-POSTA,Posta Romana,https://www.posta-romana.ro,200,lookup,postcode,unit,lookup-only,live,none,L,researched
+RU,1,RU-POCHTA,Russian Post,https://www.pochta.ru,417 on HEAD,lookup,postcode,unit,restricted,live,none,L,researched
+UA,1,UA-UKRPOSHTA,Ukrposhta,https://www.ukrposhta.ua,200,API,postcode,locality,API key,live,key,M,researched
+DK,1,DK-DATAFORDELER,Datafordeler DAR,https://datafordeler.dk,not probed,API,postcode|municipality,locality,open,live,service user,M,researched
+DK,2,DK-DAWA,DAWA,https://api.dataforsyningen.dk/postnumre,401,JSON,postcode|name,locality,open,live,token now required,L,researched
+EE,1,EE-ADS,Maa-amet ADS,https://xgis.maaamet.ee/adsavalik/,200,CSV/API,place|coords|county,unit,open,regular,none,M,researched
+FI,1,FI-POSTI,Posti PCF,https://www.posti.fi/en/for-businesses/customer-support/postal-code-services,200,fixed-width,postcode|name|municipality,locality,Posti terms,monthly,none,H,researched
+FI,2,FI-PAAVO,Statistics Finland Paavo,https://geo.stat.fi,not probed,WFS,area|pop,area,CC BY 4.0,annual,none,H,researched
+GB,1,GB-CPO,Code-Point Open,https://api.os.uk/downloads/v1/products/CodePointOpen/downloads,200,CSV zip,postcode|easting/northing|admin,unit,OGL v3,quarterly,none,H,doc-only
+GB,2,GB-ONSPD,ONSPD,https://geoportal.statistics.gov.uk/search?q=ONSPD,200,CSV,latlon|region|country,unit,OGL v3,quarterly,none,H,doc-only
+GG,1,GG-POST,Guernsey Post,https://www.guernseypost.com,200,lookup,postcode,unit,lookup-only,live,none,L,researched
+JE,1,JE-POST,Jersey Post,https://www.jerseypost.com,200,lookup,postcode,unit,lookup-only,live,none,L,researched
+IM,1,IM-GOV,Isle of Man Government,https://www.gov.im,200,lookup,postcode,unit,lookup-only,live,none,L,researched
+IE,1,IE-EIRCODE,Eircode,https://www.eircode.ie,200,licensed,unit,unit,commercial,live,licence,H,doc-only
+IE,2,IE-CSO,CSO small areas,https://www.cso.ie/en/census/,200,CSV,pop,area,CC BY 4.0,census,none,M,doc-only
+IS,1,IS-HMS,HMS address register,https://www.hms.is,429,CSV,place|coords,unit,open,regular,rate-limited,M,researched
+LT,1,LT-RC,Registru centras,https://www.registrucentras.lt/adresai/,200,CSV,place|coords|county,unit,open,regular,none,M,researched
+LV,1,LV-VARIS,VARIS,https://data.gov.lv/dati/lv/dataset/varis-atvertie-dati,200,CSV,place|coords|municipality,unit,CC0/open,regular,none,M,researched
+NO,1,NO-BRING,Bring Postnummerregister,https://www.bring.no/tjenester/adressetjenester/postnummer,200,TSV/CSV,postcode|place|kommune,locality,Bring terms,regular,none,H,researched
+NO,2,NO-KARTVERKET,Kartverket Adresser,https://ws.geonorge.no/adresser/v1/,not probed,JSON API,coords|kommune,unit,CC BY 4.0,live,none,H,researched
+SE,1,SE-LM,Lantmateriet,https://api.lantmateriet.se,200,API,address|coords,unit,check,live,account,M,researched
+SE,2,SE-POSTNORD,PostNord,https://www.postnord.se,403,lookup,postcode,unit,restricted,live,unknown,L,researched
+AD,1,AD-GN,GeoNames AD,https://download.geonames.org/export/zip/AD.zip,not probed,TSV,place,area,CC BY 4.0,monthly,none,M,researched
+AL,1,AL-POSTA,Posta Shqiptare,https://www.postashqiptare.al,200,lookup,postcode,area,lookup-only,live,none,L,researched
+BA,1,BA-POSTA,BH Posta,https://posta.ba,200,lookup,postcode,locality,lookup-only,live,none,L,researched
+ES,1,ES-INE,INE callejero/CERA,https://www.ine.es,200,CSV,municipality|province|pop,locality,CC BY 4.0,annual,none,M,researched
+ES,2,ES-CORREOS,Correos,https://www.correos.es,200,lookup,postcode,locality,restricted,live,none,L,researched
+GR,1,GR-ELTA,ELTA,https://www.elta.gr,200,lookup,postcode,locality,lookup-only,live,none,L,researched
+HR,1,HR-POSTA,Hrvatska posta,https://www.posta.hr,200,lookup,postcode,locality,lookup-only,live,none,L,researched
+IT,1,IT-ISTAT,ISTAT comuni,https://www.istat.it,path 404,CSV,comune|province|pop,locality,CC BY 4.0,annual,none,M,researched
+IT,2,IT-POSTE,Poste Italiane,https://www.poste.it,200,lookup,CAP,locality,lookup-only,live,none,L,researched
+MT,1,MT-POST,MaltaPost,https://www.maltapost.com,200,lookup,postcode,unit,licensed,live,none,L,researched
+PT,1,PT-CTT,CTT,https://www.ctt.pt,200,licensed,postcode,unit,paid,live,licence,M,researched
+RS,1,RS-POSTA,Posta Srbije,https://www.posta.rs,200,lookup,postcode,locality,lookup-only,live,none,L,researched
+SM,1,SM-POSTE,Poste San Marino,https://www.poste.sm,200,lookup,postcode,area,lookup-only,live,none,M,researched
+XK,1,XK-POSTA,Posta e Kosoves,https://postakosoves.com,200,lookup,postcode,locality,lookup-only,live,none,L,researched
+BE,1,BE-BOSA,BOSA BeSt Address,https://opendata.bosa.be,200,CSV,postcode|municipality|coords,unit,CC0/open,regular,none,M,researched
+BE,2,BE-BPOST,bpost postal codes,https://www.bpost.be,path 404,CSV,postcode,locality,bpost terms,regular,none,L,researched
+FR,1,FR-LAPOSTE,Base officielle des codes postaux,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,not fetched,CSV,postcode|commune|INSEE,locality,Licence Ouverte v2,semiannual,none,H,doc-only
+LU,1,LU-DATA,data.public.lu,https://data.public.lu/api/1/datasets/,200 (no hits),CSV,postcode|locality,locality,CC0/open,irregular,none,L,researched
+NL,1,NL-PDOK,PDOK BAG,https://service.pdok.nl/lv/bag/atom/bag.xml,200,GML/Atom,postcode|address|coords,unit,CC0,monthly,none,H,researched

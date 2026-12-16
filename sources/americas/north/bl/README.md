@@ -1,0 +1,72 @@
+﻿# Saint BarthÃ©lemy postal sources
+
+## Navigation
+
+- [Up: North Americas index](../README.md)
+- [Continent index](../../README.md)
+- [Global source taxonomy](../../../README.md)
+
+- **ISO 3166-1 alpha-2:** `BL`
+- **Taxonomy folder:** `americas/north/bl`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** single
+- **Research confidence:** H
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| laposte-hexasmal | La Poste | https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw | csv | P:Y; S:d; L:-; T:-; N:- | Licence Ouverte 2.0 | H |
+| geo-api-gouv | Etalab | https://geo.api.gouv.fr/communes?codePostal=97133 | json-api | P:Y; S:d; L:Y; T:-; N:Y | Licence Ouverte | M |
+| geonames-zip | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
+| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
+| nanpa-npa | NANPA | https://reports.nanpa.com/public/npa_report.csv | CSV | North American telephone plan | verify terms | H |
+
+Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
+
+## Recommended starting point
+
+La Poste 97133
+
+## Licence and ingestion note
+
+see FR
+
+## Follow-up search
+
+`see FR`
+
+## Implementation record
+
+- Retrieval: Implemented through rench-postal-code; official French postal cities dataset fetched
+- Parsing: Implemented by the shared French adapter with overseas department-to-ISO country mapping
+- Test fixture: country-code and calling-code mapping tests
+- Live sample test: 2026-12-16, combined overseas run read 298 records/275 unique postcodes, 0 invalid, 100% city and coordinates; StateIso intentionally NULL for independent ISO territory
+- Blocked fields: Telephone area code and ambiguous-place population require independent La Poste/INSEE/telecom evidence
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

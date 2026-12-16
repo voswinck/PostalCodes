@@ -1,0 +1,71 @@
+﻿# Mexico postal sources
+
+## Navigation
+
+- [Up: North Americas index](../README.md)
+- [Continent index](../../README.md)
+- [Global source taxonomy](../../../README.md)
+
+- **ISO 3166-1 alpha-2:** `MX`
+- **Taxonomy folder:** `americas/north/mx`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** S
+- **Research confidence:** H
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| sepomex | Correos de Mexico | https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx | txt/xls-form-export | P:Y; S:Y; L:-; T:-; N:- | terms unverified | H |
+| inegi-ageeml | INEGI | https://www.inegi.org.mx/app/ageeml/ | html/csv | P:Y; S:Y; L:Y; T:-; N:Y | INEGI free-use | M |
+| inegi-mg | INEGI | https://www.inegi.org.mx/temas/mg/ | shapefile | P:-; S:Y; L:d; T:-; N:- | INEGI free-use | M |
+| geonames-zip | GeoNames | https://download.geonames.org/export/zip/MX.zip | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | H |
+| ift-lada | IFT | https://www.ift.org.mx | html | P:-; S:-; L:-; T:Y; N:- | unverified | L |
+
+Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
+
+## Recommended starting point
+
+SEPOMEX catÃ¡logo nacional de cÃ³digos postales (`correosdemexico.gob.mx`); GN MX
+
+## Licence and ingestion note
+
+Free download from Correos de MÃ©xico, terms to confirm; `sepomex.gob.mx` not checked
+
+## Follow-up search
+
+`SEPOMEX catÃ¡logo nacional de cÃ³digos postales descarga`
+
+## Implementation record
+
+- Retrieval: Implemented through geonames-postal; remote archive fetched successfully
+- Parsing: Implemented by GeoNamesPostalAdapter`n- Test fixture: Existing adapter unit tests plus live country archive probe
+- Live sample test: 2026-12-16, 10000 records (bounded 10,000-row sample), 2655 unique postcodes, 0 invalid; 100% city, 100% coordinates; StateIso provider value coverage 10.000/10.000 (100,00%); 0% area code, 0% population
+- Blocked fields: Telephone area code and population require independent sources; provider subdivision must be cross-walked to ISO 3166-2
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

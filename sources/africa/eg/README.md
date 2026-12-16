@@ -1,0 +1,71 @@
+﻿# Egypt postal sources
+
+## Navigation
+
+- [Up: Africa index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `EG`
+- **Taxonomy folder:** `africa/eg`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `R`
+- **Granularity:** S
+- **Research confidence:** L
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| EGYPTPOST | Egypt Post | https://www.egyptpost.gov.eg/ | web | unknown | unknown | low |
+| X-GNZ | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; admin; latlon | CC BY 4.0 | high |
+| X-GNG | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TSV zip | place; latlon; population | CC BY 4.0 | high |
+| X-WD | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | medium |
+| X-OSM | OpenStreetMap | https://download.geofabrik.de/africa/ | PBF | addr:postcode; place; boundaries | ODbL | low |
+
+Candidates are cross-references, not blanket legal approval. No-source and restricted entries remain explicit blockers; do not scrape public finders without permission.
+
+## Recommended starting point
+
+Egypt Post (`egyptpost.gov.eg`); GN missing
+
+## Licence and ingestion note
+
+unknown
+
+## Follow-up search
+
+`Egypt Post postal codes list`
+
+## Implementation record
+
+- Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass
+- Parsing: No adapter published until a stable format and reuse terms are confirmed
+- Test fixture: Catalogue structure and field-resolution policy covered by global tests
+- Live sample test: Not run because the available official/lookup source is restricted, unavailable, API-keyed, or not yet machine-readable
+- Blocked fields: See source candidates and confidence notes; population is tie-break only, never mandatory postcode population
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

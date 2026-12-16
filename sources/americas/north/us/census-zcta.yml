@@ -1,0 +1,14 @@
+id: census-zcta
+name: US Census ZCTA 2025 points and 2020 place relationship
+adapter: census-zcta
+provider: US Census Bureau
+url: https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html
+documentation: https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html
+license: US public domain
+attribution: US Census Bureau
+priority: 20
+enabled: true
+countries:
+  - US
+  - PR
+  - VI

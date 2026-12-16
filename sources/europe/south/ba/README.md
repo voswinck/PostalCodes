@@ -1,0 +1,72 @@
+﻿# Bosnia and Herzegovina postal sources
+
+## Navigation
+
+- [Up: South Europe index](../README.md)
+- [Continent index](../../README.md)
+- [Global source taxonomy](../../../README.md)
+
+- **ISO 3166-1 alpha-2:** `BA`
+- **Taxonomy folder:** `europe/south/ba`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** S
+- **Research confidence:** L
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| BA-POSTA | BH Posta | https://posta.ba | lookup | postcode | lookup-only | L |
+| G1 | GeoNames postal | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; latlon; admin | CC BY 4.0 | M |
+| G2 | Eurostat TERCET postcode-NUTS | https://gisco-services.ec.europa.eu/tercet/flat-files | CSV zip | state via NUTS3 | verify current Eurostat terms | M |
+| G3 | Wikidata SPARQL | https://query.wikidata.org/sparql | JSON API | iso3166-2; phone; population; coordinates | CC0 | M |
+| G4 | Eurostat GISCO LAU | https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units | GeoJSON/CSV | population for place disambiguation | verify current Eurostat terms | M |
+
+Candidates are cross-references, not blanket legal approval. Shared and country-specific sources are selected by field; do not scrape public lookup pages in bulk.
+
+## Recommended starting point
+
+BH PoÅ¡ta (`posta.ba`); no GN
+
+## Licence and ingestion note
+
+unknown
+
+## Follow-up search
+
+`BH PoÅ¡ta poÅ¡tanski brojevi spisak`
+
+## Implementation record
+
+- Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass
+- Parsing: No adapter published until a stable format and reuse terms are confirmed
+- Test fixture: Catalogue structure and field-resolution policy covered by global tests
+- Live sample test: Not run because the available official/lookup source is restricted, unavailable, API-keyed, or not yet machine-readable
+- Blocked fields: See source candidates and confidence notes; population is tie-break only, never mandatory postcode population
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

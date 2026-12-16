@@ -1,0 +1,71 @@
+﻿# Sierra Leone postal sources
+
+## Navigation
+
+- [Up: Africa index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `SL`
+- **Taxonomy folder:** `africa/sl`
+- **Postal system:** No active postal-code system recorded
+- **Wikipedia link status:** `R`
+- **Granularity:** none
+- **Research confidence:** M
+
+## Resolution strategy
+
+### Leading city/place name
+
+Not applicable: no active postal-code system is recorded.
+
+### Best-fit ISO-3166-2 StateIso
+
+Not applicable: no active postal-code system is recorded.
+
+### Latitude and longitude
+
+Not applicable: no active postal-code system is recorded.
+
+### Telephone area codes
+
+No postal-based telephone enrichment is required; record national calling-code metadata separately.
+
+### Population and ambiguous place names
+
+Not applicable: no active postal-code system is recorded.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| X-GNZ | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; admin; latlon | CC BY 4.0 | high |
+| X-GNG | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TSV zip | place; latlon; population | CC BY 4.0 | high |
+| X-WD | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | medium |
+| X-OSM | OpenStreetMap | https://download.geofabrik.de/africa/ | PBF | addr:postcode; place; boundaries | ODbL | low |
+| X-LPN | libphonenumber | https://github.com/google/libphonenumber | metadata | telephone prefix geocoding | Apache 2.0 | medium |
+
+Candidates are cross-references, not blanket legal approval. No-source and restricted entries remain explicit blockers; do not scrape public finders without permission.
+
+## Recommended starting point
+
+No postal-code system recorded on the Wikipedia inventory page.
+
+## Licence and ingestion note
+
+Record-only; no source ingestion required.
+
+## Follow-up search
+
+`n/a`
+
+## Implementation record
+
+- Retrieval: Not applicable; no active postal-code system is recorded
+- Parsing: Not applicable
+- Test fixture: Covered by global catalogue and folder-parity test
+- Live sample test: Not applicable
+- Blocked fields: Country remains record-only until an active postal system or stable official source is verified
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

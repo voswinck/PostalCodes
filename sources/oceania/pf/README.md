@@ -1,0 +1,71 @@
+﻿# French Polynesia postal sources
+
+## Navigation
+
+- [Up: Oceania index](../README.md)
+- [Global source taxonomy](../../README.md)
+
+- **ISO 3166-1 alpha-2:** `PF`
+- **Taxonomy folder:** `oceania/pf`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** S
+- **Research confidence:** H
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| laposte-hexasmal | La Poste | https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw | CSV | postcode;commune;INSEE | Licence Ouverte 2.0 | H |
+| geonames-pf | GeoNames | https://download.geonames.org/export/zip/PF.zip | TSV zip | postcode;place;latlon | CC BY 4.0 | H |
+| geonames-postal | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
+| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
+| libphonenumber | libphonenumber | https://github.com/google/libphonenumber | metadata | national calling codes | Apache 2.0 | H |
+
+Candidates are cross-references, not blanket legal approval. Inactive countries remain record-only; do not ingest conflicting GeoNames rows without an explicit correction rule.
+
+## Recommended starting point
+
+La Poste base, 987xx; GN PF
+
+## Licence and ingestion note
+
+see FR
+
+## Follow-up search
+
+`see FR`
+
+## Implementation record
+
+- Retrieval: Implemented through rench-postal-code; official French postal cities dataset fetched
+- Parsing: Implemented by the shared French adapter with overseas department-to-ISO country mapping
+- Test fixture: country-code and calling-code mapping tests
+- Live sample test: 2026-12-16, combined overseas run read 298 records/275 unique postcodes, 0 invalid, 100% city and coordinates; StateIso intentionally NULL for independent ISO territory
+- Blocked fields: Telephone area code and ambiguous-place population require independent La Poste/INSEE/telecom evidence
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

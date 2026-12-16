@@ -1,0 +1,77 @@
+﻿# Brazil postal sources
+
+## Navigation
+
+- [Up: South Americas index](../README.md)
+- [Continent index](../../README.md)
+- [Global source taxonomy](../../../README.md)
+
+- **ISO 3166-1 alpha-2:** `BR`
+- **Taxonomy folder:** `americas/south/br`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `A`
+- **Granularity:** U (DNE), A
+- **Research confidence:** M
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| correios-dne | Correios | https://www.correios.com.br | commercial | P:r; S:r; L:r; T:-; N:- | paid licence | H |
+| ibge-cnefe | IBGE | https://www.ibge.gov.br | csv | P:Y; S:Y; L:Y; T:-; N:- | IBGE open (unverified) | M |
+| brasilapi-cep | BrasilAPI | https://brasilapi.com.br/api/cep/v2/{cep} | json-api | P:Y; S:Y; L:Y; T:-; N:- | aggregator terms | M |
+| viacep | ViaCEP | https://viacep.com.br/ws/{cep}/json/ | json-api | P:Y; S:Y; L:-; T:-; N:- | aggregator terms | M |
+| ibge-localidades | IBGE | https://servicodados.ibge.gov.br/api/v1/localidades/municipios | json-api | P:Y; S:Y; L:-; T:-; N:- | IBGE open | H |
+| geonames-zip | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
+
+Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
+
+## Recommended starting point
+
+Correios CEP (DNE) via `correios.com.br` (HTTP 200); IBGE
+
+## Licence and ingestion note
+
+DNE is a paid licence; IBGE is open. GN only covers major codes
+
+## Follow-up search
+
+`Correios DNE base de CEP licenÃ§a`
+
+## GeoNames fallback validation
+
+2026-12-16 live probe: 5,525 records, 5,525 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: complete partial GeoNames major-code archive. No telephone area-code or population data are present.
+
+## Implementation record
+
+- Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass
+- Parsing: No adapter published until a stable format and reuse terms are confirmed
+- Test fixture: Catalogue structure and field-resolution policy covered by global tests
+- Live sample test: Not run because the available official/lookup source is restricted, unavailable, API-keyed, or not yet machine-readable
+- Blocked fields: See source candidates and confidence notes; population is tie-break only, never mandatory postcode population
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

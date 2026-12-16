@@ -1,0 +1,108 @@
+﻿iso2,rank,source_id,provider,tier,url,format,coverage,granularity,licence,cadence,access,confidence,status
+US,1,census-zcta-gaz,US Census Bureau,official,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_zcta_national.zip,pipe-txt-zip,P:-|S:-|L:Y|T:-|N:-,area(ZCTA),public domain,annual,none,H,live-verified
+US,2,census-zcta-place-rel,US Census Bureau,official,https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt,pipe-txt,P:Y|S:d|L:-|T:-|N:-,area(ZCTA),public domain,static(2020),none,H,live-verified
+US,3,acs-api,US Census Bureau,official,https://api.census.gov/data/2023/acs/acs5?get=B01003_001E&for=zip%20code%20tabulation%20area:*,json,P:-|S:-|L:-|T:-|N:Y,area(ZCTA),public domain,annual,free key recommended,M,unverified
+US,4,hud-usps-crosswalk,HUD,official,https://www.huduser.gov/hudapi/public/usps,json-api,P:Y|S:Y|L:-|T:-|N:-,unit(ZIP),HUD terms (check),quarterly,token required,M,unverified
+US,5,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/US.zip,tab-txt-zip,P:Y|S:Y|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,H,live-verified
+US,-,usps,USPS,official,https://www.usps.com,api/paid,P:l|S:l|L:-|T:-|N:-,unit(ZIP),restricted,n/a,OAuth lookup,H,restricted
+US,-,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:p(state-level only)|N:-,area(NPA),terms unverified,daily,none,H,live-verified
+PR,1,census-zcta-gaz,US Census Bureau,official,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_zcta_national.zip,pipe-txt-zip,P:-|S:-|L:Y|T:-|N:-,area(ZCTA),public domain,annual,none,H,live-verified
+PR,2,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/PR.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,H,live-verified
+PR,3,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(787/939)|N:-,area,terms unverified,daily,none,H,live-verified
+PR,4,census-zcta-place-rel,US Census Bureau,official,https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt,pipe-txt,P:p|S:-|L:-|T:-|N:-,area(ZCTA),public domain,static(2020),none,M,unverified
+VI,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/VI.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+VI,2,census-zcta-gaz,US Census Bureau,official,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_zcta_national.zip,pipe-txt-zip,P:-|S:-|L:p(6 rows)|T:-|N:-,area(ZCTA),public domain,annual,none,M,live-verified
+VI,3,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(340)|N:-,area,terms unverified,daily,none,H,live-verified
+CA,1,statcan-fsa,Statistics Canada,official,https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip,shapefile-zip,P:-|S:d|L:d(centroid)|T:-|N:-,area(FSA),Open Government Licence-Canada (unverified),census-cycle,none (403 to probe),M,unverified
+CA,2,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/CA.zip,tab-txt-zip,P:Y|S:Y|L:Y|T:-|N:-,area(FSA),CC BY 4.0,daily,none,H,live-verified
+CA,3,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:p(province-level)|N:-,area,terms unverified,daily,none,H,live-verified
+CA,4,canadapost,Canada Post,official,https://www.canadapost-postescanada.ca,commercial,P:r|S:r|L:r|T:-|N:-,unit,restricted,n/a,licensed,H,restricted
+CA,5,fsa-letter-rule,derived,derived,n/a,rule,P:-|S:d|L:-|T:-|N:-,area(FSA),n/a,n/a,none,H,rule
+MX,1,sepomex,Correos de Mexico,official,https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx,txt/xls-form-export,P:Y|S:Y|L:-|T:-|N:-,locality,terms unverified,monthly (assumed),form POST (timed out),H,unverified
+MX,2,inegi-ageeml,INEGI,official,https://www.inegi.org.mx/app/ageeml/,html/csv,P:Y|S:Y|L:Y|T:-|N:Y,locality,INEGI free-use,census,none,M,live-verified
+MX,3,inegi-mg,INEGI,official,https://www.inegi.org.mx/temas/mg/,shapefile,P:-|S:Y|L:d|T:-|N:-,area,INEGI free-use,annual,none,M,live-verified
+MX,4,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/MX.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,H,live-verified
+MX,5,ift-lada,IFT,official,https://www.ift.org.mx,html,P:-|S:-|L:-|T:Y|N:-,area,unverified,as published,none,L,unverified
+GL,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/GL.zip,tab-txt-zip,P:Y|S:p|L:p(anomaly 2412)|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+GL,2,post-greenland,Post Greenland,official,https://post.gl,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none (domain did not resolve),L,unverified
+GL,3,statbank-greenland,Statistics Greenland,official,https://bank.stat.gl/,px-web,P:-|S:-|L:-|T:-|N:Y,locality,unverified,annual,none,M,live-verified
+GP,1,laposte-hexasmal,La Poste,official,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,csv,P:Y|S:d|L:-|T:-|N:-,locality,Licence Ouverte 2.0,semiannual,none,H,live-verified
+GP,2,geo-api-gouv,Etalab,official,https://geo.api.gouv.fr/communes?codePostal=97100&fields=nom,code,codesPostaux,centre,json-api,P:Y|S:d|L:Y|T:-|N:Y,locality,Licence Ouverte,continuous,none,H,live-verified
+GP,3,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/GP.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,H,live-verified
+MQ,1,laposte-hexasmal,La Poste,official,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,csv,P:Y|S:d|L:-|T:-|N:-,locality,Licence Ouverte 2.0,semiannual,none,H,live-verified
+MQ,2,geo-api-gouv,Etalab,official,https://geo.api.gouv.fr/communes?codePostal=97200,json-api,P:Y|S:d|L:Y|T:-|N:Y,locality,Licence Ouverte,continuous,none,H,live-verified
+MQ,3,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/MQ.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,H,live-verified
+GF,1,laposte-hexasmal,La Poste,official,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,csv,P:Y|S:d|L:-|T:-|N:-,locality,Licence Ouverte 2.0,semiannual,none,H,live-verified
+GF,2,geo-api-gouv,Etalab,official,https://geo.api.gouv.fr/communes?codePostal=97300,json-api,P:Y|S:d|L:Y|T:-|N:Y,locality,Licence Ouverte,continuous,none,H,live-verified
+GF,3,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/GF.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,H,live-verified
+PM,1,laposte-hexasmal,La Poste,official,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,csv,P:Y|S:d|L:-|T:-|N:-,single(97500),Licence Ouverte 2.0,semiannual,none,H,live-verified
+PM,2,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/PM.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,single,CC BY 4.0,daily,none,H,live-verified
+BL,1,laposte-hexasmal,La Poste,official,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,csv,P:Y|S:d|L:-|T:-|N:-,single(97133),Licence Ouverte 2.0,semiannual,none,H,live-verified
+BL,2,geo-api-gouv,Etalab,official,https://geo.api.gouv.fr/communes?codePostal=97133,json-api,P:Y|S:d|L:Y|T:-|N:Y,single,Licence Ouverte,continuous,none,M,unverified
+MF,1,laposte-hexasmal,La Poste,official,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,csv,P:Y|S:d|L:-|T:-|N:-,single(97150),Licence Ouverte 2.0,semiannual,none,H,live-verified
+MF,2,geo-api-gouv,Etalab,official,https://geo.api.gouv.fr/communes?codePostal=97150,json-api,P:Y|S:d|L:Y|T:-|N:Y,single,Licence Ouverte,continuous,none,M,unverified
+AI,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/AI.zip,tab-txt-zip,P:Y|S:-|L:Y|T:-|N:-,single(AI-2640),CC BY 4.0,daily,none,H,live-verified
+AI,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(264)|N:-,area,terms unverified,daily,none,H,live-verified
+TC,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/TC.zip,tab-txt-zip,P:Y|S:-|L:Y|T:-|N:-,single(TKCA 1ZZ),CC BY 4.0,daily,none,H,live-verified
+TC,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(649)|N:-,area,terms unverified,daily,none,H,live-verified
+BM,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/BM.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality(parish/district),CC BY 4.0,daily,none,M,live-verified
+BM,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(441)|N:-,area,terms unverified,daily,none,H,live-verified
+DO,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/DO.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+DO,2,inposdom,Inposdom,official,https://inposdom.gob.do,html,P:l|S:l|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+DO,3,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:p(809/829/849 country-wide)|N:-,area,terms unverified,daily,none,H,live-verified
+HT,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/HT.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+HT,2,haiti-post,Haiti Post,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+CU,1,correos-cuba,Correos de Cuba,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unavailable
+JM,1,jamaica-post,Jamaica Post,official,https://jamaicapost.gov.jm,html,P:l|S:-|L:-|T:-|N:-,area,unverified,n/a,none,L,unavailable
+JM,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(876/658)|N:-,area,terms unverified,daily,none,H,live-verified
+KY,1,cayman-postal,Cayman Islands Postal Service,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unavailable
+KY,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(345)|N:-,area,terms unverified,daily,none,H,live-verified
+TT,1,ttpost,TTPost,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+TT,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(868)|N:-,area,terms unverified,daily,none,H,live-verified
+BB,1,barbados-postal,Barbados Postal Service,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unavailable
+BB,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(246)|N:-,area,terms unverified,daily,none,H,live-verified
+VG,1,bvi-postal,BVI Postal Service,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unavailable
+VG,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(284)|N:-,area,terms unverified,daily,none,H,live-verified
+MS,1,montserrat-post,Montserrat Post,official,n/a,html,P:-|S:-|L:-|T:-|N:-,area,unverified,n/a,none,L,unavailable
+MS,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(664)|N:-,area,terms unverified,daily,none,H,live-verified
+LC,1,lc-post,Saint Lucia postal,official,n/a,html,P:-|S:-|L:-|T:-|N:-,area,unverified,n/a,none,L,unavailable
+LC,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(758)|N:-,area,terms unverified,daily,none,H,live-verified
+VC,1,vc-post,St Vincent postal,official,n/a,html,P:-|S:-|L:-|T:-|N:-,area,unverified,n/a,none,L,unavailable
+VC,2,nanpa-npa,NANPA,official,https://reports.nanpa.com/public/npa_report.csv,csv,P:-|S:-|L:-|T:Y(784)|N:-,area,terms unverified,daily,none,H,live-verified
+CR,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/CR.zip,tab-txt-zip,P:Y|S:d|L:Y|T:-|N:-,locality(district),CC BY 4.0,daily,none,H,live-verified
+CR,2,correos-cr,Correos de Costa Rica,official,https://www.correos.go.cr,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,M,lookup-only
+GT,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/GT.zip,tab-txt-zip,P:p(some dept-level)|S:d|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+GT,2,correo-gt,El Correo de Guatemala,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unverified
+HN,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/HN.zip,tab-txt-zip,P:p|S:p|L:Y|T:-|N:-,locality(partial 38 rows),CC BY 4.0,daily,none,M,live-verified
+HN,2,honducor,Honducor,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+PA,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/PA.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+PA,2,correos-pa,Correos de Panama,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+NI,1,correos-ni,Correos de Nicaragua,official,n/a,html,P:-|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unavailable
+SV,1,correos-sv,Correos de El Salvador,official,n/a,html,P:-|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unavailable
+AR,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/AR.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,area(CP4),CC BY 4.0,daily,none,H,live-verified
+AR,2,georef-ar,Argentina Gov (datos.gob.ar),official,https://apis.datos.gob.ar/georef/api/localidades,json-api,P:Y|S:Y|L:Y|T:-|N:-,locality,likely CC BY 4.0 (unverified),continuous,none; rate limits unverified,M,live-verified
+AR,3,correo-argentino-cpa,Correo Argentino,official,https://www.correoargentino.com.ar/formularios/cpa,html,P:l|S:l|L:-|T:-|N:-,unit(CPA),restricted,n/a,none,M,lookup-only
+AR,4,indec,INDEC,official,https://www.indec.gob.ar,csv/xls,P:-|S:Y|L:-|T:-|N:Y,locality,unverified,census,none,M,live-verified
+BR,1,correios-dne,Correios,official,https://www.correios.com.br,commercial,P:r|S:r|L:r|T:-|N:-,unit(CEP),paid licence,n/a,licensed,H,restricted
+BR,2,ibge-cnefe,IBGE,official,https://www.ibge.gov.br,csv,P:Y|S:Y|L:Y|T:-|N:-,unit,IBGE open (unverified),census,none; exact path unverified,M,unverified
+BR,3,brasilapi-cep,BrasilAPI,open,https://brasilapi.com.br/api/cep/v2/{cep},json-api,P:Y|S:Y|L:Y|T:-|N:-,unit,aggregator terms,live,none; lookup-only,M,live-verified
+BR,4,viacep,ViaCEP,open,https://viacep.com.br/ws/{cep}/json/,json-api,P:Y|S:Y|L:-|T:-|N:-,unit,aggregator terms,live,none; fair use; lookup-only,M,live-verified
+BR,5,ibge-localidades,IBGE,official,https://servicodados.ibge.gov.br/api/v1/localidades/municipios,json-api,P:Y|S:Y|L:-|T:-|N:-,locality,IBGE open,continuous,none,H,unverified
+CL,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/CL.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,area(first digits only),CC BY 4.0,daily,none,M,live-verified
+CL,2,correos-chile,Correos de Chile,official,https://www.correos.cl/codigo-postal,html,P:l|S:l|L:-|T:-|N:-,locality,restricted,n/a,none (403 to bots),M,lookup-only
+CL,3,bcn-division-politica,BCN,official,https://www.bcn.cl/siit/divisionpolitica,html,P:-|S:Y|L:-|T:-|N:-,locality,unverified,n/a,none,L,unverified
+CO,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/CO.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+CO,2,472-codigo-postal,4-72,official,https://www.4-72.com.co/codigo-postal,html,P:l|S:l|L:-|T:-|N:-,unit,restricted,n/a,none,M,lookup-only
+CO,3,dane-divipola,DANE via datos.gov.co,official,https://www.datos.gov.co,json/csv,P:Y|S:Y|L:-|T:-|N:Y,locality,unverified,annual,none,M,unverified
+EC,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/EC.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+EC,2,correos-ec,Correos del Ecuador,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+PY,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/PY.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+PY,2,correo-py,Correo Paraguayo,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+UY,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/UY.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+UY,2,correo-uy,Correo Uruguayo,official,n/a,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+PE,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/PE.zip,tab-txt-zip,P:Y|S:p|L:Y|T:-|N:-,locality,CC BY 4.0,daily,none,M,live-verified
+PE,2,serpost,Serpost,official,https://www.serpost.com.pe,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,lookup-only
+PE,3,inei,INEI,official,https://www.inei.gob.pe,csv/xls,P:-|S:Y|L:-|T:-|N:Y,locality,unverified,census,none,M,live-verified
+VE,1,ipostel,IPOSTEL,official,https://ipostel.gob.ve,html,P:l|S:-|L:-|T:-|N:-,locality,unverified,n/a,none,L,unavailable
+FK,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/FK.zip,tab-txt-zip,P:Y|S:-|L:Y|T:-|N:-,single(FIQQ 1ZZ),CC BY 4.0,daily,none,H,live-verified
+GS,1,geonames-zip,GeoNames,open,https://download.geonames.org/export/zip/GS.zip,tab-txt-zip,P:Y|S:-|L:Y|T:-|N:-,single(SIQQ 1ZZ),CC BY 4.0,daily,none,H,live-verified

@@ -1,0 +1,33 @@
+﻿# Oceania postal sources
+
+## Contents
+
+- [Up: Source taxonomy](../README.md)
+
+- [American Samoa (AS)](as/README.md)
+- [Australia (AU)](au/README.md)
+- [Cook Islands (CK)](ck/README.md)
+- [Fiji (FJ)](fj/README.md)
+- [French Polynesia (PF)](pf/README.md)
+- [Guam (GU)](gu/README.md)
+- [Heard and McDonald Islands (HM)](hm/README.md)
+- [Kiribati (KI)](ki/README.md)
+- [Marshall Islands (MH)](mh/README.md)
+- [Micronesia (FM)](fm/README.md)
+- [Nauru (NR)](nr/README.md)
+- [New Caledonia (NC)](nc/README.md)
+- [New Zealand (NZ)](nz/README.md)
+- [Niue (NU)](nu/README.md)
+- [Norfolk Island (NF)](nf/README.md)
+- [Northern Mariana Islands (MP)](mp/README.md)
+- [Palau (PW)](pw/README.md)
+- [Papua New Guinea (PG)](pg/README.md)
+- [Pitcairn Islands (PN)](pn/README.md)
+- [Samoa (WS)](ws/README.md)
+- [Solomon Islands (SB)](sb/README.md)
+- [Tokelau (TK)](tk/README.md)
+- [Tonga (TO)](to/README.md)
+- [Tuvalu (TV)](tv/README.md)
+- [US Minor Outlying Islands (UM)](um/README.md)
+- [Vanuatu (VU)](vu/README.md)
+- [Wallis and Futuna (WF)](wf/README.md)

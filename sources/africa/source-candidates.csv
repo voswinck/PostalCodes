@@ -1,0 +1,44 @@
+﻿country,source_id,publisher,url,format,key_fields,licence,update_cadence,auth_rate,granularity,coverage_postcode_place_stateiso_latlon_phone_pop,confidence,status
+*,X-GNZ,GeoNames,https://download.geonames.org/export/zip/{CC}.zip,TSV in zip,"country,postcode,place,admin1-3 name/code,lat,lng,accuracy",CC BY 4.0,daily-weekly,none,locality,Y/Y/P/Y/N/N,high,verified
+*,X-GNG,GeoNames,https://download.geonames.org/export/dump/{CC}.zip,TSV in zip,"geonameid,name,admin1,lat,lng,population",CC BY 4.0,daily,none,locality,N/N/P/Y/N/Y,high,not re-fetched
+*,X-WD,Wikidata,https://query.wikidata.org/sparql,SPARQL JSON,"P281,P300,P625,P473,P1082",CC0,continuous,UA required,locality,P/P/P/P/P/P,medium,candidate
+*,X-OSM,OpenStreetMap,https://download.geofabrik.de/africa/{country}.html,PBF/Overpass,"addr:postcode,boundary=postal_code",ODbL,daily,Overpass is rate-limited,unit,P/N/N/Y/N/N,low,verified-sparse
+*,X-ISO,Debian iso-codes,https://salsa.debian.org/iso-codes-team/iso-codes,JSON,iso_3166-2,LGPL-2.1,irregular,none,area,N/N/Y/N/N/N,medium,not fetched
+*,X-LPN,libphonenumber,https://github.com/google/libphonenumber,text,geocoding prefixes,Apache-2.0,frequent,none,area,N/N/N/N/Y/N,medium,reachable
+ZA,SAPO-TXT,SA Post Office,https://www.postoffice.co.za/Questions/postalcodes.txt,quoted CSV,"PlaceName,BoxCode,StrCode,Town",not stated (restricted per repo note),last modified 2020-01-27,none,locality,Y/Y/N/N/N/N,medium,verified
+ZA,SAPO-XLS,SA Post Office,https://www.postoffice.co.za/Questions/postalcodes.xls,XLS,same as TXT,not stated,last modified 2018-06-18,none,locality,Y/Y/N/N/N/N,low,verified
+ZA,GN-ZA,GeoNames,https://download.geonames.org/export/zip/ZA.zip,TSV,"3920 rows/3266 unique",CC BY 4.0,daily-weekly,none,locality,Y/Y/N/Y/N/N,medium,verified
+DZ,GN-DZ,GeoNames,https://download.geonames.org/export/zip/DZ.zip,TSV,"15951 rows/3162 unique; admin1 wilaya 01-58",CC BY 4.0,daily-weekly,none,locality,Y/Y/Y/Y/N/N,medium,verified
+KE,GN-KE,GeoNames,https://download.geonames.org/export/zip/KE.zip,TSV,"890 rows/877 unique",CC BY 4.0,daily-weekly,none,locality,Y/Y/P/Y/N/N,medium,verified
+MA,GN-MA,GeoNames,https://download.geonames.org/export/zip/MA.zip,TSV,"1325 unique; admin1 region 01-12",CC BY 4.0,daily-weekly,none,locality,Y/Y/Y/Y/N/N,medium,verified
+MA,DGMA-AGENCIES,Poste Maroc via data.gov.ma,https://data.gov.ma/data/api/3/action/package_show?id=code-postal-des-agences-barid-al-maghrib,XLS/XLSX,agency postcodes,ODbL,data dated 2018-09,none,unit,Y/Y/N/N/N/N,medium,verified
+MW,GN-MW,GeoNames,https://download.geonames.org/export/zip/MW.zip,TSV,"491 unique; admin1 C/N/S",CC BY 4.0,daily-weekly,none,locality,Y/Y/Y/Y/N/N,medium,verified
+RE,LAPOSTE-HEXASMAL,La Poste,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,CSV (;),"INSEE,commune,postcode,acheminement,Ligne_5",Licence Ouverte 2.0,twice yearly (last 2026-12-08),none,locality,Y/Y/N/N/N/N,high,verified (974: 85 rows/37 codes)
+RE,GEO-API,geo.api.gouv.fr,https://geo.api.gouv.fr/communes?codePostal=97400&fields=nom,code,centre,codeDepartement,codeRegion,population,JSON,"nom,code,centre,population",open,continuous,rate limit not checked,locality,P/Y/N/Y/N/Y,high,verified
+RE,GN-RE,GeoNames,https://download.geonames.org/export/zip/RE.zip,TSV,"152 rows/151 unique",CC BY 4.0,daily-weekly,none,locality,Y/Y/N/Y/N/N,medium,verified
+YT,LAPOSTE-HEXASMAL,La Poste,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,CSV (;),"976 prefix: 23 rows/11 codes",Licence Ouverte 2.0,twice yearly,none,locality,Y/Y/N/N/N/N,high,verified
+YT,GEO-API,geo.api.gouv.fr,https://geo.api.gouv.fr/communes?codePostal=97600,JSON,"Koungou 97610, Mamoudzou 97611, population",open,continuous,rate limit not checked,locality,P/Y/N/Y/N/Y,high,verified
+YT,GN-YT,GeoNames,https://download.geonames.org/export/zip/YT.zip,TSV,"21 rows/11 unique",CC BY 4.0,daily-weekly,none,locality,Y/Y/N/Y/N/N,medium,verified
+NA,NAMPOST-HTML,NamPost,https://www.nampost.com.na/postal/postal-codes,HTML table,"place,postcode by region",not stated,2026-04-24,none,locality,Y/Y/P/N/N/N,medium,verified
+NA,NAMPOST-PDF,NamPost,https://www.nampost.com.na/uploads/documents/cd93d1d6a58287b5b1e5739815c6c628baa1e657.pdf,PDF,same,not stated,2026-04-24,none,locality,Y/Y/P/N/N/N,medium,verified
+SZ,ESWATINI-POST,Eswatini Post,https://www.eswatinipost.co.sz/postcode.php,HTML table,"region,place,code",not stated,unknown,none,area,Y/Y/P/N/N/N,medium,verified
+NG,NIPOST-DIGITAL,NIPOST,https://postcode.gov.ng/,API/web,"11-char building postcode; state letters",restricted/API key,launched 2026-10-01,developer account,unit,P/N/Y/P/N/N,medium,lookup-only
+GH,GHANAPOSTGPS,GhanaPost,https://www.ghanapostgps.com/,API,digital address,licensed,unknown,key required,unit,N/N/N/Y/N/N,low,restricted
+MU,MAURITIUSPOST-FINDER,Mauritius Post,https://www.mauritiuspost.mu/find-your-post-code/,web lookup,town to postcode,not stated,unknown,none,locality,P/Y/N/N/N/N,low,lookup-only
+SN,LAPOSTE-SN-FINDER,La Poste Senegal,https://www.laposte.sn/code-postal-senegal/,web lookup,locality to postcode,not stated,unknown,none,locality,P/Y/N/N/N/N,low,lookup-only
+LS,LESOTHOPOST,Lesotho Post,https://www.lesothopost.org.ls/postal-codes,web,"returned Site Maintenance",unknown,unknown,none,area,N/N/N/N/N/N,low,unavailable
+TN,POSTE-TN,La Poste Tunisienne,https://www.poste.tn/,web,unknown,unknown,unknown,timed out,locality,N/N/N/N/N/N,low,unavailable
+EG,EGYPTPOST,Egypt Post,https://www.egyptpost.gov.eg/,web,unknown,unknown,unknown,403 to scripted access,locality,N/N/N/N/N/N,low,unavailable
+TZ,POSTA-TZ,Tanzania Posts,https://www.posta.co.tz/,web,no postcode dataset found,unknown,unknown,none,locality,N/N/N/N/N/N,low,unavailable
+SH,SH-SINGLE,St Helena Government,https://www.sainthelena.gov.sh/,web,"STHL 1ZZ, ASCN 1ZZ, TDCU 1ZZ per repo/ISO",not stated,unknown,none,single,Y/Y/Y/Y/Y/N,low,unverified
+CV,NONE,-,-,-,no source found,-,-,-,locality,N/N/N/N/N/N,low,unavailable
+ET,NONE,-,-,-,no source found; OSM 237 objects,-,-,-,locality,N/N/N/N/N/N,low,unavailable
+GN,NONE,-,-,-,no source found,-,-,-,area,N/N/N/N/N/N,low,unavailable
+GW,NONE,-,-,-,no source found,-,-,-,area,N/N/N/N/N/N,low,unavailable
+LR,NONE,-,-,-,no source found; OSM 199 objects,-,-,-,area,N/N/N/N/N/N,low,unavailable
+MG,NONE,-,-,-,no source found,-,-,-,locality,N/N/N/N/N/N,low,unavailable
+MZ,NONE,-,-,-,no source found,-,-,-,locality,N/N/N/N/N/N,low,unavailable
+NE,NONE,-,-,-,no source found; OSM 102 objects,-,-,-,area,N/N/N/N/N/N,low,unavailable
+SD,NONE,-,-,-,no source found; OSM 193 objects,-,-,-,locality,N/N/N/N/N/N,low,unavailable
+SO,NONE,-,-,-,no source found,-,-,-,area,N/N/N/N/N/N,low,unavailable
+ZM,NONE,-,-,-,zampost.com.zm reachable but no postcode page,-,-,-,locality,N/N/N/N/N/N,low,unavailable

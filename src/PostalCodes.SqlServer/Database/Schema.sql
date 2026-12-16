@@ -983,16 +983,17 @@ SELECT
                  WHEN observation.StateIso LIKE N'DE-%' THEN observation.StateIso
                  ELSE CONCAT(N'DE-', observation.StateIso)
             END
-        ELSE COALESCE(gb.SpecificIsoCode, ieCounty.CountyIso, observation.StateIso)
+        ELSE COALESCE(gb.SpecificIsoCode, ieCounty.CountyIso, postalState.StateIso, observation.StateIso)
     END AS StateIso,
     observation.PostalCode,
-    COALESCE(enclave.City, postalNet.City, plz.City, royalMail.City, doogalCity.City, city.City, observation.City, gb.PostcodeAreaLabel) AS City,
+    COALESCE(enclave.City, postalNet.City, plz.City, royalMail.City, doogalCity.City,
+        city.City, postalCity.City, observation.City, gb.PostcodeAreaLabel) AS City,
     COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, doogal.Road) AS [Suburb/Address],
-    observation.Latitude,
-    observation.Longitude,
+    COALESCE(postalCoordinates.Latitude, observation.Latitude) AS Latitude,
+    COALESCE(postalCoordinates.Longitude, observation.Longitude) AS Longitude,
     observation.Hasc,
     observation.HascRegionName,
-    COALESCE(doogal.StatKey, city.StatKey, observation.StatKey, gb.AuthorityGss) AS StatKey,
+    COALESCE(ukStat.StatKey, doogal.StatKey, city.StatKey, observation.StatKey, gb.AuthorityGss) AS StatKey,
     COALESCE(enclave.Population, city.Population, observation.Population, gb.WikipediaPopulation,
         postalNet.Residents, postalNet.DistrictPopulation, doogal.Population) AS Population,
     CASE WHEN enclave.Population IS NOT NULL THEN enclave.PopulationYear
@@ -1020,7 +1021,8 @@ SELECT
          THEN COALESCE(city.PopulationGeography, gb.PopulationGeography)
          ELSE city.PopulationGeography END AS PopulationGeography,
     observation.TimeZone,
-    COALESCE(enclave.City, postalNet.City, plz.City, royalMail.City, doogalCity.City, city.City, observation.City, gb.PostcodeAreaLabel) AS LeadingCity,
+    COALESCE(enclave.City, postalNet.City, plz.City, royalMail.City, doogalCity.City,
+        city.City, postalCity.City, observation.City, gb.PostcodeAreaLabel) AS LeadingCity,
     followUp.FollowUpCities,
     COALESCE(enclave.CountryCallingCode, area.CountryCallingCode, observation.CountryCallingCode) AS CountryCallingCode,
     CASE
@@ -1040,13 +1042,16 @@ SELECT
     END AS InternationalAreaCode,
     COALESCE(enclave.AreaCode, area.AreaCode, observation.AreaCode) AS AreaCode,
     observation.CoordinateAccuracy,
-    observation.CoordinateSource,
+    COALESCE(postalCoordinates.CoordinateSource, observation.CoordinateSource) AS CoordinateSource,
     observation.CoordinateAddressCount,
     observation.SourceId,
     COALESCE(enclave.SourceUrl, postalNet.SourceUrl, plz.SourceUrl, royalMail.SourceUrl, doogalCity.SourceUrl, observation.SourceUrl) AS SourceUrl,
     COALESCE(enclave.RetrievedAtUtc, postalNet.RetrievedAtUtc, plz.RetrievedAtUtc, royalMail.RetrievedAtUtc, doogalCity.RetrievedAtUtc, observation.RetrievedAtUtc) AS RetrievedAtUtc,
-    CASE WHEN doogal.StatKey IS NOT NULL THEN doogal.StatKeyYear END AS StatKeyYear,
-    CASE WHEN doogal.StatKey IS NOT NULL THEN snapshot.SourceUrl END AS StatKeySourceUrl,
+    CASE WHEN doogal.StatKey IS NOT NULL
+              AND (ukStat.StatKey IS NULL OR doogal.StatKey <> ukStat.StatKey)
+         THEN doogal.StatKeyYear END AS StatKeyYear,
+    CASE WHEN ukStat.StatKey IS NOT NULL THEN ukStat.SourceUrl
+         WHEN doogal.StatKey IS NOT NULL THEN snapshot.SourceUrl END AS StatKeySourceUrl,
     CASE WHEN royalMail.SuburbOrAddress IS NULL AND observation.SuburbOrAddress IS NULL
               AND doogal.Road IS NOT NULL THEN snapshot.SourceUrl END AS AddressSourceUrl,
     CASE WHEN enclave.Population IS NULL AND city.Population IS NULL AND observation.Population IS NULL
@@ -1054,6 +1059,40 @@ SELECT
               AND postalNet.DistrictPopulation IS NULL AND doogal.Population IS NOT NULL
          THEN snapshot.SourceUrl END AS PopulationSourceUrl
 FROM observations AS observation
+OUTER APPLY
+(
+    SELECT TOP (1) alternative.City
+    FROM geo.PostalCodeObservation AS alternative
+    INNER JOIN ingest.DataSource AS source ON source.SourceId = alternative.SourceId
+    WHERE alternative.CountryIso = observation.CountryIso
+      AND alternative.PostalCodeNormalized = observation.PostalCodeNormalized
+      AND alternative.City IS NOT NULL
+      AND source.IsActive = 1
+    ORDER BY source.Priority ASC, alternative.RetrievedAtUtc DESC, alternative.ObservationId ASC
+) AS postalCity
+OUTER APPLY
+(
+    SELECT TOP (1) alternative.StateIso
+    FROM geo.PostalCodeObservation AS alternative
+    INNER JOIN ingest.DataSource AS source ON source.SourceId = alternative.SourceId
+    WHERE alternative.CountryIso = observation.CountryIso
+      AND alternative.PostalCodeNormalized = observation.PostalCodeNormalized
+      AND alternative.StateIso IS NOT NULL
+      AND source.IsActive = 1
+    ORDER BY source.Priority ASC, alternative.RetrievedAtUtc DESC, alternative.ObservationId ASC
+) AS postalState
+OUTER APPLY
+(
+    SELECT TOP (1) alternative.Latitude, alternative.Longitude, alternative.CoordinateSource
+    FROM geo.PostalCodeObservation AS alternative
+    INNER JOIN ingest.DataSource AS source ON source.SourceId = alternative.SourceId
+    WHERE alternative.CountryIso = observation.CountryIso
+      AND alternative.PostalCodeNormalized = observation.PostalCodeNormalized
+      AND alternative.Latitude IS NOT NULL
+      AND alternative.Longitude IS NOT NULL
+      AND source.IsActive = 1
+    ORDER BY source.Priority ASC, alternative.RetrievedAtUtc DESC, alternative.ObservationId ASC
+) AS postalCoordinates
 LEFT JOIN geo.WikipediaEnclaveEnrichment AS enclave
     ON enclave.CountryIso = observation.CountryIso
    AND enclave.PostalCodeNormalized = observation.PostalCodeNormalized
@@ -1067,6 +1106,17 @@ LEFT JOIN geo.DoogalPostcodeEnrichment AS doogal
    AND doogal.PostalCodeNormalized = observation.PostalCodeNormalized
 LEFT JOIN geo.DoogalPostcodeSnapshot AS snapshot
     ON observation.CountryIso = N'GB' AND snapshot.SnapshotId = 1
+OUTER APPLY
+(
+    SELECT TOP (1) reference.StatKey, reference.SourceUrl
+    FROM geo.PostalCodeObservation AS reference
+    WHERE reference.CountryIso = observation.CountryIso
+      AND reference.PostalCodeNormalized = observation.PostalCodeNormalized
+      AND reference.SourceId IN (N'doogal-postcodes', N'onspd-uk')
+      AND reference.StatKey IS NOT NULL
+    ORDER BY CASE reference.SourceId WHEN N'doogal-postcodes' THEN 0 ELSE 1 END,
+             reference.RetrievedAtUtc DESC, reference.ObservationId DESC
+) AS ukStat
 LEFT JOIN geo.DoogalPostcodeCity AS doogalCity
     ON observation.CountryIso = N'GB'
    AND doogalCity.PostalCodeNormalized = observation.PostalCodeNormalized

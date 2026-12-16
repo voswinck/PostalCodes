@@ -21,6 +21,7 @@ static async Task<int> RunAsync(string[] args)
         {
             "migrate" => await MigrateAsync(options),
             "list-sources" => ListSources(options),
+            "probe-source" => await ProbeSourceAsync(options),
             "run" => await IngestAsync(options),
             "ingest-fr-references" => await IngestFrenchReferencesAsync(options),
             "ingest-fr-area-codes" => await IngestFrenchAreaCodesAsync(options),
@@ -30,6 +31,8 @@ static async Task<int> RunAsync(string[] args)
             "ingest-ie-area-codes" => await IngestIrishAreaCodesAsync(options),
             "ingest-ie-wikipedia" => await IngestIrishWikipediaAsync(options),
             "ingest-uk-area-codes" => await IngestUkAreaCodesAsync(options),
+            "ingest-nanpa-area-codes" => await IngestNanpaAreaCodesAsync(options),
+            "ingest-geonames-places" => await IngestGeoNamesPlacesAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
             "ingest-gb-local-geonames" => await IngestGbLocalGeoNamesAsync(options),
             "ingest-postal-codes-net" => await IngestPostalCodesNetAsync(options),
@@ -61,7 +64,7 @@ static async Task<int> MigrateAsync(IReadOnlyDictionary<string, string> options)
 
 static int ListSources(IReadOnlyDictionary<string, string> options)
 {
-    var directory = GetOption(options, "sources", Path.Combine("sources", "manifests"));
+    var directory = GetOption(options, "sources", "sources");
     foreach (var source in SourceManifestLoader.LoadDirectory(directory).Values.OrderBy(x => x.Id))
     {
         Console.WriteLine(
@@ -79,15 +82,106 @@ static int ValidateManifest(IReadOnlyDictionary<string, string> options)
     return 0;
 }
 
+static async Task<int> ProbeSourceAsync(IReadOnlyDictionary<string, string> options)
+{
+    var manifestPath = options.TryGetValue("manifest", out var explicitManifest)
+        ? explicitManifest
+        : FindManifest(
+            GetOption(options, "sources", "sources"),
+            RequireOption(options, "source"));
+    var source = SourceManifestLoader.Load(manifestPath);
+    if (source.Adapter is "codepoint-open" or DoogalPostcodeAdapter.Name or OnspdAdapter.Name)
+        source.Settings["archive"] = RequireOption(options, "archive");
+    if (source.Adapter == "os-ngd-postcodes")
+        OsPostcodeAdapter.ValidateLicence(
+            Environment.GetEnvironmentVariable("OS_DATA_LICENCE_EXPIRES_ON"), DateTime.UtcNow);
+
+    var limit = int.TryParse(GetOption(options, "limit", "1000"), out var parsedLimit)
+        && parsedLimit > 0
+            ? parsedLimit
+            : throw new ArgumentException("The --limit option must be a positive integer.");
+    var countries = GetOption(options, "countries", string.Empty)
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var request = new IngestRequest(
+        countries,
+        GetOption(options, "cache", Path.Combine("cache", "probe", source.Id)),
+        GetBooleanOption(options, "force-download"));
+
+    using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+    httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/0.1 (+source quality probe)");
+    using var osHttpClient = new HttpClient(
+        new HttpClientHandler { AllowAutoRedirect = false })
+    {
+        Timeout = TimeSpan.FromMinutes(20)
+    };
+    osHttpClient.DefaultRequestHeaders.UserAgent.ParseAdd("PostalCodesIngest/1.0");
+    ISourceAdapter[] adapters =
+    [
+        new GeoNamesPostalAdapter(httpClient),
+        new SwisstopoPostalAdapter(httpClient),
+        new JapanPostAdapter(httpClient),
+        new CensusZctaAdapter(httpClient),
+        new NamPostAdapter(httpClient),
+        new FrenchPostalDatasetAdapter(httpClient),
+        new OsPostcodeAdapter(osHttpClient),
+        new CodePointOpenAdapter(),
+        new DoogalPostcodeAdapter(),
+        new OnspdAdapter()
+    ];
+    var adapter = adapters.FirstOrDefault(candidate =>
+        candidate.AdapterId.Equals(source.Adapter, StringComparison.OrdinalIgnoreCase))
+        ?? throw new NotSupportedException($"No probe adapter is registered for '{source.Adapter}'.");
+
+    long read = 0;
+    long valid = 0;
+    long invalid = 0;
+    var uniquePostcodes = new HashSet<(string Country, string Postcode)>();
+    var fields = new Dictionary<string, long>(StringComparer.Ordinal)
+    {
+        ["City"] = 0,
+        ["StateIso"] = 0,
+        ["Coordinates"] = 0,
+        ["AreaCode"] = 0,
+        ["Population"] = 0
+    };
+    await foreach (var record in adapter.ReadAsync(source, request, CancellationToken.None))
+    {
+        read++;
+        if (!PostalCodeValidator.IsValid(record))
+        {
+            invalid++;
+        }
+        else
+        {
+            valid++;
+            uniquePostcodes.Add((record.CountryIso, record.PostalCodeNormalized));
+            if (!string.IsNullOrWhiteSpace(record.City)) fields["City"]++;
+            if (!string.IsNullOrWhiteSpace(record.StateIso)) fields["StateIso"]++;
+            if (record.Latitude.HasValue && record.Longitude.HasValue) fields["Coordinates"]++;
+            if (!string.IsNullOrWhiteSpace(record.AreaCode)) fields["AreaCode"]++;
+            if (record.Population.HasValue) fields["Population"]++;
+        }
+
+        if (read >= limit) break;
+    }
+
+    Console.WriteLine($"Probe: {source.Id}");
+    Console.WriteLine($"Read: {read:N0}; valid: {valid:N0}; invalid: {invalid:N0}; unique postcodes: {uniquePostcodes.Count:N0}");
+    foreach (var field in fields)
+        Console.WriteLine($"{field.Key}: {field.Value:N0}/{valid:N0} ({(valid == 0 ? 0 : field.Value * 100d / valid):F2}%)");
+    return invalid == 0 && valid > 0 ? 0 : 1;
+}
+
 static async Task<int> IngestAsync(IReadOnlyDictionary<string, string> options)
 {
     var manifestPath = options.TryGetValue("manifest", out var explicitManifest)
         ? explicitManifest
         : FindManifest(
-            GetOption(options, "sources", Path.Combine("sources", "manifests")),
+            GetOption(options, "sources", "sources"),
             RequireOption(options, "source"));
     var source = SourceManifestLoader.Load(manifestPath);
-    if (source.Adapter == "codepoint-open")
+    if (source.Adapter is "codepoint-open" or DoogalPostcodeAdapter.Name or OnspdAdapter.Name)
     {
         source.Settings["archive"] = RequireOption(options, "archive");
     }
@@ -120,9 +214,15 @@ static async Task<int> IngestAsync(IReadOnlyDictionary<string, string> options)
         repository,
         [
             new GeoNamesPostalAdapter(httpClient),
+            new SwisstopoPostalAdapter(httpClient),
+            new JapanPostAdapter(httpClient),
+            new CensusZctaAdapter(httpClient),
+            new NamPostAdapter(httpClient),
             new FrenchPostalDatasetAdapter(httpClient),
             new OsPostcodeAdapter(osHttpClient),
-            new CodePointOpenAdapter()
+            new CodePointOpenAdapter(),
+            new DoogalPostcodeAdapter(),
+            new OnspdAdapter()
         ]);
     var result = await engine.RunAsync(source, request, CancellationToken.None);
 
@@ -298,6 +398,41 @@ static async Task<int> IngestUkAreaCodesAsync(IReadOnlyDictionary<string, string
     Console.WriteLine($"Estimates: {result.Assignments:N0}/{result.Observations:N0}; unassigned: {result.Observations - result.Assignments:N0}");
     Console.WriteLine($"Ambiguous (<5 km lead): {result.Ambiguous:N0}; distant (>30 km): {result.Distant:N0}");
     Console.WriteLine("All matches are low-confidence nearest-town estimates, not verified telephone coverage.");
+    return 0;
+}
+
+static async Task<int> IngestNanpaAreaCodesAsync(IReadOnlyDictionary<string, string> options)
+{
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+NANPA numbering plan)");
+    var service = new NanpaIngestionService(http, GetConnectionString(options));
+    var result = await service.RunAsync(
+        GetOption(options, "cache", Path.Combine("cache", "nanpa")),
+        GetBooleanOption(options, "force-download"),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"Run: {result.RunId}; definitions: {result.Definitions:N0}; "
+        + $"country-wide postcode assignments: {result.Assignments:N0}");
+    return 0;
+}
+
+static async Task<int> IngestGeoNamesPlacesAsync(IReadOnlyDictionary<string, string> options)
+{
+    var countries = RequireOption(options, "countries")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+GeoNames place population reference)");
+    var service = new GeoNamesPlaceIngestionService(http, GetConnectionString(options));
+    var result = await service.RunAsync(
+        countries,
+        GetOption(options, "cache", Path.Combine("cache", "geonames-places")),
+        GetBooleanOption(options, "force-download"),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"Run: {result.RunId}; read: {result.RecordsRead:N0}; "
+        + $"written: {result.RecordsWritten:N0}");
     return 0;
 }
 
@@ -511,7 +646,7 @@ static string GetConnectionString(IReadOnlyDictionary<string, string> options)
         options,
         "connection",
         Environment.GetEnvironmentVariable("POSTALCODES_CONNECTION_STRING")
-            ?? "Server=localhost;Database=devdb;Integrated Security=True;TrustServerCertificate=True;");
+            ?? "Server=.\\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;");
 }
 
 static Dictionary<string, string> ParseOptions(string[] arguments)
@@ -578,11 +713,13 @@ static void PrintHelp()
          Commands:
            migrate [--connection <connection-string>]
            list-sources [--sources <directory>]
+           probe-source (--source <id> | --manifest <path>) [--countries US,DE]
+               [--limit <record-count>] [--cache <directory>] [--force-download]
+               [--archive <local-source-zip>]
            validate-manifest --manifest <path>
            run (--source <id> | --manifest <path>) [--countries US,DE]
                [--connection <connection-string>] [--cache <directory>]
-               [--force-download]
-               [--archive <local-Code-Point-Open-zip>]
+               [--force-download] [--archive <local-source-zip>]
            ingest-fr-references [--connection <connection-string>]
                [--cache <directory>] [--force-download]
            ingest-fr-area-codes [--connection <connection-string>]
@@ -597,6 +734,10 @@ static void PrintHelp()
                [--cache <directory>] [--force-download]
            ingest-uk-area-codes --licensed-sources-confirmed
                [--connection <connection-string>] [--cache <directory>] [--force-download]
+           ingest-nanpa-area-codes [--connection <connection-string>]
+               [--cache <directory>] [--force-download]
+           ingest-geonames-places --countries US,DE [--connection <connection-string>]
+               [--cache <directory>] [--force-download]
            ingest-gb-wikipedia [--connection <connection-string>]
                [--cache <directory>] [--reuse-cache <existing-Wikipedia-cache>]
            ingest-gb-local-geonames --file <licensed-local-GB-full-file>
@@ -622,6 +763,6 @@ static void PrintHelp()
 
          The connection string may be supplied through POSTALCODES_CONNECTION_STRING.
          Google credentials: GOOGLE_GEOCODING_API_KEY in the Windows user environment.
-         Default: Server=localhost;Database=devdb;Integrated Security=True;TrustServerCertificate=True;
+         Default: Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;
          """);
 }

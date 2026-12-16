@@ -1,0 +1,28 @@
+iso2,rank,source_id,provider,url,format,coverage,licence,confidence,status
+AU,1,geonames-au,GeoNames,https://download.geonames.org/export/zip/AU.zip,TSV zip,place;state;latlon,CC BY 4.0,H,verified-open
+AU,2,g-naf,Geoscape,https://data.gov.au/data/api/3/action/package_show?id=geocoded-national-address-file-g-naf,PSV zip,postcode;locality;state;address coordinates,CC BY 4.0 plus EULA,H,verified-open
+AU,3,abs-poa,Australian Bureau of Statistics,https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files/POA_2021_AUST_GDA2020_SHP.zip,SHP,postcode area;centroid,CC BY 4.0 terms to verify,M,verified-open
+AU,4,australianpostcodes,Matthew Proctor community mirror,https://raw.githubusercontent.com/matthewproctor/australianpostcodes/master/australian_postcodes.csv,CSV,postcode;locality;state;latlon,licence undeclared,M,licence-risk
+AU,5,auspost-paf,Australia Post,https://auspost.com.au/business/marketing-and-communications/access-data-and-insights/address-data/postcode-data,licensed,postcode;place;unit address,restricted,H,restricted
+NZ,1,geonames-nz,GeoNames,https://download.geonames.org/export/zip/NZ.zip,TSV zip,postcode;place;admin;latlon,CC BY 4.0,H,verified-open
+NZ,2,nzpost-finder,NZ Post,https://www.nzpost.co.nz/tools/address-postcode-finder,lookup,postcode;place,restricted lookup,H,lookup-only
+NZ,3,linz-street-address,LINZ,https://data.linz.govt.nz/layer/53353-nz-street-address/,GPKG/CSV/WFS,address coordinates;postcode field unverified,CC BY 4.0 to verify,L,unverified
+NC,1,laposte-hexasmal,La Poste,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,CSV,postcode;commune;INSEE,Licence Ouverte 2.0,H,verified-open
+NC,2,geonames-nc,GeoNames,https://download.geonames.org/export/zip/NC.zip,TSV zip,postcode;place;latlon,CC BY 4.0,H,verified-open
+NC,3,opt-nc,OPT-NC,https://www.opt.nc/,lookup,postcode lookup,lookup terms,M,lookup-only
+PF,1,laposte-hexasmal,La Poste,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,CSV,postcode;commune;INSEE,Licence Ouverte 2.0,H,verified-open
+PF,2,geonames-pf,GeoNames,https://download.geonames.org/export/zip/PF.zip,TSV zip,postcode;place;latlon,CC BY 4.0,H,verified-open
+WF,1,laposte-hexasmal,La Poste,https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw,CSV,postcode;district,Licence Ouverte 2.0,H,verified-open
+WF,2,geonames-wf,GeoNames,https://download.geonames.org/export/zip/WF.zip,TSV zip,postcode;place;latlon,CC BY 4.0,H,verified-open
+GU,1,geonames-gu,GeoNames,https://download.geonames.org/export/zip/GU.zip,TSV zip,postcode;place;latlon,CC BY 4.0,H,verified-open
+GU,2,hud-usps,HUD,https://www.huduser.gov/portal/dataset/uspszip-api.html,JSON API,ZIP to county/tract,token; coverage unverified,L,restricted
+MP,1,geonames-mp,GeoNames,https://download.geonames.org/export/zip/MP.zip,TSV zip,postcode;place;latlon,CC BY 4.0,H,verified-open
+AS,1,geonames-all,GeoNames,https://download.geonames.org/export/zip/allCountries.zip,TSV zip,single 96799 row;latlon,CC BY 4.0,H,verified-open
+MH,1,geonames-mh,GeoNames,https://download.geonames.org/export/zip/MH.zip,TSV zip,postcode;place;admin;latlon,CC BY 4.0,M,verified-open
+FM,1,geonames-fm,GeoNames,https://download.geonames.org/export/zip/FM.zip,TSV zip,postcode;state place;latlon,CC BY 4.0,H,verified-open
+PW,1,geonames-all,GeoNames,https://download.geonames.org/export/zip/allCountries.zip,TSV zip,single 96940 row;low-accuracy coordinates,CC BY 4.0,M,verified-open
+NF,1,geonames-all,GeoNames,https://download.geonames.org/export/zip/allCountries.zip,TSV zip,2899 NF row;latlon,CC BY 4.0,M,conflict-review
+PN,1,geonames-all,GeoNames,https://download.geonames.org/export/zip/allCountries.zip,TSV zip,PCRN 1ZZ;latlon,CC BY 4.0,M,verified-open
+UM,1,geonames-all,GeoNames,https://download.geonames.org/export/zip/allCountries.zip,TSV zip,96898 Wake Island row,CC BY 4.0,L,override-country
+PG,1,png-post,PNG Post,http://www.postpng.com.pg,web,no bulk list located,unknown,L,unavailable
+WS,1,samoa-post,Samoa Post,https://www.samoapost.ws/,web,no verified postcode list,unknown,L,unavailable

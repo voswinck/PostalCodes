@@ -1,0 +1,75 @@
+﻿# Anguilla postal sources
+
+## Navigation
+
+- [Up: North Americas index](../README.md)
+- [Continent index](../../README.md)
+- [Global source taxonomy](../../../README.md)
+
+- **ISO 3166-1 alpha-2:** `AI`
+- **Taxonomy folder:** `americas/north/ai`
+- **Postal system:** Active or referenced postal system
+- **Wikipedia link status:** `R`
+- **Granularity:** single
+- **Research confidence:** H
+
+## Resolution strategy
+
+### Leading city/place name
+
+Use an official delivery-place/locality source first. For multiple place names on one unique postcode, rank by exact postcode association, administrative identity, normalized-name evidence and spatial distance; use population only as the final disambiguator.
+
+### Best-fit ISO-3166-2 StateIso
+
+Map authoritative national subdivision/administrative codes to ISO 3166-2 through an explicit, versioned crosswalk. Never infer the ISO code from a postal prefix or provider subdivision label alone.
+
+### Latitude and longitude
+
+Prefer official postcode-unit centroids or delivery-point/area centroids. Retain coordinate accuracy, method, CRS and dataset version. Area centroids must not be presented as address points.
+
+### Telephone area codes
+
+Use authoritative geographic numbering-area boundaries or place-code directories. Store postcode-to-area assignments separately because postal and telephone geographies can overlap.
+
+### Population and ambiguous place names
+
+Population is not mandatory for normal postcode fields. Use it only when the same unique postcode has more than one plausible place name, and keep population geography and reference year. A city population is not a postcode population.
+
+## Verified source candidates
+
+| ID | Source | Access | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|---|
+| geonames-zip | GeoNames | https://download.geonames.org/export/zip/AI.zip | tab-txt-zip | P:Y; S:-; L:Y; T:-; N:- | CC BY 4.0 | H |
+| nanpa-npa | NANPA | https://reports.nanpa.com/public/npa_report.csv | csv | P:-; S:-; L:-; T:Y(264); N:- | terms unverified | H |
+| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
+| osm-geofabrik | OpenStreetMap | https://download.geofabrik.de/ | PBF | addr:postcode; place; boundaries | ODbL | M |
+| national-statistics | National statistics office | country-specific official statistics portal | CSV/API | population; administrative boundary | verify per country | L |
+
+Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
+
+## Recommended starting point
+
+Anguilla Postal Service (`AI-2640`)
+
+## Licence and ingestion note
+
+n/a
+
+## Follow-up search
+
+`Anguilla postcode AI-2640`
+
+## Telephone implementation
+
+`ingest-nanpa-area-codes` imports active NANPA definitions. This country has a country-wide NANP area code or overlay set, so assignments are safe once postal observations exist. US/Canada are intentionally excluded from ZIP/FSA assignment because NANPA provides no postal geography.
+
+## Implementation record
+
+- Retrieval: Implemented through geonames-postal; remote archive fetched successfully
+- Parsing: Implemented by GeoNamesPostalAdapter`n- Test fixture: Existing adapter unit tests plus live country archive probe
+- Live sample test: 2026-12-16, 1 records (complete country archive), 1 unique postcodes, 0 invalid; 100% city, 100% coordinates; StateIso provider value coverage 0/1 (0,00%); 0% area code, 0% population
+- Blocked fields: Telephone area code and population require independent sources; provider subdivision must be cross-walked to ISO 3166-2
+
+This entry is a research lead, not a licence determination. Verify the current
+publisher terms, download format, update cadence and redistribution conditions
+before implementing an adapter or ingesting the dataset.

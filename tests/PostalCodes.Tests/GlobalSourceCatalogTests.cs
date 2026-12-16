@@ -1,0 +1,106 @@
+using FluentAssertions;
+
+namespace PostalCodes.Tests;
+
+public sealed class GlobalSourceCatalogTests
+{
+    [Fact]
+    public void CountryStrategiesCoverEveryRequestedField()
+    {
+        var root = FindRepositoryRoot();
+        var inventory = File.ReadAllLines(
+                Path.Combine(root, "sources", "international", "country-inventory.csv"),
+                System.Text.Encoding.UTF8)
+            .Skip(1)
+            .Where(line => !string.IsNullOrWhiteSpace(line))
+            .ToArray();
+        var required = new[]
+        {
+            "### Leading city/place name",
+            "### Best-fit ISO-3166-2 StateIso",
+            "### Latitude and longitude",
+            "### Telephone area codes",
+            "### Population and ambiguous place names"
+        };
+
+        var missing = new List<string>();
+        foreach (var line in inventory)
+        {
+            var cells = ParseCsv(line);
+            if (cells.Count < 3) throw new InvalidDataException("Invalid country inventory row.");
+            var path = Path.Combine(
+                new[] { root, "sources" }.Concat(cells[2].Split('/')).ToArray());
+            var readme = Path.Combine(path, "README.md");
+            if (!File.Exists(readme))
+            {
+                missing.Add(readme);
+                continue;
+            }
+
+            var text = File.ReadAllText(readme);
+            text.Should().NotContain("Retrieval: Research pending");
+            missing.AddRange(required.Where(heading =>
+                !text.Contains(heading, StringComparison.Ordinal))
+                .Select(heading => $"{readme}: {heading}"));
+            if (cells[4] != "none")
+            {
+                var candidateSection = text
+                    .Split("## Verified source candidates", StringSplitOptions.None)
+                    .Skip(1)
+                    .FirstOrDefault()?
+                    .Split("## Recommended starting point", StringSplitOptions.None)
+                    .FirstOrDefault();
+                var candidates = candidateSection?
+                    .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+                    .Count(line => line.StartsWith("| ", StringComparison.Ordinal)
+                        && !line.StartsWith("| ID ", StringComparison.Ordinal)
+                        && !line.StartsWith("|---", StringComparison.Ordinal)) ?? 0;
+                if (candidates < 5)
+                    missing.Add($"{readme}: expected at least 5 source candidates, found {candidates}");
+            }
+        }
+
+        inventory.Should().HaveCount(248);
+        missing.Should().BeEmpty();
+    }
+
+    private static List<string> ParseCsv(string line)
+    {
+        var fields = new List<string>();
+        var value = new System.Text.StringBuilder();
+        var quoted = false;
+        foreach (var character in line)
+        {
+            if (character == '"')
+            {
+                quoted = !quoted;
+            }
+            else if (character == ',' && !quoted)
+            {
+                fields.Add(value.ToString());
+                value.Clear();
+            }
+            else
+            {
+                value.Append(character);
+            }
+        }
+
+        if (quoted) throw new InvalidDataException("Unterminated CSV field.");
+        fields.Add(value.ToString());
+        return fields;
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "PostalCodes.sln")))
+                return directory.FullName;
+            directory = directory.Parent;
+        }
+
+        throw new DirectoryNotFoundException("Repository root was not found.");
+    }
+}
