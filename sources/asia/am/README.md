@@ -121,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_AM].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -136,14 +136,14 @@ The Quality check is a deterministic completeness emoji generated from the displ
 |---|---|---|---|---|---|---|---|---|---|
 | AM | AM-ER | 0001 | Yerevan | 40.183368 | 44.519670 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 00010099 | Yerevan | 40.181389 | 44.514444 | 616052 | 1144700 | +374 11 | 🟢 |
-| AM | AM-ER | 0002 | Yerevan |  |  | 616052 | 1144700 | +374 11 | 🟢 |
+| AM | AM-ER | 0002 | Yerevan |  |  | 616052 | 1144700 | +374 11 | 🟡 |
 | AM | AM-AR | 0003 | Yerevan | 40.127800 | 44.445300 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0004 | Yerevan | 40.166800 | 44.447400 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0005 | Yerevan | 40.159824 | 44.512206 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0006 | Yerevan | 40.151400 | 44.486900 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0008 | Yerevan | 40.154900 | 44.512500 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0009 | Yerevan | 40.188611 | 44.522222 | 616052 | 1144700 | +374 11 | 🟢 |
-| AM | AM-ER | 0010 | Yerevan |  |  | 616052 | 1144700 | +374 11 | 🟢 |
+| AM | AM-ER | 0010 | Yerevan |  |  | 616052 | 1144700 | +374 11 | 🟡 |
 
 ## Country navigation
 

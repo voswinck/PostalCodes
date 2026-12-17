@@ -122,26 +122,26 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_FO].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| FO |  | 100 | Tórshavn |  |  | 2611396 | 13200 |  | 🟡 |
+| FO |  | 100 | Tórshavn |  |  | 2611396 | 13200 |  | 🟠 |
 | FO |  | 110 | Tórshavn | 62.016700 | -6.766700 | 2611396 | 13200 | +298 | 🟡 |
 | FO |  | 160 | Argir | 61.983300 | -6.750000 | 2624653 | 2504 | +298 | 🟡 |
 | FO |  | 165 | Argir | 61.983300 | -6.750000 | 2624653 | 2504 | +298 | 🟡 |
 | FO |  | 175 | Kirkjubøur | 61.950000 | -6.783300 | 2618846 | 81 | +298 | 🟡 |
 | FO |  | 176 | Velbastaður | 61.983300 | -6.833300 | 2610565 | 252 | +298 | 🟡 |
-| FO |  | 177 | Sydradalur, Streymoy | 62.016700 | -6.900000 |  |  | +298 | 🟡 |
+| FO |  | 177 | Sydradalur, Streymoy | 62.016700 | -6.900000 |  |  | +298 | 🟠 |
 | FO |  | 178 | Norðradalur | 62.033300 | -6.916700 | 2616143 | 19 | +298 | 🟡 |
 | FO |  | 180 | Kaldbak | 62.050000 | -6.816700 | 2619192 | 258 | +298 | 🟡 |
 | FO |  | 185 | Kaldbak | 62.046000 | -6.799500 | 2619192 | 258 | +298 | 🟡 |

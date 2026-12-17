@@ -6,11 +6,6 @@
 - [Next: Kyrgyzstan (KG)](../../asia/kg/README.md)
 
 
-## Navigation
-
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [KE.zip](https://download.geonames.org/export/zip/KE.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../international/geonames.md).
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_KE].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -147,7 +142,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | KE | KE-10 | 00205 | Magadi | -1.901200 | 36.287000 | 188408 | 14529 | +254 | 🟢 |
 | KE | KE-10 | 00206 | Kiserian | -1.427500 | 36.686500 | 191318 | 76903 | +254 | 🟢 |
 | KE | KE-10 | 00207 | Ongata Rongai | -1.595000 | 36.650600 | 189723 | 172569 | +254 | 🟢 |
-| KE | KE-10 | 00208 | Ngong |  |  | 183595 | 102323 |  | 🟢 |
+| KE | KE-10 | 00208 | Ngong |  |  | 183595 | 102323 |  | 🟡 |
 
 ## Country navigation
 

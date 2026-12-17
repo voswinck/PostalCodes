@@ -140,24 +140,24 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_CA].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| CA |  | 05673 | Northern Forest Canoe Trail | 43.925000 | -74.477900 |  |  | +1 343 | 🟡 |
+| CA |  | 05673 | Northern Forest Canoe Trail | 43.925000 | -74.477900 |  |  | +1 343 | 🟠 |
 | CA | CA-AB | 13750 | Woodcroft | 53.566858 | -113.558450 | 6184075 | 2598 | +1 587 | 🟢 |
 | CA | CA-ON | 15531 | Amherstburg | 42.100138 | -83.100400 | 5884472 | 13910 | +1 226 | 🟢 |
 | CA | CA-QC | 23194 | Chisasibi | 53.833333 | -78.993889 | 5921588 | 5397 |  | 🟢 |
-| CA | CA-QC | 2423027 | Q125918955 |  |  |  |  |  | 🟡 |
+| CA | CA-QC | 2423027 | Q125918955 |  |  |  |  |  | 🟠 |
 | CA | CA-ON | 2712359 | Sagamok | 46.158200 | -82.100720 | 3557071 |  | +1 705 | 🟢 |
 | CA | CA-NT | 32409 | Sand Hills | 71.755250 | -124.245760 |  |  |  | 🟡 |
 | CA | CA-ON | 3340033499 | Pickering | 43.906944 | -79.130833 | 6104111 | 91771 | +1 289 | 🟢 |

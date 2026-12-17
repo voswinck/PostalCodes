@@ -121,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_HN].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -136,14 +136,14 @@ The Quality check is a deterministic completeness emoji generated from the displ
 |---|---|---|---|---|---|---|---|---|---|
 | HN | HN-FM | 11101 | Tegucigalpa | 14.105783 | -87.204706 | 3600949 | 850848 | +504 2202 | 🟢 |
 | HN | HN-FM | 12101 | Comayagua | 14.098183 | -87.207172 | 3613321 | 58784 | +504 2770 | 🟢 |
-| HN | HN-CM | 12111 | Siguatepeque | 14.596900 | -87.831000 |  |  | +504 2773 | 🟢 |
-| HN | HN-EP | 13101 | Yuscaran | 13.943900 | -86.852800 |  |  | +504 2892 | 🟢 |
-| HN | HN-EP | 13201 | Danli | 14.033300 | -86.583300 |  |  | +504 2883 | 🟢 |
-| HN | HN-IN | 14101 | La Esperanza | 14.311100 | -88.180600 |  |  | +504 2783 | 🟢 |
-| HN | HN-IN | 14201 | Jesus de Otoro | 14.487800 | -87.981800 |  |  | +504 | 🟢 |
-| HN | HN-LP | 15101 | La Paz | 14.319400 | -87.679200 |  |  | +504 2774 | 🟢 |
-| HN | HN-LP | 15201 | Marcala | 14.156600 | -88.034700 |  |  | +504 | 🟢 |
-| HN | HN-OL | 16101 | Juticalpa | 14.666700 | -86.219400 |  |  | +504 2885 | 🟢 |
+| HN | HN-CM | 12111 | Siguatepeque | 14.596900 | -87.831000 |  |  | +504 2773 | 🟡 |
+| HN | HN-EP | 13101 | Yuscaran | 13.943900 | -86.852800 |  |  | +504 2892 | 🟡 |
+| HN | HN-EP | 13201 | Danli | 14.033300 | -86.583300 |  |  | +504 2883 | 🟡 |
+| HN | HN-IN | 14101 | La Esperanza | 14.311100 | -88.180600 |  |  | +504 2783 | 🟡 |
+| HN | HN-IN | 14201 | Jesus de Otoro | 14.487800 | -87.981800 |  |  | +504 | 🟡 |
+| HN | HN-LP | 15101 | La Paz | 14.319400 | -87.679200 |  |  | +504 2774 | 🟡 |
+| HN | HN-LP | 15201 | Marcala | 14.156600 | -88.034700 |  |  | +504 | 🟡 |
+| HN | HN-OL | 16101 | Juticalpa | 14.666700 | -86.219400 |  |  | +504 2885 | 🟡 |
 
 ## Country navigation
 

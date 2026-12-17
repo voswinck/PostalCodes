@@ -122,21 +122,21 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_EE].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
 | EE | EE-37 | 10001 | Lasnamäe | 59.430000 | 24.794500 | 590775 | 115008 | +372 | 🟢 |
-| EE |  | 1004 | BSV Network OÜ |  |  |  |  |  | 🟠 |
+| EE |  | 1004 | BSV Network OÜ |  |  |  |  |  | 🔴 |
 | EE | EE-37 | 10111 | Põhja-Tallinn | 59.444535 | 24.759534 | 8435741 | 63240 |  | 🟢 |
 | EE | EE-37 | 10112 | Lasnamäe | 59.410476 | 24.802532 | 590775 | 115008 | +372 | 🟢 |
 | EE | EE-37 | 10113 | Kesklinn | 59.429800 | 24.767500 | 795155 | 67766 | +372 | 🟢 |

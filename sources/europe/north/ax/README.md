@@ -121,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_AX].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -138,12 +138,12 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | AX |  | 22101 | Mariehamn | 60.062800 | 19.953300 | 3041732 | 10682 | +358 | 🟡 |
 | AX |  | 22110 | Mariehamn | 60.097300 | 19.934800 | 3041732 | 10682 | +358 | 🟡 |
 | AX |  | 22111 | Mariehamn | 60.097300 | 19.934800 | 3041732 | 10682 | +358 | 🟡 |
-| AX |  | 22120 | Mariehamn | 60.114100 | 19.913000 |  |  | +358 | 🟡 |
+| AX |  | 22120 | Mariehamn | 60.114100 | 19.913000 |  |  | +358 | 🟠 |
 | AX |  | 22130 | Ytterby | 60.125300 | 19.828500 | 630705 | 6384 | +358 | 🟡 |
-| AX |  | 22140 | Mariehamn | 60.110900 | 19.989800 |  |  | +358 | 🟡 |
+| AX |  | 22140 | Mariehamn | 60.110900 | 19.989800 |  |  | +358 | 🟠 |
 | AX |  | 22150 | Jomala | 60.161700 | 19.960200 | 3041760 | 3662 | +358 | 🟡 |
 | AX |  | 22151 | Jomala | 60.149700 | 19.952100 | 3041760 | 3662 | +358 | 🟡 |
-| AX |  | 22160 | Mariehamn | 60.031400 | 20.003600 |  |  | +358 | 🟡 |
+| AX |  | 22160 | Mariehamn | 60.031400 | 20.003600 |  |  | +358 | 🟠 |
 
 ## Country navigation
 

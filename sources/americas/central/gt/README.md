@@ -121,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_GT].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -143,7 +143,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | GT | GT-GU | 01007 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
 | GT | GT-GU | 01008 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
 | GT | GT-GU | 01009 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
-| GT | GT-GU | 01010 | Chinautla |  |  | 3598529 | 104972 |  | 🟢 |
+| GT | GT-GU | 01010 | Chinautla |  |  | 3598529 | 104972 |  | 🟡 |
 
 ## Country navigation
 

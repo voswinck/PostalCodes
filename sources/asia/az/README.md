@@ -121,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_AZ].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -142,7 +142,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | AZ |  | 0900 | Barda | 40.366667 | 47.116667 | 587057 | 41600 | +994 2020 | 🟡 |
 | AZ | AZ-BA | 1001 | Nizami Street | 40.372944 | 49.840395 |  |  |  | 🟡 |
 | AZ | AZ-BA | 1004 | Embassy of Hungary in Baku | 40.367083 | 49.835639 |  |  |  | 🟡 |
-| AZ |  | 1005 | Embassy of Belgium, Baku |  |  |  |  |  | 🟠 |
+| AZ |  | 1005 | Embassy of Belgium, Baku |  |  |  |  |  | 🔴 |
 | AZ |  | 1007 | Baku | 40.388450 | 49.840787 | 587084 | 2351300 | +994 12 | 🟡 |
 
 ## Country navigation

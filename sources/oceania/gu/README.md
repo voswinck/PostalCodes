@@ -120,29 +120,29 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_GU].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| GU |  | 96910 | Hagatna | 13.452000 | 144.746500 |  |  | +1 671 | 🟡 |
-| GU |  | 96911 | Tamuning | 13.444300 | 144.786300 |  |  | +1 671 | 🟡 |
-| GU |  | 96912 | Dededo | 13.444300 | 144.786300 |  |  | +1 671 | 🟡 |
-| GU |  | 96913 | Barrigada | 13.444300 | 144.786300 |  |  | +1 671 | 🟡 |
-| GU |  | 96914 | Yona | 13.444300 | 144.786300 |  |  | +1 671 | 🟡 |
-| GU |  | 96915 | Santa Rita | 13.363300 | 144.710200 |  |  | +1 671 | 🟡 |
-| GU |  | 96916 | Merizo | 13.263700 | 144.701600 |  |  | +1 671 | 🟡 |
-| GU |  | 96917 | Inarajan | 13.294400 | 144.721100 |  |  | +1 671 | 🟡 |
-| GU |  | 96918 | Umatac | 13.444300 | 144.786300 |  |  | +1 671 | 🟡 |
-| GU |  | 96919 | Agana Heights | 13.444300 | 144.786300 |  |  | +1 671 | 🟡 |
+| GU |  | 96910 | Hagatna | 13.452000 | 144.746500 |  |  | +1 671 | 🟠 |
+| GU |  | 96911 | Tamuning | 13.444300 | 144.786300 |  |  | +1 671 | 🟠 |
+| GU |  | 96912 | Dededo | 13.444300 | 144.786300 |  |  | +1 671 | 🟠 |
+| GU |  | 96913 | Barrigada | 13.444300 | 144.786300 |  |  | +1 671 | 🟠 |
+| GU |  | 96914 | Yona | 13.444300 | 144.786300 |  |  | +1 671 | 🟠 |
+| GU |  | 96915 | Santa Rita | 13.363300 | 144.710200 |  |  | +1 671 | 🟠 |
+| GU |  | 96916 | Merizo | 13.263700 | 144.701600 |  |  | +1 671 | 🟠 |
+| GU |  | 96917 | Inarajan | 13.294400 | 144.721100 |  |  | +1 671 | 🟠 |
+| GU |  | 96918 | Umatac | 13.444300 | 144.786300 |  |  | +1 671 | 🟠 |
+| GU |  | 96919 | Agana Heights | 13.444300 | 144.786300 |  |  | +1 671 | 🟠 |
 
 ## Country navigation
 

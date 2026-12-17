@@ -121,22 +121,22 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_GL].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| GL |  | 2412 | Santa Claus/Julemanden | 90.000000 | 0.000000 |  |  | +299 | 🟡 |
+| GL |  | 2412 | Santa Claus/Julemanden | 90.000000 | 0.000000 |  |  | +299 | 🟠 |
 | GL | GL-SM | 3900 | Nuuk | 66.000000 | -40.000000 | 3421319 | 14798 | +299 31 | 🟢 |
-| GL |  | 3900NUUK | Kalaallit Nunaata Radioa |  |  |  |  |  | 🟠 |
+| GL |  | 3900NUUK | Kalaallit Nunaata Radioa |  |  |  |  |  | 🔴 |
 | GL | GL-AV | 3905 | Nuussuaq | 74.116700 | -57.066700 | 3422300 | 181 | +299 | 🟢 |
 | GL | GL-QE | 3910 | Kangerlussuaq | 67.008611 | -50.689167 | 3419714 | 508 | +299 84 | 🟢 |
 | GL | GL-QE | 3911 | Sisimiut | 66.500000 | -48.000000 | 3419842 | 5227 | +299 85 | 🟢 |

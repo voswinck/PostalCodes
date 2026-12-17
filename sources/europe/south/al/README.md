@@ -122,14 +122,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_AL].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -137,7 +137,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 |---|---|---|---|---|---|---|---|---|---|
 | AL | AL-11 | 1001 | Tirana | 41.351686 | 19.860733 | 3183875 | 418495 | +355 42 | 🟢 |
 | AL | AL-11 | 10011028 | Tirana | 41.328333 | 19.818056 | 3183875 | 418495 | +355 42 | 🟢 |
-| AL |  | 1001TIRANA | Scouts of Albania |  |  |  |  |  | 🟠 |
+| AL |  | 1001TIRANA | Scouts of Albania |  |  |  |  |  | 🔴 |
 | AL | AL-11 | 1002 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
 | AL | AL-11 | 1003 | Tirana | 41.301437 | 19.846586 | 3183875 | 418495 | +355 42 | 🟢 |
 | AL | AL-11 | 1004 | Tirana | 41.328270 | 19.837897 | 3183875 | 418495 | +355 42 | 🟢 |

@@ -120,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_BN].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -139,7 +139,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | BN | BN-BM* | BA1411 | Kampong Lupak Luas | 4.897200 | 114.936800 | 1820640 | 472 |  | 🟢 |
 | BN | BN-BM* | BA1511 | Kampong Meragang | 4.906800 | 114.929100 | 1820593 | 9190 |  | 🟢 |
 | BN | BN-BM* | BA1611 | Kampong Lambak A | 4.899100 | 114.941600 | 1820653 | 7293 |  | 🟢 |
-| BN |  | BA1910 | Attorney General's Chambers, Prime Minister's Office, Brunei Darussalam |  |  |  |  |  | 🟠 |
+| BN |  | BA1910 | Attorney General's Chambers, Prime Minister's Office, Brunei Darussalam |  |  |  |  |  | 🔴 |
 | BN |  | BA1912 | Kampong Ayer | 4.886300 | 114.928500 | 13535832 | 10250 |  | 🟡 |
 | BN |  | BA2112 | Kampong Ayer | 4.877600 | 114.920800 | 13535832 | 10250 |  | 🟡 |
 | BN | BN-BM* | BA2312 | Kampong Meragang | 4.868700 | 114.901400 | 1820593 | 9190 |  | 🟢 |

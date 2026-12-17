@@ -122,14 +122,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_BG].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -140,9 +140,9 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | BG | BG-22 | 10001999 | Sofia | 42.700000 | 23.333333 | 727011 | 1152556 | +359 2 | 🟢 |
 | BG | BG-22 | 1113 | Sofia | 42.670449 | 23.365081 | 727011 | 1152556 | +359 2 | 🟢 |
 | BG | BG-22 | 1137 | Panagyurishte | 42.591503 | 23.409339 | 728448 | 19389 | +359 357 | 🟢 |
-| BG |  | 1142 | embassy of Moldova in Bulgaria |  |  |  |  |  | 🟠 |
+| BG |  | 1142 | embassy of Moldova in Bulgaria |  |  |  |  |  | 🔴 |
 | BG | BG-22 | 1151 | Lozen | 42.600000 | 23.483333 | 729543 | 6312 |  | 🟢 |
-| BG |  | 1164 | Big Data for Smart Society Institute (GATE) |  |  |  |  |  | 🟠 |
+| BG |  | 1164 | Big Data for Smart Society Institute (GATE) |  |  |  |  |  | 🔴 |
 | BG | BG-22 | 1165 | Dolna Banya | 42.533333 | 23.500000 | 732145 | 4990 | +359 7120 | 🟢 |
 | BG | BG-22 | 1186 | Negovan | 42.609743 | 23.410634 | 728836 | 1737 | +359 2 | 🟢 |
 

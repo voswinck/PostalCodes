@@ -122,20 +122,20 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_AD].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| AD | AD-03 | 200AD | Pas de la Casa |  |  | 3039604 | 2996 |  | 🟢 |
+| AD | AD-03 | 200AD | Pas de la Casa |  |  | 3039604 | 2996 |  | 🟡 |
 | AD | AD-02 | AD100 | Canillo | 42.566378 | 1.600940 | 3041204 | 3292 |  | 🟢 |
 | AD | AD-03 | AD200 | Encamp | 42.536111 | 1.582778 | 3040686 | 11223 |  | 🟢 |
 | AD | AD-05 | AD300 | Ordino | 42.555000 | 1.533056 | 3039678 | 3066 |  | 🟢 |

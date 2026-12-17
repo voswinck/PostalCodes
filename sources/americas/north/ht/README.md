@@ -121,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_HT].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -137,13 +137,13 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | HT | HT-OU | 12901 | Carrefour | 18.536100 | -72.406600 | 6201369 | 511345 |  | 🟢 |
 | HT | HT-OU | 6350 | Fonds Verrettes | 18.383333 | -71.850000 | 3725222 | 2789 |  | 🟢 |
 | HT | HT-OU | C4MPRX7 | Tigwav | 18.434500 | -72.862560 | 3718962 | 117504 |  | 🟢 |
-| HT | HT-ND | HT1110 | Cap-Haïtien (la ville) | 19.739400 | -72.182500 |  |  | +509 | 🟢 |
-| HT | HT-ND | HT1111 | Bande-du-Nord (quartier du Cap) | 19.739400 | -72.182500 |  |  | +509 | 🟢 |
-| HT | HT-ND | HT1112 | Labadie (quartier du Cap) | 19.739400 | -72.182500 |  |  | +509 | 🟢 |
-| HT | HT-ND | HT1113 | Haut-du-Cap (quartier du Cap) | 19.739400 | -72.182500 |  |  | +509 | 🟢 |
-| HT | HT-ND | HT1114 | Petite-Anse | 19.739400 | -72.182500 |  |  | +509 | 🟢 |
-| HT | HT-ND | HT1120 | Quartier-Morin | 19.697000 | -72.157100 |  |  | +509 | 🟢 |
-| HT | HT-ND | HT1130 | Limonade | 19.670100 | -72.124300 |  |  | +509 | 🟢 |
+| HT | HT-ND | HT1110 | Cap-Haïtien (la ville) | 19.739400 | -72.182500 |  |  | +509 | 🟡 |
+| HT | HT-ND | HT1111 | Bande-du-Nord (quartier du Cap) | 19.739400 | -72.182500 |  |  | +509 | 🟡 |
+| HT | HT-ND | HT1112 | Labadie (quartier du Cap) | 19.739400 | -72.182500 |  |  | +509 | 🟡 |
+| HT | HT-ND | HT1113 | Haut-du-Cap (quartier du Cap) | 19.739400 | -72.182500 |  |  | +509 | 🟡 |
+| HT | HT-ND | HT1114 | Petite-Anse | 19.739400 | -72.182500 |  |  | +509 | 🟡 |
+| HT | HT-ND | HT1120 | Quartier-Morin | 19.697000 | -72.157100 |  |  | +509 | 🟡 |
+| HT | HT-ND | HT1130 | Limonade | 19.670100 | -72.124300 |  |  | +509 | 🟡 |
 
 ## Country navigation
 

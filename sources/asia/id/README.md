@@ -121,25 +121,25 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_ID].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
 | ID | ID-JI | 0 | Malang | -7.799613 | 112.516674 | 1636722 | 889359 |  | 🟢 |
-| ID |  | 000 | STKIP Modern Ngawi |  |  |  |  |  | 🟠 |
+| ID |  | 000 | STKIP Modern Ngawi |  |  |  |  |  | 🔴 |
 | ID | ID-SU | 0000 | Medan | 3.601399 | 98.646894 | 1214520 | 2486283 | +62 61 | 🟢 |
 | ID | ID-JT | 00000 | Pekalongan | -6.888743 | 109.662379 | 1631766 | 324564 |  | 🟢 |
 | ID | ID-JI | 00126 | Surabaya | -7.275836 | 112.699710 | 1625822 | 3018022 | +62 31 | 🟢 |
-| ID |  | 014180 | Akademi Kebidanan Baruna Husada Sibuhuan |  |  |  |  |  | 🟠 |
+| ID |  | 014180 | Akademi Kebidanan Baruna Husada Sibuhuan |  |  |  |  |  | 🔴 |
 | ID | ID-AC | 0651 | Banda Aceh | 5.550000 | 95.317500 |  | 235305 |  | 🟡 |
 | ID | ID-SS | 0711 | Palembang | -2.983333 | 104.764444 |  | 1535952 | +62 711 | 🟢 |
 | ID | ID-RI | 0761 | Pekanbaru | 0.533333 | 101.450000 |  | 983356 | +62 761 | 🟢 |

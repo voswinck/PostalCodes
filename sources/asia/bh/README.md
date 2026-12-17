@@ -120,20 +120,20 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_BH].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| BH |  | 00973 | Embassy of Palestine, Manama |  |  |  |  |  | 🟠 |
+| BH |  | 00973 | Embassy of Palestine, Manama |  |  |  |  |  | 🔴 |
 | BH | BH-13 | 324 | Hilton Bahrain | 26.223798 | 50.609423 |  |  |  | 🟡 |
 | BH | BH-13 | 346 | Conrad Bahrain Financial Harbour | 26.238508 | 50.575826 |  |  |  | 🟡 |
 

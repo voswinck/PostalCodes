@@ -122,14 +122,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_BR].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -143,8 +143,8 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | BR | BR-SP | 01003000 | Liberdade | -23.546586 | -46.636777 | 3458611 | 66056 | +55 1 | 🟢 |
 | BR | BR-SP | 01005010 | Bom Retiro | -23.549810 | -46.636670 | 3469399 | 33520 | +55 1 | 🟢 |
 | BR | BR-SP | 01007040 | Guaianases | -23.545795 | -46.636573 | 3462011 | 109316 |  | 🟢 |
-| BR |  | 01008000 | Q10369244 |  |  |  |  |  | 🟠 |
-| BR |  | 01009000 | Secretariat of Public Security, State of São Paulo |  |  |  |  |  | 🟠 |
+| BR |  | 01008000 | Q10369244 |  |  |  |  |  | 🔴 |
+| BR |  | 01009000 | Secretariat of Public Security, State of São Paulo |  |  |  |  |  | 🔴 |
 
 ## Country navigation
 

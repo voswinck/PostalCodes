@@ -120,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_DZ].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -135,13 +135,13 @@ The Quality check is a deterministic completeness emoji generated from the displ
 |---|---|---|---|---|---|---|---|---|---|
 | DZ | DZ-01 | 01000 | Adrar | 27.874167 | -0.293889 | 2508813 | 68276 |  | 🟢 |
 | DZ | DZ-01 | 01001 | Timimoun | 29.250000 | 0.233333 | 2476403 | 22086 |  | 🟢 |
-| DZ | DZ-01 | 01002 | Adrar Sidi Med Belekbir | 28.070000 | 0.115800 |  |  | +213 | 🟢 |
+| DZ | DZ-01 | 01002 | Adrar Sidi Med Belekbir | 28.070000 | 0.115800 |  |  | +213 | 🟡 |
 | DZ | DZ-01 | 01003 | Aoulef | 26.973611 | 1.081111 | 2506795 | 21723 |  | 🟢 |
-| DZ | DZ-01 | 01004 | Izrafine | 26.709900 | 0.194300 |  |  | +213 | 🟢 |
-| DZ | DZ-01 | 01005 | Adrar 1er Nov 54 | 28.070000 | 0.115800 |  |  | +213 | 🟢 |
-| DZ | DZ-01 | 01006 | Adrar Cite Administrative | 28.070000 | 0.115800 |  |  | +213 | 🟢 |
+| DZ | DZ-01 | 01004 | Izrafine | 26.709900 | 0.194300 |  |  | +213 | 🟡 |
+| DZ | DZ-01 | 01005 | Adrar 1er Nov 54 | 28.070000 | 0.115800 |  |  | +213 | 🟡 |
+| DZ | DZ-01 | 01006 | Adrar Cite Administrative | 28.070000 | 0.115800 |  |  | +213 | 🟡 |
 | DZ | DZ-01 | 01007 | Tamest | 27.216700 | -0.200000 | 2478102 | 1133 |  | 🟢 |
-| DZ | DZ-01 | 01008 | Baamar | 28.214500 | -0.133500 |  |  | +213 | 🟢 |
+| DZ | DZ-01 | 01008 | Baamar | 28.214500 | -0.133500 |  |  | +213 | 🟡 |
 | DZ | DZ-01 | 01009 | Sali | 26.983333 | -0.033333 | 2482428 | 3948 |  | 🟢 |
 
 ## Country navigation
