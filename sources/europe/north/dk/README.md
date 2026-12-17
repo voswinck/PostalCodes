@@ -76,6 +76,7 @@ Open data, free, licence terms on dawa.dk
 - Telephone-area assignments: **3336**
 - Statistical/reference places: **723**
 - Ranked leading-city candidates: **16374**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: dk-historic-area-prefixes,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,listbase-dk-postal,wikidata-postal
 - Persistence status: persisted
 

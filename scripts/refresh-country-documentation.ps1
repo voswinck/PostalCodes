@@ -204,6 +204,27 @@ FROM geo.PostalCodeResolution;
     $wikidataObservations = [long](Invoke-SqlScalar $database @"
 SELECT COUNT_BIG(*) FROM geo.PostalCodeObservation WHERE SourceId = N'wikidata-postal';
 "@)
+    $legacyCountryObjects = [long](Invoke-SqlScalar $database @"
+SELECT COUNT_BIG(*)
+FROM
+(
+    SELECT SCHEMA_NAME(schema_id) + N'.' + name AS ObjectName
+    FROM sys.tables
+    UNION ALL
+    SELECT SCHEMA_NAME(schema_id) + N'.' + name
+    FROM sys.views
+) AS objects
+WHERE ObjectName IN
+(
+    N'geo.GbLicensedLocalityScope', N'geo.RoyalMailPostcodeCity',
+    N'geo.DoogalPostcodeEnrichment', N'geo.DoogalPostcodeSnapshot',
+    N'geo.DoogalPostcodeCity', N'geo.PostalCodesNetEnrichment',
+    N'geo.PlzPostleitzahlCity', N'geo.WikipediaEnclaveEnrichment',
+    N'stats.IrishTownPostalPointMatch', N'stats.IrishTownBoundary',
+    N'geo.IrishWikipediaRoutingCounty', N'geo.IrishWikipediaRoutingTown',
+    N'ingest.CountryDatabase', N'telephony.UkTelephoneDirectoryEntry'
+);
+"@)
     $specializedReferenceMatches = if ($iso -eq "DE") {
         [long](Invoke-SqlScalar $database @"
 SELECT
@@ -286,6 +307,7 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
 - Telephone-area assignments: **$areaCodes**
 - Statistical/reference places: **$statisticalPlaces**
 - Ranked leading-city candidates: **$cityCandidates**
+- Legacy country-specific DB objects: **$legacyCountryObjects**
 - Persisted sources: $sources
 - Persistence status: persisted
 
@@ -309,6 +331,10 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,
         '(?ms)^## Country split baseline run.*?(?=^## Current database snapshot)',
+        "")
+    $text = [Text.RegularExpressions.Regex]::Replace(
+        $text,
+        '(?ms)^## GeoNames fallback validation.*?(?=^## Current database snapshot)',
         "")
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,

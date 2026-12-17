@@ -65,10 +65,6 @@ Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post
 
 `Statistics Canada forward sortation area boundary file`
 
-## GeoNames fallback validation
-
-2026-12-16 live probe: 10,000 records, 9,980 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: bounded 10,000-row sample of the FSA/full-file fallback. No telephone area-code or population data are present.
-
 ## Current database snapshot
 
 - Canonical observations: **8537**
@@ -77,9 +73,10 @@ Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **6880**
 - Google exact-postcode resolutions: **1**
-- Telephone-area assignments: **7040**
+- Telephone-area assignments: **7050**
 - Statistical/reference places: **4454**
-- Ranked leading-city candidates: **33707**
+- Ranked leading-city candidates: **37131**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,wikidata-postal
 - Persistence status: persisted
 

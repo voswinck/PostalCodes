@@ -75,7 +75,8 @@ PNA is a paid licence; TERYT is open
 - Google exact-postcode resolutions: **245**
 - Telephone-area assignments: **11753**
 - Statistical/reference places: **7883**
-- Ranked leading-city candidates: **503491**
+- Ranked leading-city candidates: **503498**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

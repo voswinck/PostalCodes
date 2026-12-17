@@ -76,6 +76,7 @@ UK/Royal Mail terms may apply; verify Jersey Post terms before redistribution.
 - Telephone-area assignments: **0**
 - Statistical/reference places: **5**
 - Ranked leading-city candidates: **155**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
 

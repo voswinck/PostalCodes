@@ -73,6 +73,7 @@ Record-only until an official postal authority or UPU source is verified.
 - Telephone-area assignments: **0**
 - Statistical/reference places: **32**
 - Ranked leading-city candidates: **0**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: aq-wikipedia-postal,geonames-places
 - Persistence status: persisted
 

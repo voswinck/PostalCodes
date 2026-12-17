@@ -75,7 +75,8 @@ unknown
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **341**
 - Statistical/reference places: **7264**
-- Ranked leading-city candidates: **4156**
+- Ranked leading-city candidates: **4174**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,tercet-gr-postal,wikidata-postal
 - Persistence status: persisted
 

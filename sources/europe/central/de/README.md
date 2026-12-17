@@ -75,7 +75,8 @@ OSM data is ODbL; GN CC BY
 - Google exact-postcode resolutions: **120**
 - Telephone-area assignments: **49657**
 - Statistical/reference places: **35625**
-- Ranked leading-city candidates: **129469**
+- Ranked leading-city candidates: **129479**
+- Legacy country-specific DB objects: **3**
 - German postcode-reference matches: **5462**
 - Persisted sources: bnetza-onb,de-municipality-references,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves
 - Persistence status: persisted

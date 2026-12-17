@@ -76,6 +76,7 @@ HMS data open
 - Telephone-area assignments: **47**
 - Statistical/reference places: **164**
 - Ranked leading-city candidates: **465**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

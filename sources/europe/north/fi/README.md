@@ -75,7 +75,8 @@ Statistics Finland boundaries CC BY 4.0, to confirm
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **535**
 - Statistical/reference places: **1274**
-- Ranked leading-city candidates: **24985**
+- Ranked leading-city candidates: **26132**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

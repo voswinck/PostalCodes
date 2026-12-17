@@ -76,6 +76,7 @@ see NO
 - Telephone-area assignments: **0**
 - Statistical/reference places: **9**
 - Ranked leading-city candidates: **24**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places,libphonenumber-geocoding
 - Persistence status: persisted
 

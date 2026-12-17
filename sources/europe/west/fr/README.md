@@ -76,6 +76,7 @@ Licence Ouverte / ODbL on the La Poste dataset, to confirm
 - Telephone-area assignments: **5408**
 - Statistical/reference places: **104424**
 - Ranked leading-city candidates: **652412**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,fr-commune-references,french-postal-code,fr-telephone-zones,geoboundaries-adm1,geonames-global-baseline,geonames-places
 - Persistence status: persisted
 

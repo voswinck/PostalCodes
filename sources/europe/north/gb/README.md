@@ -76,6 +76,7 @@ ONSPD under OGL v3 with Royal Mail and OS caveats; contains Royal Mail data, so 
 - Telephone-area assignments: **15864**
 - Statistical/reference places: **6387**
 - Ranked leading-city candidates: **211587**
+- Legacy country-specific DB objects: **6**
 - Persisted sources: doogal-postcodes,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,onspd-uk
 - Persistence status: persisted
 

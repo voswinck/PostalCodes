@@ -75,6 +75,7 @@ the national postcode lookup is a service, not a download
 - Telephone-area assignments: **2**
 - Statistical/reference places: **4499**
 - Ranked leading-city candidates: **165**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

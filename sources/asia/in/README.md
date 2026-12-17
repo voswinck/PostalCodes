@@ -74,7 +74,8 @@ OGD India licence (GODL-India), to confirm
 - Google exact-postcode resolutions: **240**
 - Telephone-area assignments: **83**
 - Statistical/reference places: **7389**
-- Ranked leading-city candidates: **76246**
+- Ranked leading-city candidates: **79391**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

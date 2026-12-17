@@ -75,6 +75,7 @@ the national address is an API, licensed
 - Telephone-area assignments: **0**
 - Statistical/reference places: **159**
 - Ranked leading-city candidates: **71**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

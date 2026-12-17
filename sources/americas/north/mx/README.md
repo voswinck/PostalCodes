@@ -75,7 +75,8 @@ Free download from Correos de México, terms to confirm; `sepomex.gob.mx` not ch
 - Google exact-postcode resolutions: **51**
 - Telephone-area assignments: **703**
 - Statistical/reference places: **123471**
-- Ranked leading-city candidates: **30370**
+- Ranked leading-city candidates: **32308**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

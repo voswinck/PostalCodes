@@ -76,6 +76,7 @@ Swiss Post publishes a free PLZ directory with terms, to confirm
 - Telephone-area assignments: **664**
 - Statistical/reference places: **7277**
 - Ranked leading-city candidates: **52873**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,swisstopo-plz,wikidata-postal
 - Persistence status: persisted
 

@@ -76,6 +76,7 @@ Post's PLZ list is free to download, terms unverified
 - Telephone-area assignments: **3486**
 - Statistical/reference places: **16753**
 - Ranked leading-city candidates: **59250**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

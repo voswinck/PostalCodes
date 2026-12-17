@@ -74,7 +74,8 @@ the finder is a web service; ToS to review
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **30**
 - Statistical/reference places: **889**
-- Ranked leading-city candidates: **1158**
+- Ranked leading-city candidates: **1159**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

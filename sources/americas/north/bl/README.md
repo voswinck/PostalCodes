@@ -76,6 +76,7 @@ see FR
 - Telephone-area assignments: **0**
 - Statistical/reference places: **1**
 - Ranked leading-city candidates: **0**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: french-postal-code,geonames-places
 - Persistence status: persisted
 

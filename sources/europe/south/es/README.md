@@ -75,7 +75,8 @@ Do not scrape Correos. GN is CC BY
 - Google exact-postcode resolutions: **249**
 - Telephone-area assignments: **1841**
 - Statistical/reference places: **16283**
-- Ranked leading-city candidates: **203802**
+- Ranked leading-city candidates: **203824**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding
 - Persistence status: persisted
 

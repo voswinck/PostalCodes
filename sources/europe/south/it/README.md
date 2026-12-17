@@ -76,6 +76,7 @@ ISTAT is CC BY 4.0, to confirm
 - Telephone-area assignments: **652**
 - Statistical/reference places: **63439**
 - Ranked leading-city candidates: **34351**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding
 - Persistence status: persisted
 

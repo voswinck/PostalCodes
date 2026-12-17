@@ -76,6 +76,7 @@ UK PAF format; GN IM
 - Telephone-area assignments: **0**
 - Statistical/reference places: **7**
 - Ranked leading-city candidates: **555**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
 

@@ -74,7 +74,8 @@ Full China Post code list is restricted. GN partial
 - Google exact-postcode resolutions: **1**
 - Telephone-area assignments: **75**
 - Statistical/reference places: **3552**
-- Ranked leading-city candidates: **16078**
+- Ranked leading-city candidates: **16379**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

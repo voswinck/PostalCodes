@@ -75,6 +75,7 @@ Korea Post provides a free zip-code database download with terms; verify
 - Telephone-area assignments: **15505**
 - Statistical/reference places: **159**
 - Ranked leading-city candidates: **246189**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

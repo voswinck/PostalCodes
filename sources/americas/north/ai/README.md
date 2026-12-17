@@ -80,6 +80,7 @@ n/a
 - Telephone-area assignments: **1**
 - Statistical/reference places: **5**
 - Ranked leading-city candidates: **0**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places,nanpa-npa
 - Persistence status: persisted
 

@@ -76,6 +76,7 @@ GN CC BY
 - Telephone-area assignments: **8149**
 - Statistical/reference places: **10483**
 - Ranked leading-city candidates: **294010**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding
 - Persistence status: persisted
 

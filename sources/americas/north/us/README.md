@@ -65,10 +65,6 @@ Census data is public domain; USPS data is licensed
 
 `Census ZCTA cartographic boundary files`
 
-## GeoNames fallback validation
-
-2026-12-16 live probe: 10,000 records, 10,000 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: bounded 10,000-row sample. No telephone area-code or population data are present.
-
 ## Current database snapshot
 
 - Canonical observations: **75143**
@@ -79,7 +75,8 @@ Census data is public domain; USPS data is licensed
 - Google exact-postcode resolutions: **241**
 - Telephone-area assignments: **68018**
 - Statistical/reference places: **31734**
-- Ranked leading-city candidates: **182927**
+- Ranked leading-city candidates: **183161**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: census-zcta,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,ravisorg-us-area-code-cities
 - Persistence status: persisted
 

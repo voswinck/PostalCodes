@@ -76,6 +76,7 @@ BAG is open data (CC0 per PDOK, to confirm); postcode areas from CBS
 - Telephone-area assignments: **1420**
 - Statistical/reference places: **3604**
 - Ranked leading-city candidates: **6510**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

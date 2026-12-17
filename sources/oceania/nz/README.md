@@ -74,7 +74,8 @@ LINZ address data is CC BY 4.0, to confirm; NZ Post file is licensed
 - Google exact-postcode resolutions: **1**
 - Telephone-area assignments: **502**
 - Statistical/reference places: **877**
-- Ranked leading-city candidates: **2571**
+- Ranked leading-city candidates: **2857**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

@@ -76,6 +76,7 @@ Full Eircode is a paid licence; do not redistribute
 - Telephone-area assignments: **282**
 - Statistical/reference places: **2194**
 - Ranked leading-city candidates: **613**
+- Legacy country-specific DB objects: **4**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,ie-cso-towns-2022,ie-telephone-areas,ie-wikipedia-routing-areas,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

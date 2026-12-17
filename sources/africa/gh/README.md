@@ -74,7 +74,8 @@ Licensed API
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **89**
 - Statistical/reference places: **120**
-- Ranked leading-city candidates: **441**
+- Ranked leading-city candidates: **945**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

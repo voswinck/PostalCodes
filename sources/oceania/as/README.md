@@ -75,6 +75,7 @@ see US
 - Telephone-area assignments: **1**
 - Statistical/reference places: **51**
 - Ranked leading-city candidates: **1**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places,nanpa-npa
 - Persistence status: persisted
 

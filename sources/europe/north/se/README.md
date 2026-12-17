@@ -75,7 +75,8 @@ PostNord's list is a paid product; Lantmäteriet partly open
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **8804**
 - Statistical/reference places: **2579**
-- Ranked leading-city candidates: **19085**
+- Ranked leading-city candidates: **19158**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

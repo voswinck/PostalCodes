@@ -66,10 +66,6 @@ DNE is a paid licence; IBGE is open. GN only covers major codes
 
 `Correios DNE base de CEP licença`
 
-## GeoNames fallback validation
-
-2026-12-16 live probe: 5,525 records, 5,525 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: complete partial GeoNames major-code archive. No telephone area-code or population data are present.
-
 ## Current database snapshot
 
 - Canonical observations: **16626**
@@ -80,7 +76,8 @@ DNE is a paid licence; IBGE is open. GN only covers major codes
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **430**
 - Statistical/reference places: **5782**
-- Ranked leading-city candidates: **40996**
+- Ranked leading-city candidates: **55331**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

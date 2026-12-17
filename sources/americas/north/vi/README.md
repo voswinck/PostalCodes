@@ -80,6 +80,7 @@ see US
 - Telephone-area assignments: **22**
 - Statistical/reference places: **8**
 - Ranked leading-city candidates: **23**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: census-zcta,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal
 - Persistence status: persisted
 

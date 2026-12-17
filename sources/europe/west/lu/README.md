@@ -76,6 +76,7 @@ Luxembourg open data portal, licence per dataset
 - Telephone-area assignments: **2317**
 - Statistical/reference places: **582**
 - Ranked leading-city candidates: **11419**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

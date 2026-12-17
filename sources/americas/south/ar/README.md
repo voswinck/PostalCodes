@@ -75,7 +75,8 @@ Full CPA data is licensed
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **474**
 - Statistical/reference places: **1227**
-- Ranked leading-city candidates: **17756**
+- Ranked leading-city candidates: **45065**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

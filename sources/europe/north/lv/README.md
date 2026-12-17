@@ -76,6 +76,7 @@ Open data
 - Telephone-area assignments: **0**
 - Statistical/reference places: **213**
 - Ranked leading-city candidates: **23308**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
 

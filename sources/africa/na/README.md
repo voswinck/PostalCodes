@@ -74,7 +74,8 @@ unknown
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **99**
 - Statistical/reference places: **100**
-- Ranked leading-city candidates: **3**
+- Ranked leading-city candidates: **15**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,nampost,wikidata-postal
 - Persistence status: persisted
 

@@ -80,6 +80,7 @@ GN CC BY
 - Telephone-area assignments: **1632**
 - Statistical/reference places: **214**
 - Ranked leading-city candidates: **3382**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal
 - Persistence status: persisted
 

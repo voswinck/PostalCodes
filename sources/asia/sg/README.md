@@ -75,6 +75,7 @@ data.gov.sg Singapore Open Data Licence, verify; `mti.gov.sg` returned 200
 - Telephone-area assignments: **0**
 - Statistical/reference places: **133**
 - Ranked leading-city candidates: **875911**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
 

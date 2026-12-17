@@ -76,6 +76,7 @@ Free CSV, Japan Post terms say free use; verify
 - Telephone-area assignments: **3435**
 - Statistical/reference places: **2163**
 - Ranked leading-city candidates: **2590376**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,japan-post,libphonenumber-geocoding
 - Persistence status: persisted
 

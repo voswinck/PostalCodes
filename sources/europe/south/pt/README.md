@@ -75,7 +75,8 @@ CTT PT7 dataset licensed; do not redistribute
 - Google exact-postcode resolutions: **178**
 - Telephone-area assignments: **58890**
 - Statistical/reference places: **4497**
-- Ranked leading-city candidates: **886563**
+- Ranked leading-city candidates: **887023**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

@@ -75,7 +75,8 @@ unknown
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **31**
 - Statistical/reference places: **409**
-- Ranked leading-city candidates: **1022**
+- Ranked leading-city candidates: **1035**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: ba-wikipedia-postal,geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

@@ -76,6 +76,7 @@ Maa-amet data is open
 - Telephone-area assignments: **0**
 - Statistical/reference places: **1197**
 - Ranked leading-city candidates: **43391**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
 

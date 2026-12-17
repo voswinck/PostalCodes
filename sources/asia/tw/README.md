@@ -74,7 +74,8 @@ Open data on data.gov.tw, check licence
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **145**
 - Statistical/reference places: **87**
-- Ranked leading-city candidates: **1697**
+- Ranked leading-city candidates: **2028**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

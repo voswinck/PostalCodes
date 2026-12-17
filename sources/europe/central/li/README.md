@@ -76,6 +76,7 @@ see CH
 - Telephone-area assignments: **0**
 - Statistical/reference places: **27**
 - Ranked leading-city candidates: **81**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,swisstopo-plz,wikidata-postal
 - Persistence status: persisted
 

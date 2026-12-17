@@ -75,6 +75,7 @@ unknown
 - Telephone-area assignments: **0**
 - Statistical/reference places: **117**
 - Ranked leading-city candidates: **9**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

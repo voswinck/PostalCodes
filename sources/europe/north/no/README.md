@@ -75,7 +75,8 @@ Posten free with terms, to confirm
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **655**
 - Statistical/reference places: **1094**
-- Ranked leading-city candidates: **21741**
+- Ranked leading-city candidates: **21818**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

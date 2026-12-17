@@ -75,7 +75,8 @@ ABS data is CC BY 4.0, to confirm. POA is an approximation of postcodes
 - Google exact-postcode resolutions: **209**
 - Telephone-area assignments: **3698**
 - Statistical/reference places: **12786**
-- Ranked leading-city candidates: **1183**
+- Ranked leading-city candidates: **1418**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 

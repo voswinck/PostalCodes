@@ -76,6 +76,7 @@ Posti CSV is free for use, terms to confirm
 - Telephone-area assignments: **0**
 - Statistical/reference places: **23**
 - Ranked leading-city candidates: **121**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geonames-global-baseline,geonames-places
 - Persistence status: persisted
 

@@ -74,7 +74,8 @@ GN CC BY
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **93**
 - Statistical/reference places: **335**
-- Ranked leading-city candidates: **4249**
+- Ranked leading-city candidates: **4270**
+- Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 
