@@ -102,8 +102,8 @@ The following resources were checked as the per-country discovery ceiling (maxim
 #### Denmark canonical locality and telephone normalization
 
 - Postal observations are restricted to four numeric characters; malformed concatenated/range-like Wikidata values are removed.
-- Copenhagen variants in canonical city output are localized as **KÃ¸benhavn**, including district suffixes and municipality wording.
-- Historic 01â€“09 prefixes are retained in evidence but canonical area codes use the 1989â€“approximately-1999 mapping: 01â†’31, 02â†’42, 03â†’53, 04â†’74, 05â†’75, 06â†’86, 07â†’97, 08â†’98, 09â†’6.
+- Copenhagen variants in canonical city output use the Danish local spelling, including district suffixes and municipality wording.
+- Historic 01-09 prefixes are retained in evidence but canonical area codes use the 1989-to-approximately-1999 mapping: 01 to 31, 02 to 42, 03 to 53, 04 to 74, 05 to 75, 06 to 86, 07 to 97, 08 to 98, 09 to 6.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

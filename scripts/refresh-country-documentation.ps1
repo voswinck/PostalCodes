@@ -302,8 +302,8 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
 #### Denmark canonical locality and telephone normalization
 
 - Postal observations are restricted to four numeric characters; malformed concatenated/range-like Wikidata values are removed.
-- Copenhagen variants in canonical city output are localized as **København**, including district suffixes and municipality wording.
-- Historic 01–09 prefixes are retained in evidence but canonical area codes use the 1989–approximately-1999 mapping: 01→31, 02→42, 03→53, 04→74, 05→75, 06→86, 07→97, 08→98, 09→6.
+- Copenhagen variants in canonical city output use the Danish local spelling, including district suffixes and municipality wording.
+- Historic 01-09 prefixes are retained in evidence but canonical area codes use the 1989-to-approximately-1999 mapping: 01 to 31, 02 to 42, 03 to 53, 04 to 74, 05 to 75, 06 to 86, 07 to 97, 08 to 98, 09 to 6.
 
 "@
     }
