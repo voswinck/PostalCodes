@@ -65,30 +65,36 @@ see CH
 
 `Liechtenstein Postleitzahlen 9485`
 
-## Country split baseline run
-
-- Database: `PostalCodes_LI`
-- GeoNames archive: 13 records; 13 unique postcodes; 13 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: swisstopo-plz: read 20, written 13, rejected 0; GeoNames places: 16; ranked 26, candidates 19
-
 ## Current database snapshot
 
-- Canonical observations: **26**
-- Unique postcodes: **13**
+- Canonical observations: **40**
+- Unique postcodes: **14**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **13**
+- Wikidata observations: **14**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline,swisstopo-plz
+- Statistical/reference places: **16**
+- Ranked leading-city candidates: **31**
+- Persisted sources: geonames-global-baseline,geonames-places,swisstopo-plz,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries LI --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries LI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source swisstopo-plz --countries LI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\swisstopo-plz`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries LI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries LI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LI;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_LI`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,swisstopo-plz; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,swisstopo-plz,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 26 observations and 13 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 40 observations and 14 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

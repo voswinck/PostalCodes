@@ -69,30 +69,37 @@ see US
 
 `ingest-nanpa-area-codes` imports active NANPA definitions. This country has a country-wide NANP area code or overlay set, so assignments are safe once postal observations exist. US/Canada are intentionally excluded from ZIP/FSA assignment because NANPA provides no postal geography.
 
-## Country split baseline run
-
-- Database: `PostalCodes_PR`
-- GeoNames archive: 177 records; 177 unique postcodes; 177 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: census-zcta: read 132, written 132, rejected 0; GeoNames places: 228; ranked 309, candidates 342; NANPA definitions 476, postcode assignments 618
-
 ## Current database snapshot
 
-- Canonical observations: **309**
-- Unique postcodes: **177**
+- Canonical observations: **319**
+- Unique postcodes: **180**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **10**
 - Google exact-postcode resolutions: **48**
 - Telephone-area assignments: **618**
-- Persisted sources: census-zcta,geonames-global-baseline
+- Statistical/reference places: **228**
+- Ranked leading-city candidates: **353**
+- Persisted sources: census-zcta,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source census-zcta --countries PR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\census-zcta`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries PR --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries PR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-nanpa-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nanpa`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PR;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_PR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from census-zcta,geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from census-zcta,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 309 observations and 177 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 319 observations and 180 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

@@ -69,27 +69,33 @@ Census data is public domain; USPS data is licensed
 
 2026-12-16 live probe: 10,000 records, 10,000 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: bounded 10,000-row sample. No telephone area-code or population data are present.
 
-## Country split baseline run
-
-- Database: `PostalCodes_US`
-- GeoNames archive: 41490 records; 41488 unique postcodes; 41490 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames source plus official US Census ZCTA 2025: 33,653 rows, 0 rejected; population remains place-bound/tie-break only.
-
 ## Current database snapshot
 
 - Canonical observations: **75143**
 - Unique postcodes: **41499**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **241**
 - Telephone-area assignments: **0**
-- Persisted sources: census-zcta,geonames-global-baseline
+- Statistical/reference places: **31734**
+- Ranked leading-city candidates: **116785**
+- Persisted sources: census-zcta,geonames-global-baseline,geonames-places,nanpa-npa
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source census-zcta --countries US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\census-zcta`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries US --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-nanpa-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nanpa`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_US`.
 
 ## Implementation record
 
-- Retrieval: Persisted from census-zcta,geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from census-zcta,geonames-global-baseline,geonames-places,nanpa-npa; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 75143 observations and 41499 unique postcodes.

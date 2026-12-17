@@ -69,27 +69,32 @@ n/a
 
 `ingest-nanpa-area-codes` imports active NANPA definitions. This country has a country-wide NANP area code or overlay set, so assignments are safe once postal observations exist. US/Canada are intentionally excluded from ZIP/FSA assignment because NANPA provides no postal geography.
 
-## Country split baseline run
-
-- Database: `PostalCodes_AI`
-- GeoNames archive: 1 records; 1 unique postcodes; 1 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places: 5; ranked 1, candidates 0; NANPA definitions 476, postcode assignments 1
-
 ## Current database snapshot
 
 - Canonical observations: **1**
 - Unique postcodes: **1**
 - Separate detail-tier rows: **0**
-- Wikipedia/Wikidata resolutions: **0**
+- Wikipedia/Wikidata resolutions: **1**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **1**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **5**
+- Ranked leading-city candidates: **0**
+- Persisted sources: geonames-global-baseline,geonames-places,nanpa-npa
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries AI --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries AI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-nanpa-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nanpa`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries AI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AI;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_AI`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,nanpa-npa; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1 observations and 1 unique postcodes.

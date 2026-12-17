@@ -23,11 +23,36 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
     public async Task<IReadOnlyList<WikidataPostalResolution>> ResolveAsync(
         string countryIso,
         CancellationToken cancellationToken)
-        => await ResolveAsync(countryIso, [], cancellationToken);
+    {
+        const int pageSize = 5_000;
+        var all = new List<WikidataPostalResolution>();
+        for (var offset = 0; ; offset += pageSize)
+        {
+            var page = await ResolvePageAsync(
+                countryIso, [], pageSize, offset, cancellationToken);
+            all.AddRange(page);
+            if (page.Count < pageSize) break;
+        }
+        return all
+            .GroupBy(result => result.PostalCode, StringComparer.Ordinal)
+            .Select(group => group
+                .OrderByDescending(result => result.Population ?? -1)
+                .ThenBy(result => result.City, StringComparer.Ordinal)
+                .First())
+            .ToArray();
+    }
 
-    public async Task<IReadOnlyList<WikidataPostalResolution>> ResolveAsync(
+    public Task<IReadOnlyList<WikidataPostalResolution>> ResolveAsync(
         string countryIso,
         IReadOnlyCollection<string> postalCodes,
+        CancellationToken cancellationToken)
+        => ResolvePageAsync(countryIso, postalCodes, 100_000, 0, cancellationToken);
+
+    private async Task<IReadOnlyList<WikidataPostalResolution>> ResolvePageAsync(
+        string countryIso,
+        IReadOnlyCollection<string> postalCodes,
+        int limit,
+        int offset,
         CancellationToken cancellationToken)
     {
         if (countryIso.Length != 2)
@@ -63,13 +88,16 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
               }
               SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
             }
-            LIMIT 100000
+            ORDER BY ?item ?postal
+            LIMIT {{limit}}
+            OFFSET {{offset}}
             """;
         using var response = await SendWithRetryAsync(query, cancellationToken);
         if (!response.IsSuccessStatusCode)
         {
             if (response.StatusCode is HttpStatusCode.TooManyRequests
                 or HttpStatusCode.BadGateway
+                or HttpStatusCode.InternalServerError
                 or HttpStatusCode.GatewayTimeout
                 or HttpStatusCode.ServiceUnavailable)
                 return [];
@@ -77,9 +105,12 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
                 $"Wikidata query returned HTTP {(int)response.StatusCode} for {countryIso}.");
         }
 
-        using var document = await JsonDocument.ParseAsync(
-            await response.Content.ReadAsStreamAsync(cancellationToken),
-            cancellationToken: cancellationToken);
+        var responseJson = await response.Content.ReadAsStringAsync(cancellationToken);
+        responseJson = responseJson
+            .Replace("\r", " ", StringComparison.Ordinal)
+            .Replace("\n", " ", StringComparison.Ordinal)
+            .Replace("\t", " ", StringComparison.Ordinal);
+        using var document = JsonDocument.Parse(responseJson);
         var bindings = document.RootElement
             .GetProperty("results")
             .GetProperty("bindings");
@@ -151,6 +182,7 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
             var response = await httpClient.SendAsync(request, cancellationToken);
             if (response.IsSuccessStatusCode
                 || response.StatusCode != HttpStatusCode.TooManyRequests
+                    && response.StatusCode != HttpStatusCode.InternalServerError
                     && response.StatusCode != HttpStatusCode.BadGateway
                     && response.StatusCode != HttpStatusCode.ServiceUnavailable
                     && response.StatusCode != HttpStatusCode.GatewayTimeout

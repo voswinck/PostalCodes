@@ -70,14 +70,25 @@ unknown
 - Unique postcodes: **456**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **456**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: wikidata-postal
+- Statistical/reference places: **90**
+- Ranked leading-city candidates: **3601**
+- Persisted sources: geonames-places,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries BN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BN;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_BN`.
 
 ## Implementation record
 
-- Retrieval: Persisted from wikidata-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-places,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 456 observations and 456 unique postcodes.

@@ -65,27 +65,34 @@ Licence Ouverte / ODbL on the La Poste dataset, to confirm
 
 `base officielle des codes postaux La Poste data.gouv`
 
-## Country split baseline run
-
-- Database: `PostalCodes_FR`
-- GeoNames archive: 51611 records; 0 unique postcodes; 0 written; 0 rejected.
-- Status: OverLimit.
-- Enrichment/result: Above 50.000-row full-ingestion threshold.
-
 ## Current database snapshot
 
 - Canonical observations: **86801**
 - Unique postcodes: **20419**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **250**
-- Telephone-area assignments: **0**
-- Persisted sources: french-postal-code,geonames-global-baseline
+- Telephone-area assignments: **5408**
+- Statistical/reference places: **69468**
+- Ranked leading-city candidates: **604208**
+- Persisted sources: fr-commune-references,french-postal-code,fr-telephone-zones,geonames-global-baseline,geonames-places
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-fr-references --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\fr-commune-references`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source french-postal-code --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\french-postal-code`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-fr-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries FR --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_FR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from fr-commune-references,french-postal-code,fr-telephone-zones,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 86801 observations and 20419 unique postcodes.

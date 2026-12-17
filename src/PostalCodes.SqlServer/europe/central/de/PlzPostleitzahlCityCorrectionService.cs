@@ -27,6 +27,8 @@ public sealed class PlzPostleitzahlCityCorrectionService(
             INNER JOIN geo.PostalCodeObservation AS observation
                 ON observation.ObservationId = postal.ObservationId
             WHERE postal.CountryIso = 'DE' AND postal.Population IS NULL
+              AND LEN(postal.PostalCode) = 5
+              AND postal.PostalCode NOT LIKE '%[^0-9]%'
               AND (@Force = 1 OR NOT EXISTS
                   (SELECT 1 FROM geo.PlzPostleitzahlCity AS previous
                    WHERE previous.CountryIso = postal.CountryIso

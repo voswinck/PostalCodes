@@ -65,30 +65,36 @@ see FR
 
 `see FR`
 
-## Country split baseline run
-
-- Database: `PostalCodes_PM`
-- GeoNames archive: 2 records; 1 unique postcodes; 2 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: french-postal-code: read 2, written 2, rejected 0; GeoNames places: 13; ranked 4, candidates 4
-
 ## Current database snapshot
 
-- Canonical observations: **4**
+- Canonical observations: **5**
 - Unique postcodes: **1**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1**
+- Wikidata observations: **1**
 - Google exact-postcode resolutions: **1**
 - Telephone-area assignments: **0**
-- Persisted sources: french-postal-code,geonames-global-baseline
+- Statistical/reference places: **13**
+- Ranked leading-city candidates: **4**
+- Persisted sources: french-postal-code,geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source french-postal-code --countries PM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\french-postal-code`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries PM --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries PM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PM;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_PM`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from french-postal-code,geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 4 observations and 1 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 5 observations and 1 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

@@ -65,30 +65,41 @@ OSM data is ODbL; GN CC BY
 
 `Deutschland Postleitzahlen Open Data Gebiete`
 
-## Country split baseline run
-
-- Database: `PostalCodes_DE`
-- GeoNames archive: 23296 records; 10815 unique postcodes; 23296 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
-
 ## Current database snapshot
 
-- Canonical observations: **23296**
-- Unique postcodes: **10815**
+- Canonical observations: **31900**
+- Unique postcodes: **11283**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **8604**
 - Google exact-postcode resolutions: **120**
-- Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Telephone-area assignments: **23284**
+- Statistical/reference places: **24635**
+- Ranked leading-city candidates: **53510**
+- German postcode-reference matches: **5462**
+- Persisted sources: bnetza-onb,de-municipality-references,geonames-global-baseline,geonames-places,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-de-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\bnetza-onb`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-de-references --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\de-municipality-references`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries DE --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries DE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries DE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries DE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- resolve-de-plz-cities --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\plz-postleitzahlsuche`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-postal-codes-net --country DE --country-slug germany --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\postal-codes-net\DE`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-wikipedia-enclaves --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikipedia-enclaves`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_DE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from bnetza-onb,de-municipality-references,geonames-global-baseline,geonames-places,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 23296 observations and 10815 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 31900 observations and 11283 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

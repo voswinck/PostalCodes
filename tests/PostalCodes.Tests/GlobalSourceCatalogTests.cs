@@ -40,6 +40,7 @@ public sealed class GlobalSourceCatalogTests
             var text = File.ReadAllText(readme);
             text.Should().NotContain("Retrieval: Research pending");
             text.Should().Contain("## Free/global reference sources");
+            text.Should().Contain("### Executed ingestion commands");
             missing.AddRange(required.Where(heading =>
                 !text.Contains(heading, StringComparison.Ordinal))
                 .Select(heading => $"{readme}: {heading}"));
@@ -63,6 +64,21 @@ public sealed class GlobalSourceCatalogTests
 
         inventory.Should().HaveCount(184);
         missing.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void GermanyDocumentsAndPersistsAllImplementedEnrichmentPaths()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            FindRepositoryRoot(), "sources", "europe", "central", "de", "README.md"));
+
+        text.Should().Contain("ingest-de-references");
+        text.Should().Contain("ingest-de-area-codes");
+        text.Should().Contain("resolve-de-plz-cities");
+        text.Should().Contain("ingest-postal-codes-net");
+        text.Should().Contain("ingest-wikipedia-enclaves");
+        text.Should().Contain("run --source wikidata-postal");
+        text.Should().NotContain("GeoNames places skipped");
     }
 
     [Fact]

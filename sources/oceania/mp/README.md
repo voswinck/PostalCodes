@@ -64,27 +64,32 @@ see US
 
 `see US`
 
-## Country split baseline run
-
-- Database: `PostalCodes_MP`
-- GeoNames archive: 3 records; 3 unique postcodes; 3 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places: 14; ranked 3, candidates 4; NANPA definitions 476, postcode assignments 3
-
 ## Current database snapshot
 
 - Canonical observations: **3**
 - Unique postcodes: **3**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **3**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **14**
+- Ranked leading-city candidates: **4**
+- Persisted sources: geonames-global-baseline,geonames-places,nanpa-npa
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries MP --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries MP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MP;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-nanpa-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MP;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nanpa`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MP;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_MP`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,nanpa-npa; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 3 observations and 3 unique postcodes.

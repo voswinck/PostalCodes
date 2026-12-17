@@ -71,14 +71,26 @@ unknown
 - Unique postcodes: **570**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **150**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: ba-wikipedia-postal,wikidata-postal
+- Statistical/reference places: **409**
+- Ranked leading-city candidates: **860**
+- Persisted sources: ba-wikipedia-postal,geonames-places,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source ba-wikipedia-postal --countries BA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\ba-wikipedia-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries BA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BA;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_BA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from ba-wikipedia-postal,wikidata-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from ba-wikipedia-postal,geonames-places,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 702 observations and 570 unique postcodes.

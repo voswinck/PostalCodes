@@ -65,27 +65,31 @@ Posti CSV is free for use, terms to confirm
 
 `Posti postinumerotiedosto avoin data`
 
-## Country split baseline run
-
-- Database: `PostalCodes_AX`
-- GeoNames archive: 37 records; 37 unique postcodes; 37 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places: 23; ranked 37, candidates 121
-
 ## Current database snapshot
 
 - Canonical observations: **37**
 - Unique postcodes: **37**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **23**
+- Ranked leading-city candidates: **121**
+- Persisted sources: geonames-global-baseline,geonames-places
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries AX --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries AX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AX;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries AX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AX;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_AX`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 37 observations and 37 unique postcodes.

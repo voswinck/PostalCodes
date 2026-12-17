@@ -65,27 +65,31 @@ RÚIAN is open data under CC BY 4.0 per ČÚZK, to confirm
 
 `RÚIAN PSČ otevřená data ČÚZK`
 
-## Country split baseline run
-
-- Database: `PostalCodes_CZ`
-- GeoNames archive: 15507 records; 2694 unique postcodes; 15507 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
-
 ## Current database snapshot
 
 - Canonical observations: **15507**
 - Unique postcodes: **2694**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **2**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **249**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **6477**
+- Ranked leading-city candidates: **8315**
+- Persisted sources: geonames-global-baseline,geonames-places
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries CZ --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries CZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CZ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries CZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CZ;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_CZ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 15507 observations and 2694 unique postcodes.

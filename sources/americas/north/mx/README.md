@@ -65,30 +65,35 @@ Free download from Correos de México, terms to confirm; `sepomex.gob.mx` not ch
 
 `SEPOMEX catálogo nacional de códigos postales descarga`
 
-## Country split baseline run
-
-- Database: `PostalCodes_MX`
-- GeoNames archive: 144655 records; 0 unique postcodes; 0 written; 0 rejected.
-- Status: OverLimit.
-- Enrichment/result: Above 50.000-row full-ingestion threshold.
-
 ## Current database snapshot
 
-- Canonical observations: **144655**
-- Unique postcodes: **32448**
+- Canonical observations: **147161**
+- Unique postcodes: **33366**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **2506**
 - Google exact-postcode resolutions: **51**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **123471**
+- Ranked leading-city candidates: **18200**
+- Persisted sources: geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries MX --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries MX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MX;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MX;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MX;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_MX`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 144655 observations and 32448 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 147161 observations and 33366 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

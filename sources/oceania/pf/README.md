@@ -64,27 +64,32 @@ see FR
 
 `see FR`
 
-## Country split baseline run
-
-- Database: `PostalCodes_PF`
-- GeoNames archive: 207 records; 83 unique postcodes; 207 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: french-postal-code: read 93, written 93, rejected 0; GeoNames places: 59; ranked 300, candidates 1.168
-
 ## Current database snapshot
 
 - Canonical observations: **300**
 - Unique postcodes: **83**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: french-postal-code,geonames-global-baseline
+- Statistical/reference places: **59**
+- Ranked leading-city candidates: **1168**
+- Persisted sources: french-postal-code,geonames-global-baseline,geonames-places
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source french-postal-code --countries PF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PF;Integrated Security=True;TrustServerCertificate=True;" --cache cache\french-postal-code`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries PF --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries PF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PF;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PF;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_PF`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from french-postal-code,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 300 observations and 83 unique postcodes.

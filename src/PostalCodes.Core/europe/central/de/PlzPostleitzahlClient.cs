@@ -21,10 +21,24 @@ public sealed class PlzPostleitzahlClient(HttpClient httpClient)
         var url = GetUrl(postcode);
         var page = await new CachedHtmlReferenceClient(httpClient).ReadAsync(
             url, cacheDirectory, forceDownload,
-            html => { _ = PlzPostleitzahlParser.ParseCity(html, postcode); }, cancellationToken);
-        var city = page.Html is null ? null : PlzPostleitzahlParser.ParseCity(page.Html, postcode);
+            _ => { }, cancellationToken);
+        string? city = null;
+        var status = page.Html is null ? "not-found" : "missing-ort";
+        if (page.Html is not null)
+        {
+            try
+            {
+                city = PlzPostleitzahlParser.ParseCity(page.Html, postcode);
+                if (city is not null) status = "matched";
+            }
+            catch (InvalidDataException exception)
+                when (exception.Message.Contains("Conflicting ", StringComparison.Ordinal))
+            {
+                status = "ambiguous";
+            }
+        }
         return new PlzPostleitzahlLookup(
-            city, page.Html is null ? "not-found" : city is null ? "missing-ort" : "matched",
+            city, status,
             url, page.RetrievedAtUtc, page.ContentSha256);
     }
 }

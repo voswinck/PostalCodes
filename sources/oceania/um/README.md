@@ -70,14 +70,25 @@ see US
 - Unique postcodes: **1**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: um-wikipedia-postal
+- Statistical/reference places: **4**
+- Ranked leading-city candidates: **0**
+- Persisted sources: geonames-places,um-wikipedia-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries UM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_UM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source um-wikipedia-postal --countries UM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_UM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\um-wikipedia-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries UM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_UM;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_UM`.
 
 ## Implementation record
 
-- Retrieval: Persisted from um-wikipedia-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-places,um-wikipedia-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1 observations and 1 unique postcodes.

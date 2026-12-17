@@ -345,7 +345,8 @@ public sealed class IrishWikipediaIngestionService(HttpClient httpClient, string
             LEFT JOIN telephony.AreaCodeDefinition AS d
                 ON d.AreaCodeDefinitionId = a.AreaCodeDefinitionId
                AND d.SourceId <> @SourceId
-            WHERE o.CountryIso = N'IE' AND o.SourceId = N'geonames-postal'
+            WHERE o.CountryIso = N'IE'
+              AND o.SourceId IN (N'geonames-postal', N'geonames-global-baseline')
               AND LEN(o.PostalCodeNormalized) = 3;
             """,
             connection);
@@ -476,7 +477,8 @@ public sealed class IrishWikipediaIngestionService(HttpClient httpClient, string
                 IF EXISTS (
                     SELECT 1 FROM geo.PostalCityCandidate AS c
                     JOIN geo.PostalCodeObservation AS o ON o.ObservationId = c.ObservationId
-                    WHERE o.CountryIso = N'IE' AND o.SourceId = N'geonames-postal'
+                    WHERE o.CountryIso = N'IE'
+                      AND o.SourceId IN (N'geonames-postal', N'geonames-global-baseline')
                       AND c.MatchMethod <> N'wikipedia-ie-explicit-town-reference'
                 )
                     THROW 50000, 'Existing Irish city candidates require an explicit merge decision.', 1;

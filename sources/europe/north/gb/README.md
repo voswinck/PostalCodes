@@ -65,27 +65,33 @@ ONSPD under OGL v3 with Royal Mail and OS caveats; contains Royal Mail data, so 
 
 `ONS Postcode Directory download licence Royal Mail`
 
-## Country split baseline run
-
-- Database: `PostalCodes_GB`
-- GeoNames archive: 27450 records; 3002 unique postcodes; 27450 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
-
 ## Current database snapshot
 
 - Canonical observations: **27450**
 - Unique postcodes: **3002**
 - Separate detail-tier rows: **3607346**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **238**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **6387**
+- Ranked leading-city candidates: **203081**
+- Persisted sources: doogal-postcodes,geonames-global-baseline,geonames-places,onspd-uk
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source doogal-postcodes --countries GB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GB;Integrated Security=True;TrustServerCertificate=True;" --archive cache\doogal-postcodes.zip`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries GB --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries GB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GB;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source onspd-uk --countries GB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GB;Integrated Security=True;TrustServerCertificate=True;" --archive cache\onspd-uk.zip`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries GB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GB;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_GB`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from doogal-postcodes,geonames-global-baseline,geonames-places,onspd-uk; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 27450 observations and 3002 unique postcodes.

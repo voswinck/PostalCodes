@@ -123,7 +123,8 @@ public sealed class IrishTownIngestionService
             FROM geo.PostalCodeObservation AS o
             CROSS JOIN stats.StatisticalPlace AS p
             INNER JOIN stats.IrishTownBoundary AS b ON b.StatisticalPlaceId = p.StatisticalPlaceId
-            WHERE o.CountryIso = N'IE' AND o.SourceId = N'geonames-postal'
+            WHERE o.CountryIso = N'IE'
+              AND o.SourceId IN (N'geonames-postal', N'geonames-global-baseline')
               AND LEN(o.PostalCodeNormalized) = 3
               AND o.Latitude IS NOT NULL AND o.Longitude IS NOT NULL
               AND p.SourceId = @SourceId AND p.SourceVersion = @Version
@@ -139,7 +140,8 @@ public sealed class IrishTownIngestionService
                  WHERE p.SourceId = @SourceId AND p.SourceVersion = @Version);
             DECLARE @Observations int =
                 (SELECT COUNT(*) FROM geo.PostalCodeObservation
-                 WHERE CountryIso = N'IE' AND SourceId = N'geonames-postal'
+                 WHERE CountryIso = N'IE'
+                   AND SourceId IN (N'geonames-postal', N'geonames-global-baseline')
                    AND LEN(PostalCodeNormalized) = 3);
             COMMIT TRANSACTION;
             SELECT @Matches, @MatchedObservations, @Observations;

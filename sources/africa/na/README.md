@@ -66,21 +66,33 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **149**
-- Unique postcodes: **149**
+- Canonical observations: **167**
+- Unique postcodes: **162**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **18**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: nampost
+- Statistical/reference places: **100**
+- Ranked leading-city candidates: **2**
+- Persisted sources: geonames-places,nampost,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries NA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source nampost --countries NA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nampost`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries NA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries NA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NA;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_NA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from nampost; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-places,nampost,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 149 observations and 149 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 167 observations and 162 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

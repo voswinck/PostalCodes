@@ -64,30 +64,35 @@ data.gov.sg Singapore Open Data Licence, verify; `mti.gov.sg` returned 200
 
 `OneMap SG postal code open data`
 
-## Country split baseline run
-
-- Database: `PostalCodes_SG`
-- GeoNames archive: 121154 records; 0 unique postcodes; 0 written; 0 rejected.
-- Status: OverLimit.
-- Enrichment/result: Above 50.000-row full-ingestion threshold.
-
 ## Current database snapshot
 
-- Canonical observations: **121154**
-- Unique postcodes: **121135**
+- Canonical observations: **121728**
+- Unique postcodes: **121157**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **574**
 - Google exact-postcode resolutions: **17**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **133**
+- Ranked leading-city candidates: **71012**
+- Persisted sources: geonames-global-baseline,geonames-places,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries SG --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries SG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SG;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_SG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 121154 observations and 121135 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 121728 observations and 121157 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

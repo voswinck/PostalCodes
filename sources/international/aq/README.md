@@ -68,14 +68,25 @@ Record-only until an official postal authority or UPU source is verified.
 - Unique postcodes: **1**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persisted sources: aq-wikipedia-postal
+- Statistical/reference places: **32**
+- Ranked leading-city candidates: **0**
+- Persisted sources: aq-wikipedia-postal,geonames-places
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source aq-wikipedia-postal --countries AQ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AQ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\aq-wikipedia-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries AQ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AQ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries AQ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AQ;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_AQ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from aq-wikipedia-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from aq-wikipedia-postal,geonames-places; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1 observations and 1 unique postcodes.

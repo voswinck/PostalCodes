@@ -69,30 +69,37 @@ Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post
 
 2026-12-16 live probe: 10,000 records, 9,980 unique postcodes, 0 invalid, 100% city, ISO StateIso, and coordinates. Scope: bounded 10,000-row sample of the FSA/full-file fallback. No telephone area-code or population data are present.
 
-## Country split baseline run
-
-- Database: `PostalCodes_CA`
-- GeoNames archive: 1657 records; 1653 unique postcodes; 1657 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold; NANPA definitions 476, postcode assignments 0
-
 ## Current database snapshot
 
-- Canonical observations: **1657**
-- Unique postcodes: **1653**
+- Canonical observations: **8537**
+- Unique postcodes: **8246**
 - Separate detail-tier rows: **900676**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **6880**
 - Google exact-postcode resolutions: **1**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Statistical/reference places: **4454**
+- Ranked leading-city candidates: **10136**
+- Persisted sources: geonames-ca-full-detail,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source geonames-ca-full-detail --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\detail\geonames-ca-full-detail`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries CA --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-nanpa-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nanpa`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_CA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-ca-full-detail,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 1657 observations and 1653 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 8537 observations and 8246 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

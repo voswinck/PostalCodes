@@ -25,7 +25,7 @@ public sealed class IrishAreaCodeIngestionService(string connectionString)
             LEFT JOIN stats.vwIrishPostalTownCoverage AS coverage
                 ON coverage.ObservationId = observation.ObservationId
             WHERE observation.CountryIso = N'IE'
-              AND observation.SourceId = N'geonames-postal'
+              AND observation.SourceId IN (N'geonames-postal', N'geonames-global-baseline')
               AND LEN(observation.PostalCodeNormalized) = 3;
             """,
             connection))

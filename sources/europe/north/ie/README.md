@@ -65,30 +65,38 @@ Full Eircode is a paid licence; do not redistribute
 
 `Eircode database licence routing key open data`
 
-## Country split baseline run
-
-- Database: `PostalCodes_IE`
-- GeoNames archive: 139 records; 139 unique postcodes; 139 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
-
 ## Current database snapshot
 
-- Canonical observations: **139**
-- Unique postcodes: **139**
+- Canonical observations: **321**
+- Unique postcodes: **285**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **36**
+- Wikidata observations: **182**
 - Google exact-postcode resolutions: **0**
-- Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline
+- Telephone-area assignments: **136**
+- Statistical/reference places: **2028**
+- Ranked leading-city candidates: **260**
+- Persisted sources: geonames-global-baseline,geonames-places,ie-cso-towns-2022,ie-telephone-areas,ie-wikipedia-routing-areas,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries IE --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries IE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-ie-towns --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\ie-cso-towns-2022`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-ie-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IE;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-ie-wikipedia --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\ie-wikipedia-routing-areas`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries IE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries IE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IE;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_IE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,ie-cso-towns-2022,ie-telephone-areas,ie-wikipedia-routing-areas,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 139 observations and 139 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 321 observations and 285 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

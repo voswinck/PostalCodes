@@ -65,30 +65,36 @@ Swiss Post publishes a free PLZ directory with terms, to confirm
 
 `opendata.swiss PLZ Verzeichnis Post`
 
-## Country split baseline run
-
-- Database: `PostalCodes_CH`
-- GeoNames archive: 4526 records; 3358 unique postcodes; 4487 written; 0 rejected.
-- Status: Ingested.
-- Enrichment/result: swisstopo-plz: read 5.699, written 4.061, rejected 0; GeoNames places skipped: archive absent or above 10,000-row sample threshold
-
 ## Current database snapshot
 
-- Canonical observations: **8547**
-- Unique postcodes: **3358**
+- Canonical observations: **11888**
+- Unique postcodes: **3419**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **3341**
 - Google exact-postcode resolutions: **238**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline,swisstopo-plz
+- Statistical/reference places: **5092**
+- Ranked leading-city candidates: **60731**
+- Persisted sources: geonames-global-baseline,geonames-places,swisstopo-plz,wikidata-postal
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries CH --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries CH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CH;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source swisstopo-plz --countries CH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CH;Integrated Security=True;TrustServerCertificate=True;" --cache cache\swisstopo-plz`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries CH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CH;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries CH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CH;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_CH`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,swisstopo-plz; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,swisstopo-plz,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 8547 observations and 3358 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 11888 observations and 3419 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

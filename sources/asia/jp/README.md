@@ -65,27 +65,32 @@ Free CSV, Japan Post terms say free use; verify
 
 `郵便番号データダウンロード æ—¥æœ¬éƒµä¾¿`
 
-## Country split baseline run
-
-- Database: `PostalCodes_JP`
-- GeoNames archive: 146883 records; 0 unique postcodes; 0 written; 0 rejected.
-- Status: OverLimit.
-- Enrichment/result: Above 50.000-row full-ingestion threshold.
-
 ## Current database snapshot
 
 - Canonical observations: **271033**
 - Unique postcodes: **143012**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
+- Wikidata observations: **0**
 - Google exact-postcode resolutions: **248**
 - Telephone-area assignments: **0**
-- Persisted sources: geonames-global-baseline,japan-post
+- Statistical/reference places: **2163**
+- Ranked leading-city candidates: **2590376**
+- Persisted sources: geonames-global-baseline,geonames-places,japan-post
 - Persistence status: persisted
+
+### Executed ingestion commands
+
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries JP --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries JP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JP;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source japan-post --countries JP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JP;Integrated Security=True;TrustServerCertificate=True;" --cache cache\japan-post`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries JP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JP;Integrated Security=True;TrustServerCertificate=True;"`
+
+These commands produced persisted rows or cross-reference records in `PostalCodes_JP`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,japan-post; this run supersedes prior research-only status.
+- Retrieval: Persisted from geonames-global-baseline,geonames-places,japan-post; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 271033 observations and 143012 unique postcodes.
