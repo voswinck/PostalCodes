@@ -132,14 +132,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_DK].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -148,7 +148,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | DK | DK-84 | 0800 | Høje-Taastrup | 55.647100 | 12.274200 | 169 | 55258 | +45 | 🟢 |
 | DK | DK-81 | 0900 | København | 57.048000 | 9.918700 | 101 | 653664 | +45 | 🟢 |
 | DK | DK-84 | 0917 | København | 55.675900 | 12.565500 | 2618425 | 1153615 | +45 | 🟢 |
-| DK | DK-81 | 0960 | Udland | 56.804000 | 9.514400 |  |  | +45 | 🟢 |
+| DK | DK-81 | 0960 | Udland | 56.804000 | 9.514400 |  |  | +45 | 🟡 |
 | DK | DK-81 | 0999 | København | 57.720900 | 10.583900 | 101 | 653664 | +45 | 🟢 |
 | DK | DK-84 | 1000 | København | 55.676111 | 12.568889 | 101 | 653664 | +45 31 | 🟢 |
 | DK | DK-84 | 1001 | København | 55.675900 | 12.565500 | 101 | 653664 | +45 31 | 🟢 |

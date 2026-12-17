@@ -6,12 +6,6 @@
 - [Next: Latvia (LV)](../../north/lv/README.md)
 
 
-## Navigation
-
-- [Up: West Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [LU.zip](https://download.geonames.org/export/zip/LU.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -128,24 +122,24 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_LU].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
 | LU | LU-LU | 1111 | Luxembourg | 49.600730 | 6.115420 | 2960316 | 76684 | +352 25 | 🟢 |
-| LU |  | 1122 | Paul Wurth S.A. |  |  |  |  |  | 🟠 |
+| LU |  | 1122 | Paul Wurth S.A. |  |  |  |  |  | 🔴 |
 | LU | LU-LU | 1141 | Cessange | 49.595370 | 6.108830 | 2960694 | 5111 | +352 25 | 🟢 |
 | LU | LU-LU | 1210 | Luxembourg | 49.618333 | 6.100833 | 2960316 | 76684 | +352 25 | 🟢 |
-| LU |  | 1235 | Q110497575 |  |  |  |  |  | 🟠 |
+| LU |  | 1235 | Q110497575 |  |  |  |  |  | 🔴 |
 | LU | LU-LU | 1240 | Dommeldange | 49.629410 | 6.171790 | 2960645 | 3012 |  | 🟢 |
 | LU | LU-LU | 1248 | Luxembourg | 49.598440 | 6.114040 | 2960316 | 76684 | +352 25 | 🟢 |
 | LU | LU-LU | 1264 | Limpertsberg | 49.632350 | 6.114450 | 2960330 | 11521 |  | 🟢 |

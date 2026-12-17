@@ -6,11 +6,6 @@
 - [Next: Nicaragua (NI)](../../americas/central/ni/README.md)
 
 
-## Navigation
-
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -124,14 +119,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_NG].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -143,7 +138,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | NG | NG-KD | 008241 | Kaduna | 10.500324 | 7.444505 | 2335727 | 1850000 | +234 2062 | 🟢 |
 | NG | NG-AB | 01021110018 | Eziukwu Primary Health Centre | 5.100900 | 7.373350 |  |  |  | 🟡 |
 | NG | NG-AB | 01021220030 | Aba | 5.107727 | 7.362122 | 2353151 | 1160000 | +234 2082 | 🟢 |
-| NG | NG-AD | 02010101 | Shebore Primary School |  |  |  |  |  | 🟡 |
+| NG | NG-AD | 02010101 | Shebore Primary School |  |  |  |  |  | 🟠 |
 | NG | NG-AD | 02031110069 | Buwangal Primary Health Clinic | 9.200000 | 12.430000 |  |  |  | 🟡 |
 | NG | NG-AD | 02111110047 | Wuro-Ladde Primary Health Care Center | 9.891630 | 13.204240 |  |  |  | 🟡 |
 | NG | NG-AD | 02131110001 | Bazza Town Primary Health Care Center | 10.571130 | 13.326390 |  |  |  | 🟡 |

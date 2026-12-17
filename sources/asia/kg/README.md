@@ -6,11 +6,6 @@
 - [Next: Cambodia (KH)](../kh/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_KG].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -145,7 +140,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | KG | KG-C | 720000720085 | Bishkek | 42.866667 | 74.566667 | 1528675 | 900000 |  | 🟢 |
 | KG | KG-C | 720005 | Kyrgyz National Agrarian University | 42.850909 | 74.605048 |  |  |  | 🟡 |
 | KG | KG-C | 720011 | Embassy of Hungary to Kyrgyzstan | 42.871944 | 74.620556 |  |  |  | 🟡 |
-| KG |  | 720021 | Sky Mobile |  |  |  |  |  | 🟠 |
+| KG |  | 720021 | Sky Mobile |  |  |  |  |  | 🔴 |
 | KG | KG-C | 720040 | Bishkek | 42.871182 | 74.609178 | 1528675 | 900000 |  | 🟢 |
 | KG | KG-O | 720096 | Kyzyl-Alay | 39.860000 | 73.280000 |  |  |  | 🟡 |
 

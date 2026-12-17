@@ -6,11 +6,6 @@
 - [Next: New Zealand (NZ)](../../oceania/nz/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,20 +120,20 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_NP].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| NP |  | 00977 | Devkota Memorial Higher Secondary School |  |  |  |  |  | 🟠 |
+| NP |  | 00977 | Devkota Memorial Higher Secondary School |  |  |  |  |  | 🔴 |
 | NP | NP-P3 | 03011 | Peaceful Cottage & Cafe du mont | 27.723945 | 85.524893 |  |  |  | 🟡 |
 | NP | NP-P3 | 0977 | Hotel Heritage Malla | 27.670430 | 85.426990 |  |  |  | 🟡 |
 | NP |  | 10100 | Khalanga | 29.830000 | 80.550000 |  | 8577 |  | 🟠 |

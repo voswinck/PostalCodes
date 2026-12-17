@@ -6,12 +6,6 @@
 - [Next: French Polynesia (PF)](../../../oceania/pf/README.md)
 
 
-## Navigation
-
-- [Up: South Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [PE.zip](https://download.geonames.org/export/zip/PE.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -127,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_PE].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -145,7 +139,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | PE | PE-AMA | 01100 | Santa Rosa | -6.042580 | -77.919300 | 6383085 | 58 |  | 🟢 |
 | PE | PE-AMA | 01110 | Churuja | -6.019670 | -77.951750 | 3698056 | 248 |  | 🟢 |
 | PE | PE-AMA | 01120 | San Carlos | -5.965970 | -77.945240 | 3692611 | 295 |  | 🟢 |
-| PE | PE-AMA | 01130 | Alumbre | -5.945400 | -78.023400 |  |  | +51 | 🟢 |
+| PE | PE-AMA | 01130 | Alumbre | -5.945400 | -78.023400 |  |  | +51 | 🟡 |
 | PE | PE-AMA | 01131 | Pedro Ruiz Gallo | -5.945940 | -77.977420 | 8030033 | 5602 |  | 🟢 |
 | PE | PE-AMA | 01140 | Cuispes | -5.928550 | -77.944070 | 3697646 | 364 |  | 🟢 |
 | PE | PE-AMA | 01150 | Florida ( Pomacochas) | -5.823600 | -77.959200 | 3697009 | 3570 | +51 | 🟢 |

@@ -6,11 +6,6 @@
 - [Next: Panama (PA)](../../americas/central/pa/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,23 +120,23 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_OM].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
 | OM |  | 100 | Al Husn Hotel Muscat | 23.551653 | 58.659441 |  |  |  | 🟠 |
-| OM |  | 115 | Bangladesh School Muscat |  |  |  |  |  | 🟠 |
+| OM |  | 115 | Bangladesh School Muscat |  |  |  |  |  | 🔴 |
 | OM |  | 118 | Hilton Garden Inn Muscat Al Khuwair | 23.594318 | 58.420610 |  |  |  | 🟠 |
-| OM |  | POSTCODE112 | Embassy of the People's Republic of China, Muscat |  |  |  |  |  | 🟠 |
+| OM |  | POSTCODE112 | Embassy of the People's Republic of China, Muscat |  |  |  |  |  | 🔴 |
 
 ## Country navigation
 

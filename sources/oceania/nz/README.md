@@ -6,11 +6,6 @@
 - [Next: Oman (OM)](../../asia/om/README.md)
 
 
-## Navigation
-
-- [Up: Oceania index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [NZ.zip](https://download.geonames.org/export/zip/NZ.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../international/geonames.md).
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_NZ].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -144,10 +139,10 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | NZ | NZ-NTL | 0116 | Ruakaka | -35.876079 | 174.455784 | 6231027 | 2910 | +64 943 | 🟢 |
 | NZ | NZ-NTL | 0140 | Whangarei | -35.716116 | 174.318379 | 6230919 | 50900 | +64 943 | 🟢 |
 | NZ | NZ-NTL | 0141 | Tikipunga | -35.684477 | 174.302789 | 6230839 | 8440 | +64 943 | 🟢 |
-| NZ | NZ-NTL | 0142 | Sherwood Rise | -35.748700 | 174.359800 |  |  | +64 | 🟢 |
+| NZ | NZ-NTL | 0142 | Sherwood Rise | -35.748700 | 174.359800 |  |  | +64 | 🟡 |
 | NZ | NZ-NTL | 0143 | Whangarei | -35.744864 | 174.275713 | 6230919 | 50900 | +64 943 | 🟢 |
 | NZ | NZ-NTL | 0144 | Tikipunga | -35.683559 | 174.328317 | 6230839 | 8440 | +64 943 | 🟢 |
-| NZ | NZ-NTL | 0145 | Kensington | -35.710300 | 174.313500 |  |  | +64 | 🟢 |
+| NZ | NZ-NTL | 0145 | Kensington | -35.710300 | 174.313500 |  |  | +64 | 🟡 |
 
 ## Country navigation
 
