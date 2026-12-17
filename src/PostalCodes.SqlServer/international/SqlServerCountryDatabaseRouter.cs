@@ -254,6 +254,10 @@ public sealed class SqlServerCountryDatabaseRouter
                   AND (CountryIso <> N'LU' OR
                        PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
                        OR PostalCodeNormalized LIKE N'L[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'NL' OR
+                       PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
+                       OR PostalCodeNormalized LIKE
+                          N'[0-9][0-9][0-9][0-9][A-Z][A-Z]')
                   AND (CountryIso NOT IN (N'DK', N'NO') OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9]')
                   AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU')

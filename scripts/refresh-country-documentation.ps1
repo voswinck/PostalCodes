@@ -48,6 +48,7 @@ $postalFormatDocumentation = @{
     KZ = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Kazakhstan" }
     MY = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Malaysia" }
     LU = @{ Format = "four numeric digits (source records may prefix L; canonical output strips it)"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Luxembourg" }
+    NL = @{ Format = "four numeric digits for area-level records or four digits plus two letters for a full postcode"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_the_Netherlands" }
     AR = @{ Format = "NNNN, ANNNN, or ANNNNAAA; the four-digit base remains in use"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Argentina" }
     EE = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
 }

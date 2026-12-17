@@ -11,6 +11,7 @@ public static class PostalCodeValidator
             && !string.IsNullOrWhiteSpace(record.SourceRecordKey)
             && IsValidFrenchPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidCanadianPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidDutchPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidLuxembourgPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidFixedNumericPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidUsPostalCode(record.CountryIso, record.PostalCodeNormalized)
@@ -87,6 +88,14 @@ public static class PostalCodeValidator
         || (normalizedPostalCode.Length == 5
             && normalizedPostalCode[0] == 'L'
             && IsAsciiDigits(normalizedPostalCode[1..]));
+
+    private static bool IsValidDutchPostalCode(
+        string countryIso, string normalizedPostalCode) =>
+        countryIso != "NL"
+        || (normalizedPostalCode.Length == 4 && IsAsciiDigits(normalizedPostalCode))
+        || (normalizedPostalCode.Length == 6
+            && IsAsciiDigits(normalizedPostalCode[..4])
+            && normalizedPostalCode[4..].All(char.IsAsciiLetter));
 
     private static bool IsValidUsPostalCode(
         string countryIso, string normalizedPostalCode) =>

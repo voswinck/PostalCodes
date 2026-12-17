@@ -159,6 +159,7 @@ public sealed class GlobalSourceCatalogTests
     [InlineData("KZ", "six numeric digits")]
     [InlineData("MY", "five numeric digits")]
     [InlineData("LU", "four numeric digits")]
+    [InlineData("NL", "four digits plus two letters")]
     [InlineData("UA", "five numeric digits")]
     [InlineData("IN", "six numeric digits")]
     [InlineData("PL", "five numeric digits")]
