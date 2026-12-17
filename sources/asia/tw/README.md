@@ -6,11 +6,6 @@
 - [Next: Tanzania (TZ)](../../africa/tz/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_TW].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -142,10 +137,10 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | TW | TW-TPE | 100004 | Taipei | 25.044081 | 121.532218 | 1668341 | 7871900 | +886 2 | 🟢 |
 | TW | TW-TPE | 100005 | Zhongshan Hall | 25.043100 | 121.510000 |  |  |  | 🟡 |
 | TW | TW-TPE | 100006 | New Taipei City | 25.039986 | 121.510792 | 12908892 | 4004367 | +886 2 | 🟢 |
-| TW |  | 100022 | Q97752136 |  |  |  |  |  | 🟠 |
+| TW |  | 100022 | Q97752136 |  |  |  |  |  | 🔴 |
 | TW | TW-TPE | 10005 | Taipei | 25.044540 | 121.501460 | 1668341 | 7871900 | +886 2 | 🟢 |
 | TW | TW-TPE | 100052 | Taipei | 25.030900 | 121.512000 | 1668341 | 7871900 | +886 2 | 🟢 |
-| TW |  | 100216 | National Human Rights Commission |  |  |  |  |  | 🟠 |
+| TW |  | 100216 | National Human Rights Commission |  |  |  |  |  | 🔴 |
 | TW | TW-TPE | 10029 | Neihu | 25.046090 | 121.506740 | 1671467 | 274538 | +886 2 | 🟢 |
 | TW | TW-TPE | 10042 | Zhongshan Hall | 25.043100 | 121.510000 |  |  |  | 🟡 |
 

@@ -6,12 +6,6 @@
 - [Next: St Vincent and the Grenadines (VC)](../../../americas/north/vc/README.md)
 
 
-## Navigation
-
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [VA.zip](https://download.geonames.org/export/zip/VA.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -128,14 +122,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_VA].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -144,7 +138,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | VA |  | 00120 | Vatican City | 41.904000 | 12.453000 | 6691831 | 829 |  | 🟡 |
 | VA |  | 00165 | Vatican City | 41.897500 | 12.460833 | 6691831 | 829 |  | 🟡 |
 | VA |  | 00193 | Vatican City | 41.901332 | 12.455915 | 6691831 | 829 |  | 🟡 |
-| VA |  | 00196 | Embassy of Italy to the Holy See |  |  |  |  |  | 🟠 |
+| VA |  | 00196 | Embassy of Italy to the Holy See |  |  |  |  |  | 🔴 |
 
 ## Country navigation
 

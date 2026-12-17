@@ -6,12 +6,6 @@
 - [Next: Senegal (SN)](../../../africa/sn/README.md)
 
 
-## Navigation
-
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [SM.zip](https://download.geonames.org/export/zip/SM.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -128,14 +122,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_SM].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -146,7 +140,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | SM | SM-09 | 47891 | Dogana | 43.950000 | 12.500000 | 3177564 | 7000 |  | 🟢 |
 | SM | SM-09 | 47892 | Acquaviva | 43.945153 | 12.417999 | 3183500 | 1530 |  | 🟢 |
 | SM | SM-06 | 47893 | Borgo Maggiore | 43.957488 | 12.455255 | 3181793 | 6424 |  | 🟢 |
-| SM | SM-02 | 47894 | Chiesanuova | 43.914291 | 12.420864 |  |  | +378 | 🟢 |
+| SM | SM-02 | 47894 | Chiesanuova | 43.914291 | 12.420864 |  |  | +378 | 🟡 |
 | SM | SM-03 | 47895 | Domagnano | 43.951655 | 12.486788 | 3177542 | 3161 | +378 | 🟢 |
 | SM | SM-04 | 47896 | Faetano | 43.933300 | 12.500000 | 3177299 | 1177 | +378 | 🟢 |
 | SM | SM-05 | 47897 | Fiorentino | 43.900000 | 12.450000 | 3176966 | 2510 | +378 | 🟢 |

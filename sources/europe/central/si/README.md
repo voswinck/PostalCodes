@@ -6,12 +6,6 @@
 - [Next: Svalbard and Jan Mayen (SJ)](../../north/sj/README.md)
 
 
-## Navigation
-
-- [Up: Central Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [SI.zip](https://download.geonames.org/export/zip/SI.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -128,25 +122,25 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_SI].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
 | SI |  | 1000 | Ljubljana | 46.054400 | 14.508700 | 3196359 | 272220 | +386 1 | 🟡 |
-| SI |  | 1000LJUBLJANA | Faculty of Computer and Information Science |  |  |  |  |  | 🟠 |
+| SI |  | 1000LJUBLJANA | Faculty of Computer and Information Science |  |  |  |  |  | 🔴 |
 | SI |  | 1001 | Ljubljana | 46.051100 | 14.505100 | 3196359 | 272220 | +386 1 | 🟡 |
 | SI |  | 1005 | Ljubljana | 46.054400 | 14.508700 | 3196359 | 272220 | +386 1 | 🟡 |
-| SI |  | 1107 | Embassy of Romania, Ljubljana |  |  |  |  |  | 🟠 |
-| SI |  | 1110 | Španski Borci |  |  |  |  |  | 🟠 |
+| SI |  | 1107 | Embassy of Romania, Ljubljana |  |  |  |  |  | 🔴 |
+| SI |  | 1110 | Španski Borci |  |  |  |  |  | 🔴 |
 | SI | SI-061 | 1210 | Ljubljana | 46.120833 | 14.438056 | 3196359 | 272220 | +386 1 | 🟢 |
 | SI | SI-061 | 1211 | Ljubljana | 46.128056 | 14.488889 | 3196359 | 272220 | +386 1 | 🟢 |
 | SI |  | 1215 | Medvode | 46.130490 | 14.402720 | 3195281 | 5380 |  | 🟡 |

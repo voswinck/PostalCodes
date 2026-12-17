@@ -6,11 +6,6 @@
 - [Next: Sudan (SD)](../../africa/sd/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_SA].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -144,7 +139,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | SA | SA-01 | 11472 | Riyadh | 24.686355 | 46.683314 | 108410 | 4205961 |  | 🟢 |
 | SA | SA-01 | 1156412665 | Riyadh | 24.638333 | 46.715000 |  | 7009100 |  | 🟡 |
 | SA | SA-01 | 116 | Riyadh | 24.722778 | 46.772500 | 108410 | 4205961 |  | 🟢 |
-| SA |  | 11693 | Embassy of Mexico, Riyadh |  |  |  |  |  | 🟠 |
+| SA |  | 11693 | Embassy of Mexico, Riyadh |  |  |  |  |  | 🔴 |
 | SA | SA-01 | 12213 | Hyatt Regency Riyadh Olaya | 24.698358 | 46.682396 |  |  |  | 🟡 |
 | SA | SA-01 | 12234 | Riyadh | 24.707290 | 46.708497 | 108410 | 4205961 |  | 🟢 |
 | SA | SA-01 | 12283 | Riyadh | 24.764665 | 46.657160 | 108410 | 4205961 |  | 🟢 |

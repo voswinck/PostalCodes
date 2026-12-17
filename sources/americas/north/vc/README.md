@@ -6,12 +6,6 @@
 - [Next: Venezuela (VE)](../../south/ve/README.md)
 
 
-## Navigation
-
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -131,21 +125,21 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_VC].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
 | VC | VC-04 | VC0100 | Kingstown | 13.155270 | -61.227420 | 3577887 | 24518 | +1 784 | 🟢 |
-| VC | VC-06 | VC0450 | Mandarin Oriental Canouan | 12.713340 | -61.321570 |  |  | +1 784 | 🟢 |
+| VC | VC-06 | VC0450 | Mandarin Oriental Canouan | 12.713340 | -61.321570 |  |  | +1 784 | 🟡 |
 
 ## Country navigation
 

@@ -6,12 +6,6 @@
 - [Next: Vietnam (VN)](../../../asia/vn/README.md)
 
 
-## Navigation
-
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [VI.zip](https://download.geonames.org/export/zip/VI.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -133,25 +127,25 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_VI].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| VI |  | 00801 | St Thomas | 18.348400 | -64.974000 |  |  | +1 340 | 🟡 |
+| VI |  | 00801 | St Thomas | 18.348400 | -64.974000 |  |  | +1 340 | 🟠 |
 | VI |  | 0080100804 | Charlotte Amalie | 18.350000 | -64.950000 | 4795467 | 20000 |  | 🟡 |
 | VI |  | 00802 | Charlotte Amalie | 18.341326 | -64.933675 | 4795467 | 20000 | +1 340 | 🟡 |
-| VI |  | 00803 | St Thomas | 18.322300 | -64.963700 |  |  | +1 340 | 🟡 |
-| VI |  | 00804 | St Thomas | 18.322300 | -64.963700 |  |  | +1 340 | 🟡 |
-| VI |  | 00805 | St Thomas | 18.322300 | -64.963700 |  |  | +1 340 | 🟡 |
+| VI |  | 00803 | St Thomas | 18.322300 | -64.963700 |  |  | +1 340 | 🟠 |
+| VI |  | 00804 | St Thomas | 18.322300 | -64.963700 |  |  | +1 340 | 🟠 |
+| VI |  | 00805 | St Thomas | 18.322300 | -64.963700 |  |  | +1 340 | 🟠 |
 | VI |  | 00820 | Christiansted | 17.750000 | -64.750000 | 4795479 | 1866 | +1 340 | 🟡 |
 | VI |  | 00821 | Christiansted | 17.750000 | -64.750000 | 4795479 | 1866 | +1 340 | 🟡 |
 | VI |  | 00822 | Christiansted | 17.750000 | -64.750000 | 4795479 | 1866 | +1 340 | 🟡 |

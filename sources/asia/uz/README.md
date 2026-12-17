@@ -6,11 +6,6 @@
 - [Next: Vatican City (VA)](../../europe/south/va/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_UZ].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -145,7 +140,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | UZ | UZ-TK | 100031 | Tashkent | 41.301103 | 69.259500 | 1512569 | 1978028 |  | 🟢 |
 | UZ | UZ-TK | 100047 | DoubleTree by Hilton Tashkent | 41.303283 | 69.319513 |  |  |  | 🟡 |
 | UZ | UZ-TK | 100052 | Yunusobod | 41.325739 | 69.296355 | 1512296 | 352000 |  | 🟢 |
-| UZ |  | 100060 | Bank Saderat Tashkent |  |  |  |  |  | 🟠 |
+| UZ |  | 100060 | Bank Saderat Tashkent |  |  |  |  |  | 🔴 |
 | UZ | UZ-TK | 100084 | Yunusobod | 41.328586 | 69.293936 | 1512296 | 352000 |  | 🟢 |
 | UZ | UZ-TK | 100125 | Yunusobod | 41.338400 | 69.340880 | 1512296 | 352000 |  | 🟢 |
 

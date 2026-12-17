@@ -6,11 +6,6 @@
 - [Next: Tunisia (TN)](../../africa/tn/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,20 +120,20 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_TM].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| TM | TM-S | 744000 | Archabil avenue |  |  |  |  |  | 🟡 |
+| TM | TM-S | 744000 | Archabil avenue |  |  |  |  |  | 🟠 |
 | TM | TM-A | 744000744901 | Ashgabat | 37.950000 | 58.383333 | 162183 | 1030063 |  | 🟢 |
 | TM | TM-B | 745000 | Türkmenbaşy | 40.005539 | 52.993283 | 601594 | 91745 |  | 🟢 |
 | TM | TM-B | 745100 | Balkanabat | 39.511944 | 54.365000 |  | 123190 |  | 🟡 |

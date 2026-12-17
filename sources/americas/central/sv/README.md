@@ -6,12 +6,6 @@
 - [Next: Eswatini (SZ)](../../../africa/sz/README.md)
 
 
-## Navigation
-
-- [Up: Central Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -126,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_SV].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -142,8 +136,8 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | SV |  | 01101 | San Salvador | 13.697597 | -89.191156 | 3583361 | 525990 |  | 🟡 |
 | SV |  | 01129 | San Martín | 13.738589 | -89.055219 | 3583471 | 39361 |  | 🟡 |
 | SV |  | 01317 | Las Vueltas | 14.093681 | -88.889153 |  | 1609 |  | 🟠 |
-| SV |  | 06956SANSALVADORELSALVADORCA | Embassy of the Republic of China (Taiwan), San Salvador |  |  |  |  |  | 🟠 |
-| SV |  | 503 | San Martín |  |  | 3583471 | 39361 |  | 🟡 |
+| SV |  | 06956SANSALVADORELSALVADORCA | Embassy of the Republic of China (Taiwan), San Salvador |  |  |  |  |  | 🔴 |
+| SV |  | 503 | San Martín |  |  | 3583471 | 39361 |  | 🟠 |
 
 ## Country navigation
 
