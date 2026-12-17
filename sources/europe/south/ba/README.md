@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| BA-POSTA | BH Posta | https://posta.ba | lookup | postcode | lookup-only | L |
-| G1 | GeoNames postal | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; latlon; admin | CC BY 4.0 | M |
-| G2 | Eurostat TERCET postcode-NUTS | https://gisco-services.ec.europa.eu/tercet/flat-files | CSV zip | state via NUTS3 | verify current Eurostat terms | M |
-| G3 | Wikidata SPARQL | https://query.wikidata.org/sparql | JSON API | iso3166-2; phone; population; coordinates | CC0 | M |
-| G4 | Eurostat GISCO LAU | https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units | GeoJSON/CSV | population for place disambiguation | verify current Eurostat terms | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  BA-POSTA | [BH Posta](https://posta.ba) | lookup | postcode | lookup-only | L  |
+|  G1 | [GeoNames postal](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; latlon; admin | CC BY 4.0 | M  |
+|  G2 | [Eurostat TERCET postcode-NUTS](https://gisco-services.ec.europa.eu/tercet/flat-files) | CSV zip | state via NUTS3 | verify current Eurostat terms | M  |
+|  G3 | [Wikidata SPARQL](https://query.wikidata.org/sparql) | JSON API | iso3166-2; phone; population; coordinates | CC0 | M  |
+|  G4 | [Eurostat GISCO LAU](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units) | GeoJSON/CSV | population for place disambiguation | verify current Eurostat terms | M  |
 
 Candidates are cross-references, not blanket legal approval. Shared and country-specific sources are selected by field; do not scrape public lookup pages in bulk.
 
@@ -131,9 +131,9 @@ FROM [PostalCodes_BA].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | BA | BA-SRP* | 2236 | Sokolac | 43.814167 | 18.790000 | 3190385 | 8842 |  | 🟢 |
 | BA | BA-SRP* | 228729 | Balabani | 44.675556 | 17.243333 | 3246081 | 1 |  | 🟢 |

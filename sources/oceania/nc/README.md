@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| laposte-hexasmal | La Poste | https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw | CSV | postcode;commune;INSEE | Licence Ouverte 2.0 | H |
-| geonames-nc | GeoNames | https://download.geonames.org/export/zip/NC.zip | TSV zip | postcode;place;latlon | CC BY 4.0 | H |
-| opt-nc | OPT-NC | https://www.opt.nc/ | lookup | postcode lookup | lookup terms | M |
-| geonames-postal | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  laposte-hexasmal | [La Poste](https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw) | CSV | postcode;commune;INSEE | Licence Ouverte 2.0 | H  |
+|  geonames-nc | [GeoNames](https://download.geonames.org/export/zip/NC.zip) | TSV zip | postcode;place;latlon | CC BY 4.0 | H  |
+|  opt-nc | [OPT-NC](https://www.opt.nc/) | lookup | postcode lookup | lookup terms | M  |
+|  geonames-postal | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M  |
 
 Candidates are cross-references, not blanket legal approval. Inactive countries remain record-only; do not ingest conflicting GeoNames rows without an explicit correction rule.
 
@@ -129,9 +129,9 @@ FROM [PostalCodes_NC].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | NC |  | 98800 | Nouméa | -22.263985 | 166.456205 | 2139521 | 93060 | +687 | 🟡 |
 | NC |  | 98809 | Mont-Dore | -22.228514 | 166.535211 | 2140066 | 24680 | +687 | 🟡 |

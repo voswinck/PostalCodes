@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| NO-BRING | Bring Postnummerregister | https://www.bring.no/tjenester/adressetjenester/postnummer | TSV/CSV | postcode; place; kommune | Bring terms | H |
-| NO-KARTVERKET | Kartverket Adresser | https://ws.geonorge.no/adresser/v1/ | JSON API | coords; kommune | CC BY 4.0 | H |
-| G1 | GeoNames postal | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; latlon; admin | CC BY 4.0 | M |
-| G2 | Eurostat TERCET postcode-NUTS | https://gisco-services.ec.europa.eu/tercet/flat-files | CSV zip | state via NUTS3 | verify current Eurostat terms | M |
-| G3 | Wikidata SPARQL | https://query.wikidata.org/sparql | JSON API | iso3166-2; phone; population; coordinates | CC0 | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  NO-BRING | [Bring Postnummerregister](https://www.bring.no/tjenester/adressetjenester/postnummer) | TSV/CSV | postcode; place; kommune | Bring terms | H  |
+|  NO-KARTVERKET | [Kartverket Adresser](https://ws.geonorge.no/adresser/v1/) | JSON API | coords; kommune | CC BY 4.0 | H  |
+|  G1 | [GeoNames postal](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; latlon; admin | CC BY 4.0 | M  |
+|  G2 | [Eurostat TERCET postcode-NUTS](https://gisco-services.ec.europa.eu/tercet/flat-files) | CSV zip | state via NUTS3 | verify current Eurostat terms | M  |
+|  G3 | [Wikidata SPARQL](https://query.wikidata.org/sparql) | JSON API | iso3166-2; phone; population; coordinates | CC0 | M  |
 
 Candidates are cross-references, not blanket legal approval. Shared and country-specific sources are selected by field; do not scrape public lookup pages in bulk.
 
@@ -131,9 +131,9 @@ FROM [PostalCodes_NO].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | NO | NO-03 | 0001 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
 | NO | NO-03 | 00011299 | Oslo | 59.913333 | 10.738889 | 3143244 | 1082575 | +47 22 | 🟢 |

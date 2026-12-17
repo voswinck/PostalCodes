@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| NIPOST-DIGITAL | NIPOST | https://postcode.gov.ng/ | API/web | 11-char building postcode; state letters | restricted/API key | medium |
-| X-GNZ | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; admin; latlon | CC BY 4.0 | high |
-| X-GNG | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TSV zip | place; latlon; population | CC BY 4.0 | high |
-| X-WD | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | medium |
-| X-OSM | OpenStreetMap | https://download.geofabrik.de/africa/ | PBF | addr:postcode; place; boundaries | ODbL | low |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  NIPOST-DIGITAL | [NIPOST](https://postcode.gov.ng/) | API/web | 11-char building postcode; state letters | restricted/API key | medium  |
+|  X-GNZ | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; admin; latlon | CC BY 4.0 | high  |
+|  X-GNG | [GeoNames gazetteer](https://download.geonames.org/export/dump/) | TSV zip | place; latlon; population | CC BY 4.0 | high  |
+|  X-WD | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | medium  |
+|  X-OSM | [OpenStreetMap](https://download.geofabrik.de/africa/) | PBF | addr:postcode; place; boundaries | ODbL | low  |
 
 Candidates are cross-references, not blanket legal approval. No-source and restricted entries remain explicit blockers; do not scrape public finders without permission.
 
@@ -128,9 +128,9 @@ FROM [PostalCodes_NG].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | NG | NG-ZA | 000234 | Maru | 12.177587 | 6.662765 | 2330717 | 11496 |  | 🟢 |
 | NG | NG-SO | 000333 | Kara, Wood Market Sokoto | 13.062759 | 5.227416 |  |  |  | 🟡 |

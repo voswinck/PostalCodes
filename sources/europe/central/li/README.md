@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| LI-SWISSTOPO | swisstopo file (FL rows) | same as CH-SWISSTOPO | CSV | place; coords | OGD | M |
-| G1 | GeoNames postal | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; latlon; admin | CC BY 4.0 | M |
-| G2 | Eurostat TERCET postcode-NUTS | https://gisco-services.ec.europa.eu/tercet/flat-files | CSV zip | state via NUTS3 | verify current Eurostat terms | M |
-| G3 | Wikidata SPARQL | https://query.wikidata.org/sparql | JSON API | iso3166-2; phone; population; coordinates | CC0 | M |
-| G4 | Eurostat GISCO LAU | https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units | GeoJSON/CSV | population for place disambiguation | verify current Eurostat terms | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  LI-SWISSTOPO | [swisstopo file (FL rows)](same as CH-SWISSTOPO) | CSV | place; coords | OGD | M  |
+|  G1 | [GeoNames postal](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; latlon; admin | CC BY 4.0 | M  |
+|  G2 | [Eurostat TERCET postcode-NUTS](https://gisco-services.ec.europa.eu/tercet/flat-files) | CSV zip | state via NUTS3 | verify current Eurostat terms | M  |
+|  G3 | [Wikidata SPARQL](https://query.wikidata.org/sparql) | JSON API | iso3166-2; phone; population; coordinates | CC0 | M  |
+|  G4 | [Eurostat GISCO LAU](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units) | GeoJSON/CSV | population for place disambiguation | verify current Eurostat terms | M  |
 
 Candidates are cross-references, not blanket legal approval. Shared and country-specific sources are selected by field; do not scrape public lookup pages in bulk.
 
@@ -132,9 +132,9 @@ FROM [PostalCodes_LI].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | LI | LI-02 | 9485 | Nendeln | 47.200000 | 9.547222 | 3042052 | 1407 | +423 | 🟢 |
 | LI | LI-10 | 94859498 | Triesenberg | 47.145000 | 9.553889 | 3042033 | 2643 |  | 🟢 |

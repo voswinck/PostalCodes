@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| SAPO-TXT | SA Post Office | https://www.postoffice.co.za/Questions/postalcodes.txt | quoted CSV | PlaceName,BoxCode,StrCode,Town | not stated (restricted per repo note) | medium |
-| SAPO-XLS | SA Post Office | https://www.postoffice.co.za/Questions/postalcodes.xls | XLS | same as TXT | not stated | low |
-| GN-ZA | GeoNames | https://download.geonames.org/export/zip/ZA.zip | TSV | 3920 rows/3266 unique | CC BY 4.0 | medium |
-| X-GNZ | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; admin; latlon | CC BY 4.0 | high |
-| X-GNG | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TSV zip | place; latlon; population | CC BY 4.0 | high |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  SAPO-TXT | [SA Post Office](https://www.postoffice.co.za/Questions/postalcodes.txt) | quoted CSV | PlaceName,BoxCode,StrCode,Town | not stated (restricted per repo note) | medium  |
+|  SAPO-XLS | [SA Post Office](https://www.postoffice.co.za/Questions/postalcodes.xls) | XLS | same as TXT | not stated | low  |
+|  GN-ZA | [GeoNames](https://download.geonames.org/export/zip/ZA.zip) | TSV | 3920 rows/3266 unique | CC BY 4.0 | medium  |
+|  X-GNZ | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; admin; latlon | CC BY 4.0 | high  |
+|  X-GNG | [GeoNames gazetteer](https://download.geonames.org/export/dump/) | TSV zip | place; latlon; population | CC BY 4.0 | high  |
 
 Candidates are cross-references, not blanket legal approval. No-source and restricted entries remain explicit blockers; do not scrape public finders without permission.
 
@@ -129,9 +129,9 @@ FROM [PostalCodes_ZA].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | ZA | ZA-GP | 0001 | City of Tshwane Metropolitan Municipality | -25.666667 | 28.333333 |  | 3275152 |  | 🟡 |
 | ZA | ZA-GP | 00010002 | Pretoria | -25.746389 | 28.188056 | 964137 | 2112693 |  | 🟢 |

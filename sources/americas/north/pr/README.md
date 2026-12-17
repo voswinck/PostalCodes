@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| census-zcta-gaz | US Census Bureau | https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_zcta_national.zip | pipe-txt-zip | P:-; S:-; L:Y; T:-; N:- | public domain | H |
-| geonames-zip | GeoNames | https://download.geonames.org/export/zip/PR.zip | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | H |
-| nanpa-npa | NANPA | https://reports.nanpa.com/public/npa_report.csv | csv | P:-; S:-; L:-; T:Y(787/939); N:- | terms unverified | H |
-| census-zcta-place-rel | US Census Bureau | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | pipe-txt | P:p; S:-; L:-; T:-; N:- | public domain | M |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  census-zcta-gaz | [US Census Bureau](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_zcta_national.zip) | pipe-txt-zip | P:-; S:-; L:Y; T:-; N:- | public domain | H  |
+|  geonames-zip | [GeoNames](https://download.geonames.org/export/zip/PR.zip) | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | H  |
+|  nanpa-npa | [NANPA](https://reports.nanpa.com/public/npa_report.csv) | csv | P:-; S:-; L:-; T:Y(787/939); N:- | terms unverified | H  |
+|  census-zcta-place-rel | [US Census Bureau](https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt) | pipe-txt | P:p; S:-; L:-; T:-; N:- | public domain | M  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M  |
 
 Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
 
@@ -136,9 +136,9 @@ FROM [PostalCodes_PR].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | PR |  | 00601 | Adjuntas | 18.180555 | -66.749961 | 4562485 | 5080 | +1 787 | 🟡 |
 | PR |  | 00602 | Aguada | 18.352927 | -67.177532 | 4562502 | 4040 | +1 787 | 🟡 |

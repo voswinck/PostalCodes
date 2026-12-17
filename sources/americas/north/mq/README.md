@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| laposte-hexasmal | La Poste | https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw | csv | P:Y; S:d; L:-; T:-; N:- | Licence Ouverte 2.0 | H |
-| geo-api-gouv | Etalab | https://geo.api.gouv.fr/communes?codePostal=97200 | json-api | P:Y; S:d; L:Y; T:-; N:Y | Licence Ouverte | H |
-| geonames-zip | GeoNames | https://download.geonames.org/export/zip/MQ.zip | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | H |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
-| nanpa-npa | NANPA | https://reports.nanpa.com/public/npa_report.csv | CSV | North American telephone plan | verify terms | H |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  laposte-hexasmal | [La Poste](https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw) | csv | P:Y; S:d; L:-; T:-; N:- | Licence Ouverte 2.0 | H  |
+|  geo-api-gouv | [Etalab](https://geo.api.gouv.fr/communes?codePostal=97200) | json-api | P:Y; S:d; L:Y; T:-; N:Y | Licence Ouverte | H  |
+|  geonames-zip | [GeoNames](https://download.geonames.org/export/zip/MQ.zip) | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | H  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M  |
+|  nanpa-npa | [NANPA](https://reports.nanpa.com/public/npa_report.csv) | CSV | North American telephone plan | verify terms | H  |
 
 Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
 
@@ -130,9 +130,9 @@ FROM [PostalCodes_MQ].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | MQ |  | 97200 | Fort-de-France | 14.613582 | -61.061428 | 3570675 | 89995 | +596 | 🟡 |
 | MQ |  | 97201 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |

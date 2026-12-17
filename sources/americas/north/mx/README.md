@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| sepomex | Correos de Mexico | https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx | txt/xls-form-export | P:Y; S:Y; L:-; T:-; N:- | terms unverified | H |
-| inegi-ageeml | INEGI | https://www.inegi.org.mx/app/ageeml/ | html/csv | P:Y; S:Y; L:Y; T:-; N:Y | INEGI free-use | M |
-| inegi-mg | INEGI | https://www.inegi.org.mx/temas/mg/ | shapefile | P:-; S:Y; L:d; T:-; N:- | INEGI free-use | M |
-| geonames-zip | GeoNames | https://download.geonames.org/export/zip/MX.zip | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | H |
-| ift-lada | IFT | https://www.ift.org.mx | html | P:-; S:-; L:-; T:Y; N:- | unverified | L |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  sepomex | [Correos de Mexico](https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx) | txt/xls-form-export | P:Y; S:Y; L:-; T:-; N:- | terms unverified | H  |
+|  inegi-ageeml | [INEGI](https://www.inegi.org.mx/app/ageeml/) | html/csv | P:Y; S:Y; L:Y; T:-; N:Y | INEGI free-use | M  |
+|  inegi-mg | [INEGI](https://www.inegi.org.mx/temas/mg/) | shapefile | P:-; S:Y; L:d; T:-; N:- | INEGI free-use | M  |
+|  geonames-zip | [GeoNames](https://download.geonames.org/export/zip/MX.zip) | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | H  |
+|  ift-lada | [IFT](https://www.ift.org.mx) | html | P:-; S:-; L:-; T:Y; N:- | unverified | L  |
 
 Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
 
@@ -130,9 +130,9 @@ FROM [PostalCodes_MX].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | MX | MX-MEX | 01000 | Álvaro Obregón | 19.345040 | -99.189710 | 3514663 | 726664 |  | 🟢 |
 | MX | MX-MEX | 0100016999 | Mexico City | 19.353773 | -99.135890 | 3530597 | 12294193 |  | 🟢 |

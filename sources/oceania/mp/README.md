@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| geonames-mp | GeoNames | https://download.geonames.org/export/zip/MP.zip | TSV zip | postcode;place;latlon | CC BY 4.0 | H |
-| geonames-postal | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
-| libphonenumber | libphonenumber | https://github.com/google/libphonenumber | metadata | national calling codes | Apache 2.0 | H |
-| osm-geofabrik | OpenStreetMap | https://download.geofabrik.de/ | PBF | addr:postcode; place; boundaries | ODbL | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  geonames-mp | [GeoNames](https://download.geonames.org/export/zip/MP.zip) | TSV zip | postcode;place;latlon | CC BY 4.0 | H  |
+|  geonames-postal | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M  |
+|  libphonenumber | [libphonenumber](https://github.com/google/libphonenumber) | metadata | national calling codes | Apache 2.0 | H  |
+|  osm-geofabrik | [OpenStreetMap](https://download.geofabrik.de/) | PBF | addr:postcode; place; boundaries | ODbL | M  |
 
 Candidates are cross-references, not blanket legal approval. Inactive countries remain record-only; do not ingest conflicting GeoNames rows without an explicit correction rule.
 
@@ -129,9 +129,9 @@ FROM [PostalCodes_MP].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | MP |  | 96950 | Saipan | 15.168500 | 145.740800 | 7828758 | 48220 | +1 670 | 🟡 |
 | MP |  | 96951 | Songsong | 14.154000 | 145.201000 | 4041579 | 593 | +1 670 | 🟡 |

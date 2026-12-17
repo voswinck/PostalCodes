@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| AT-BEV | BEV Adressregister | https://www.bev.gv.at/ | CSV | place; latlon; state | CC BY 4.0 (check) | M |
-| AT-STAT | Statistik Austria | https://data.statistik.gv.at | CSV | gemeinde; pop | CC BY 4.0 | M |
-| AT-POST | Austrian Post PLZ | https://www.post.at | xlsx | place | restricted | L |
-| G1 | GeoNames postal | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; latlon; admin | CC BY 4.0 | M |
-| G2 | Eurostat TERCET postcode-NUTS | https://gisco-services.ec.europa.eu/tercet/flat-files | CSV zip | state via NUTS3 | verify current Eurostat terms | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  AT-BEV | [BEV Adressregister](https://www.bev.gv.at/) | CSV | place; latlon; state | CC BY 4.0 (check) | M  |
+|  AT-STAT | [Statistik Austria](https://data.statistik.gv.at) | CSV | gemeinde; pop | CC BY 4.0 | M  |
+|  AT-POST | [Austrian Post PLZ](https://www.post.at) | xlsx | place | restricted | L  |
+|  G1 | [GeoNames postal](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; latlon; admin | CC BY 4.0 | M  |
+|  G2 | [Eurostat TERCET postcode-NUTS](https://gisco-services.ec.europa.eu/tercet/flat-files) | CSV zip | state via NUTS3 | verify current Eurostat terms | M  |
 
 Candidates are cross-references, not blanket legal approval. Shared and country-specific sources are selected by field; do not scrape public lookup pages in bulk.
 
@@ -131,9 +131,9 @@ FROM [PostalCodes_AT].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | AT | AT-9 | 1000 | Wien | 48.208500 | 16.372100 | 90001 | 0 | +43 | 🟢 |
 | AT | AT-9 | 10001239 | Vienna | 48.208333 | 16.372500 | 2761369 | 1691468 | +43 12 | 🟢 |

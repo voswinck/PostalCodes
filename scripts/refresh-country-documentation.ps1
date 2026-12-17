@@ -30,6 +30,42 @@ function Escape-MarkdownCell([object]$Value) {
     return "$Value".Replace("|", "\|").Replace("`r", " ").Replace("`n", " ")
 }
 
+function Convert-SourceCandidateTable([string]$Text) {
+    $lines = $Text -split "`r?`n"
+    $inTable = $false
+    $output = [Collections.Generic.List[string]]::new()
+    foreach ($line in $lines) {
+        if ($line -eq "| ID | Source | Access | Format | Fields | Licence | Confidence |") {
+            $inTable = $true
+            $output.Add("| ID | Source | Format | Fields | Licence | Confidence |")
+            continue
+        }
+        if ($inTable -and $line -eq "|---|---|---|---|---|---|---|") {
+            $output.Add("|---|---|---|---|---|---|")
+            continue
+        }
+        if ($inTable -and $line.StartsWith("| ", [StringComparison]::Ordinal)) {
+            $cells = $line.Trim().TrimStart('|').TrimEnd('|') -split '\s*\|\s*'
+            if ($cells.Count -eq 7) {
+                $source = $cells[1].Trim()
+                $access = $cells[2].Trim()
+                $linkedSource = if ($access -in @("-", "n/a", "")) {
+                    $source
+                } else {
+                    "[$source]($access)"
+                }
+                $output.Add(
+                    "| $($cells[0]) | $linkedSource | $($cells[3]) | $($cells[4]) | $($cells[5]) | $($cells[6]) |")
+                continue
+            }
+        } elseif ($inTable) {
+            $inTable = $false
+        }
+        $output.Add($line)
+    }
+    return $output -join "`n"
+}
+
 function Get-RelativeReadmeLink([string]$FromFolder, [string]$ToFolder) {
     $fromDirectory = Join-Path (Join-Path $root "sources") ($FromFolder.Replace("/", "\"))
     $toReadme = Join-Path (Join-Path $root "sources") ($ToFolder.Replace("/", "\") + "\README.md")
@@ -446,9 +482,9 @@ FROM [$database].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ``````
 
-The ✅ column is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = $qualityGreen, 6-7 = $qualityYellow, 4-5 = $qualityOrange, below 4 = $qualityRed.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = $qualityGreen, 6-7 = $qualityYellow, 4-5 = $qualityOrange, below 4 = $qualityRed.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | ✅ |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 
 "@
@@ -465,6 +501,7 @@ The ✅ column is a deterministic completeness emoji generated from the displaye
         $text,
         '(?ms)^## Country split baseline run.*?(?=^## Current database snapshot)',
         "")
+    $text = Convert-SourceCandidateTable $text
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,
         '(?ms)^## Country navigation.*?(?=^## Free/global reference sources)',

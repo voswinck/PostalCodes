@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| geonames-zip | GeoNames | https://download.geonames.org/export/zip/CO.zip | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | M |
-| 472-codigo-postal | 4-72 | https://www.4-72.com.co/codigo-postal | html | P:l; S:l; L:-; T:-; N:- | restricted | M |
-| dane-divipola | DANE via datos.gov.co | https://www.datos.gov.co | json/csv | P:Y; S:Y; L:-; T:-; N:Y | unverified | M |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
-| nanpa-npa | NANPA | https://reports.nanpa.com/public/npa_report.csv | CSV | North American telephone plan | verify terms | H |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  geonames-zip | [GeoNames](https://download.geonames.org/export/zip/CO.zip) | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | M  |
+|  472-codigo-postal | [4-72](https://www.4-72.com.co/codigo-postal) | html | P:l; S:l; L:-; T:-; N:- | restricted | M  |
+|  dane-divipola | [DANE via datos.gov.co](https://www.datos.gov.co) | json/csv | P:Y; S:Y; L:-; T:-; N:Y | unverified | M  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M  |
+|  nanpa-npa | [NANPA](https://reports.nanpa.com/public/npa_report.csv) | CSV | North American telephone plan | verify terms | H  |
 
 Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
 
@@ -130,9 +130,9 @@ FROM [PostalCodes_CO].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | CO | CO-ANT | 050001 | Medellín | 6.250200 | -75.567585 |  | 2529403 | +57 6042 | 🟢 |
 | CO | CO-ANT | 050002 | Medellin | 6.295700 | -75.542200 |  |  | +57 6042 | 🟡 |

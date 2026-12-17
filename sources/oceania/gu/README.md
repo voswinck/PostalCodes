@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| geonames-gu | GeoNames | https://download.geonames.org/export/zip/GU.zip | TSV zip | postcode;place;latlon | CC BY 4.0 | H |
-| hud-usps | HUD | https://www.huduser.gov/portal/dataset/uspszip-api.html | JSON API | ZIP to county/tract | token; coverage unverified | L |
-| geonames-postal | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
-| libphonenumber | libphonenumber | https://github.com/google/libphonenumber | metadata | national calling codes | Apache 2.0 | H |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  geonames-gu | [GeoNames](https://download.geonames.org/export/zip/GU.zip) | TSV zip | postcode;place;latlon | CC BY 4.0 | H  |
+|  hud-usps | [HUD](https://www.huduser.gov/portal/dataset/uspszip-api.html) | JSON API | ZIP to county/tract | token; coverage unverified | L  |
+|  geonames-postal | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M  |
+|  libphonenumber | [libphonenumber](https://github.com/google/libphonenumber) | metadata | national calling codes | Apache 2.0 | H  |
 
 Candidates are cross-references, not blanket legal approval. Inactive countries remain record-only; do not ingest conflicting GeoNames rows without an explicit correction rule.
 
@@ -129,9 +129,9 @@ FROM [PostalCodes_GU].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | GU |  | 96910 | Hagatna | 13.452000 | 144.746500 |  |  | +1 671 | 🟠 |
 | GU |  | 96911 | Tamuning | 13.444300 | 144.786300 |  |  | +1 671 | 🟠 |

@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| geo-names | GeoNames allCountries | https://download.geonames.org/export/zip/allCountries.zip | TSV zip | postcode; place; coordinates | CC BY 4.0 | M |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO; telephone; population; coordinates | CC0 | M |
-| iso-codes | ISO 3166-2 mirror | https://salsa.debian.org/iso-codes-team/iso-codes | JSON | country/subdivision identifiers | LGPL-2.1 dataset | H |
-| libphonenumber | libphonenumber | https://github.com/google/libphonenumber | metadata | calling code and number plans | Apache 2.0 | M |
-| osm | OpenStreetMap | https://download.geofabrik.de/ | PBF | place; boundaries; addr:postcode | ODbL | L |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  geo-names | [GeoNames allCountries](https://download.geonames.org/export/zip/allCountries.zip) | TSV zip | postcode; place; coordinates | CC BY 4.0 | M  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO; telephone; population; coordinates | CC0 | M  |
+|  iso-codes | [ISO 3166-2 mirror](https://salsa.debian.org/iso-codes-team/iso-codes) | JSON | country/subdivision identifiers | LGPL-2.1 dataset | H  |
+|  libphonenumber | [libphonenumber](https://github.com/google/libphonenumber) | metadata | calling code and number plans | Apache 2.0 | M  |
+|  osm | [OpenStreetMap](https://download.geofabrik.de/) | PBF | place; boundaries; addr:postcode | ODbL | L  |
 
 ## Recommended starting point
 
@@ -126,9 +126,9 @@ FROM [PostalCodes_AQ].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | AQ |  | BIQQ 1ZZ |  |  |  |  |  |  | 🔴 |
 

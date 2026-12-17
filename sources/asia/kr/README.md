@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| EPOST-DB | Korea Post zipcode_DB.zip | https://www.epost.go.kr/search/areacd/zipcode_DB.zip | txt zip | zone number;sido;sigungu;road;lot | not stated on page; business use allowed | H |
-| EPOST-CHG | Korea Post changes DB | https://www.epost.go.kr/search/areacd/areacd_chgaddr_DB.zip | txt zip | changed addresses | as above | H |
-| JUSO-API | Road-name address API | https://business.juso.go.kr/addrlink/main.do | json API | zipNo;roadAddr;siNm;sggNm | KOGL (unverified) | M |
-| GN-ZIP | GeoNames KR | https://download.geonames.org/export/zip/KR.zip | tsv | zip;place;admin1;lat;lon | CC BY 4.0 | H |
-| GN-DUMP | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TXT zip | place; admin; latlon; population | CC BY 4.0 | H |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  EPOST-DB | [Korea Post zipcode_DB.zip](https://www.epost.go.kr/search/areacd/zipcode_DB.zip) | txt zip | zone number;sido;sigungu;road;lot | not stated on page; business use allowed | H  |
+|  EPOST-CHG | [Korea Post changes DB](https://www.epost.go.kr/search/areacd/areacd_chgaddr_DB.zip) | txt zip | changed addresses | as above | H  |
+|  JUSO-API | [Road-name address API](https://business.juso.go.kr/addrlink/main.do) | json API | zipNo;roadAddr;siNm;sggNm | KOGL (unverified) | M  |
+|  GN-ZIP | [GeoNames KR](https://download.geonames.org/export/zip/KR.zip) | tsv | zip;place;admin1;lat;lon | CC BY 4.0 | H  |
+|  GN-DUMP | [GeoNames gazetteer](https://download.geonames.org/export/dump/) | TXT zip | place; admin; latlon; population | CC BY 4.0 | H  |
 
 Candidates are cross-references, not blanket legal approval. Lookup sites, rate-limited APIs and restricted national address databases are recorded but not scraped in bulk.
 
@@ -130,9 +130,9 @@ FROM [PostalCodes_KR].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | KR | KR-41 | 01000 | Seoul | 37.669800 | 127.007500 | 1835848 | 10349312 | +82 2 | 🟢 |
 | KR | KR-11 | 0100001200 | Seoul | 37.560000 | 126.990000 | 1835848 | 10349312 | +82 2 | 🟢 |

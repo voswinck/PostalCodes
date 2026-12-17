@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| geonames-zip | GeoNames | https://download.geonames.org/export/zip/DO.zip | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | M |
-| inposdom | Inposdom | https://inposdom.gob.do | html | P:l; S:l; L:-; T:-; N:- | unverified | L |
-| nanpa-npa | NANPA | https://reports.nanpa.com/public/npa_report.csv | csv | P:-; S:-; L:-; T:p(809/829/849 country-wide); N:- | terms unverified | H |
-| wikidata | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M |
-| osm-geofabrik | OpenStreetMap | https://download.geofabrik.de/ | PBF | addr:postcode; place; boundaries | ODbL | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  geonames-zip | [GeoNames](https://download.geonames.org/export/zip/DO.zip) | tab-txt-zip | P:Y; S:p; L:Y; T:-; N:- | CC BY 4.0 | M  |
+|  inposdom | [Inposdom](https://inposdom.gob.do) | html | P:l; S:l; L:-; T:-; N:- | unverified | L  |
+|  nanpa-npa | [NANPA](https://reports.nanpa.com/public/npa_report.csv) | csv | P:-; S:-; L:-; T:p(809/829/849 country-wide); N:- | terms unverified | H  |
+|  wikidata | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO-3166-2; telephone; population; coordinates | CC0 | M  |
+|  osm-geofabrik | [OpenStreetMap](https://download.geofabrik.de/) | PBF | addr:postcode; place; boundaries | ODbL | M  |
 
 Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
 
@@ -135,9 +135,9 @@ FROM [PostalCodes_DO].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | DO | DO-01 | 10100 | Santo Domingo | 18.462500 | -69.936111 |  | 2201941 |  | 🟡 |
 | DO | DO-29 | 10101 | Cenoví | 18.688100 | -69.990500 | 3509921 | 599 | +1 809 | 🟢 |

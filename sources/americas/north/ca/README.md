@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| statcan-fsa | Statistics Canada | https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip | shapefile-zip | P:-; S:d; L:d(centroid); T:-; N:- | Open Government Licence-Canada (unverified) | M |
-| geonames-zip | GeoNames | https://download.geonames.org/export/zip/CA.zip | tab-txt-zip | P:Y; S:Y; L:Y; T:-; N:- | CC BY 4.0 | H |
-| nanpa-npa | NANPA | https://reports.nanpa.com/public/npa_report.csv | csv | P:-; S:-; L:-; T:p(province-level); N:- | terms unverified | H |
-| canadapost | Canada Post | https://www.canadapost-postescanada.ca | commercial | P:r; S:r; L:r; T:-; N:- | restricted | H |
-| fsa-letter-rule | derived | n/a | rule | P:-; S:d; L:-; T:-; N:- | n/a | H |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  statcan-fsa | [Statistics Canada](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip) | shapefile-zip | P:-; S:d; L:d(centroid); T:-; N:- | Open Government Licence-Canada (unverified) | M  |
+|  geonames-zip | [GeoNames](https://download.geonames.org/export/zip/CA.zip) | tab-txt-zip | P:Y; S:Y; L:Y; T:-; N:- | CC BY 4.0 | H  |
+|  nanpa-npa | [NANPA](https://reports.nanpa.com/public/npa_report.csv) | csv | P:-; S:-; L:-; T:p(province-level); N:- | terms unverified | H  |
+|  canadapost | [Canada Post](https://www.canadapost-postescanada.ca) | commercial | P:r; S:r; L:r; T:-; N:- | restricted | H  |
+|  fsa-letter-rule | derived | rule | P:-; S:d; L:-; T:-; N:- | n/a | H  |
 
 Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
 
@@ -149,9 +149,9 @@ FROM [PostalCodes_CA].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | CA |  | 05673 | Northern Forest Canoe Trail | 43.925000 | -74.477900 |  |  | +1 343 | 🟠 |
 | CA | CA-AB | 13750 | Woodcroft | 53.566858 | -113.558450 | 6184075 | 2598 | +1 587 | 🟢 |

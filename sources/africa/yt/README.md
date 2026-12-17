@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| LAPOSTE-HEXASMAL | La Poste | https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw | CSV (;) | 976 prefix: 23 rows/11 codes | Licence Ouverte 2.0 | high |
-| GEO-API | geo.api.gouv.fr | https://geo.api.gouv.fr/communes?codePostal=97600 | JSON | Koungou 97610, Mamoudzou 97611, population | open | high |
-| GN-YT | GeoNames | https://download.geonames.org/export/zip/YT.zip | TSV | 21 rows/11 unique | CC BY 4.0 | medium |
-| X-GNZ | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; admin; latlon | CC BY 4.0 | high |
-| X-GNG | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TSV zip | place; latlon; population | CC BY 4.0 | high |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  LAPOSTE-HEXASMAL | [La Poste](https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw) | CSV (;) | 976 prefix: 23 rows/11 codes | Licence Ouverte 2.0 | high  |
+|  GEO-API | [geo.api.gouv.fr](https://geo.api.gouv.fr/communes?codePostal=97600) | JSON | Koungou 97610, Mamoudzou 97611, population | open | high  |
+|  GN-YT | [GeoNames](https://download.geonames.org/export/zip/YT.zip) | TSV | 21 rows/11 unique | CC BY 4.0 | medium  |
+|  X-GNZ | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; admin; latlon | CC BY 4.0 | high  |
+|  X-GNG | [GeoNames gazetteer](https://download.geonames.org/export/dump/) | TSV zip | place; latlon; population | CC BY 4.0 | high  |
 
 Candidates are cross-references, not blanket legal approval. No-source and restricted entries remain explicit blockers; do not scrape public finders without permission.
 
@@ -129,9 +129,9 @@ FROM [PostalCodes_YT].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | YT |  | 97600 | Mamoudzou | -12.779684 | 45.196253 | 921815 | 54831 | +262 | 🟡 |
 | YT |  | 97605 | Mamoudzou | -12.797302 | 45.196253 | 921815 | 54831 | +262 | 🟡 |

@@ -43,14 +43,14 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| correios-dne | Correios | https://www.correios.com.br | commercial | P:r; S:r; L:r; T:-; N:- | paid licence | H |
-| ibge-cnefe | IBGE | https://www.ibge.gov.br | csv | P:Y; S:Y; L:Y; T:-; N:- | IBGE open (unverified) | M |
-| brasilapi-cep | BrasilAPI | https://brasilapi.com.br/api/cep/v2/{cep} | json-api | P:Y; S:Y; L:Y; T:-; N:- | aggregator terms | M |
-| viacep | ViaCEP | https://viacep.com.br/ws/{cep}/json/ | json-api | P:Y; S:Y; L:-; T:-; N:- | aggregator terms | M |
-| ibge-localidades | IBGE | https://servicodados.ibge.gov.br/api/v1/localidades/municipios | json-api | P:Y; S:Y; L:-; T:-; N:- | IBGE open | H |
-| geonames-zip | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  correios-dne | [Correios](https://www.correios.com.br) | commercial | P:r; S:r; L:r; T:-; N:- | paid licence | H  |
+|  ibge-cnefe | [IBGE](https://www.ibge.gov.br) | csv | P:Y; S:Y; L:Y; T:-; N:- | IBGE open (unverified) | M  |
+|  brasilapi-cep | [BrasilAPI](https://brasilapi.com.br/api/cep/v2/{cep}) | json-api | P:Y; S:Y; L:Y; T:-; N:- | aggregator terms | M  |
+|  viacep | [ViaCEP](https://viacep.com.br/ws/{cep}/json/) | json-api | P:Y; S:Y; L:-; T:-; N:- | aggregator terms | M  |
+|  ibge-localidades | [IBGE](https://servicodados.ibge.gov.br/api/v1/localidades/municipios) | json-api | P:Y; S:Y; L:-; T:-; N:- | IBGE open | H  |
+|  geonames-zip | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M  |
 
 Candidates are cross-references, not blanket legal approval. Public postal lookup pages remain lookup-only unless their terms permit bulk collection.
 
@@ -131,9 +131,9 @@ FROM [PostalCodes_BR].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | BR | BR-SP | 01000000 | São Paulo | -23.547778 | -46.635556 | 3448439 | 12400232 | +55 1 | 🟢 |
 | BR | BR-SP | 01000000A19999999 | Boa Esperança do Sul | -22.070000 | -48.433611 | 3469910 | 12978 | +55 1 | 🟢 |

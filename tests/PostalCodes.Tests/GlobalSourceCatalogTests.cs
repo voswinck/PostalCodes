@@ -43,7 +43,7 @@ public sealed class GlobalSourceCatalogTests
             text.Should().Contain("### Executed ingestion commands");
             text.Should().Contain("## Country navigation");
             text.Should().Contain("## Top 10 canonical postal-code records");
-            text.Should().Contain("| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | ✅ |");
+            text.Should().Contain("| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |");
             missing.AddRange(required.Where(heading =>
                 !text.Contains(heading, StringComparison.Ordinal))
                 .Select(heading => $"{readme}: {heading}"));

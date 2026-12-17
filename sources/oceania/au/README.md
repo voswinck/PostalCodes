@@ -43,14 +43,14 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| geonames-au | GeoNames | https://download.geonames.org/export/zip/AU.zip | TSV zip | place;state;latlon | CC BY 4.0 | H |
-| g-naf | Geoscape | https://data.gov.au/data/api/3/action/package_show?id=geocoded-national-address-file-g-naf | PSV zip | postcode;locality;state;address coordinates | CC BY 4.0 plus EULA | H |
-| abs-poa | Australian Bureau of Statistics | https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files/POA_2021_AUST_GDA2020_SHP.zip | SHP | postcode area;centroid | CC BY 4.0 terms to verify | M |
-| australianpostcodes | Matthew Proctor community mirror | https://raw.githubusercontent.com/matthewproctor/australianpostcodes/master/australian_postcodes.csv | CSV | postcode;locality;state;latlon | licence undeclared | M |
-| auspost-paf | Australia Post | https://auspost.com.au/business/marketing-and-communications/access-data-and-insights/address-data/postcode-data | licensed | postcode;place;unit address | restricted | H |
-| geonames-postal | GeoNames | https://download.geonames.org/export/zip/{CC}.zip | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  geonames-au | [GeoNames](https://download.geonames.org/export/zip/AU.zip) | TSV zip | place;state;latlon | CC BY 4.0 | H  |
+|  g-naf | [Geoscape](https://data.gov.au/data/api/3/action/package_show?id=geocoded-national-address-file-g-naf) | PSV zip | postcode;locality;state;address coordinates | CC BY 4.0 plus EULA | H  |
+|  abs-poa | [Australian Bureau of Statistics](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files/POA_2021_AUST_GDA2020_SHP.zip) | SHP | postcode area;centroid | CC BY 4.0 terms to verify | M  |
+|  australianpostcodes | [Matthew Proctor community mirror](https://raw.githubusercontent.com/matthewproctor/australianpostcodes/master/australian_postcodes.csv) | CSV | postcode;locality;state;latlon | licence undeclared | M  |
+|  auspost-paf | [Australia Post](https://auspost.com.au/business/marketing-and-communications/access-data-and-insights/address-data/postcode-data) | licensed | postcode;place;unit address | restricted | H  |
+|  geonames-postal | [GeoNames](https://download.geonames.org/export/zip/{CC}.zip) | TSV zip | place; State candidate; lat/lon | CC BY 4.0 | M  |
 
 Candidates are cross-references, not blanket legal approval. Inactive countries remain record-only; do not ingest conflicting GeoNames rows without an explicit correction rule.
 
@@ -130,9 +130,9 @@ FROM [PostalCodes_AU].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The final column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | AU | AU-NT | 0800 | Darwin | -12.438056 | 130.841111 |  | 139902 | +61 8892 | 🟢 |
 | AU | AU-NT | 0801 | Darwin | -12.461100 | 130.841800 |  |  | +61 8892 | 🟡 |

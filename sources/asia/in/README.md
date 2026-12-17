@@ -43,13 +43,13 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 
 ## Verified source candidates
 
-| ID | Source | Access | Format | Fields | Licence | Confidence |
-|---|---|---|---|---|---|---|
-| GN-ZIP | GeoNames IN | https://download.geonames.org/export/zip/IN.zip | tsv | pincode;office;state;district;lat;lon | CC BY 4.0 | H |
-| DATAGOVIN-AIPD | All India Pincode Directory (India Post) | https://data.gov.in/ | csv/json API | circlename;regionname;divisionname;officename;pincode;district;statename;latitude;longitude | GODL-India (unverified) | H |
-| POSTALPINCODE | api.postalpincode.in | https://api.postalpincode.in/pincode/110001 | json | Name;Circle;District;Division;Region;State;Pincode | unclear | L |
-| GN-DUMP | GeoNames gazetteer | https://download.geonames.org/export/dump/ | TXT zip | place; admin; latlon; population | CC BY 4.0 | H |
-| WIKIDATA-ISO | Wikidata | https://query.wikidata.org/sparql | JSON API | ISO 3166-2; area code; population | CC0 | M |
+| ID | Source | Format | Fields | Licence | Confidence |
+|---|---|---|---|---|---|
+|  GN-ZIP | [GeoNames IN](https://download.geonames.org/export/zip/IN.zip) | tsv | pincode;office;state;district;lat;lon | CC BY 4.0 | H  |
+|  DATAGOVIN-AIPD | [All India Pincode Directory (India Post)](https://data.gov.in/) | csv/json API | circlename;regionname;divisionname;officename;pincode;district;statename;latitude;longitude | GODL-India (unverified) | H  |
+|  POSTALPINCODE | [api.postalpincode.in](https://api.postalpincode.in/pincode/110001) | json | Name;Circle;District;Division;Region;State;Pincode | unclear | L  |
+|  GN-DUMP | [GeoNames gazetteer](https://download.geonames.org/export/dump/) | TXT zip | place; admin; latlon; population | CC BY 4.0 | H  |
+|  WIKIDATA-ISO | [Wikidata](https://query.wikidata.org/sparql) | JSON API | ISO 3166-2; area code; population | CC0 | M  |
 
 Candidates are cross-references, not blanket legal approval. Lookup sites, rate-limited APIs and restricted national address databases are recorded but not scraped in bulk.
 
@@ -130,9 +130,9 @@ FROM [PostalCodes_IN].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ```
 
-The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+The Q column is a deterministic completeness indicator generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | IN | IN-AS | 02248 | Diphu | 25.833333 | 93.433333 | 1272525 | 61797 |  | 🟢 |
 | IN | IN-UP | 0643 | Fatehganj West | 28.463000 | 79.306000 | 1271929 | 23810 |  | 🟢 |
