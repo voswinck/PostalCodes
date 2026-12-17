@@ -6,11 +6,6 @@
 - [Next: Liberia (LR)](../../africa/lr/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [LK.zip](https://download.geonames.org/export/zip/LK.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../international/geonames.md).
@@ -126,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_LK].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -143,12 +138,12 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | LK | LK-1 | 00100 | Fort | 6.925833 | 79.841667 |  |  |  | 🟡 |
 | LK | LK-2 | 00200 | Colombo | 6.919933 | 79.854027 |  |  |  | 🟡 |
 | LK | LK-1 | 00300 | Kolonnawa | 6.900556 | 79.853333 | 1239593 | 64887 |  | 🟢 |
-| LK | LK-1 | 00400 | Bambalapitiya | 6.891400 | 79.852200 |  |  | +94 | 🟢 |
+| LK | LK-1 | 00400 | Bambalapitiya | 6.891400 | 79.852200 |  |  | +94 | 🟡 |
 | LK | LK-1 | 00500 | Havelock Town | 6.879444 | 79.865278 |  |  |  | 🟡 |
-| LK | LK-1 | 00600 | Colombo | 6.872048 | 79.864949 |  |  | +94 | 🟢 |
+| LK | LK-1 | 00600 | Colombo | 6.872048 | 79.864949 |  |  | +94 | 🟡 |
 | LK | LK-1 | 00700 | Cinnamon Gardens | 6.906667 | 79.863333 |  |  |  | 🟡 |
 | LK | LK-1 | 00800 | Borella | 6.914722 | 79.877778 |  |  |  | 🟡 |
-| LK | LK-1 | 01300 | Kotahena | 6.945900 | 79.861700 |  |  | +94 | 🟢 |
+| LK | LK-1 | 01300 | Kotahena | 6.945900 | 79.861700 |  |  | +94 | 🟡 |
 
 ## Country navigation
 

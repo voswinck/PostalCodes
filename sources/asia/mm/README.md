@@ -6,11 +6,6 @@
 - [Next: Mongolia (MN)](../mn/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_MM].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -145,7 +140,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | MM | MM-04 | 05011 | Amarapura | 21.979700 | 96.086800 | 1329221 | 237618 | +95 256 | 🟢 |
 | MM | MM-04 | 05021 | Mandalay | 21.981499 | 96.105860 | 1311874 | 1208099 | +95 2422 | 🟢 |
 | MM | MM-04 | 05041 | Mandalay | 21.944022 | 96.093301 | 1311874 | 1208099 | +95 2422 | 🟢 |
-| MM | MM-04 | 05081 | Tat-oo Dhamma Yeikthar |  |  |  |  |  | 🟡 |
+| MM | MM-04 | 05081 | Tat-oo Dhamma Yeikthar |  |  |  |  |  | 🟠 |
 | MM | MM-16 | 07162 | Maei | 19.341360 | 94.138488 |  |  |  | 🟡 |
 | MM | MM-16 | 07171 | Pyay | 18.466680 | 94.375150 | 1299154 | 135308 |  | 🟢 |
 

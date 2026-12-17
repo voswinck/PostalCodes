@@ -121,14 +121,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_BD].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -138,7 +138,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | BD | BD-C | 1000 | Dhaka | 23.728889 | 90.394444 | 1185241 | 10356500 | +880 24 | 🟢 |
 | BD | BD-C | 1100 | Dhanāid | 23.728889 | 90.394444 | 1204453 | 7173 | +880 24 | 🟢 |
 | BD | BD-C | 12001299 | Dhaka | 23.728889 | 90.394444 |  | 16800000 | +880 24 | 🟢 |
-| BD | BD-C | 1203 | Paltan |  |  | 9827976 | 184492 |  | 🟢 |
+| BD | BD-C | 1203 | Paltan |  |  | 9827976 | 184492 |  | 🟡 |
 | BD | BD-C | 1204 | Genda | 23.703880 | 90.424580 | 1202702 | 26905 | +880 24 | 🟢 |
 | BD | BD-C | 1205 | Dhaka | 23.727660 | 90.389580 | 1185241 | 10356500 | +880 24 | 🟢 |
 | BD | BD-C | 1206 | Dhanmondi | 23.822200 | 90.408300 | 7683974 | 54210 | +880 24 | 🟢 |

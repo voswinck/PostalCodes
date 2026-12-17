@@ -6,12 +6,6 @@
 - [Next: Italy (IT)](../../south/it/README.md)
 
 
-## Navigation
-
-- [Up: North Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [IS.zip](https://download.geonames.org/export/zip/IS.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -128,25 +122,25 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_IS].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| IS | IS-1 | 101 | Reykjavík |  |  | 3413829 | 118918 | +354 5 | 🟢 |
+| IS | IS-1 | 101 | Reykjavík |  |  | 3413829 | 118918 | +354 5 | 🟡 |
 | IS | IS-1 | 101155 | Reykjavík | 64.147500 | -21.935000 | 3413829 | 118918 | +354 5 | 🟢 |
 | IS | IS-1 | 102 | Reykjavík | 64.135500 | -21.895400 | 3413829 | 118918 | +354 5 | 🟢 |
 | IS | IS-1 | 103 | Reykjavík | 64.127778 | -21.896389 | 3413829 | 118918 | +354 5 | 🟢 |
 | IS | IS-1 | 104 | Reykjavík | 64.142222 | -21.864900 | 3413829 | 118918 | +354 5 | 🟢 |
-| IS | IS-1 | 105 | Reykjavík |  |  | 3413829 | 118918 | +354 5 | 🟢 |
+| IS | IS-1 | 105 | Reykjavík |  |  | 3413829 | 118918 | +354 5 | 🟡 |
 | IS | IS-1 | 107 | Reykjavík | 64.135500 | -21.895400 | 3413829 | 118918 | +354 5 | 🟢 |
 | IS | IS-1 | 108 | Reykjavík | 64.139790 | -21.889030 | 3413829 | 118918 | +354 5 | 🟢 |
 | IS | IS-1 | 109 | Reykjavík | 64.135500 | -21.895400 | 3413829 | 118918 | +354 5 | 🟢 |

@@ -6,11 +6,6 @@
 - [Next: New Caledonia (NC)](../../oceania/nc/README.md)
 
 
-## Navigation
-
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,29 +120,29 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_NA].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| NA | NA-KH | 10000 | Windhoek Office of Exchange |  |  |  |  | +264 61 | 🟢 |
-| NA | NA-KH | 10001 | Parcel Depot |  |  |  |  | +264 | 🟢 |
-| NA | NA-KH | 10002 | Omeya Kiosk |  |  |  |  | +264 | 🟢 |
-| NA | NA-KH | 10003 | GAME Kiosk |  |  |  |  | +264 | 🟢 |
-| NA | NA-KH | 10004 | Hybrid Mail |  |  |  |  | +264 | 🟢 |
-| NA | NA-KH | 10005 | Windhoek |  |  |  |  | +264 61 | 🟢 |
-| NA | NA-KH | 10006 | Wika Service Station Kiosk |  |  |  |  | +264 | 🟢 |
-| NA | NA-KH | 10007 | Bachbrecht |  |  |  |  | +264 | 🟢 |
-| NA | NA-KH | 10008 | Dordabis |  |  |  |  | +264 62573 | 🟢 |
-| NA | NA-KH | 10009 | Eros |  |  |  |  | +264 | 🟢 |
+| NA | NA-KH | 10000 | Windhoek Office of Exchange |  |  |  |  | +264 61 | 🟠 |
+| NA | NA-KH | 10001 | Parcel Depot |  |  |  |  | +264 | 🟠 |
+| NA | NA-KH | 10002 | Omeya Kiosk |  |  |  |  | +264 | 🟠 |
+| NA | NA-KH | 10003 | GAME Kiosk |  |  |  |  | +264 | 🟠 |
+| NA | NA-KH | 10004 | Hybrid Mail |  |  |  |  | +264 | 🟠 |
+| NA | NA-KH | 10005 | Windhoek |  |  |  |  | +264 61 | 🟠 |
+| NA | NA-KH | 10006 | Wika Service Station Kiosk |  |  |  |  | +264 | 🟠 |
+| NA | NA-KH | 10007 | Bachbrecht |  |  |  |  | +264 | 🟠 |
+| NA | NA-KH | 10008 | Dordabis |  |  |  |  | +264 62573 | 🟠 |
+| NA | NA-KH | 10009 | Eros |  |  |  |  | +264 | 🟠 |
 
 ## Country navigation
 

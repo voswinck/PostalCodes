@@ -6,12 +6,6 @@
 - [Next: Saint Martin (FR) (MF)](../../../americas/north/mf/README.md)
 
 
-## Navigation
-
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -127,21 +121,21 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_ME].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| ME |  | 11000 | Narodna knjiga |  |  |  |  |  | 🟠 |
-| ME |  | 20000 | embassy of North Macedonia in Podgorica |  |  |  |  |  | 🟠 |
+| ME |  | 11000 | Narodna knjiga |  |  |  |  |  | 🔴 |
+| ME |  | 20000 | embassy of North Macedonia in Podgorica |  |  |  |  |  | 🔴 |
 | ME | ME-16 | 81000 | Podgorica | 42.441389 | 19.262778 | 3193044 | 236852 |  | 🟢 |
 | ME | ME-16 | 81206 | Tuzi | 42.365556 | 19.331389 | 3188584 | 3789 |  | 🟢 |
 | ME | ME-09 | 81210 | Kolašin | 42.822290 | 19.516530 | 3197896 | 2989 |  | 🟢 |

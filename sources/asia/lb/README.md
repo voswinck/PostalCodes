@@ -6,11 +6,6 @@
 - [Next: Liechtenstein (LI)](../../europe/central/li/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -125,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_LB].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -143,7 +138,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | LB | LB-BI | 1801 | Zahlé | 33.843889 | 35.907222 | 266045 | 78145 |  | 🟢 |
 | LB | LB-JA | 2018 | Ghazieh | 33.417500 | 35.358333 | 280155 | 50000 |  | 🟢 |
 | LB | LB-AS | 32111 | Batroûn | 34.299444 | 35.809722 | 280328 | 10852 |  | 🟢 |
-| LB |  | 40227 | Embassy of Romania, Beirut |  |  |  |  |  | 🟠 |
+| LB |  | 40227 | Embassy of Romania, Beirut |  |  |  |  |  | 🔴 |
 | LB | LB-JL | 4852 | Aajaltoûn | 33.946944 | 35.741111 | 280602 | 10000 | +961 21 | 🟢 |
 | LB | LB-JL | 55200 | Aley | 33.870434 | 35.537841 | 280425 | 130000 | +961 21 | 🟢 |
 | LB | LB-JA | 62286 | Tebnine | 33.166667 | 35.266667 | 7869857 | 5000 |  | 🟢 |

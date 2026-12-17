@@ -122,14 +122,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_FI].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -138,7 +138,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | FI | FI-06 | 00002 | Helsinki | 61.080600 | 24.273700 | 091 | 664 | +358 9 | 🟢 |
 | FI | FI-18 | 00014 | Helsinki | 60.170301 | 24.950314 | 658225 | 658864 | +358 9 | 🟢 |
 | FI | FI-18 | 00014HELSINGINYLIOPISTO | Helsinki | 60.170301 | 24.950314 | 658225 | 658864 | +358 9 | 🟢 |
-| FI |  | 00024YLE | Yle Huvudstadsregionen |  |  |  |  |  | 🟠 |
+| FI |  | 00024YLE | Yle Huvudstadsregionen |  |  |  |  |  | 🔴 |
 | FI | FI-18 | 00100 | Helsinki | 60.173752 | 24.942149 | 658225 | 658864 | +358 9 | 🟢 |
 | FI | FI-18 | 0010000990 | Helsinki | 60.170833 | 24.937500 | 091 | 664 | +358 9 | 🟢 |
 | FI | FI-04 | 00101 | Helsinki | 60.167190 | 24.921685 | 091 | 664 | +358 9 | 🟢 |

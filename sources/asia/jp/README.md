@@ -6,11 +6,6 @@
 - [Next: Kenya (KE)](../../africa/ke/README.md)
 
 
-## Navigation
-
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [JP.zip](https://download.geonames.org/export/zip/JP.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../international/geonames.md).
@@ -127,29 +122,29 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_JP].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| JP | JP-01 | 001-0000 | Kitami |  |  | 2129537 | 119135 | +81 | 🟢 |
-| JP | JP-01 | 001-0010 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0011 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0012 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0013 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0014 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0015 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0016 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0017 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
-| JP | JP-01 | 001-0018 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0000 | Kitami |  |  | 2129537 | 119135 | +81 | 🟡 |
+| JP | JP-01 | 001-0010 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0011 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0012 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0013 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0014 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0015 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0016 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0017 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
+| JP | JP-01 | 001-0018 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟡 |
 
 ## Country navigation
 

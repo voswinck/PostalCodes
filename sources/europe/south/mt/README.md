@@ -6,12 +6,6 @@
 - [Next: Mauritius (MU)](../../../africa/mu/README.md)
 
 
-## Navigation
-
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** [MT.zip](https://download.geonames.org/export/zip/MT.zip) — CC BY 4.0 with attribution; use the index-caveat checks from the [GeoNames source note](../../../international/geonames.md).
@@ -128,21 +122,21 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_MT].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
 | MT | MT-35 | 1050 | Imdina | 35.885833 | 14.403056 | 2562746 | 193 |  | 🟢 |
-| MT |  | 9022 | embassy of Poland in Malta |  |  |  |  |  | 🟠 |
+| MT |  | 9022 | embassy of Poland in Malta |  |  |  |  |  | 🔴 |
 | MT | MT-02 | ATD | Attard | 35.900000 | 14.450000 | 2563232 | 11377 |  | 🟢 |
 | MT | MT-01 | ATD4000 | Mosta | 35.893500 | 14.416200 | 2562704 | 23482 |  | 🟢 |
 | MT | MT-05 | BBG | Birżebbuġa | 35.822200 | 14.522800 | 2563189 | 12915 | +356 | 🟢 |

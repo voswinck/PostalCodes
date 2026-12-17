@@ -6,12 +6,6 @@
 - [Next: Malta (MT)](../../../europe/south/mt/README.md)
 
 
-## Navigation
-
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -131,27 +125,27 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_MS].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
 |---|---|---|---|---|---|---|---|---|---|
-| MS |  | MSR1110 | GPO (Brades) and PO boxes |  |  |  |  | +1 664 | 🟡 |
-| MS |  | MSR1120 | Little Bay |  |  |  |  | +1 664 | 🟡 |
-| MS |  | MSR1210 | Davy Hill |  |  | 3578197 | 422 | +1 664 | 🟡 |
-| MS |  | MSR1230 | St John's |  |  |  |  | +1 664 | 🟡 |
-| MS |  | MSR1250 | Lookout |  |  | 13631331 | 600 | +1 664 | 🟡 |
-| MS |  | MSR1310 | Cudjoe Head |  |  | 3578200 | 120 | +1 664 | 🟡 |
-| MS |  | MSR1330 | St Peter's |  |  |  |  | +1 664 | 🟡 |
-| MS |  | MSR1350 | Salem |  |  | 3578037 | 277 | +1 664 | 🟡 |
+| MS |  | MSR1110 | GPO (Brades) and PO boxes |  |  |  |  | +1 664 | 🔴 |
+| MS |  | MSR1120 | Little Bay |  |  |  |  | +1 664 | 🔴 |
+| MS |  | MSR1210 | Davy Hill |  |  | 3578197 | 422 | +1 664 | 🟠 |
+| MS |  | MSR1230 | St John's |  |  |  |  | +1 664 | 🔴 |
+| MS |  | MSR1250 | Lookout |  |  | 13631331 | 600 | +1 664 | 🟠 |
+| MS |  | MSR1310 | Cudjoe Head |  |  | 3578200 | 120 | +1 664 | 🟠 |
+| MS |  | MSR1330 | St Peter's |  |  |  |  | +1 664 | 🔴 |
+| MS |  | MSR1350 | Salem |  |  | 3578037 | 277 | +1 664 | 🟠 |
 
 ## Country navigation
 

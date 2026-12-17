@@ -6,11 +6,6 @@
 - [Next: Norfolk Island (NF)](../../oceania/nf/README.md)
 
 
-## Navigation
-
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
-
 ## Free/global reference sources
 
 - **GeoNames postal baseline:** No ${iso}.zip is currently listed in the [GeoNames postal index](https://download.geonames.org/export/zip/); do not infer availability from `allCountries.zip`.
@@ -124,14 +119,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_NE].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -140,7 +135,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | NE | NG-EK | 370104 | The Polytechnic, Omuo-Ekiti | 7.758330 | 5.722270 |  |  |  | 🟡 |
 | NE | NG-AN | 432101 | Nwafor Orizu Demo secondary school Nsugbe | 6.216010 | 6.804079 |  |  |  | 🟡 |
 | NE | NG-AN | 432108 | Nwafor Orizu Demo secondary school Nsugbe | 6.216010 | 6.804079 |  |  |  | 🟡 |
-| NE | NG-AD | 640102 | Dougirie model academy |  |  |  |  |  | 🟡 |
+| NE | NG-AD | 640102 | Dougirie model academy |  |  |  |  |  | 🟠 |
 | NE | NG-TA | 660001 | Government House Clinic Jalingo | 8.887804 | 11.374674 |  |  |  | 🟡 |
 | NE | NG-GO | 760001 | Gombe State Polytechnic | 10.834292 | 11.429387 |  |  |  | 🟡 |
 | NE | NE-6 | 8000 | Niamey | 13.515000 | 2.117500 | 2440485 | 1323691 | +227 202 | 🟢 |

@@ -120,14 +120,14 @@ This entry reflects a verified local ingestion run. Publisher terms and update c
 
 Generated from:
 
-``sql
+```sql
 SELECT TOP (10)
        [CountryIso], [StateIso], [PostalCode], [City],
        [Latitude], [Longitude], [StatKey], [Population],
        [InternationalAreaCode]
 FROM [PostalCodes_FM].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
-``
+```
 
 The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
 
@@ -137,7 +137,7 @@ The Quality check is a deterministic completeness emoji generated from the displ
 | FM |  | 96942 | Onoun | 7.416667 | 151.783333 | 7628272 | 633 |  | 🟡 |
 | FM | FM-YAP | 96943 | Fais | 9.533333 | 138.116667 | 7645769 | 215 |  | 🟢 |
 | FM | FM-KSA | 96944 | Tofol | 5.313333 | 162.973889 | 2081342 | 9686 |  | 🟢 |
-| FM |  | FM96941 | Embassy of the People's Republic of China, Palikir |  |  |  |  |  | 🟠 |
+| FM |  | FM96941 | Embassy of the People's Republic of China, Palikir |  |  |  |  |  | 🔴 |
 
 ## Country navigation
 
