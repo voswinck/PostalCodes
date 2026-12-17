@@ -446,9 +446,9 @@ FROM [$database].[geo].[vwPostalCode]
 ORDER BY [PostalCode], [ObservationId];
 ``````
 
-The `Quality check` is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = $qualityGreen, 6-7 = $qualityYellow, 4-5 = $qualityOrange, below 4 = $qualityRed.
+The ✅ column is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and prefix/area code (1); 8+ = $qualityGreen, 6-7 = $qualityYellow, 4-5 = $qualityOrange, below 4 = $qualityRed.
 
-| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | ✅ |
 |---|---|---|---|---|---|---|---|---|---|
 
 "@

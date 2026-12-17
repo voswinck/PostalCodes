@@ -1,21 +1,23 @@
 # PostalCodes Ingest
 
-A .NET 10 ingestion engine for building a traceable global postal-code database
-on SQL Server. The initial implementation ingests the GeoNames postal-code
-dump; the source and adapter boundaries are prepared for country-specific
-downloads, web scrapers, REST APIs and enrichment populators.
+A .NET 10 ingestion and quality platform for a globally partitioned,
+provenance-preserving postal-code warehouse on SQL Server. Raw observations,
+detail tiers, statistical places, resolutions and telephone evidence remain
+separate from canonical winners.
 
 ## Current scope
 
-- SQL Server schema for source provenance, ingestion runs and postal-code
-  observations.
-- Idempotent GeoNames ZIP ingestion, including `allCountries.zip` and full
-  CA/NL archives.
-- Configurable source manifests and one-file source documentation.
-- UK locality/coordinate winner precedence is unchanged; Doogal and ONSPD lead
-  only statistical keys and fill otherwise uncovered UK postcodes.
-- A ranked compatibility view exposing the requested fields.
-- Validation tests and a repeatable command-line workflow.
+- `devdb` control database plus active `PostalCodes_<ISO>` country databases.
+- A `geo.vwGlobalPostalCode` union and a canonical `geo.vwPostalCode` per
+  country.
+- Raw observations, full-detail tiers, statistical places, ranked locality
+  candidates, resolutions and postcode-to-area-code assignments.
+- Global GeoNames/Wikidata/GeoBoundaries/libphonenumber enrichment and
+  country-specific official/open sources.
+- Generated country READMEs with executed commands, SQL-backed top-10 samples,
+  emoji completeness checks and previous/next navigation.
+- Idempotent adapters, reproducible ingestion runs, source attribution and
+  focused validation tests.
 
 ## Documentation navigation
 
@@ -85,14 +87,21 @@ dotnet run --project src\PostalCodes.Cli -- run `
   --source onspd-uk --countries GB,GG,JE,IM `
   --archive 'C:\Users\voswi\Downloads\ONSPD_FEB_2026.zip'
 
-# Global GeoNames baseline (GB is excluded for licence reasons)
-dotnet run --project src\PostalCodes.Cli -- run --source geonames-postal
-
 # Split every standard GeoNames ISO archive below the row threshold into
 # PostalCodes_<ISO>; register it in devdb and rebuild geo.vwGlobalPostalCode
 dotnet run --project src\PostalCodes.Cli -- ingest-geonames-global `
   --max-records 50000 `
   --report artifacts\geonames-global-ingest-report.csv
+
+# Global open cross-reference layers
+dotnet run --project src\PostalCodes.Cli -- ingest-geonames-places `
+  --countries US,DE,DK
+dotnet run --project src\PostalCodes.Cli -- ingest-libphone-geocoding `
+  --country DE
+dotnet run --project src\PostalCodes.Cli -- ingest-geoboundaries-state `
+  --country DE
+dotnet run --project src\PostalCodes.Cli -- ingest-eurostat-lau `
+  --countries DE,DK
 
 # Re-rank after official statistical places have been imported
 dotnet run --project src\PostalCodes.Cli -- rank-cities --countries DE,US
@@ -105,6 +114,8 @@ dotnet run --project src\PostalCodes.Cli -- rank-cities --countries FR
 dotnet run --project src\PostalCodes.Cli -- ingest-fr-area-codes
 
 # Germany: municipality corrections and Residents for NULL-population postcodes
+dotnet run --project src\PostalCodes.Cli -- ingest-de-references
+dotnet run --project src\PostalCodes.Cli -- ingest-de-area-codes
 dotnet run --project src\PostalCodes.Cli -- ingest-postal-codes-net --country DE
 dotnet run --project src\PostalCodes.Cli -- resolve-de-plz-cities
 dotnet run --project src\PostalCodes.Cli -- ingest-wikipedia-enclaves
@@ -117,6 +128,18 @@ dotnet run --project src\PostalCodes.Cli -- ingest-ie-wikipedia
 
 # UK: licensed telephone directories and explicitly low-confidence proximity estimates
 dotnet run --project src\PostalCodes.Cli -- ingest-uk-area-codes --licensed-sources-confirmed
+
+# Canada: detail postal records, telephone cities and official 2021 boundaries
+dotnet run --project src\PostalCodes.Cli -- run-detail `
+  --source dedolist-ca-postal --countries CA
+dotnet run --project src\PostalCodes.Cli -- ingest-ca-area-code-geolocation
+dotnet run --project src\PostalCodes.Cli -- ingest-statcan-boundaries `
+  --directory cache\statcan-boundaries
+
+# Denmark: open postal list and 1989-era mapped historic prefixes
+dotnet run --project src\PostalCodes.Cli -- run `
+  --source listbase-dk-postal --countries DK
+dotnet run --project src\PostalCodes.Cli -- ingest-dk-historic-area-codes
 
 # Correct multi-valued and ward-labelled GB cities using Royal Mail's finder
 dotnet run --project src\PostalCodes.Cli -- resolve-gb-royalmail-cities `
@@ -144,22 +167,23 @@ The engine creates:
 | `ingest.DataSource` | Licence, attribution, provider and precedence |
 | `ingest.IngestionRun` | Reproducible run status, counts and country selection |
 | `geo.PostalCodeObservation` | Source-native record with provenance and enrichment fields |
+| `geo.PostalCodeDetail` | Full postcode/address-style tier excluded from compact canonical output |
+| `geo.PostalCodeResolution` | Field-level resolutions and exact-source evidence |
 | `stats.StatisticalPlace` | Versioned official place, statistical key and population |
+| `stats.StatisticalBoundary` | Statistical and administrative polygon evidence |
 | `geo.PostalCityCandidate` | Ranked leading/follow-up city evidence |
-| `geo.PostalCodesNetEnrichment` | Postcode-specific municipality/Residents evidence and lookup status |
-| `geo.PlzPostleitzahlCity` | City-only Ort fallback for DE records still missing population |
-| `geo.WikipediaEnclaveEnrichment` | Verified enclave postal aliases, geographic identity, municipality population and telephone evidence |
 | `telephony.AreaCodeDefinition` | Country/NPA/NXX-style definitions and source version |
 | `telephony.PostalAreaCodeAssignment` | Many-to-many postal and calling-area relationships |
-| `telephony.UkTelephoneDirectoryEntry` | Versioned UK directory places, points and page hashes |
-| `telephony.vwUkPostalAreaCodeEstimate` | UK proximity estimates with explicit quality warnings |
 | `geo.vwPostalCityRanking` | Explainable ranked city candidates |
-| `geo.vwPostalCode` | Ranked output shaped for future API use |
+| `geo.vwPostalCode` | Canonical country output with source/field winners |
+| `devdb.ingest.CountryDatabase` | Control-plane country database registry |
+| `devdb.geo.vwGlobalPostalCode` | Canonical union across active country databases |
 
-The output view contains `CountryISO`, `StateISO`, `PostalCode`, `City`,
+The canonical view contains `CountryIso`, `StateIso`, `PostalCode`, `City`,
 `Suburb/Address`, `Latitude`, `Longitude`, `HASC`, `HascRegionName`,
 `StatKey`, `Population`, `TimeZone`, `CountryCallingCode`, `InternationalAreaCode`
-and `AreaCode`, plus source provenance.
+and `AreaCode`, plus source provenance. Country-specific legacy tables are
+retained only in the databases that require them.
 
 Query a result:
 
