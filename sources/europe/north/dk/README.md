@@ -67,15 +67,15 @@ Open data, free, licence terms on dawa.dk
 
 ## Current database snapshot
 
-- Canonical observations: **3382**
-- Unique postcodes: **1202**
+- Canonical observations: **3723**
+- Unique postcodes: **1166**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1021**
-- Wikidata observations: **1064**
+- Wikidata observations: **1405**
 - Google exact-postcode resolutions: **0**
-- Telephone-area assignments: **3336**
+- Telephone-area assignments: **3713**
 - Statistical/reference places: **723**
-- Ranked leading-city candidates: **16374**
+- Ranked leading-city candidates: **19333**
 - Legacy country-specific DB objects: **0**
 - Persisted sources: dk-historic-area-prefixes,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,listbase-dk-postal,wikidata-postal
 - Persistence status: persisted
@@ -98,6 +98,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
 - [ListBase Denmark postal codes](https://www.listbase.org/en/geography/geo-denmark-postal) - free personal/commercial use stated
 - [Danish telephone numbering](https://en.wikipedia.org/wiki/Telephone_numbers_in_Denmark) - CC BY-SA
+
+#### Denmark canonical locality and telephone normalization
+
+- Postal observations are restricted to four numeric characters; malformed concatenated/range-like Wikidata values are removed.
+- Copenhagen variants in canonical city output are localized as **KÃ¸benhavn**, including district suffixes and municipality wording.
+- Historic 01â€“09 prefixes are retained in evidence but canonical area codes use the 1989â€“approximately-1999 mapping: 01â†’31, 02â†’42, 03â†’53, 04â†’74, 05â†’75, 06â†’86, 07â†’97, 08â†’98, 09â†’6.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -117,7 +123,7 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Retrieval: Persisted from dk-historic-area-prefixes,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,listbase-dk-postal,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 3382 observations and 1202 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 3723 observations and 1166 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

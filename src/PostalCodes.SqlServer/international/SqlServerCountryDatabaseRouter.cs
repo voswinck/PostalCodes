@@ -479,6 +479,42 @@ public sealed class SqlServerCountryDatabaseRouter
 
     private static string PostalViewSql(string countryIso)
     {
+            if (countryIso == "DK")
+            {
+                return GenericPostalViewSql.Replace(
+                    "COALESCE(primaryCity.City, resolution.City, observation.City)",
+                    """
+                    COALESCE(
+                        CASE primaryCity.City
+                            WHEN N'Copenhagen' THEN N'København'
+                            WHEN N'Copenhagen Municipality' THEN N'Københavns Kommune'
+                            WHEN N'Copenhagen K' THEN N'København K'
+                            WHEN N'Copenhagen V' THEN N'København V'
+                            WHEN N'Copenhagen N' THEN N'København N'
+                            WHEN N'Copenhagen S' THEN N'København S'
+                            ELSE primaryCity.City
+                        END,
+                        CASE resolution.City
+                            WHEN N'Copenhagen' THEN N'København'
+                            WHEN N'Copenhagen Municipality' THEN N'Københavns Kommune'
+                            WHEN N'Copenhagen K' THEN N'København K'
+                            WHEN N'Copenhagen V' THEN N'København V'
+                            WHEN N'Copenhagen N' THEN N'København N'
+                            WHEN N'Copenhagen S' THEN N'København S'
+                            ELSE resolution.City
+                        END,
+                        CASE observation.City
+                            WHEN N'Copenhagen' THEN N'København'
+                            WHEN N'Copenhagen Municipality' THEN N'Københavns Kommune'
+                            WHEN N'Copenhagen K' THEN N'København K'
+                            WHEN N'Copenhagen V' THEN N'København V'
+                            WHEN N'Copenhagen N' THEN N'København N'
+                            WHEN N'Copenhagen S' THEN N'København S'
+                            ELSE observation.City
+                        END)
+                    """,
+                    StringComparison.Ordinal);
+            }
             if (countryIso != "GB") return GenericPostalViewSql;
             var gb = GenericPostalViewSql
                 .Replace(
