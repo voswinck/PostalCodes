@@ -533,7 +533,7 @@ public sealed class GlobalQualityImprovementService(
             Confidence = CASE WHEN source.SourceId = N'wikipedia-confirmed-wikidata'
                               THEN N'high' ELSE N'medium' END,
             PrecisionScore = CASE
-                WHEN source.SourceId = N'wikipedia-confirmed-wikidata' THEN 90
+                WHEN source.SourceId = N'wikipedia-confirmed-wikidata' THEN 110
                 WHEN source.SourceId = N'wikipedia-postal' THEN 75
                 ELSE 85 END,
             Evidence = source.Evidence, SourceUrl = source.SourceUrl,
@@ -553,7 +553,7 @@ public sealed class GlobalQualityImprovementService(
              source.Population, source.SourceId,
              CASE WHEN source.SourceId = N'wikipedia-confirmed-wikidata'
                   THEN N'high' ELSE N'medium' END,
-             CASE WHEN source.SourceId = N'wikipedia-confirmed-wikidata' THEN 90
+             CASE WHEN source.SourceId = N'wikipedia-confirmed-wikidata' THEN 110
                   WHEN source.SourceId = N'wikipedia-postal' THEN 75
                   ELSE 85 END,
              source.Evidence, source.SourceUrl, SYSUTCDATETIME());

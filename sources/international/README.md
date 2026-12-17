@@ -16,4 +16,5 @@
 - [ISO 3166](iso-3166.md)
 - [Official statistics](official-statistics.md)
 - [Telephone area-code sources](area-codes.md)
+- [Wikipedia and Wikidata postal enrichment](wikipedia-postal-enrichment.md)
 - [International source documents](../README.md)
