@@ -1,5 +1,11 @@
 ﻿# Mexico postal sources
 
+## Country navigation
+
+- [Previous: Malawi (MW)](../../../africa/mw/README.md)
+- [Next: Malaysia (MY)](../../../asia/my/README.md)
+
+
 ## Navigation
 
 - [Up: North Americas index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MX].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MX | MX-MEX | 01000 | Álvaro Obregón | 19.345040 | -99.189710 | 3514663 | 726664 |  | 🟢 |
+| MX | MX-MEX | 0100016999 | Mexico City | 19.353773 | -99.135890 | 3530597 | 12294193 |  | 🟢 |
+| MX | MX-MEX | 01010 | Álvaro Obregón | 19.356900 | -99.210000 | 3514663 | 726664 | +52 | 🟢 |
+| MX | MX-MEX | 01020 | Álvaro Obregón | 19.351150 | -99.186600 | 3514663 | 726664 |  | 🟢 |
+| MX | MX-MEX | 01029 | Cuauhtlamila | 19.336200 | -99.246800 | 8866798 | 326 | +52 | 🟢 |
+| MX | MX-MEX | 01030 | Álvaro Obregón | 19.357800 | -99.175000 | 3514663 | 726664 | +52 | 🟢 |
+| MX | MX-MEX | 01040 | Álvaro Obregón | 19.355600 | -99.191800 | 3514663 | 726664 | +52 | 🟢 |
+| MX | MX-MEX | 01048 | Álvaro Obregón | 19.354600 | -99.194400 | 3514663 | 726664 | +52 | 🟢 |
+| MX | MX-MEX | 01049 | Tlacopanco | 19.353600 | -99.196900 | 8882891 | 87 | +52 | 🟢 |
+| MX | MX-MEX | 01050 | Cuauhtlamila | 19.361900 | -99.190400 | 8866798 | 326 | +52 | 🟢 |
+
+## Country navigation
+
+- [Previous: Malawi (MW)](../../../africa/mw/README.md)
+- [Next: Malaysia (MY)](../../../asia/my/README.md)

@@ -1,5 +1,11 @@
 ﻿# Jordan postal sources
 
+## Country navigation
+
+- [Previous: Jersey (JE)](../../europe/north/je/README.md)
+- [Next: Japan (JP)](../jp/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_JO].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| JO | JO-AM | 1111017198 | Amman | 31.930983 | 35.926084 |  | 4007526 | +962 63 | 🟢 |
+| JO | JO-AM | 11180 | Amman | 31.954966 | 35.912912 | 250441 | 1275857 | +962 63 | 🟢 |
+| JO |  | 11181 | Abdul Hamid Sharaf School |  |  |  |  |  | 🟠 |
+| JO | JO-AM | 11183 | Amman | 31.945585 | 35.887124 | 250441 | 1275857 | +962 63 | 🟢 |
+| JO | JO-AM | 11185 | Wādī as Sīr | 31.954500 | 35.818310 | 246013 | 181212 |  | 🟢 |
+| JO | JO-AM | 11194 | Amman | 31.966760 | 35.899563 | 250441 | 1275857 | +962 63 | 🟢 |
+| JO | JO-AM | 11810 | Wādī as Sīr | 31.954500 | 35.818310 | 246013 | 181212 |  | 🟢 |
+| JO | JO-AM | 11814 | Wādī as Sīr | 31.954500 | 35.818310 | 246013 | 181212 |  | 🟢 |
+| JO | JO-AM | 11831 | Dragon Ferti |  |  |  |  |  | 🟡 |
+| JO |  | 11910 | Amman Baccalaureate School |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Jersey (JE)](../../europe/north/je/README.md)
+- [Next: Japan (JP)](../jp/README.md)

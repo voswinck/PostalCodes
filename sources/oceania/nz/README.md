@@ -1,5 +1,11 @@
 ﻿# New Zealand postal sources
 
+## Country navigation
+
+- [Previous: Nepal (NP)](../../asia/np/README.md)
+- [Next: Oman (OM)](../../asia/om/README.md)
+
+
 ## Navigation
 
 - [Up: Oceania index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_NZ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| NZ | NZ-NTL | 0110 | Whangarei | -35.725000 | 174.323611 | 6230919 | 50900 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0112 | Whangarei | -35.725000 | 174.323611 | 6230919 | 50900 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0114 | Hikurangi | -35.599611 | 174.287056 | 2189978 | 1800 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0116 | Ruakaka | -35.876079 | 174.455784 | 6231027 | 2910 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0140 | Whangarei | -35.716116 | 174.318379 | 6230919 | 50900 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0141 | Tikipunga | -35.684477 | 174.302789 | 6230839 | 8440 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0142 | Sherwood Rise | -35.748700 | 174.359800 |  |  | +64 | 🟢 |
+| NZ | NZ-NTL | 0143 | Whangarei | -35.744864 | 174.275713 | 6230919 | 50900 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0144 | Tikipunga | -35.683559 | 174.328317 | 6230839 | 8440 | +64 943 | 🟢 |
+| NZ | NZ-NTL | 0145 | Kensington | -35.710300 | 174.313500 |  |  | +64 | 🟢 |
+
+## Country navigation
+
+- [Previous: Nepal (NP)](../../asia/np/README.md)
+- [Next: Oman (OM)](../../asia/om/README.md)

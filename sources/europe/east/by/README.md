@@ -1,10 +1,10 @@
 ﻿# Belarus postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: East Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Bhutan (BT)](../../../asia/bt/README.md)
+- [Next: Canada (CA)](../../../americas/north/ca/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_BY].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| BY | BY-HR | 1593 | Baruny | 54.199167 | 26.015000 | 629697 | 2500 | +375 1593 | 🟢 |
+| BY | BY-VI | 201752 | Dzisna | 55.667500 | 28.456389 | 629055 | 1500 |  | 🟢 |
+| BY | BY-MI | 202111 | Sarachy | 52.803611 | 27.834167 | 622406 | 1350 | +375 174 | 🟢 |
+| BY | BY-MI | 202115 | Hantsavichy | 52.983333 | 26.416667 | 627909 | 13155 |  | 🟢 |
+| BY | BY-MI | 202128 | Pyatryshki | 54.163333 | 27.162778 | 623577 | 1946 |  | 🟢 |
+| BY | BY-MI | 202135 | Barysaw | 54.323889 | 28.337500 | 630376 | 133700 |  | 🟢 |
+| BY | BY-MI | 202136 | Barysaw | 54.378611 | 28.575278 | 630376 | 133700 |  | 🟢 |
+| BY | BY-MI | 202143 | Slutsk | 53.002500 | 27.403330 | 621741 | 58995 | +375 1795 | 🟢 |
+| BY | BY-MI | 202148 | Urechcha | 53.116389 | 28.036944 | 620558 | 3300 |  | 🟢 |
+| BY | BY-MI | 202154 | Kurkovo | 54.162778 | 28.088611 | 8248231 | 351 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Bhutan (BT)](../../../asia/bt/README.md)
+- [Next: Canada (CA)](../../../americas/north/ca/README.md)

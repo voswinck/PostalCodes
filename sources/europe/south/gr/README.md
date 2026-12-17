@@ -1,10 +1,10 @@
 ﻿# Greece postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Guadeloupe (GP)](../../../americas/north/gp/README.md)
+- [Next: South Georgia (GS)](../../../americas/south/gs/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GR | TR-09 | 09256 | Didim | 37.376917 | 27.266813 |  | 85055 |  | 🟡 |
+| GR | GR-AT | 1040010699 | Athens | 37.984167 | 23.728056 | 264371 | 664046 |  | 🟢 |
+| GR |  | 10431 |  |  |  | EL303 |  | +30 | 🟠 |
+| GR |  | 10432 | ITX Hellas |  |  |  |  |  | 🟠 |
+| GR | GR-AT | 10433 | Papágou | 37.990757 | 23.730834 | 256342 | 13962 |  | 🟢 |
+| GR | GR-AT | 10434 | Athens | 37.992662 | 23.731680 | 264371 | 664046 |  | 🟢 |
+| GR | GR-AT | 10435 | Athens | 37.980900 | 23.712500 | 264371 | 664046 |  | 🟢 |
+| GR |  | 10436 |  |  |  | EL303 |  | +30 | 🟠 |
+| GR | GR-AT | 10437 | Theológos | 37.986637 | 23.720516 | 252963 | 499 |  | 🟢 |
+| GR | GR-AT | 10438 | Athens | 37.987404 | 23.725629 | 264371 | 664046 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Guadeloupe (GP)](../../../americas/north/gp/README.md)
+- [Next: South Georgia (GS)](../../../americas/south/gs/README.md)

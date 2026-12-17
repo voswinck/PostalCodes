@@ -1,5 +1,11 @@
 ﻿# South Korea postal sources
 
+## Country navigation
+
+- [Previous: Cambodia (KH)](../kh/README.md)
+- [Next: Kuwait (KW)](../kw/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_KR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| KR | KR-41 | 01000 | Seoul | 37.669800 | 127.007500 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 0100001200 | Seoul | 37.560000 | 126.990000 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01001 | Seoul | 37.661200 | 127.013800 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01002 | Seoul | 37.661800 | 127.010000 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01003 | Seoul | 37.658600 | 127.010900 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01004 | Seoul | 37.660000 | 127.012800 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01005 | Seoul | 37.657500 | 127.012800 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01006 | Seoul | 37.655200 | 127.012300 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01007 | Seoul | 37.653500 | 127.010100 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-11 | 01008 | Seoul | 37.651200 | 127.009000 | 1835848 | 10349312 | +82 2 | 🟢 |
+
+## Country navigation
+
+- [Previous: Cambodia (KH)](../kh/README.md)
+- [Next: Kuwait (KW)](../kw/README.md)

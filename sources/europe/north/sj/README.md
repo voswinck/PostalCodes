@@ -1,5 +1,11 @@
 ﻿# Svalbard and Jan Mayen postal sources
 
+## Country navigation
+
+- [Previous: Slovenia (SI)](../../central/si/README.md)
+- [Next: Slovakia (SK)](../../central/sk/README.md)
+
+
 ## Navigation
 
 - [Up: North Europe index](../README.md)
@@ -116,3 +122,34 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_SJ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| SJ |  | 8099 | Olonkinbyen | 70.949800 | -8.638000 | 7535941 | 14 | +47 | 🟡 |
+| SJ |  | 9170 | Longyearbyen | 78.223300 | 15.646900 | 2729907 | 2368 | +47 | 🟡 |
+| SJ |  | 9171 | Longyearbyen | 78.223300 | 15.646900 | 2729907 | 2368 | +47 | 🟡 |
+| SJ |  | 9173 | Ny-Ålesund | 78.923700 | 11.925000 | 7535963 | 35 | +47 | 🟡 |
+| SJ |  | 9174 | Nybyen | 76.623800 | 25.270800 | 2729456 | 113 | +47 | 🟡 |
+| SJ |  | 9175 | Longyearbyen | 77.900300 | 16.720100 | 2729907 | 2368 | +47 | 🟡 |
+| SJ |  | 9176 | Herwighamma | 74.448200 | 19.014000 | 13680027 | 9 | +47 | 🟡 |
+| SJ |  | 9178 | Barentsburg | 78.064400 | 14.211700 | 2731990 | 297 | +47 | 🟡 |
+
+## Country navigation
+
+- [Previous: Slovenia (SI)](../../central/si/README.md)
+- [Next: Slovakia (SK)](../../central/sk/README.md)

@@ -1,5 +1,11 @@
 ﻿# Kuwait postal sources
 
+## Country navigation
+
+- [Previous: South Korea (KR)](../kr/README.md)
+- [Next: Cayman Islands (KY)](../../americas/north/ky/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_KW].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| KW | KW-KU | 13000 | Kuwait City | 29.373500 | 47.966000 | 285787 | 60064 |  | 🟢 |
+| KW |  | 13033 | Embassy of Belgium, Kuwait |  |  |  |  |  | 🟠 |
+| KW | KW-KU | 15304 | Ad Dasmah | 29.381430 | 47.992990 | 285856 | 17585 |  | 🟢 |
+| KW | KW-HA | 20003 | Şabāḩ as Sālim | 29.338987 | 48.095193 | 412800 | 139163 |  | 🟢 |
+| KW | KW-MU | 44002 | Şabāḩ as Sālim | 29.251782 | 48.089439 | 412800 | 139163 |  | 🟢 |
+| KW | KW-HA | 47451 | Janūb as Surrah | 29.266738 | 47.995558 | 285603 | 18496 |  | 🟢 |
+| KW | KW-AH | 64021 | Al Aḩmadī | 29.079030 | 48.138820 | 285839 | 637411 |  | 🟢 |
+| KW |  | 71573 | Q126766678 |  |  |  |  |  | 🟠 |
+| KW |  | 72451 | Ghirās |  |  |  |  |  | 🟠 |
+| KW |  | 73760 | Dar Lataif for publishing, distribution, publicity and advertising |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: South Korea (KR)](../kr/README.md)
+- [Next: Cayman Islands (KY)](../../americas/north/ky/README.md)

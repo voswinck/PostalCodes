@@ -1,5 +1,11 @@
 ﻿# Liberia postal sources
 
+## Country navigation
+
+- [Previous: Sri Lanka (LK)](../../asia/lk/README.md)
+- [Next: Lesotho (LS)](../ls/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,27 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_LR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| LR | LR-MO | 1000 | Monrovia | 6.310556 | -10.804722 | 2274895 | 1542549 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Sri Lanka (LK)](../../asia/lk/README.md)
+- [Next: Lesotho (LS)](../ls/README.md)

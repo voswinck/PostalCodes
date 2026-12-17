@@ -1,10 +1,10 @@
 ﻿# Costa Rica postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Central Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Colombia (CO)](../../south/co/README.md)
+- [Next: Cuba (CU)](../../north/cu/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CR | CR-SJ | 1000 | San José | 9.934987 | -84.093636 | 3621849 | 335007 |  | 🟢 |
+| CR | CR-SJ | 10101 | San José | 9.936300 | -84.069964 | 3621849 | 335007 |  | 🟢 |
+| CR | CR-SJ | 1010110111 | San José | 9.932739 | -84.079614 |  | 335007 |  | 🟡 |
+| CR | CR-SJ | 10102 | Mercedes | 9.939959 | -84.088358 | 3622884 | 5467 |  | 🟢 |
+| CR | CR-SJ | 10103 | San José | 9.926556 | -84.089036 | 3621849 | 335007 |  | 🟢 |
+| CR | CR-SJ | 10104 | Patarrá | 9.924567 | -84.071342 | 3622507 | 23983 |  | 🟢 |
+| CR | CR-SJ | 10105 | San José | 9.920341 | -84.059229 | 3621849 | 335007 |  | 🟢 |
+| CR | CR-SJ | 10106 | San José | 9.908293 | -84.058171 | 3621849 | 335007 |  | 🟢 |
+| CR | CR-SJ | 10107 | San José | 9.957539 | -84.132670 | 3621849 | 335007 |  | 🟢 |
+| CR | CR-SJ | 10108 | San José | 9.935246 | -84.110574 | 3621849 | 335007 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Colombia (CO)](../../south/co/README.md)
+- [Next: Cuba (CU)](../../north/cu/README.md)

@@ -1,5 +1,11 @@
 ﻿# French Polynesia postal sources
 
+## Country navigation
+
+- [Previous: Peru (PE)](../../americas/south/pe/README.md)
+- [Next: Papua New Guinea (PG)](../pg/README.md)
+
+
 ## Navigation
 
 - [Up: Oceania index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PF].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PF |  | 98701 | Arue | -17.049600 | -149.546300 | 4034636 | 9458 | +689 | 🟡 |
+| PF |  | 98703 | Punaauia | -17.592920 | -149.606367 | 4033779 | 25750 | +689 | 🟡 |
+| PF |  | 98704 | Faaa | -17.552669 | -149.600011 | 4034561 | 29851 | +689 | 🟡 |
+| PF |  | 98705 | Hitiaa | -17.591571 | -149.382863 | 4034402 | 1826 | +689 | 🟡 |
+| PF |  | 98706 | Hitiaa | -17.591571 | -149.382863 | 4034402 | 1826 | +689 | 🟡 |
+| PF |  | 98707 | Papeete | -17.591571 | -149.382863 | 4033936 | 26357 | +689 | 🟡 |
+| PF |  | 98708 | Hitiaa | -17.591571 | -149.382863 | 4034402 | 1826 | +689 | 🟡 |
+| PF |  | 98709 | Mahina | -17.505858 | -149.487398 | 4034307 | 14369 | +689 | 🟡 |
+| PF |  | 98710 | Mahina | -17.505858 | -149.487398 | 4034307 | 14369 | +689 | 🟡 |
+| PF |  | 98711 | Paea | -17.689001 | -149.584933 | 4034005 | 12084 | +689 | 🟡 |
+
+## Country navigation
+
+- [Previous: Peru (PE)](../../americas/south/pe/README.md)
+- [Next: Papua New Guinea (PG)](../pg/README.md)

@@ -1,5 +1,11 @@
 ﻿# Turkmenistan postal sources
 
+## Country navigation
+
+- [Previous: Tajikistan (TJ)](../tj/README.md)
+- [Next: Tunisia (TN)](../../africa/tn/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_TM].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| TM | TM-S | 744000 | Archabil avenue |  |  |  |  |  | 🟡 |
+| TM | TM-A | 744000744901 | Ashgabat | 37.950000 | 58.383333 | 162183 | 1030063 |  | 🟢 |
+| TM | TM-B | 745000 | Türkmenbaşy | 40.005539 | 52.993283 | 601594 | 91745 |  | 🟢 |
+| TM | TM-B | 745100 | Balkanabat | 39.511944 | 54.365000 |  | 123190 |  | 🟡 |
+| TM | TM-A | 745190 | Gökdepe | 38.157778 | 57.966389 | 161950 | 33381 |  | 🟢 |
+| TM | TM-M | 745400 | Mary | 37.600000 | 61.833333 | 1218667 | 167027 | +993 5 | 🟢 |
+| TM | TM-M | 745570 | Serhetabat | 35.274006 | 62.325367 | 1219377 | 5200 |  | 🟢 |
+| TM | TM-L | 746100 | Türkmenabat | 39.100000 | 63.566667 |  | 230861 |  | 🟡 |
+| TM | TM-L | 746100ТУРКМЕНАБАТ | Lebap Region | 39.000000 | 63.000000 |  | 1447298 |  | 🟡 |
+| TM | TM-L | 746134 | Sakgar | 38.925833 | 63.743333 | 8707481 | 1268 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Tajikistan (TJ)](../tj/README.md)
+- [Next: Tunisia (TN)](../../africa/tn/README.md)

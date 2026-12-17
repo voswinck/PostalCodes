@@ -1,9 +1,10 @@
 ﻿# Brunei postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Bermuda (BM)](../../americas/north/bm/README.md)
+- [Next: Brazil (BR)](../../americas/south/br/README.md)
+
 
 ## Free/global reference sources
 
@@ -114,3 +115,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_BN].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| BN |  | BA1111 | Kampong Meragang | 4.895000 | 114.945800 | 1820593 | 9190 |  | 🟡 |
+| BN |  | BA1211 | Kampong Kiajong | 4.891200 | 114.946900 | 1820664 | 4735 |  | 🟡 |
+| BN | BN-BM* | BA1311 | Kampong Ayer | 4.904100 | 114.938100 | 13535832 | 10250 |  | 🟢 |
+| BN | BN-BM* | BA1411 | Kampong Lupak Luas | 4.897200 | 114.936800 | 1820640 | 472 |  | 🟢 |
+| BN | BN-BM* | BA1511 | Kampong Meragang | 4.906800 | 114.929100 | 1820593 | 9190 |  | 🟢 |
+| BN | BN-BM* | BA1611 | Kampong Lambak A | 4.899100 | 114.941600 | 1820653 | 7293 |  | 🟢 |
+| BN |  | BA1910 | Attorney General's Chambers, Prime Minister's Office, Brunei Darussalam |  |  |  |  |  | 🟠 |
+| BN |  | BA1912 | Kampong Ayer | 4.886300 | 114.928500 | 13535832 | 10250 |  | 🟡 |
+| BN |  | BA2112 | Kampong Ayer | 4.877600 | 114.920800 | 13535832 | 10250 |  | 🟡 |
+| BN | BN-BM* | BA2312 | Kampong Meragang | 4.868700 | 114.901400 | 1820593 | 9190 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Bermuda (BM)](../../americas/north/bm/README.md)
+- [Next: Brazil (BR)](../../americas/south/br/README.md)

@@ -1,5 +1,11 @@
 ﻿# San Marino postal sources
 
+## Country navigation
+
+- [Previous: Slovakia (SK)](../../central/sk/README.md)
+- [Next: Senegal (SN)](../../../africa/sn/README.md)
+
+
 ## Navigation
 
 - [Up: South Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_SM].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| SM |  | 20135 | AIRC - The Italian Foundation for Cancer Research | 45.446589 | 9.198022 |  |  |  | 🟠 |
+| SM | SM-06 | 47890 | San Marino | 43.930566 | 12.443790 | 3168070 | 4500 |  | 🟢 |
+| SM | SM-09 | 47891 | Dogana | 43.950000 | 12.500000 | 3177564 | 7000 |  | 🟢 |
+| SM | SM-09 | 47892 | Acquaviva | 43.945153 | 12.417999 | 3183500 | 1530 |  | 🟢 |
+| SM | SM-06 | 47893 | Borgo Maggiore | 43.957488 | 12.455255 | 3181793 | 6424 |  | 🟢 |
+| SM | SM-02 | 47894 | Chiesanuova | 43.914291 | 12.420864 |  |  | +378 | 🟢 |
+| SM | SM-03 | 47895 | Domagnano | 43.951655 | 12.486788 | 3177542 | 3161 | +378 | 🟢 |
+| SM | SM-04 | 47896 | Faetano | 43.933300 | 12.500000 | 3177299 | 1177 | +378 | 🟢 |
+| SM | SM-05 | 47897 | Fiorentino | 43.900000 | 12.450000 | 3176966 | 2510 | +378 | 🟢 |
+| SM | SM-08 | 47898 | Monte Giardino | 43.905300 | 12.481054 | 3172906 | 910 | +378 | 🟢 |
+
+## Country navigation
+
+- [Previous: Slovakia (SK)](../../central/sk/README.md)
+- [Next: Senegal (SN)](../../../africa/sn/README.md)

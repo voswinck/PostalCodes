@@ -1,5 +1,11 @@
 ﻿# Réunion postal sources
 
+## Country navigation
+
+- [Previous: Paraguay (PY)](../../americas/south/py/README.md)
+- [Next: Romania (RO)](../../europe/east/ro/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_RE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| RE |  | 97400 | Saint-Denis | -20.895615 | 55.456336 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97401 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97402 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97403 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97404 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97405 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97406 CEDEX 9 | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97408 CEDEX 9 | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97409 CEDEX 9 | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97410 | Saint-Pierre | -21.332729 | 55.482333 | 935214 | 84077 | +262 | 🟡 |
+
+## Country navigation
+
+- [Previous: Paraguay (PY)](../../americas/south/py/README.md)
+- [Next: Romania (RO)](../../europe/east/ro/README.md)

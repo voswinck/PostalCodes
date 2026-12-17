@@ -1,5 +1,11 @@
 ﻿# North Macedonia postal sources
 
+## Country navigation
+
+- [Previous: Marshall Islands (MH)](../../../oceania/mh/README.md)
+- [Next: Myanmar (MM)](../../../asia/mm/README.md)
+
+
 ## Navigation
 
 - [Up: South Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MK].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MK | MK-85 | 1000 | Skopje | 41.996111 | 21.431667 | 785842 | 474889 | +389 2 | 🟢 |
+| MK | MK-85 | 1000SKOPJE | Gorno Lisiče | 41.974444 | 21.489722 |  | 18223 |  | 🟡 |
+| MK | MK-803 | 1010 | Skopje | 42.061100 | 21.447800 | 785842 | 474889 | +389 2 | 🟢 |
+| MK |  | 1011 | Chucher-Sandevo | 42.110000 | 21.380000 | 791720 | 8646 |  | 🟡 |
+| MK | MK-808 | 1020 | Skopje | 42.001507 | 21.379525 | 785842 | 474889 | +389 2 | 🟢 |
+| MK | MK-804 | 1040 | Skopje | 42.006534 | 21.503756 | 785842 | 474889 | +389 2 | 🟢 |
+| MK |  | 1041 | Ilinden | 41.990000 | 21.580000 | 833357 | 16406 |  | 🟡 |
+| MK | MK-807 | 1042 | Miladinovci | 41.978100 | 21.649400 | 787985 | 1315 |  | 🟢 |
+| MK |  | 1043 | ’Ržaničino | 41.938889 | 21.615000 | 786160 | 787 |  | 🟡 |
+| MK | MK-810 | 1044 | Katlanovo | 41.894400 | 21.683100 | 789545 | 811 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Marshall Islands (MH)](../../../oceania/mh/README.md)
+- [Next: Myanmar (MM)](../../../asia/mm/README.md)

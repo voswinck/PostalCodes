@@ -1,10 +1,10 @@
 ﻿# Guadeloupe postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Guinea (GN)](../../../africa/gn/README.md)
+- [Next: Greece (GR)](../../../europe/south/gr/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GP].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GP |  | 97001 CEDEX | Les Abymes | 16.271000 | -61.504500 | 3578959 | 53514 | +590 | 🟡 |
+| GP |  | 97002 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97003 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97004 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97005 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97006 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97007 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97008 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97009 CEDEX | Les Abymes | 16.271000 | -61.504500 | 3578959 | 53514 | +590 | 🟡 |
+| GP |  | 97010 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+
+## Country navigation
+
+- [Previous: Guinea (GN)](../../../africa/gn/README.md)
+- [Next: Greece (GR)](../../../europe/south/gr/README.md)

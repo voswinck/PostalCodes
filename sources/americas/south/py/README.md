@@ -1,5 +1,11 @@
 ﻿# Paraguay postal sources
 
+## Country navigation
+
+- [Previous: Palau (PW)](../../../oceania/pw/README.md)
+- [Next: Réunion (RE)](../../../africa/re/README.md)
+
+
 ## Navigation
 
 - [Up: South Americas index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PY].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PY | PY-ASU | 001001 | Sajonia | -25.294700 | -57.668100 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001002 | Ita Pyta Punta | -25.284600 | -57.664400 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001003 | San Antonio | -25.279300 | -57.658800 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001004 | San Antonio | -25.285100 | -57.655900 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001005 | San Antonio | -25.286900 | -57.660800 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001006 | Presidente Carlos Antonio López | -25.294200 | -57.663300 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001007 | Presidente Carlos Antonio López | -25.296100 | -57.657000 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001008 | Presidente Carlos Antonio López | -25.290900 | -57.655300 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001009 | Dr. Gaspar Rodriguez de Francia | -25.285000 | -57.650200 |  |  | +595 | 🟢 |
+| PY | PY-ASU | 001010 | Dr. Gaspar Rodriguez de Francia | -25.280500 | -57.648900 |  |  | +595 | 🟢 |
+
+## Country navigation
+
+- [Previous: Palau (PW)](../../../oceania/pw/README.md)
+- [Next: Réunion (RE)](../../../africa/re/README.md)

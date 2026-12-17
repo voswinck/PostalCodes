@@ -41,6 +41,9 @@ public sealed class GlobalSourceCatalogTests
             text.Should().NotContain("Retrieval: Research pending");
             text.Should().Contain("## Free/global reference sources");
             text.Should().Contain("### Executed ingestion commands");
+            text.Should().Contain("## Country navigation");
+            text.Should().Contain("## Top 10 canonical postal-code records");
+            text.Should().Contain("| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |");
             missing.AddRange(required.Where(heading =>
                 !text.Contains(heading, StringComparison.Ordinal))
                 .Select(heading => $"{readme}: {heading}"));

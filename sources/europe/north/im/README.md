@@ -1,5 +1,11 @@
 ﻿# Isle of Man postal sources
 
+## Country navigation
+
+- [Previous: Israel (IL)](../../../asia/il/README.md)
+- [Next: India (IN)](../../../asia/in/README.md)
+
+
 ## Navigation
 
 - [Up: North Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_IM].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| IM |  | IM1 | Douglas | 54.151500 | -4.481900 | 3042237 | 26218 | +44 | 🟡 |
+| IM |  | IM11ET | Douglas | 54.150410 | -4.481560 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM12AY | Douglas | 54.148612 | -4.478703 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM12EA | Douglas | 54.150222 | -4.478167 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM13LY | Douglas | 54.222072 | -4.697526 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM1IM2 | Douglas | 54.150000 | -4.477500 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM2 | Douglas | 54.150000 | -4.483300 | 3042237 | 26218 | +44 | 🟡 |
+| IM |  | IM24NR | Douglas | 54.167282 | -4.456689 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM262B | Douglas | 54.168110 | -4.480050 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM3 | Douglas | 54.173000 | -4.447000 | 3042237 | 26218 | +44 | 🟡 |
+
+## Country navigation
+
+- [Previous: Israel (IL)](../../../asia/il/README.md)
+- [Next: India (IN)](../../../asia/in/README.md)

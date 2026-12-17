@@ -1,5 +1,11 @@
 ﻿# Iraq postal sources
 
+## Country navigation
+
+- [Previous: British Indian Ocean Territory (IO)](../io/README.md)
+- [Next: Iran (IR)](../ir/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_IQ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| IQ | IQ-BG | 1000110090 | Baghdad | 33.315278 | 44.366111 |  | 8126755 |  | 🟡 |
+| IQ | IQ-BG | 10054 | Saba Abkar | 33.394564 | 44.356747 |  | 57000 |  | 🟡 |
+| IQ | IQ-AN | 31001 | Ramadi | 33.425833 | 43.299167 |  | 874543 |  | 🟡 |
+| IQ | IQ-AN | 31002 | Fallujah | 33.350000 | 43.783333 |  | 250884 |  | 🟡 |
+| IQ | IQ-AN | 31004 | Ḩadīthah | 34.139722 | 42.372500 | 96309 | 30925 |  | 🟢 |
+| IQ | IQ-AN | 31005 | Anah | 34.368611 | 41.981944 |  | 17025 |  | 🟡 |
+| IQ | IQ-AN | 31006 | Rawa | 34.479167 | 41.908333 |  | 19629 |  | 🟡 |
+| IQ | IQ-AN | 31007 | Hīt | 33.641667 | 42.825000 | 95788 | 31901 |  | 🟢 |
+| IQ | IQ-AN | 31008 | Habhab | 33.383333 | 43.583333 | 92362 | 21373 |  | 🟢 |
+| IQ | IQ-AN | 31010 | Al-Khalidiya | 33.383333 | 43.533333 |  |  |  | 🟡 |
+
+## Country navigation
+
+- [Previous: British Indian Ocean Territory (IO)](../io/README.md)
+- [Next: Iran (IR)](../ir/README.md)

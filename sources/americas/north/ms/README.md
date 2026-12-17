@@ -1,5 +1,11 @@
 ﻿# Montserrat postal sources
 
+## Country navigation
+
+- [Previous: Martinique (MQ)](../mq/README.md)
+- [Next: Malta (MT)](../../../europe/south/mt/README.md)
+
+
 ## Navigation
 
 - [Up: North Americas index](../README.md)
@@ -120,3 +126,34 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MS].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MS |  | MSR1110 | GPO (Brades) and PO boxes |  |  |  |  | +1 664 | 🟡 |
+| MS |  | MSR1120 | Little Bay |  |  |  |  | +1 664 | 🟡 |
+| MS |  | MSR1210 | Davy Hill |  |  | 3578197 | 422 | +1 664 | 🟡 |
+| MS |  | MSR1230 | St John's |  |  |  |  | +1 664 | 🟡 |
+| MS |  | MSR1250 | Lookout |  |  | 13631331 | 600 | +1 664 | 🟡 |
+| MS |  | MSR1310 | Cudjoe Head |  |  | 3578200 | 120 | +1 664 | 🟡 |
+| MS |  | MSR1330 | St Peter's |  |  |  |  | +1 664 | 🟡 |
+| MS |  | MSR1350 | Salem |  |  | 3578037 | 277 | +1 664 | 🟡 |
+
+## Country navigation
+
+- [Previous: Martinique (MQ)](../mq/README.md)
+- [Next: Malta (MT)](../../../europe/south/mt/README.md)

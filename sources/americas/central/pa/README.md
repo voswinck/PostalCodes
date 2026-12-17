@@ -1,5 +1,11 @@
 ﻿# Panama postal sources
 
+## Country navigation
+
+- [Previous: Oman (OM)](../../../asia/om/README.md)
+- [Next: Peru (PE)](../../south/pe/README.md)
+
+
 ## Navigation
 
 - [Up: Central Americas index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PA].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PA | PA-1 | 01001 | Bocas del Toro | 9.297300 | -82.325400 | 3713959 | 5380 | +507 | 🟢 |
+| PA | PA-1 | 01002 | Bastimentos | 9.348600 | -82.210900 | 3714263 | 738 | +507 | 🟢 |
+| PA | PA-1 | 01003 | Punta Laurel | 9.141200 | -82.127000 | 3702321 | 69 | +507 | 🟢 |
+| PA | PA-1 | 01004 | Cauchero | 9.297300 | -82.325400 | 3712862 | 40 | +507 | 🟢 |
+| PA | PA-1 | 01005 | Tierra Oscura | 9.201400 | -82.275900 | 3700662 | 306 | +507 | 🟢 |
+| PA | PA-1 | 01006 | Changuinola | 9.297300 | -82.325400 | 3712560 | 17997 | +507 | 🟢 |
+| PA | PA-1 | 01007 | Almirante | 9.300900 | -82.401800 | 3714896 | 8744 | +507 | 🟢 |
+| PA | PA-1 | 01008 | Guabito | 9.494400 | -82.611500 | 3708989 | 1978 | +507 | 🟢 |
+| PA | PA-1 | 01009 | El Empalme | 9.297300 | -82.325400 | 3710920 | 11035 | +507 | 🟢 |
+| PA | PA-1 | 01010 | Valle de Riscó | 9.184100 | -82.387600 | 3701784 | 1171 | +507 | 🟢 |
+
+## Country navigation
+
+- [Previous: Oman (OM)](../../../asia/om/README.md)
+- [Next: Peru (PE)](../../south/pe/README.md)

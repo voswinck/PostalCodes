@@ -1,5 +1,11 @@
 ﻿# Latvia postal sources
 
+## Country navigation
+
+- [Previous: Luxembourg (LU)](../../west/lu/README.md)
+- [Next: Morocco (MA)](../../../africa/ma/README.md)
+
+
 ## Navigation
 
 - [Up: North Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_LV].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| LV |  | 1001 | ABL investicijas |  |  |  |  |  | 🟠 |
+| LV | LV-RIX | 1002 | Mežaparks | 56.938116 | 24.079539 | 457388 | 4457 |  | 🟢 |
+| LV | LV-RIX | 1003 | Riga | 56.935656 | 24.140139 | 456172 | 742572 |  | 🟢 |
+| LV | LV-RIX | 1004 | Vecrīga | 56.909475 | 24.125488 | 6615326 | 2140 |  | 🟢 |
+| LV |  | 1005 | AFI Investicijas |  |  |  |  |  | 🟠 |
+| LV | LV-RIX | 1006 | Čiekurkalns | 56.980333 | 24.193051 | 460557 | 7764 |  | 🟢 |
+| LV | LV-RIX | 1007 | Riga | 56.966084 | 24.072190 | 456172 | 742572 |  | 🟢 |
+| LV |  | 1009 | Belam-Rīga |  |  |  |  |  | 🟠 |
+| LV | LV-RIX | 1010 | Riga | 56.954730 | 24.102368 | 456172 | 742572 |  | 🟢 |
+| LV |  | 1011 | 24 T |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Luxembourg (LU)](../../west/lu/README.md)
+- [Next: Morocco (MA)](../../../africa/ma/README.md)

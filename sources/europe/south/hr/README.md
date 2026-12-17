@@ -1,10 +1,10 @@
 ﻿# Croatia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Honduras (HN)](../../../americas/central/hn/README.md)
+- [Next: Haiti (HT)](../../../americas/north/ht/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_HR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| HR | HR-21 | 10000 | Zagreb | 45.834846 | 15.970761 | 3186886 | 663592 | +385 1 | 🟢 |
+| HR | HR-21 | 10001 | Zagreb | 45.816103 | 15.978273 | 3186886 | 663592 | +385 1 | 🟢 |
+| HR | HR-21 | 10002 | Novi Zagreb | 45.795312 | 15.971833 | 3209408 | 5000 | +385 1 | 🟢 |
+| HR | HR-21 | 10010 | Buzin | 45.757699 | 16.000214 | 3202934 | 1074 | +385 1 | 🟢 |
+| HR | HR-21 | 10020 | Odra | 45.730701 | 15.951316 | 3194216 | 2630 | +385 1 | 🟢 |
+| HR | HR-21 | 10040 | Zagreb | 45.841111 | 16.055639 | 3186886 | 663592 | +385 1 | 🟢 |
+| HR | HR-21 | 10090 | Zagreb | 45.805361 | 15.877528 | 3186886 | 663592 | +385 1 | 🟢 |
+| HR | HR-21 | 10104 | Zagreb | 45.781944 | 15.922500 | 3186886 | 663592 | +385 1 | 🟢 |
+| HR | HR-21 | 10105 | Zagreb | 45.809520 | 15.960620 | 3186886 | 663592 | +385 1 | 🟢 |
+| HR | HR-21 | 10108 | Peščenica | 45.812860 | 16.009050 | 3193470 | 795 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Honduras (HN)](../../../americas/central/hn/README.md)
+- [Next: Haiti (HT)](../../../americas/north/ht/README.md)

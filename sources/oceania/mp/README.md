@@ -1,5 +1,11 @@
 ﻿# Northern Mariana Islands postal sources
 
+## Country navigation
+
+- [Previous: Mongolia (MN)](../../asia/mn/README.md)
+- [Next: Martinique (MQ)](../../americas/north/mq/README.md)
+
+
 ## Navigation
 
 - [Up: Oceania index](../README.md)
@@ -114,3 +120,29 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MP].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MP |  | 96950 | Saipan | 15.168500 | 145.740800 | 7828758 | 48220 | +1 670 | 🟡 |
+| MP |  | 96951 | Songsong | 14.154000 | 145.201000 | 4041579 | 593 | +1 670 | 🟡 |
+| MP |  | 96952 | San Jose Village | 15.029000 | 145.616000 | 7267949 | 15000 | +1 670 | 🟡 |
+
+## Country navigation
+
+- [Previous: Mongolia (MN)](../../asia/mn/README.md)
+- [Next: Martinique (MQ)](../../americas/north/mq/README.md)

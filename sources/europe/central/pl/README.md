@@ -1,5 +1,11 @@
 ﻿# Poland postal sources
 
+## Country navigation
+
+- [Previous: Pakistan (PK)](../../../asia/pk/README.md)
+- [Next: Saint-Pierre and Miquelon (PM)](../../../americas/north/pm/README.md)
+
+
 ## Navigation
 
 - [Up: Central Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PL].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PL | PL-MZ | 00001 | Warsaw | 52.235396 | 21.010634 | 756135 | 1702139 | +48 22 | 🟢 |
+| PL | PL-MZ | 00-002 | Warszawa | 52.235800 | 21.010100 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-003 | Warszawa | 52.235900 | 21.010500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-004 | Warszawa | 52.235800 | 21.008700 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-005 | Warszawa | 52.236300 | 21.008500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-006 | Warszawa | 52.236200 | 21.009300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-007 | Warszawa | 52.234800 | 21.011300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-008 | Warszawa | 52.234400 | 21.009500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-009 | Warszawa | 52.234600 | 21.010700 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-MZ | 00-010 | Warszawa | 52.234000 | 21.010300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+
+## Country navigation
+
+- [Previous: Pakistan (PK)](../../../asia/pk/README.md)
+- [Next: Saint-Pierre and Miquelon (PM)](../../../americas/north/pm/README.md)

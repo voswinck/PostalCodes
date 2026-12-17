@@ -1,5 +1,11 @@
 ﻿# Uruguay postal sources
 
+## Country navigation
+
+- [Previous: United States (US)](../../north/us/README.md)
+- [Next: Uzbekistan (UZ)](../../../asia/uz/README.md)
+
+
 ## Navigation
 
 - [Up: South Americas index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_UY].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| UY | UY-MO | 11000 | Montevideo | -34.908026 | -56.206331 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 1100012000 | Montevideo | -34.905917 | -56.191311 |  | 1302954 | +598 2 | 🟢 |
+| UY | UY-MO | 1100013000 | Montevideo | -34.883611 | -56.181944 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 11100 | Montevideo | -34.904517 | -56.195162 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 11200 | Abayuba | -34.905706 | -56.175619 | 3480817 | 924 | +598 2 | 🟢 |
+| UY | UY-MO | 11300 | Montevideo | -34.910021 | -56.150499 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 11400 | Montevideo | -34.884623 | -56.108646 |  |  |  | 🟡 |
+| UY | UY-MO | 11500 | Paso de Carrasco | -34.880320 | -56.064024 | 3441292 | 15393 | +598 2 | 🟢 |
+| UY | UY-MO | 11600 | Montevideo | -34.888907 | -56.153289 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 11700 | Capurro | -34.863833 | -56.197954 | 3443377 | 771 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: United States (US)](../../north/us/README.md)
+- [Next: Uzbekistan (UZ)](../../../asia/uz/README.md)

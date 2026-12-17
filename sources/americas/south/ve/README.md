@@ -1,5 +1,11 @@
 ﻿# Venezuela postal sources
 
+## Country navigation
+
+- [Previous: St Vincent and the Grenadines (VC)](../../north/vc/README.md)
+- [Next: British Virgin Islands (VG)](../../north/vg/README.md)
+
+
 ## Navigation
 
 - [Up: South Americas index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_VE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| VE | VE-G | 0241 | Municipio Libertador | 10.056111 | -68.135833 |  | 166166 |  | 🟡 |
+| VE | VE-B | 0283 | Municipio Sir Artur McGregor | 9.191667 | -65.007500 |  | 9768 |  | 🟡 |
+| VE | VE-A | 1010A | Caracas | 10.506111 | -66.914444 | 3646738 | 3000000 |  | 🟢 |
+| VE | VE-A | 1011 | Caracas | 10.513837 | -66.894690 | 3646738 | 3000000 |  | 🟢 |
+| VE | VE-D | 1030 | Colonia Tovar | 10.416667 | -67.283333 |  | 21000 |  | 🟡 |
+| VE | VE-A | 1053 | Caracas | 10.490300 | -66.890700 | 3646738 | 3000000 |  | 🟢 |
+| VE | VE-M | 1073 | Petare | 10.483333 | -66.816667 | 3630297 | 364684 |  | 🟢 |
+| VE | VE-M | 1080 | Municipio Baruta | 10.428889 | -66.873056 |  | 240755 |  | 🟡 |
+| VE | VE-X | 1160 | La Guaira | 10.600000 | -66.933056 | 3637721 | 25259 |  | 🟢 |
+| VE | VE-X | 1165 | Caraballeda | 10.616700 | -66.850000 | 3646767 | 37824 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: St Vincent and the Grenadines (VC)](../../north/vc/README.md)
+- [Next: British Virgin Islands (VG)](../../north/vg/README.md)

@@ -1,5 +1,11 @@
 ﻿# Netherlands postal sources
 
+## Country navigation
+
+- [Previous: Nicaragua (NI)](../../../americas/central/ni/README.md)
+- [Next: Norway (NO)](../../north/no/README.md)
+
+
 ## Navigation
 
 - [Up: West Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_NL].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| NL | NL-NH | 1011 | Amsterdam | 52.371000 | 4.904200 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1012 | Amsterdam | 52.373500 | 4.895100 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1013 | Amsterdam | 52.388100 | 4.883400 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1014 | Amsterdam | 52.390400 | 4.865100 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1015 | Amsterdam | 52.378300 | 4.883600 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1016 | Amsterdam | 52.370900 | 4.881600 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1017 | Amsterdam | 52.363000 | 4.892300 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1018 | Amsterdam | 52.367900 | 4.918900 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1019 | Amsterdam | 52.373100 | 4.939300 | 2759794 | 741636 | +31 20 | 🟢 |
+| NL | NL-NH | 1021 | Amsterdam | 52.384600 | 4.917400 | 2759794 | 741636 | +31 20 | 🟢 |
+
+## Country navigation
+
+- [Previous: Nicaragua (NI)](../../../americas/central/ni/README.md)
+- [Next: Norway (NO)](../../north/no/README.md)

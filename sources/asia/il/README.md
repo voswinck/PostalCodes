@@ -1,5 +1,11 @@
 ﻿# Israel postal sources
 
+## Country navigation
+
+- [Previous: Ireland (IE)](../../europe/north/ie/README.md)
+- [Next: Isle of Man (IM)](../../europe/north/im/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_IL].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| IL | IL-Z | 0025260 | Kinneret Moshava | 33.047369 | 35.175278 | 294461 | 686 |  | 🟢 |
+| IL | IL-D | 0084901 | Kemehin | 30.885983 | 34.422569 | 8184854 | 188 |  | 🟢 |
+| IL | IL-Z | 10300 | Hatzor HaGlilit | 32.979472 | 35.543475 |  | 9270 |  | 🟡 |
+| IL | IL-Z | 10606 | Beit H̱erut | 32.718333 | 35.394444 | 295457 | 916 |  | 🟢 |
+| IL | IL-Z | 10905 | Reshafim | 32.481389 | 35.477222 | 293718 | 1089 |  | 🟢 |
+| IL | IL-Z | 11012 | Qiryat Shmona | 33.207500 | 35.569722 | 293825 | 24437 |  | 🟢 |
+| IL | IL-Z | 12155 | Misgav ‘Am | 33.247778 | 35.548333 | 294191 | 339 |  | 🟢 |
+| IL | IL-Z | 1216000 | Beit H̱erut | 32.554167 | 35.437500 | 295457 | 916 |  | 🟢 |
+| IL | IL-Z | 12200 | Ayyelet HaShaẖar | 33.022797 | 35.577597 | 295587 | 1105 |  | 🟢 |
+| IL | IL-Z | 12432 | Ein Qiniyye | 33.236944 | 35.730833 |  | 2098 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Ireland (IE)](../../europe/north/ie/README.md)
+- [Next: Isle of Man (IM)](../../europe/north/im/README.md)

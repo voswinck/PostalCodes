@@ -1,9 +1,10 @@
 ﻿# Australia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Oceania index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Austria (AT)](../../europe/central/at/README.md)
+- [Next: Åland (AX)](../../europe/north/ax/README.md)
+
 
 ## Free/global reference sources
 
@@ -115,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_AU].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| AU | AU-NT | 0800 | Darwin | -12.438056 | 130.841111 |  | 139902 | +61 8892 | 🟢 |
+| AU | AU-NT | 0801 | Darwin | -12.461100 | 130.841800 |  |  | +61 8892 | 🟢 |
+| AU | AU-NT | 0803 | Wagait Beach | -12.434800 | 130.744300 |  |  | +61 | 🟢 |
+| AU | AU-NT | 0804 | Parap | -12.430500 | 130.841400 |  |  | +61 | 🟢 |
+| AU | AU-NT | 0810 | Wagaman | -12.367594 | 130.867747 |  | 3884 | +61 879051 | 🟢 |
+| AU | AU-NT | 0811 | Casuarina | -12.374000 | 130.882200 |  |  | +61 | 🟢 |
+| AU | AU-NT | 0812 | Karama | -12.401100 | 130.917000 |  | 4944 |  | 🟡 |
+| AU | AU-NT | 0813 | Karama | -12.402200 | 130.916000 |  |  | +61 | 🟢 |
+| AU | AU-NT | 0814 | Nightcliff | -12.383000 | 130.851700 |  |  | +61 | 🟢 |
+| AU | AU-NT | 0815 | Charles Darwin University | -12.377900 | 130.883000 |  |  | +61 | 🟢 |
+
+## Country navigation
+
+- [Previous: Austria (AT)](../../europe/central/at/README.md)
+- [Next: Åland (AX)](../../europe/north/ax/README.md)

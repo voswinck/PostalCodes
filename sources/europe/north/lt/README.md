@@ -1,5 +1,11 @@
 ﻿# Lithuania postal sources
 
+## Country navigation
+
+- [Previous: Lesotho (LS)](../../../africa/ls/README.md)
+- [Next: Luxembourg (LU)](../../west/lu/README.md)
+
+
 ## Navigation
 
 - [Up: North Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_LT].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| LT | LT-KL | 00001 | Palanga | 55.917500 | 21.068600 | 596238 | 18207 | +370 440 | 🟢 |
+| LT | LT-KL | 00009 | Palanga | 55.917500 | 21.068600 | 596238 | 18207 | +370 460 | 🟢 |
+| LT | LT-VL | 01001 | Vilnius | 54.687222 | 25.280000 |  | 619405 | +370 520 | 🟢 |
+| LT | LT-59 | 0100114191 | Vilniaus miesto savivaldybė |  |  | 13 | 586836 | +370 520 | 🟢 |
+| LT | LT-VL | 01013 | Vilnius | 54.689200 | 25.279800 |  |  | +370 520 | 🟢 |
+| LT | LT-VL | 01025 | Vilnius | 54.689200 | 25.279800 |  |  | +370 520 | 🟢 |
+| LT | LT-VL | 01031 | Vilnius | 54.689200 | 25.279800 |  |  | +370 520 | 🟢 |
+| LT | LT-VL | 01047 | Vilnius | 54.689200 | 25.279800 |  |  | +370 520 | 🟢 |
+| LT | LT-VL | 01100 | Vilnius | 54.691500 | 25.302300 |  |  | +370 520 | 🟢 |
+| LT | LT-VL | 01101 | Vilnius | 54.688200 | 25.283300 |  |  | +370 520 | 🟢 |
+
+## Country navigation
+
+- [Previous: Lesotho (LS)](../../../africa/ls/README.md)
+- [Next: Luxembourg (LU)](../../west/lu/README.md)

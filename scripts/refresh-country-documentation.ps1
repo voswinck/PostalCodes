@@ -9,6 +9,56 @@ $root = Split-Path -Parent $PSScriptRoot
 $inventoryPath = Join-Path $root "sources\international\country-inventory.csv"
 $statusPath = Join-Path $root "sources\international\implementation-status.csv"
 $inventory = Import-Csv -LiteralPath $inventoryPath
+$orderedInventory = $inventory | Sort-Object Iso
+$qualityGreen = [char]::ConvertFromUtf32(0x1F7E2)
+$qualityYellow = [char]::ConvertFromUtf32(0x1F7E1)
+$qualityOrange = [char]::ConvertFromUtf32(0x1F7E0)
+$qualityRed = [char]::ConvertFromUtf32(0x1F534)
+
+function Invoke-SqlJson([string]$Database, [string]$Query) {
+    $value = & $Sqlcmd -S $Server -d $Database -E -C -y 0 -Q "SET NOCOUNT ON; $Query"
+    if ($LASTEXITCODE -ne 0) {
+        throw "SQL query failed for $Database."
+    }
+    return ($value -join "").Trim()
+}
+
+function Escape-MarkdownCell([object]$Value) {
+    if ($null -eq $Value -or "$Value".Length -eq 0) {
+        return ""
+    }
+    return "$Value".Replace("|", "\|").Replace("`r", " ").Replace("`n", " ")
+}
+
+function Get-RelativeReadmeLink([string]$FromFolder, [string]$ToFolder) {
+    $fromDirectory = Join-Path (Join-Path $root "sources") ($FromFolder.Replace("/", "\"))
+    $toReadme = Join-Path (Join-Path $root "sources") ($ToFolder.Replace("/", "\") + "\README.md")
+    $fromUri = [Uri]($fromDirectory.TrimEnd("\") + "\")
+    $toUri = [Uri]$toReadme
+    return [Uri]::UnescapeDataString(
+        $fromUri.MakeRelativeUri($toUri).OriginalString)
+}
+
+function Get-QualityCheck([pscustomobject]$Row) {
+    $score = 0
+    if ($Row.StateIso) { $score += 2 }
+    if ($Row.City) { $score += 2 }
+    if ($null -ne $Row.Latitude) {
+        if ($null -ne $Row.Longitude) { $score += 2 }
+    }
+    if ($Row.StatKey) { $score += 1 }
+    if ($null -ne $Row.Population) { $score += 1 }
+    if ($Row.InternationalAreaCode -match '^\+\d+\s+\S+') { $score += 1 }
+    if ($score -ge 8) {
+        return $qualityGreen
+    } elseif ($score -ge 6) {
+        return $qualityYellow
+    } elseif ($score -ge 4) {
+        return $qualityOrange
+    } else {
+        return $qualityRed
+    }
+}
 
 function Invoke-SqlScalar([string]$Database, [string]$Query) {
     $value = & $Sqlcmd -S $Server -d $Database -E -C -h -1 -W -s "|" -Q "SET NOCOUNT ON; $Query"
@@ -184,6 +234,27 @@ function Get-ResearchLinks([string]$Folder, [string]$Iso) {
 $rows = foreach ($country in $inventory) {
     $iso = $country.Iso
     $database = "PostalCodes_$iso"
+    $inventoryIndex = [Array]::IndexOf(
+        [object[]]$orderedInventory.Iso, $iso)
+    $previousNavigation = if ($inventoryIndex -gt 0) {
+        $previous = $orderedInventory[$inventoryIndex - 1]
+        "- [Previous: $($previous.Territory) ($($previous.Iso))]($(Get-RelativeReadmeLink $country.Folder $previous.Folder))"
+    } else {
+        "- Previous: none"
+    }
+    $nextNavigation = if ($inventoryIndex -lt $orderedInventory.Count - 1) {
+        $next = $orderedInventory[$inventoryIndex + 1]
+        "- [Next: $($next.Territory) ($($next.Iso))]($(Get-RelativeReadmeLink $country.Folder $next.Folder))"
+    } else {
+        "- Next: none"
+    }
+    $navigationBlock = @"
+## Country navigation
+
+$previousNavigation
+$nextNavigation
+
+"@
     $counts = Invoke-SqlScalar $database @"
 SELECT
     COUNT_BIG(*) observations,
@@ -348,9 +419,55 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
 
 "@
     $tailNote = "This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.`n"
+    $sampleJson = Invoke-SqlJson $database @"
+SELECT TOP (10)
+    CountryIso, StateIso, PostalCode, City, Latitude, Longitude,
+    StatKey, Population, InternationalAreaCode
+FROM geo.vwPostalCode
+ORDER BY PostalCode, ObservationId
+FOR JSON PATH;
+"@
+    $sampleRows = if ($sampleJson -in @("", "NULL")) {
+        @()
+    } else {
+        @($sampleJson | ConvertFrom-Json)
+    }
+    $sampleTable = @"
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``````sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [$database].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``````
+
+The `Quality check` is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = $qualityGreen, 6-7 = $qualityYellow, 4-5 = $qualityOrange, below 4 = $qualityRed.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+
+"@
+    if ($sampleRows.Count -eq 0) {
+        $sampleTable += "|  |  |  | No canonical records |  |  |  |  |  | $qualityRed |`n"
+    } else {
+        foreach ($sampleRow in $sampleRows) {
+            $quality = Get-QualityCheck $sampleRow
+            $sampleTable += "| $(Escape-MarkdownCell $sampleRow.CountryIso) | $(Escape-MarkdownCell $sampleRow.StateIso) | $(Escape-MarkdownCell $sampleRow.PostalCode) | $(Escape-MarkdownCell $sampleRow.City) | $(Escape-MarkdownCell $sampleRow.Latitude) | $(Escape-MarkdownCell $sampleRow.Longitude) | $(Escape-MarkdownCell $sampleRow.StatKey) | $(Escape-MarkdownCell $sampleRow.Population) | $(Escape-MarkdownCell $sampleRow.InternationalAreaCode) | $(Escape-MarkdownCell $quality) |`n"
+        }
+    }
+    $sampleTable += "`n"
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,
         '(?ms)^## Country split baseline run.*?(?=^## Current database snapshot)',
+        "")
+    $text = [Text.RegularExpressions.Regex]::Replace(
+        $text,
+        '(?ms)^## Country navigation.*?(?=^## Free/global reference sources)',
         "")
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,
@@ -375,7 +492,12 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,
         '(?ms)^## Implementation record.*\z',
-        $record + "`n" + $tailNote)
+        $record + "`n" + $tailNote + "`n" + $sampleTable + $navigationBlock)
+    $text = [Text.RegularExpressions.Regex]::Replace(
+        $text,
+        '^# .+',
+        { param($match) $match.Value + "`n`n" + $navigationBlock },
+        1)
     [IO.File]::WriteAllText($readme, $text, [Text.UTF8Encoding]::new($true))
 
     [pscustomobject][ordered]@{

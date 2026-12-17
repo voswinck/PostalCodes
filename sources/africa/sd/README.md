@@ -1,5 +1,11 @@
 ﻿# Sudan postal sources
 
+## Country navigation
+
+- [Previous: Saudi Arabia (SA)](../../asia/sa/README.md)
+- [Next: Sweden (SE)](../../europe/north/se/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,33 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_SD].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| SD | SD-KH | 1111011119 | Khartoum | 15.603080 | 32.526540 |  | 5345000 | +249 153 | 🟢 |
+| SD | SD-KH | 11111 | Acropole Hotel | 15.604832 | 32.529372 |  |  |  | 🟡 |
+| SD | SD-KH | 11114 | Freedom Yard | 15.563180 | 32.554530 |  |  |  | 🟡 |
+| SD | SD-GZ | 22218 | Tambūl | 14.934400 | 33.430500 |  |  |  | 🟡 |
+| SD | SD-NR | 46614 | AlBauga | 18.243522 | 33.902625 |  | 46022 |  | 🟡 |
+| SD | SD-NR | 46615 | Darmali | 17.820844 | 33.998687 |  |  |  | 🟡 |
+| SD | SD-DE | 63312 | Ed Daein | 11.433333 | 26.150000 |  |  |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Saudi Arabia (SA)](../../asia/sa/README.md)
+- [Next: Sweden (SE)](../../europe/north/se/README.md)

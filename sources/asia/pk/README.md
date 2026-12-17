@@ -1,5 +1,11 @@
 ﻿# Pakistan postal sources
 
+## Country navigation
+
+- [Previous: Philippines (PH)](../ph/README.md)
+- [Next: Poland (PL)](../../europe/central/pl/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PK].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PK | PK-PB | 039150 | Jaranwala | 31.125000 | 73.505000 | 1176106 | 150380 |  | 🟢 |
+| PK | PK-PB | 039461 | Sharqpur Sharif | 31.573889 | 74.195556 | 1165260 | 31855 | +92 422 | 🟢 |
+| PK | PK-PB | 051010 | Kot Ghulam Muhammad | 32.337778 | 74.498056 | 1173272 | 20897 | +92 522 | 🟢 |
+| PK | PK-JK | 10010 | Watala | 32.902300 | 74.296200 |  |  | +92 | 🟢 |
+| PK | PK-JK | 10012 | Moil | 32.840300 | 74.348500 |  |  | +92 | 🟢 |
+| PK | PK-JK | 10020 | Barnala | 32.870700 | 74.246600 |  |  | +92 | 🟢 |
+| PK | PK-JK | 10030 | Bharing | 33.077800 | 74.137100 |  |  | +92 | 🟢 |
+| PK | PK-JK | 10034 | Kadhala | 33.077800 | 74.137100 |  |  | +92 | 🟢 |
+| PK | PK-JK | 10036 | Pitho Rani | 33.077800 | 74.137100 |  |  | +92 | 🟢 |
+| PK | PK-JK | 10038 | Dhandar Kalan | 33.077800 | 74.137100 |  |  | +92 | 🟢 |
+
+## Country navigation
+
+- [Previous: Philippines (PH)](../ph/README.md)
+- [Next: Poland (PL)](../../europe/central/pl/README.md)

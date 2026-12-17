@@ -1,10 +1,10 @@
 ﻿# Cuba postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Costa Rica (CR)](../../central/cr/README.md)
+- [Next: Cape Verde (CV)](../../../africa/cv/README.md)
+
 
 ## Free/global reference sources
 
@@ -115,3 +115,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CU].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CU |  | 07006 | Blau Hotels & Resorts | 39.566121 | 2.662914 |  |  |  | 🟠 |
+| CU | CU-03 | 1000019999 | Havana | 23.136667 | -82.358889 |  | 2492618 |  | 🟡 |
+| CU | CU-03 | 10100 | Matanzas | 23.135944 | -82.358333 | 3547398 | 146733 |  | 🟢 |
+| CU | CU-03 | 10200 | Centro Habana | 23.134806 | -82.370083 |  | 132451 |  | 🟡 |
+| CU | CU-03 | 10400 | Plaza de la Revolución | 23.124444 | -82.386111 |  | 139135 |  | 🟡 |
+| CU | CU-03 | 10900 | La Habana Vieja | 23.159167 | -82.271056 | 3746184 | 95383 |  | 🟢 |
+| CU | CU-03 | 11100 | Guanabacoa | 23.125180 | -82.300670 |  | 128666 |  | 🟡 |
+| CU | CU-03 | 11300 | Playa | 23.094167 | -82.448889 |  | 178601 |  | 🟡 |
+| CU | CU-03 | 11400 | Marianao | 23.081880 | -82.431501 | 3547640 | 134057 |  | 🟢 |
+| CU | CU-01 | 20100 | Pinar del Río | 22.416082 | -83.696899 | 3544091 | 186990 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Costa Rica (CR)](../../central/cr/README.md)
+- [Next: Cape Verde (CV)](../../../africa/cv/README.md)

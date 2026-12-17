@@ -1,5 +1,11 @@
 ﻿# Nicaragua postal sources
 
+## Country navigation
+
+- [Previous: Nigeria (NG)](../../../africa/ng/README.md)
+- [Next: Netherlands (NL)](../../../europe/west/nl/README.md)
+
+
 ## Navigation
 
 - [Up: Central Americas index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_NI].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| NI | NI-MN | 10000 | Managua | 12.154681 | -86.273725 |  | 937489 |  | 🟡 |
+| NI | NI-MN | 1000014345 | Managua | 12.154681 | -86.273725 |  | 937489 |  | 🟡 |
+| NI | NI-MN | 14154 | Lomas del Valle | 12.109433 | -86.244854 |  | 729 |  | 🟡 |
+| NI | NI-MN | 15100 | Tipitapa | 12.196211 | -86.096375 |  | 101685 |  | 🟡 |
+| NI | NI-MN | 15300 | San Francisco Libre | 12.505636 | -86.300331 |  | 11478 |  | 🟡 |
+| NI | NI-MN | 15500 | Mateare | 12.236272 | -86.430511 |  | 70484 |  | 🟡 |
+| NI | NI-MN | 15700 | Ciudad Sandino | 12.165658 | -86.348558 |  | 135846 |  | 🟡 |
+| NI | NI-MN | 16100 | El Crucero | 11.988853 | -86.310353 |  | 16338 |  | 🟡 |
+| NI | NI-MN | 16300 | Ticuantepe | 12.021736 | -86.205314 |  | 40004 |  | 🟡 |
+| NI | NI-MN | 16500 | Villa El Carmen | 11.979722 | -86.507042 |  | 39474 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Nigeria (NG)](../../../africa/ng/README.md)
+- [Next: Netherlands (NL)](../../../europe/west/nl/README.md)

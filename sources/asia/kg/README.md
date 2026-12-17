@@ -1,5 +1,11 @@
 ﻿# Kyrgyzstan postal sources
 
+## Country navigation
+
+- [Previous: Kenya (KE)](../../africa/ke/README.md)
+- [Next: Cambodia (KH)](../kh/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_KG].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| KG | KG-B | 715200 | Kyzyl-Kiya | 40.250000 | 72.116667 |  | 51300 |  | 🟡 |
+| KG | KG-O | 715333 | Nookat | 40.250000 | 72.550000 | 1528339 | 18228 |  | 🟢 |
+| KG | KG-J | 715622 | Kochkor-Ata | 41.035833 | 72.481389 |  | 14814 |  | 🟡 |
+| KG | KG-C | 720000 | Bishkek | 42.873900 | 74.557900 | 1528675 | 900000 |  | 🟢 |
+| KG | KG-C | 720000720085 | Bishkek | 42.866667 | 74.566667 | 1528675 | 900000 |  | 🟢 |
+| KG | KG-C | 720005 | Kyrgyz National Agrarian University | 42.850909 | 74.605048 |  |  |  | 🟡 |
+| KG | KG-C | 720011 | Embassy of Hungary to Kyrgyzstan | 42.871944 | 74.620556 |  |  |  | 🟡 |
+| KG |  | 720021 | Sky Mobile |  |  |  |  |  | 🟠 |
+| KG | KG-C | 720040 | Bishkek | 42.871182 | 74.609178 | 1528675 | 900000 |  | 🟢 |
+| KG | KG-O | 720096 | Kyzyl-Alay | 39.860000 | 73.280000 |  |  |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Kenya (KE)](../../africa/ke/README.md)
+- [Next: Cambodia (KH)](../kh/README.md)

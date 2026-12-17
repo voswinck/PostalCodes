@@ -1,5 +1,11 @@
 ﻿# Nepal postal sources
 
+## Country navigation
+
+- [Previous: Norway (NO)](../../europe/north/no/README.md)
+- [Next: New Zealand (NZ)](../../oceania/nz/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_NP].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| NP |  | 00977 | Devkota Memorial Higher Secondary School |  |  |  |  |  | 🟠 |
+| NP | NP-P3 | 03011 | Peaceful Cottage & Cafe du mont | 27.723945 | 85.524893 |  |  |  | 🟡 |
+| NP | NP-P3 | 0977 | Hotel Heritage Malla | 27.670430 | 85.426990 |  |  |  | 🟡 |
+| NP |  | 10100 | Khalanga | 29.830000 | 80.550000 |  | 8577 |  | 🟠 |
+| NP |  | 10200 | Amargaḍhi̇̄ | 29.300000 | 80.579722 | 1283499 | 19014 |  | 🟡 |
+| NP |  | 10207 | Dehimandau | 29.520000 | 80.460000 |  |  |  | 🟠 |
+| NP |  | 10309 | Ajayameru | 29.380000 | 80.600000 |  | 3930 |  | 🟠 |
+| NP |  | 10400 | Bhimdatta | 28.916667 | 80.333333 | 1283095 | 88381 |  | 🟡 |
+| NP | NP-P3 | 10738 | Hotel Great Wall Nepal | 27.705739 | 85.315251 |  |  |  | 🟡 |
+| NP |  | 10803 | Daud | 29.350000 | 81.000000 |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Norway (NO)](../../europe/north/no/README.md)
+- [Next: New Zealand (NZ)](../../oceania/nz/README.md)

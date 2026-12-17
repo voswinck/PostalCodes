@@ -1,5 +1,11 @@
 ﻿# Japan postal sources
 
+## Country navigation
+
+- [Previous: Jordan (JO)](../jo/README.md)
+- [Next: Kenya (KE)](../../africa/ke/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_JP].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| JP | JP-01 | 001-0000 | Kitami |  |  | 2129537 | 119135 | +81 | 🟢 |
+| JP | JP-01 | 001-0010 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0011 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0012 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0013 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0014 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0015 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0016 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0017 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+| JP | JP-01 | 001-0018 | Sapporo |  |  | 2128295 | 1973832 | +81 | 🟢 |
+
+## Country navigation
+
+- [Previous: Jordan (JO)](../jo/README.md)
+- [Next: Kenya (KE)](../../africa/ke/README.md)

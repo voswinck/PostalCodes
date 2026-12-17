@@ -1,5 +1,11 @@
 ﻿# United States postal sources
 
+## Country navigation
+
+- [Previous: US Minor Outlying Islands (UM)](../../../oceania/um/README.md)
+- [Next: Uruguay (UY)](../../south/uy/README.md)
+
+
 ## Navigation
 
 - [Up: North Americas index](../README.md)
@@ -118,3 +124,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_US].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| US | US-NY | 00501 | Holtsville | 40.815400 | -73.045100 | 5121163 | 19714 | +1 631 | 🟢 |
+| US | US-NY | 00544 | Holtsville | 40.815400 | -73.045100 | 5121163 | 19714 | +1 631 | 🟢 |
+| US | US-MA | 01001 | Agawam | 42.063696 | -72.626944 | 4928788 | 28761 | +1 413 | 🟢 |
+| US | US-MA | 01002 | Amherst | 42.340380 | -72.496819 | 4929022 | 39833 | +1 413 | 🟢 |
+| US | US-MA | 01003 | Amherst | 42.395656 | -72.521962 | 4929022 | 39833 | +1 413 | 🟢 |
+| US | US-MA | 01004 | Amherst | 42.384500 | -72.513200 | 4929022 | 39833 | +1 413 | 🟢 |
+| US | US-MA | 01005 | Barre | 42.422836 | -72.105084 | 4929785 | 1009 | +1 351 | 🟢 |
+| US | US-MA | 01007 | Belchertown | 42.287243 | -72.402142 | 4930231 | 2899 | +1 413 | 🟢 |
+| US | US-MA | 01008 | Blandford | 42.183704 | -72.969678 | 4930780 | 393 | +1 413 | 🟢 |
+| US | US-MA | 01009 | Bondsville | 42.214980 | -72.344062 | 4930921 | 1812 | +1 413 | 🟢 |
+
+## Country navigation
+
+- [Previous: US Minor Outlying Islands (UM)](../../../oceania/um/README.md)
+- [Next: Uruguay (UY)](../../south/uy/README.md)

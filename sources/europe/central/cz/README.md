@@ -1,10 +1,10 @@
 ﻿# Czechia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Central Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Cyprus (CY)](../../../asia/cy/README.md)
+- [Next: Germany (DE)](../de/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CZ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CZ | CZ-10 | 100 00 | Žižkov | 50.084700 | 14.509400 | 3061412 | 58267 | +420 2 | 🟢 |
+| CZ | CZ-10 | 101 00 | Vršovice | 50.048000 | 14.462200 | 3062394 | 36836 | +420 2 | 🟢 |
+| CZ | CZ-10 | 102 00 | Hostivař | 50.048600 | 14.524400 | 3075053 | 19161 | +420 2 | 🟢 |
+| CZ | CZ-10 | 103 00 | Bohnice | 50.012900 | 14.604900 | 3079145 | 16444 | +420 2 | 🟢 |
+| CZ | CZ-10 | 104 00 | Uhříněves | 50.051100 | 14.628100 | 3063708 | 10992 | +420 2 | 🟢 |
+| CZ | CZ-10 | 106 00 | Záběhlice | 50.057300 | 14.503800 | 3062152 | 35228 | +420 2 | 🟢 |
+| CZ | CZ-10 | 107 00 | Prague | 50.062500 | 14.594100 | 3067696 | 1165581 | +420 2 | 🟢 |
+| CZ | CZ-10 | 108 00 | Malešice | 50.100000 | 14.516700 | 3071155 | 11237 | +420 2 | 🟢 |
+| CZ | CZ-10 | 109 00 | Horní Měcholupy | 50.060400 | 14.557300 | 3075297 | 15303 | +420 | 🟢 |
+| CZ | CZ-10 | 110 00 | Nové Město | 50.090200 | 14.416900 | 3069467 | 27105 | +420 2 | 🟢 |
+
+## Country navigation
+
+- [Previous: Cyprus (CY)](../../../asia/cy/README.md)
+- [Next: Germany (DE)](../de/README.md)

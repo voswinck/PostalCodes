@@ -1,5 +1,11 @@
 ﻿# Malawi postal sources
 
+## Country navigation
+
+- [Previous: Maldives (MV)](../../asia/mv/README.md)
+- [Next: Mexico (MX)](../../americas/north/mx/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MW].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MW | MW-N | 101100 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101101 | Chitipa | -9.566700 | 33.083300 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101102 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101103 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101104 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101105 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101106 | Chitipa | -10.112100 | 33.574200 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101107 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101108 | Chitipa | -10.334900 | 33.625700 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101109 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
+
+## Country navigation
+
+- [Previous: Maldives (MV)](../../asia/mv/README.md)
+- [Next: Mexico (MX)](../../americas/north/mx/README.md)

@@ -1,10 +1,10 @@
 ﻿# Albania postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Anguilla (AI)](../../../americas/north/ai/README.md)
+- [Next: Armenia (AM)](../../../asia/am/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_AL].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| AL | AL-11 | 1001 | Tirana | 41.351686 | 19.860733 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 10011028 | Tirana | 41.328333 | 19.818056 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL |  | 1001TIRANA | Scouts of Albania |  |  |  |  |  | 🟠 |
+| AL | AL-11 | 1002 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1003 | Tirana | 41.301437 | 19.846586 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1004 | Tirana | 41.328270 | 19.837897 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1005 | Tirana | 41.332723 | 19.837620 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1006 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1007 | Tirana | 41.344376 | 19.836775 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1008 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
+
+## Country navigation
+
+- [Previous: Anguilla (AI)](../../../americas/north/ai/README.md)
+- [Next: Armenia (AM)](../../../asia/am/README.md)

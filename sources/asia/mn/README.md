@@ -1,5 +1,11 @@
 ﻿# Mongolia postal sources
 
+## Country navigation
+
+- [Previous: Myanmar (MM)](../mm/README.md)
+- [Next: Northern Mariana Islands (MP)](../../oceania/mp/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MN].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MN | MN-1 | 12690 | Makka Mosque | 47.768750 | 107.267000 |  |  |  | 🟡 |
+| MN | MN-1 | 13330 | Mongolian Academy of Sciences | 47.915426 | 106.971536 |  |  |  | 🟡 |
+| MN | MN-1 | 13343 | Institute of Astronomy and Geophysics | 47.921150 | 106.954259 |  |  |  | 🟡 |
+| MN | MN-1 | 14200 | Embassy of Hungary in Ulaanbaatar | 47.922417 | 106.921000 |  |  |  | 🟡 |
+| MN | MN-1 | 210 | Ulan Bator | 47.921357 | 106.905515 | 2028462 | 844818 | +976 11 | 🟢 |
+| MN | MN-061 | 21010 | Halhgol | 48.183300 | 114.900000 | 2031072 | 3203 | +976 | 🟢 |
+| MN | MN-061 | 21020 | Choibalsan | 46.953400 | 115.294000 | 2032054 | 44835 | +976 | 🟢 |
+| MN | MN-061 | 21030 | Halhgol | 49.700000 | 114.300000 | 2031072 | 3203 | +976 | 🟢 |
+| MN | MN-061 | 21040 | Choibalsan | 48.072600 | 114.532600 | 2032054 | 44835 | +976 | 🟢 |
+| MN | MN-061 | 21050 | Choibalsan | 48.050000 | 114.366700 | 2032054 | 44835 | +976 | 🟢 |
+
+## Country navigation
+
+- [Previous: Myanmar (MM)](../mm/README.md)
+- [Next: Northern Mariana Islands (MP)](../../oceania/mp/README.md)

@@ -1,5 +1,11 @@
 ﻿# Slovakia postal sources
 
+## Country navigation
+
+- [Previous: Svalbard and Jan Mayen (SJ)](../../north/sj/README.md)
+- [Next: San Marino (SM)](../../south/sm/README.md)
+
+
 ## Navigation
 
 - [Up: Central Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_SK].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| SK | SK-ZI | 010 02 | Žilina | 49.214100 | 18.722000 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 03 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 04 | Hôrky | 49.209891 | 18.678604 | 517577 | 1000 | +421 | 🟢 |
+| SK | SK-ZI | 010 07 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 08 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 09 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 10 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 14 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 15 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 24 | Žilina | 49.215600 | 18.724900 | 517402 | 81219 | +421 41 | 🟢 |
+
+## Country navigation
+
+- [Previous: Svalbard and Jan Mayen (SJ)](../../north/sj/README.md)
+- [Next: San Marino (SM)](../../south/sm/README.md)

@@ -1,10 +1,10 @@
 ﻿# Guernsey postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: French Guiana (GF)](../../../americas/south/gf/README.md)
+- [Next: Ghana (GH)](../../../africa/gh/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GG].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GG |  | GY1 | Saint Peter Port | 49.450000 | -2.600000 | 3042287 | 16488 | +44 | 🟡 |
+| GG |  | GY10 | Sark | 49.710000 | -2.200000 | 6696201 | 600 | +44 | 🟡 |
+| GG |  | GY11AX | Saint Peter Port | 49.449100 | -2.532640 | 3042287 | 16488 |  | 🟡 |
+| GG |  | GY11DG | La Seigneurie | 49.451300 | -2.537700 | 6608633 | 170 |  | 🟡 |
+| GG |  | GY11HB | Saint Peter Port | 49.454753 | -2.537382 | 3042287 | 16488 |  | 🟡 |
+| GG |  | GY11HL | Saint Peter Port | 49.453222 | -2.540611 | 3042287 | 16488 |  | 🟡 |
+| GG |  | GY11JQ | Saint Peter Port | 49.454836 | -2.544319 | 3042287 | 16488 |  | 🟡 |
+| GG |  | GY11UG | Saint Peter Port | 49.458967 | -2.540845 | 3042287 | 16488 |  | 🟡 |
+| GG |  | GY12NZ | Saint Peter Port | 49.457063 | -2.538634 | 3042287 | 16488 |  | 🟡 |
+| GG |  | GY13RY | Saint Peter Port | 49.460000 | -2.551940 | 3042287 | 16488 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: French Guiana (GF)](../../../americas/south/gf/README.md)
+- [Next: Ghana (GH)](../../../africa/gh/README.md)

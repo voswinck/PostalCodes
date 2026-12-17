@@ -1,9 +1,10 @@
 ﻿# Cape Verde postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Cuba (CU)](../../americas/north/cu/README.md)
+- [Next: Christmas Island (CX)](../../asia/cx/README.md)
+
 
 ## Free/global reference sources
 
@@ -113,3 +114,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CV].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CV | CV-PA | 11001199 | Paul | 17.120000 | -25.025000 |  | 6997 |  | 🟡 |
+| CV | CV-RG | 1110 | Ribeira Grande | 17.182744 | -25.065494 |  | 2950 |  | 🟡 |
+| CV | CV-RG | 1120 | Ponta do Sol | 17.201756 | -25.091453 |  | 4738 |  | 🟡 |
+| CV | CV-PN | 1310 | Porto Novo | 17.020833 | -25.066667 |  |  |  | 🟡 |
+| CV | CV-SV | 163 | Ribeira de Julião | 16.864114 | -24.986038 | 13645924 | 2261 |  | 🟢 |
+| CV | CV-SV | 2110 | Mindelo | 16.891353 | -24.987983 |  | 70468 |  | 🟡 |
+| CV | CV-TS | 3121 | Tarrafal de São Nicolau | 16.566667 | -24.355556 |  |  |  | 🟡 |
+| CV | CV-SL | 4111 | Vila Verde | 16.595099 | -22.916969 | 13645898 | 115 |  | 🟢 |
+| CV | CV-BV | 5110 | Boa Vista | 16.103333 | -22.803611 |  | 12000 |  | 🟡 |
+| CV | CV-BV | 5111 | Rabil | 16.129292 | -22.886622 | 3374301 | 1401 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Cuba (CU)](../../americas/north/cu/README.md)
+- [Next: Christmas Island (CX)](../../asia/cx/README.md)

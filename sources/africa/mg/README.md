@@ -1,5 +1,11 @@
 ﻿# Madagascar postal sources
 
+## Country navigation
+
+- [Previous: Saint Martin (FR) (MF)](../../americas/north/mf/README.md)
+- [Next: Marshall Islands (MH)](../../oceania/mh/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MG].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MG |  | 00101 | Antananarivo | -18.910000 | 47.525000 | 1070940 | 1349501 | +261 2022 | 🟡 |
+| MG |  | 00105 | Ambohidratrimo | -18.833910 | 47.462850 | 1080522 | 25163 | +261 2022 | 🟡 |
+| MG |  | 00601 | Toliara | -23.150003 | 43.616699 | 1055429 | 178725 |  | 🟡 |
+| MG |  | 101 | Antananarivo | -18.910000 | 47.525000 | 1070940 | 1349501 | +261 2022 | 🟡 |
+| MG |  | 103 | Ambohitseheno | -18.900602 | 47.599692 | 1079681 | 6000 |  | 🟡 |
+| MG |  | 104 | Ambatolampy | -19.433300 | 47.500000 | 1082992 | 34198 |  | 🟡 |
+| MG |  | 105 | Antananarivo | -18.914000 | 47.527000 | 1070940 | 1349501 | +261 2022 | 🟡 |
+| MG |  | 108 | Miarinarivo | -18.716889 | 47.132308 | 1059011 | 13883 |  | 🟡 |
+| MG |  | 109 | Ambatolampy | -19.683300 | 47.416700 | 1082992 | 34198 | +261 2047 | 🟡 |
+| MG |  | 110 | Fandriana | -20.200000 | 47.316700 | 1065222 | 30958 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Saint Martin (FR) (MF)](../../americas/north/mf/README.md)
+- [Next: Marshall Islands (MH)](../../oceania/mh/README.md)

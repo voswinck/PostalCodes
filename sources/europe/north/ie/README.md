@@ -1,5 +1,11 @@
 ﻿# Ireland postal sources
 
+## Country navigation
+
+- [Previous: Indonesia (ID)](../../../asia/id/README.md)
+- [Next: Israel (IL)](../../../asia/il/README.md)
+
+
 ## Navigation
 
 - [Up: North Europe index](../README.md)
@@ -120,3 +126,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_IE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| IE | IE-D | 2 | Dublin | 53.342068 | -6.251600 | 2964574 | 1024027 | +353 1 | 🟢 |
+| IE | IE-D | 20 | Dublin | 53.349722 | -6.260278 | 2964574 | 1024027 | +353 1 | 🟢 |
+| IE | IE-D | 22 | Dublin | 53.349722 | -6.260278 | 2964574 | 1024027 | +353 1 | 🟢 |
+| IE | IE-D | A41 | Ballyboughal | 53.519500 | -6.266700 | 25BAC4A51E77E5B97C2F51ADDE089CFFDFC35FEEBDB5CA84AB010EDD94CADB9B | 855 | +353 1 | 🟢 |
+| IE | IE-D | A42 | Garristown | 53.566073 | -6.384010 | 06ea8799-a432-4fa6-8599-d0ae3d7ccde4 | 619 | +353 1 | 🟢 |
+| IE | IE-D | A42Y437 | Garristown Library | 53.566537 | -6.383226 |  |  |  | 🟡 |
+| IE | IE-D | A45 | Oldtown | 53.525300 | -6.315600 | fbbdfc33-9a0a-478f-9adf-a4f56dcc8ada | 523 | +353 1 | 🟢 |
+| IE | IE-WW | A63 | Greystones | 53.144000 | -6.072000 | 6BBD852A47D56E7C8D039B012960058CD26F7CE5307062426B917F9C5830AD14 | 22009 | +353 1 | 🟢 |
+| IE | IE-WW | A67 | Wicklow | 52.975000 | -6.049400 | 8bea8ff1-2ab8-4c62-9d95-5b31e78fa289 | 12957 | +353 404 | 🟢 |
+| IE | IE-MN | A75 | Castleblayney | 54.116700 | -6.733300 | 1bc88e3a-8b27-493b-8852-88e01d368f20 | 3926 | +353 42 | 🟢 |
+
+## Country navigation
+
+- [Previous: Indonesia (ID)](../../../asia/id/README.md)
+- [Next: Israel (IL)](../../../asia/il/README.md)

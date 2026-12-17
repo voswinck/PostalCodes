@@ -1,10 +1,10 @@
 ﻿# Germany postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Central Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Czechia (CZ)](../cz/README.md)
+- [Next: Denmark (DK)](../../north/dk/README.md)
+
 
 ## Free/global reference sources
 
@@ -123,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_DE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| DE | DE-SN | 01053 | Moritzburg | 51.056200 | 13.732300 | 14627150 | 8171 | +49 351 | 🟢 |
+| DE | DE-SN | 01054 | Dresden | 51.028300 | 13.736590 | 2935022 | 564904 | +49 351 | 🟢 |
+| DE | DE-SN | 01055 | Dresden | 51.056900 | 13.728700 | 14612000 | 562764 | +49 351 | 🟢 |
+| DE | DE-SN | 01056 | Finnentrop | 51.035500 | 13.740400 | DE_05966012 | 16851 | +49 351 | 🟢 |
+| DE | DE-SN | 01057 | Radeburg | 51.045600 | 13.738700 | 14627220 | 7578 | +49 351 | 🟢 |
+| DE | DE-SN | 01058 | Dresden | 51.046600 | 13.726800 | 14612000 | 562764 | +49 351 | 🟢 |
+| DE | DE-SN | 01059 | Deutschneudorf | 51.082600 | 13.725800 | 14521140 | 814 | +49 351 | 🟢 |
+| DE | DE-SN | 01060 | Mitteleschenbach | 51.103700 | 13.770900 | DE_09571178 | 1672 | +49 351 | 🟢 |
+| DE | DE-SN | 01062 | Dresden | 51.029520 | 13.737640 | 2935022 | 564904 | +49 351 | 🟢 |
+| DE | DE-SN | 01063 | Deutsch Evern | 51.033400 | 13.707200 | DE_03355014 | 3782 | +49 351 | 🟢 |
+
+## Country navigation
+
+- [Previous: Czechia (CZ)](../cz/README.md)
+- [Next: Denmark (DK)](../../north/dk/README.md)

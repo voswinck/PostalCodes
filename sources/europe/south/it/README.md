@@ -1,5 +1,11 @@
 ﻿# Italy postal sources
 
+## Country navigation
+
+- [Previous: Iceland (IS)](../../north/is/README.md)
+- [Next: Jersey (JE)](../../north/je/README.md)
+
+
 ## Navigation
 
 - [Up: South Europe index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_IT].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| IT | IT-62 | 00010 | Casape | 41.922811 | 12.874495 | 058021 | 643 | +39 | 🟢 |
+| IT | IT-62 | 00011 | Bagni di Lucca | 42.010200 | 12.750100 | 046002 | 6 | +39 | 🟢 |
+| IT | IT-62 | 00012 | Guidonia Montecelio | 41.952400 | 12.698700 | 058047 | 89 | +39 | 🟢 |
+| IT | IT-62 | 00013 | Fonte Nuova | 42.005200 | 12.639500 | 058122 | 32 | +39 | 🟢 |
+| IT | IT-62 | 00015 | Monterotondo | 42.051600 | 12.619700 | 058065 | 41 | +39 | 🟢 |
+| IT | IT-62 | 00017 | Nerola | 42.163900 | 12.743100 | 058071 | 2 | +39 | 🟢 |
+| IT | IT-62 | 00018 | Palombara Sabina | 42.071200 | 12.703600 | 058075 | 13 | +39 | 🟢 |
+| IT | IT-62 | 00019 | Tivoli | 41.947700 | 12.825000 | 058104 | 55 | +39 | 🟢 |
+| IT | IT-62 | 00020 | Mandela | 41.985522 | 13.093317 | 058053 | 906 | +39 | 🟢 |
+| IT | IT-62 | 00021 | Affile | 41.884400 | 13.098500 | 058001 | 1 | +39 | 🟢 |
+
+## Country navigation
+
+- [Previous: Iceland (IS)](../../north/is/README.md)
+- [Next: Jersey (JE)](../../north/je/README.md)

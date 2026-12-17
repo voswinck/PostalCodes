@@ -1,9 +1,10 @@
 ﻿# Georgia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: United Kingdom (GB)](../../europe/north/gb/README.md)
+- [Next: French Guiana (GF)](../../americas/south/gf/README.md)
+
 
 ## Free/global reference sources
 
@@ -114,3 +115,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GE |  | 0100 | Georgian Post |  |  |  |  |  | 🟠 |
+| GE | GE-TB | 01000199 | Tbilisi | 41.722500 | 44.792500 | 611717 | 1331485 | +995 32 | 🟢 |
+| GE | GE-TB | 0102 | Tbilisi | 41.715015 | 44.799094 | 611717 | 1331485 | +995 32 | 🟢 |
+| GE | GE-TB | 0105 | Tbilisi | 41.688260 | 44.816260 | 611717 | 1331485 | +995 32 | 🟢 |
+| GE |  | 0114 | Georgian Amelioration |  |  |  |  |  | 🟠 |
+| GE | GE-TB | 0118 | Georgian Parliament Building | 41.696876 | 44.798383 |  |  |  | 🟡 |
+| GE | GE-TB | 0119 | Akaki Tsereteli Avenue | 41.736500 | 44.782200 |  |  |  | 🟡 |
+| GE | GE-TB | 0144 | Petre Shotadze Tbilisi Medical Academy | 41.687090 | 44.824905 |  |  |  | 🟡 |
+| GE | GE-TB | 0149 | Tbilisi | 41.684549 | 44.824685 | 611717 | 1331485 | +995 32 | 🟢 |
+| GE | GE-TB | 0160 | Nafetvrebi | 41.731472 | 44.757722 | 11353056 | 500 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: United Kingdom (GB)](../../europe/north/gb/README.md)
+- [Next: French Guiana (GF)](../../americas/south/gf/README.md)

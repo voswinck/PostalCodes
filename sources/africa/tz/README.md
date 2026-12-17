@@ -1,5 +1,11 @@
 ﻿# Tanzania postal sources
 
+## Country navigation
+
+- [Previous: Taiwan (TW)](../../asia/tw/README.md)
+- [Next: Ukraine (UA)](../../europe/east/ua/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_TZ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| TZ | TZ-02 | 1000019999 | Mwandege | -6.816111 | 39.280278 | 13132460 | 45000 | +255 22 | 🟢 |
+| TZ | TZ-02 | 15429 | Dar es Salaam | -6.875317 | 39.158887 | 160263 | 5383728 | +255 22 | 🟢 |
+| TZ | TZ-25 | 21418 | Pangani | -5.294900 | 39.061100 | 150793 | 8343 |  | 🟢 |
+| TZ | TZ-25 | 21623 | Q119174924 | -4.797940 | 38.220910 |  |  |  | 🟡 |
+| TZ | TZ-01 | 23109 | Merelani | -3.516667 | 36.766667 | 6640202 | 50000 |  | 🟢 |
+| TZ | TZ-01 | 23223 | Arusha | -3.172400 | 36.647470 | 161325 | 617631 |  | 🟢 |
+| TZ | TZ-01 | 23416 | Monduli | -3.146160 | 36.405040 | 153247 | 5694 |  | 🟢 |
+| TZ | TZ-01 | 23509 | Kitumbeine | -2.733333 | 36.266667 |  | 10203 |  | 🟡 |
+| TZ | TZ-09 | 25412 | Q131821735 | -3.015866 | 37.067727 |  | 9739 |  | 🟡 |
+| TZ | TZ-09 | 25601 | Same District | -4.250000 | 37.916667 |  | 300303 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Taiwan (TW)](../../asia/tw/README.md)
+- [Next: Ukraine (UA)](../../europe/east/ua/README.md)

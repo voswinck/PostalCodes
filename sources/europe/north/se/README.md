@@ -1,5 +1,11 @@
 ﻿# Sweden postal sources
 
+## Country navigation
+
+- [Previous: Sudan (SD)](../../../africa/sd/README.md)
+- [Next: Singapore (SG)](../../../asia/sg/README.md)
+
+
 ## Navigation
 
 - [Up: North Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_SE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| SE |  | 00000 | Swedish Agency for Cultural Policy Analysis |  |  |  |  |  | 🟠 |
+| SE | SE-AB | 100 04 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 05 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 19 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 26 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 28 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 29 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 31 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 40 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+| SE | SE-AB | 100 41 | Stockholm | 59.332600 | 18.064900 | 0180 | 984748 | +46 8 | 🟢 |
+
+## Country navigation
+
+- [Previous: Sudan (SD)](../../../africa/sd/README.md)
+- [Next: Singapore (SG)](../../../asia/sg/README.md)

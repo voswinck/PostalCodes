@@ -1,5 +1,11 @@
 ﻿# Thailand postal sources
 
+## Country navigation
+
+- [Previous: Turks and Caicos (TC)](../../americas/north/tc/README.md)
+- [Next: Tajikistan (TJ)](../tj/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_TH].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| TH | TH-10 | 10 | Bangkok | 13.750000 | 100.516667 | 1609350 | 5104476 |  | 🟢 |
+| TH | TH-10 | 10100 | Pom Prap Sattru Phai | 13.758056 | 100.513056 |  | 49280 |  | 🟡 |
+| TH | TH-10 | 10110 | Uttaradit | 13.708056 | 100.583889 | 1605215 | 58313 |  | 🟢 |
+| TH | TH-10 | 10120 | Uttaradit | 13.693333 | 100.502500 | 1605215 | 58313 |  | 🟢 |
+| TH | TH-11 | 10130 | Phra Pradaeng | 13.658333 | 100.533889 |  | 200005 |  | 🟡 |
+| TH | TH-10 | 10140 | Thung Khru | 13.628889 | 100.510000 |  | 123700 |  | 🟡 |
+| TH | TH-10 | 10150 | Bang Khun Thian | 13.660833 | 100.435833 |  | 173144 |  | 🟡 |
+| TH | TH-10 | 10160 | Bang Khae | 13.696111 | 100.409444 |  | 193303 |  | 🟡 |
+| TH | TH-10 | 10170 | Uttaradit | 13.776944 | 100.456667 | 1605215 | 58313 |  | 🟢 |
+| TH | TH-10 | 10200 | Phra Nakhon District | 13.764444 | 100.499167 |  | 55373 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Turks and Caicos (TC)](../../americas/north/tc/README.md)
+- [Next: Tajikistan (TJ)](../tj/README.md)

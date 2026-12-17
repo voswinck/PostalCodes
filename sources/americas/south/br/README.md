@@ -1,10 +1,10 @@
 ﻿# Brazil postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Brunei (BN)](../../../asia/bn/README.md)
+- [Next: Bhutan (BT)](../../../asia/bt/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_BR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| BR | BR-SP | 01000000 | São Paulo | -23.547778 | -46.635556 | 3448439 | 12400232 | +55 1 | 🟢 |
+| BR | BR-SP | 01000000A19999999 | Boa Esperança do Sul | -22.070000 | -48.433611 | 3469910 | 12978 | +55 1 | 🟢 |
+| BR | BR-SP | 01001001 | Liberdade | -23.550523 | -46.634298 | 3458611 | 66056 | +55 1 | 🟢 |
+| BR | BR-SP | 01001900 | Consolação | -23.549903 | -46.636503 | 7521912 | 53249 | +55 1 | 🟢 |
+| BR | BR-SP | 01002001 | Guinle Building | -23.548861 | -46.634278 |  |  |  | 🟡 |
+| BR | BR-SP | 01003000 | Liberdade | -23.546586 | -46.636777 | 3458611 | 66056 | +55 1 | 🟢 |
+| BR | BR-SP | 01005010 | Bom Retiro | -23.549810 | -46.636670 | 3469399 | 33520 | +55 1 | 🟢 |
+| BR | BR-SP | 01007040 | Guaianases | -23.545795 | -46.636573 | 3462011 | 109316 |  | 🟢 |
+| BR |  | 01008000 | Q10369244 |  |  |  |  |  | 🟠 |
+| BR |  | 01009000 | Secretariat of Public Security, State of São Paulo |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Brunei (BN)](../../../asia/bn/README.md)
+- [Next: Bhutan (BT)](../../../asia/bt/README.md)

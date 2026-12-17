@@ -1,5 +1,11 @@
 ﻿# Lebanon postal sources
 
+## Country navigation
+
+- [Previous: Laos (LA)](../la/README.md)
+- [Next: Liechtenstein (LI)](../../europe/central/li/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_LB].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| LB | LB-BA | 1107 | Beirut | 33.886944 | 35.513056 |  | 2421354 | +961 21 | 🟢 |
+| LB | LB-JL | 119424 | Dar Al-Kotob Al-Ilmiyah | 33.784596 | 35.488362 |  |  |  | 🟡 |
+| LB | LB-BI | 1801 | Zahlé | 33.843889 | 35.907222 | 266045 | 78145 |  | 🟢 |
+| LB | LB-JA | 2018 | Ghazieh | 33.417500 | 35.358333 | 280155 | 50000 |  | 🟢 |
+| LB | LB-AS | 32111 | Batroûn | 34.299444 | 35.809722 | 280328 | 10852 |  | 🟢 |
+| LB |  | 40227 | Embassy of Romania, Beirut |  |  |  |  |  | 🟠 |
+| LB | LB-JL | 4852 | Aajaltoûn | 33.946944 | 35.741111 | 280602 | 10000 | +961 21 | 🟢 |
+| LB | LB-JL | 55200 | Aley | 33.870434 | 35.537841 | 280425 | 130000 | +961 21 | 🟢 |
+| LB | LB-JA | 62286 | Tebnine | 33.166667 | 35.266667 | 7869857 | 5000 |  | 🟢 |
+| LB | LB-NA | 71374 | Ghazieh | 33.333889 | 35.396667 | 280155 | 50000 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Laos (LA)](../la/README.md)
+- [Next: Liechtenstein (LI)](../../europe/central/li/README.md)

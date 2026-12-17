@@ -1,10 +1,10 @@
 ﻿# Chile postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Switzerland (CH)](../../../europe/central/ch/README.md)
+- [Next: China (CN)](../../../asia/cn/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CL].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CL |  | 04304 | Punitaqui | -30.900000 | -71.266667 | 3874815 | 10418 |  | 🟡 |
+| CL |  | 1000000 | Arica | -18.478389 | -70.321222 | 3899361 | 241653 |  | 🟡 |
+| CL |  | 1040000 | Camarones | -18.930000 | -69.699100 | 3897169 | 606 | +56 | 🟡 |
+| CL |  | 1070000 | Putre | -18.428700 | -69.311600 | 3874552 | 2765 | +56 | 🟡 |
+| CL |  | 1080000 | General Lagos | -17.828600 | -69.574900 | 3889021 | 684 | +56 | 🟡 |
+| CL |  | 1100000 | Iquique | -20.214100 | -70.152400 | 3887127 | 199587 |  | 🟡 |
+| CL |  | 1130000 | Alto Hospicio | -20.191300 | -70.011900 | 3899887 | 142086 | +56 | 🟡 |
+| CL |  | 1140000 | Huara | -19.535900 | -69.984800 | 3887766 | 2858 | +56 | 🟡 |
+| CL | CL-TA | 1150000 | Camiña | -19.300000 | -69.416667 | 3897143 | 1335 |  | 🟢 |
+| CL |  | 1160000 | Colchane | -19.353100 | -68.847000 | 3894309 | 1728 | +56 | 🟡 |
+
+## Country navigation
+
+- [Previous: Switzerland (CH)](../../../europe/central/ch/README.md)
+- [Next: China (CN)](../../../asia/cn/README.md)

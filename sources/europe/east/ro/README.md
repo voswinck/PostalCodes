@@ -1,5 +1,11 @@
 ﻿# Romania postal sources
 
+## Country navigation
+
+- [Previous: Réunion (RE)](../../../africa/re/README.md)
+- [Next: Serbia (RS)](../../south/rs/README.md)
+
+
 ## Navigation
 
 - [Up: East Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_RO].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| RO | RO-B | 010000019999 | Sector 1 | 44.435278 | 26.102778 | 11048317 | 225453 |  | 🟢 |
+| RO | RO-B | 010011 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010011062397 | Bucharest | 44.413361 | 26.097778 | 683506 | 1877155 |  | 🟢 |
+| RO | RO-B | 010012 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010013 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010014 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010015 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010016 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010017 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010018 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+
+## Country navigation
+
+- [Previous: Réunion (RE)](../../../africa/re/README.md)
+- [Next: Serbia (RS)](../../south/rs/README.md)

@@ -1,5 +1,11 @@
 ﻿# Maldives postal sources
 
+## Country navigation
+
+- [Previous: Mauritius (MU)](../../africa/mu/README.md)
+- [Next: Malawi (MW)](../../africa/mw/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MV].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MV | MV-00 | 00200 | Constance Moofushi Maldives | 3.884850 | 72.728200 |  |  |  | 🟡 |
+| MV | MV-23 | 02020 | The Barefoot Eco Hotel | 6.775760 | 73.182290 |  |  |  | 🟡 |
+| MV |  | 02123 | Amilla Maldives Resort & Residences | 5.234000 | 73.113380 |  |  |  | 🟠 |
+| MV | MV-03 | 03130 | Komandoo Island Resort | 5.493000 | 73.424000 |  |  |  | 🟡 |
+| MV | MV-13 | 05060 | Reethi Faru Resort Maldives | 5.492079 | 72.938065 |  |  |  | 🟡 |
+| MV | MV-13 | 05110 | Alila Kothaifaru Maldives | 5.525380 | 72.843060 |  |  |  | 🟡 |
+| MV | MV-20 | 06080 | Anantara Kihavah Maldives Villas | 5.294760 | 73.056570 |  |  |  | 🟡 |
+| MV | MV-20 | 06170 | Soneva Fushi | 5.112080 | 73.080300 |  |  |  | 🟡 |
+| MV | MV-03 | 07040 | Cocoon Maldives | 5.281890 | 73.623660 |  |  |  | 🟡 |
+| MV |  | 08040 | Dream Inn, Maldives – Sun Beach Hotel | 4.373230 | 73.653190 |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Mauritius (MU)](../../africa/mu/README.md)
+- [Next: Malawi (MW)](../../africa/mw/README.md)

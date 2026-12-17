@@ -1,10 +1,10 @@
 ﻿# Belgium postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: West Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Bangladesh (BD)](../../../asia/bd/README.md)
+- [Next: Bulgaria (BG)](../../east/bg/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_BE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| BE | BE-BRU | 1000 | Ixelles | 50.846667 | 4.351667 | 2795011 | 86671 | +32 2 | 🟢 |
+| BE | BE-WAL | 1008 | Chapelle-à-Wattines |  |  | 2800502 | 893 | +32 71 | 🟢 |
+| BE | BE-BRU | 1009 | Archennes | 50.847399 | 4.364273 | 2803098 | 1571 |  | 🟢 |
+| BE | BE-BRU | 1010 | Finnevaux | 50.852778 | 4.364444 | 2798340 | 214 |  | 🟢 |
+| BE | BE-BRU | 1011 | Saint-Josse-ten-Noode | 50.848105 | 4.367744 | 2787387 | 27366 | +32 2 | 🟢 |
+| BE |  | 1017SG | Het Theaterfestival |  |  |  |  |  | 🟠 |
+| BE | BE-BRU | 1020 | Brussels | 50.846667 | 4.351667 | 2800866 | 1019022 | +32 2 | 🟢 |
+| BE | BE-BRU | 1030 | Schaerbeek | 50.867500 | 4.373611 | 2787149 | 132761 |  | 🟢 |
+| BE |  | 1031 | Q118214101 |  |  |  |  |  | 🟠 |
+| BE |  | 1035 | Q118206607 |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Bangladesh (BD)](../../../asia/bd/README.md)
+- [Next: Bulgaria (BG)](../../east/bg/README.md)

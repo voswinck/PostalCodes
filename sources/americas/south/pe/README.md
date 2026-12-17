@@ -1,5 +1,11 @@
 ﻿# Peru postal sources
 
+## Country navigation
+
+- [Previous: Panama (PA)](../../central/pa/README.md)
+- [Next: French Polynesia (PF)](../../../oceania/pf/README.md)
+
+
 ## Navigation
 
 - [Up: South Americas index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PE | PE-AMA | 01000 | Huancas | -6.174113 | -77.865418 | 3696454 | 803 |  | 🟢 |
+| PE | PE-AMA | 01001 | Chachapoyas | -6.230000 | -77.870000 | 3698540 | 32026 |  | 🟢 |
+| PE | PE-AMA | 01100 | Santa Rosa | -6.042580 | -77.919300 | 6383085 | 58 |  | 🟢 |
+| PE | PE-AMA | 01110 | Churuja | -6.019670 | -77.951750 | 3698056 | 248 |  | 🟢 |
+| PE | PE-AMA | 01120 | San Carlos | -5.965970 | -77.945240 | 3692611 | 295 |  | 🟢 |
+| PE | PE-AMA | 01130 | Alumbre | -5.945400 | -78.023400 |  |  | +51 | 🟢 |
+| PE | PE-AMA | 01131 | Pedro Ruiz Gallo | -5.945940 | -77.977420 | 8030033 | 5602 |  | 🟢 |
+| PE | PE-AMA | 01140 | Cuispes | -5.928550 | -77.944070 | 3697646 | 364 |  | 🟢 |
+| PE | PE-AMA | 01150 | Florida ( Pomacochas) | -5.823600 | -77.959200 | 3697009 | 3570 | +51 | 🟢 |
+| PE | PE-AMA | 01151 | Florida ( Pomacochas) | -5.826232 | -77.969236 | 3697009 | 3570 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Panama (PA)](../../central/pa/README.md)
+- [Next: French Polynesia (PF)](../../../oceania/pf/README.md)

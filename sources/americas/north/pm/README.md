@@ -1,5 +1,11 @@
 ﻿# Saint-Pierre and Miquelon postal sources
 
+## Country navigation
+
+- [Previous: Poland (PL)](../../../europe/central/pl/README.md)
+- [Next: Pitcairn Islands (PN)](../../../oceania/pn/README.md)
+
+
 ## Navigation
 
 - [Up: North Americas index](../README.md)
@@ -117,3 +123,27 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PM].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PM | FR-PM | 97500 | Saint-Pierre | 46.845411 | -56.307528 | 3424934 | 6200 | +508 | 🟢 |
+
+## Country navigation
+
+- [Previous: Poland (PL)](../../../europe/central/pl/README.md)
+- [Next: Pitcairn Islands (PN)](../../../oceania/pn/README.md)

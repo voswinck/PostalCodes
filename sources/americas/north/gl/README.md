@@ -1,10 +1,10 @@
 ﻿# Greenland postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Gibraltar (GI)](../../../europe/south/gi/README.md)
+- [Next: Guinea (GN)](../../../africa/gn/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GL].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GL |  | 2412 | Santa Claus/Julemanden | 90.000000 | 0.000000 |  |  | +299 | 🟡 |
+| GL | GL-SM | 3900 | Nuuk | 66.000000 | -40.000000 | 3421319 | 14798 | +299 31 | 🟢 |
+| GL |  | 3900NUUK | Kalaallit Nunaata Radioa |  |  |  |  |  | 🟠 |
+| GL | GL-AV | 3905 | Nuussuaq | 74.116700 | -57.066700 | 3422300 | 181 | +299 | 🟢 |
+| GL | GL-QE | 3910 | Kangerlussuaq | 67.008611 | -50.689167 | 3419714 | 508 | +299 84 | 🟢 |
+| GL | GL-QE | 3911 | Sisimiut | 66.500000 | -48.000000 | 3419842 | 5227 | +299 85 | 🟢 |
+| GL | GL-QE | 3912 | Maniitsoq | 66.500000 | -48.000000 | 3421982 | 2534 | +299 81 | 🟢 |
+| GL | GL-SM | 3913 | Tasiilaq | 65.615000 | -37.641000 | 3424607 | 1985 | +299 98 | 🟢 |
+| GL | GL-SM | 3913TASIILAQ | Tiilerilaaq | 65.888889 | -37.779167 |  | 96 |  | 🟡 |
+| GL |  | 3915 | Kulusuk | 65.566700 | -37.183300 | 3422225 | 241 | +299 | 🟡 |
+
+## Country navigation
+
+- [Previous: Gibraltar (GI)](../../../europe/south/gi/README.md)
+- [Next: Guinea (GN)](../../../africa/gn/README.md)

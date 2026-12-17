@@ -1,5 +1,11 @@
 ﻿# Moldova postal sources
 
+## Country navigation
+
+- [Previous: Monaco (MC)](../../west/mc/README.md)
+- [Next: Montenegro (ME)](../../south/me/README.md)
+
+
 ## Navigation
 
 - [Up: East Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MD].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MD |  | 2001 | Embassy of the Czech Republic, Chișinău |  |  |  |  |  | 🟠 |
+| MD | MD-CU | 2004 | Chisinau | 47.030000 | 28.830278 | 618426 | 635994 | +373 22 | 🟢 |
+| MD |  | 2009 | Embassy of Austria, Chișinău |  |  |  |  |  | 🟠 |
+| MD |  | 2012 | Embassy of Germany, Chișinău |  |  |  |  |  | 🟠 |
+| MD |  | 2062 | "Nicolae Iorga" Lyceum |  |  |  |  |  | 🟠 |
+| MD | MD-CU | 2085 | Cruzești | 47.081100 | 28.972100 |  | 1709 |  | 🟡 |
+| MD | MD-CU | 2092 | Tohatin | 47.050000 | 28.933333 |  | 4045 |  | 🟡 |
+| MD | MD-CU | 2093 | Grătiești | 47.098056 | 28.823889 |  | 7299 |  | 🟡 |
+| MD | MD-ED | 246 | Edineţ | 48.166667 | 27.250000 | 617076 | 22872 | +373 246 | 🟢 |
+| MD |  | 277012 | Embassy of Romania, Chișinău |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Monaco (MC)](../../west/mc/README.md)
+- [Next: Montenegro (ME)](../../south/me/README.md)

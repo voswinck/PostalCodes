@@ -1,5 +1,11 @@
 ﻿# India postal sources
 
+## Country navigation
+
+- [Previous: Isle of Man (IM)](../../europe/north/im/README.md)
+- [Next: British Indian Ocean Territory (IO)](../io/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_IN].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| IN | IN-AS | 02248 | Diphu | 25.833333 | 93.433333 | 1272525 | 61797 |  | 🟢 |
+| IN | IN-UP | 0643 | Fatehganj West | 28.463000 | 79.306000 | 1271929 | 23810 |  | 🟢 |
+| IN | IN-KA | 08152 | Hutagalli | 12.150000 | 77.100000 | 10896944 | 18308 |  | 🟢 |
+| IN |  | 100006 | State Bank of India, S N Marg, New Dl branch |  |  |  |  |  | 🟠 |
+| IN | IN-DL | 110000110999 | Delhi | 28.666667 | 77.216667 |  | 26495000 |  | 🟡 |
+| IN | IN-DL | 110001 | Delhi | 28.613889 | 77.208889 | 1273294 | 11034555 | +91 11 | 🟢 |
+| IN | IN-DL | 110002 | Karol Bāgh | 28.629133 | 77.232018 | 1267696 | 505241 | +91 11 | 🟢 |
+| IN | IN-DL | 110003 | Delhi Kannada Senior Secondary School |  |  |  |  |  | 🟡 |
+| IN | IN-DL | 110004 | Rashtrapati Bhawan | 28.645500 | 77.205000 |  |  | +91 | 🟢 |
+| IN | IN-DL | 110005 | Karol Bāgh | 28.643285 | 77.179660 | 1267696 | 505241 | +91 11 | 🟢 |
+
+## Country navigation
+
+- [Previous: Isle of Man (IM)](../../europe/north/im/README.md)
+- [Next: British Indian Ocean Territory (IO)](../io/README.md)

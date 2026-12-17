@@ -1,5 +1,11 @@
 ﻿# Montenegro postal sources
 
+## Country navigation
+
+- [Previous: Moldova (MD)](../../east/md/README.md)
+- [Next: Saint Martin (FR) (MF)](../../../americas/north/mf/README.md)
+
+
 ## Navigation
 
 - [Up: South Europe index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_ME].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| ME |  | 11000 | Narodna knjiga |  |  |  |  |  | 🟠 |
+| ME |  | 20000 | embassy of North Macedonia in Podgorica |  |  |  |  |  | 🟠 |
+| ME | ME-16 | 81000 | Podgorica | 42.441389 | 19.262778 | 3193044 | 236852 |  | 🟢 |
+| ME | ME-16 | 81206 | Tuzi | 42.365556 | 19.331389 | 3188584 | 3789 |  | 🟢 |
+| ME | ME-09 | 81210 | Kolašin | 42.822290 | 19.516530 | 3197896 | 2989 |  | 🟢 |
+| ME | ME-06 | 81250 | Cetinje | 42.389444 | 18.924722 | 3202641 | 15137 | +382 41 | 🟢 |
+| ME | ME-16 | 81304 | Golubovci | 42.334444 | 19.225278 | 3200422 | 3110 |  | 🟢 |
+| ME | ME-12 | 81400 | Nikšić | 42.773100 | 18.944460 | 3194494 | 58212 |  | 🟢 |
+| ME | ME-07 | 81410 | Danilovgrad | 42.551560 | 19.105830 | 3202194 | 5208 |  | 🟢 |
+| ME | ME-15 | 81435 | Plužine | 43.152780 | 18.839440 | 3193131 | 1494 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Moldova (MD)](../../east/md/README.md)
+- [Next: Saint Martin (FR) (MF)](../../../americas/north/mf/README.md)

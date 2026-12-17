@@ -1,10 +1,10 @@
 ﻿# Bermuda postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Saint Barthélemy (BL)](../bl/README.md)
+- [Next: Brunei (BN)](../../../asia/bn/README.md)
+
 
 ## Free/global reference sources
 
@@ -120,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_BM].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| BM |  | CR 01 | Hamilton Parish | 32.326400 | -64.741100 | 13353866 | 5862 | +1 441 | 🟡 |
+| BM |  | CR 02 | Hamilton Parish | 32.326400 | -64.741100 | 13353866 | 5862 | +1 441 | 🟡 |
+| BM |  | CR 03 | Hamilton Parish | 32.326400 | -64.741100 | 13353866 | 5862 | +1 441 | 🟡 |
+| BM |  | CR 04 | Hamilton Parish | 32.326400 | -64.741100 | 13353866 | 5862 | +1 441 | 🟡 |
+| BM |  | CR BX | Hamilton Parish | 32.326400 | -64.741100 | 13353866 | 5862 | +1 441 | 🟡 |
+| BM |  | DD 01 | St George's Parish | 32.372600 | -64.694400 | 13353867 | 5659 | +1 441 | 🟡 |
+| BM |  | DD 02 | St George's Parish | 32.372600 | -64.694400 | 13353867 | 5659 | +1 441 | 🟡 |
+| BM |  | DD 03 | St George's Parish | 32.372600 | -64.694400 | 13353867 | 5659 | +1 441 | 🟡 |
+| BM |  | DV 01 | Devonshire Parish | 32.302800 | -64.755800 | 13353864 | 7330 | +1 441 | 🟡 |
+| BM |  | DV 02 | Devonshire Parish | 32.302800 | -64.755800 | 13353864 | 7330 | +1 441 | 🟡 |
+
+## Country navigation
+
+- [Previous: Saint Barthélemy (BL)](../bl/README.md)
+- [Next: Brunei (BN)](../../../asia/bn/README.md)

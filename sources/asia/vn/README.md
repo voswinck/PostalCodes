@@ -1,5 +1,11 @@
 ﻿# Vietnam postal sources
 
+## Country navigation
+
+- [Previous: US Virgin Islands (VI)](../../americas/north/vi/README.md)
+- [Next: Wallis and Futuna (WF)](../../oceania/wf/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_VN].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| VN |  | 00000 | Phu Quoc | 10.317195 | 103.857118 | 8531735 | 294419 |  | 🟡 |
+| VN | VN-HN | 000004 | Hanoi | 21.029970 | 105.846710 | 1581130 | 8053663 |  | 🟢 |
+| VN | VN-24 | 000052 | Đồng Hới | 17.479000 | 106.634000 | 1582886 | 133672 |  | 🟢 |
+| VN | VN-40 | 000062 | Phan Thiết | 10.943000 | 108.194000 | 1571058 | 228536 |  | 🟢 |
+| VN | VN-HN | 000084 | Hanoi | 21.031894 | 105.848152 | 1581130 | 8053663 |  | 🟢 |
+| VN | VN-26 | 000543 | Huế | 16.472000 | 107.595000 | 1580240 | 1380000 |  | 🟢 |
+| VN | VN-HN | 000844 | Hoàn Kiếm | 21.029400 | 105.844000 | 8616124 | 135618 |  | 🟢 |
+| VN | VN-HN | 001000 | Gia Lâm | 21.031200 | 105.856000 | 9871722 | 309353 |  | 🟢 |
+| VN | VN-34 | 0058 | Cam Ranh | 12.095976 | 109.189167 | 1586350 | 146771 |  | 🟢 |
+| VN | VN-HN | 0084 | Hoàn Kiếm | 21.043000 | 105.840000 | 8616124 | 135618 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: US Virgin Islands (VI)](../../americas/north/vi/README.md)
+- [Next: Wallis and Futuna (WF)](../../oceania/wf/README.md)

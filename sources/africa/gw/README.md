@@ -1,9 +1,10 @@
 ﻿# Guinea-Bissau postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Guam (GU)](../../oceania/gu/README.md)
+- [Next: Honduras (HN)](../../americas/central/hn/README.md)
+
 
 ## Free/global reference sources
 
@@ -113,3 +114,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GW].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GW | GW-BS | 1160 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1190 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1220 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1250 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1280 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1400 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1430 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1490 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1640 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+| GW | GW-BS | 1670 | Bissau | 11.860000 | -15.583333 | 2374775 | 439704 | +245 44320 | 🟢 |
+
+## Country navigation
+
+- [Previous: Guam (GU)](../../oceania/gu/README.md)
+- [Next: Honduras (HN)](../../americas/central/hn/README.md)

@@ -1,5 +1,11 @@
 ﻿# Niger postal sources
 
+## Country navigation
+
+- [Previous: New Caledonia (NC)](../../oceania/nc/README.md)
+- [Next: Norfolk Island (NF)](../../oceania/nf/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_NE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| NE | NG-EK | 370104 | The Polytechnic, Omuo-Ekiti | 7.758330 | 5.722270 |  |  |  | 🟡 |
+| NE | NG-AN | 432101 | Nwafor Orizu Demo secondary school Nsugbe | 6.216010 | 6.804079 |  |  |  | 🟡 |
+| NE | NG-AN | 432108 | Nwafor Orizu Demo secondary school Nsugbe | 6.216010 | 6.804079 |  |  |  | 🟡 |
+| NE | NG-AD | 640102 | Dougirie model academy |  |  |  |  |  | 🟡 |
+| NE | NG-TA | 660001 | Government House Clinic Jalingo | 8.887804 | 11.374674 |  |  |  | 🟡 |
+| NE | NG-GO | 760001 | Gombe State Polytechnic | 10.834292 | 11.429387 |  |  |  | 🟡 |
+| NE | NE-6 | 8000 | Niamey | 13.515000 | 2.117500 | 2440485 | 1323691 | +227 202 | 🟢 |
+| NE |  | 800282 | Katari Schools kaduna | 10.496880 | 7.418800 |  |  |  | 🟠 |
+| NE |  | 801138 | Ungwa Masara | 10.668850 | 8.703410 |  |  |  | 🟠 |
+| NE |  | 801151 | Tafan Gida | 9.286000 | 8.285000 |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: New Caledonia (NC)](../../oceania/nc/README.md)
+- [Next: Norfolk Island (NF)](../../oceania/nf/README.md)

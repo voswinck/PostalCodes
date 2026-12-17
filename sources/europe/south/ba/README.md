@@ -1,10 +1,10 @@
 ﻿# Bosnia and Herzegovina postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Azerbaijan (AZ)](../../../asia/az/README.md)
+- [Next: Bangladesh (BD)](../../../asia/bd/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_BA].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| BA | BA-SRP* | 2236 | Sokolac | 43.814167 | 18.790000 | 3190385 | 8842 |  | 🟢 |
+| BA | BA-SRP* | 228729 | Balabani | 44.675556 | 17.243333 | 3246081 | 1 |  | 🟢 |
+| BA | BA-SRP* | 228737 | Ristići | 44.648900 | 17.264200 | 3248418 | 1 |  | 🟢 |
+| BA | BA-SRP* | 228745 | Prnjavor | 44.777778 | 17.555000 | 3192327 | 7099 |  | 🟢 |
+| BA | BA-SRP* | 58000 | Šipovo | 44.465833 | 17.562500 | 3190837 | 10738 |  | 🟢 |
+| BA | BA-BIH* | 70101 | Jajce | 44.340253 | 17.257233 | 3198934 | 9763 |  | 🟢 |
+| BA |  | 70202 | Vinac |  |  |  |  | +387 | 🟡 |
+| BA |  | 70204 | Divičani |  |  | 3202014 | 7251 | +387 | 🟡 |
+| BA |  | 70206 | Jezero |  |  | 3248273 | 1144 | +387 | 🟡 |
+| BA |  | 70210 | Dobrljin |  |  | 3201928 | 3582 | +387 53 | 🟡 |
+
+## Country navigation
+
+- [Previous: Azerbaijan (AZ)](../../../asia/az/README.md)
+- [Next: Bangladesh (BD)](../../../asia/bd/README.md)

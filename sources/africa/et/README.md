@@ -1,9 +1,10 @@
 ﻿# Ethiopia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Spain (ES)](../../europe/south/es/README.md)
+- [Next: Finland (FI)](../../europe/north/fi/README.md)
+
 
 ## Free/global reference sources
 
@@ -113,3 +114,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_ET].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| ET |  | 050 | Shegaw Motta General Hospital Laboratory |  |  |  |  |  | 🟠 |
+| ET |  | 061 | Bishoftu Hospital Laboratory |  |  |  |  |  | 🟠 |
+| ET | ET-AA | 1164 | Addis Ababa | 8.991062 | 38.792810 | 344979 | 3860000 | +251 115 | 🟢 |
+| ET | ET-AA | 1165 | Addis Ababa | 9.035833 | 38.752500 | 344979 | 3860000 | +251 115 | 🟢 |
+| ET |  | 138 | Wolaita Sodo University Teaching Referral Hospital Laboratory |  |  |  |  |  | 🟠 |
+| ET | ET-OR | 1888 | Nazrēt | 8.564474 | 39.292080 | 330186 | 456900 |  | 🟢 |
+| ET | ET-TI | 20 | Ādīgrat | 14.277778 | 39.461111 | 345149 | 121800 |  | 🟢 |
+| ET | ET-AA | 2165 | Federal Police Commission Referral Hospital Laboratory |  |  |  |  |  | 🟡 |
+| ET | ET-SO | 3200 | Harar | 9.311111 | 42.127778 |  | 157000 |  | 🟡 |
+| ET |  | 37DEBREMARKOS | Debre Markos Comprehensive Specialized Hospital Laboratory |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Spain (ES)](../../europe/south/es/README.md)
+- [Next: Finland (FI)](../../europe/north/fi/README.md)

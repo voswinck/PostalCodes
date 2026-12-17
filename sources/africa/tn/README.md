@@ -1,5 +1,11 @@
 ﻿# Tunisia postal sources
 
+## Country navigation
+
+- [Previous: Turkmenistan (TM)](../../asia/tm/README.md)
+- [Next: Türkiye (TR)](../../asia/tr/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_TN].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| TN | TN-11 | 1000 | Tunis | 36.800833 | 10.180000 |  | 602560 |  | 🟡 |
+| TN | TN-11 | 10001099 | Tunis | 36.800000 | 10.170000 | 2464470 | 693210 |  | 🟢 |
+| TN | TN-11 | 1002 | Tunis | 36.817264 | 10.178682 | 2464470 | 693210 | +216 70 | 🟢 |
+| TN |  | 1006 | Bab Bnet Avenue |  |  |  |  |  | 🟠 |
+| TN | TN-11 | 1007 | Mégrine | 36.797779 | 10.159803 | 2469230 | 25863 | +216 70 | 🟢 |
+| TN | TN-11 | 1009 | Fouchana | 36.760000 | 10.186362 | 2471055 | 45107 | +216 70 | 🟢 |
+| TN | TN-11 | 1013 | Douar Hicher | 36.850827 | 10.149409 | 13132711 | 82532 |  | 🟢 |
+| TN | TN-11 | 1046 | Djebibina | 36.768916 | 10.200077 | 2473643 | 7567 |  | 🟢 |
+| TN | TN-11 | 1057 | La Marsa | 36.911436 | 10.301828 | 2473540 | 92987 |  | 🟢 |
+| TN |  | 1073 | Q2933313 |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Turkmenistan (TM)](../../asia/tm/README.md)
+- [Next: Türkiye (TR)](../../asia/tr/README.md)

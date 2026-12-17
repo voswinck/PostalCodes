@@ -1,10 +1,10 @@
 ﻿# United Kingdom postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: France (FR)](../../west/fr/README.md)
+- [Next: Georgia (GE)](../../../asia/ge/README.md)
+
 
 ## Free/global reference sources
 
@@ -118,3 +118,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GB].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GB | GB-SCT | AB10 | Aberdeen | 57.143700 | -2.098100 | 2657832 | 198590 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB11 | Aberdeen | 57.143700 | -2.098100 | 2657832 | 198590 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB12 | Aberdeen | 57.143700 | -2.098100 | 2657832 | 198590 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB13 | Aberdeen | 57.108600 | -2.239200 | 2657832 | 198590 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB14 | Peterculter | 57.099300 | -2.265900 | 2640352 | 4560 | +44 | 🟢 |
+| GB | GB-SCT | AB15 | Aberdeen | 57.137800 | -2.166300 | 2657832 | 198590 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB16 | Aberdeen | 57.160000 | -2.156700 | 2657832 | 198590 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB21 | Aberdeen | 57.211100 | -2.203700 | 2657832 | 198590 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB22 | Kintore | 57.186500 | -2.121400 | 2645358 | 4680 | +44 1224 | 🟢 |
+| GB | GB-SCT | AB23 | Balmedie | 57.250500 | -2.061600 | 2656454 | 2520 | +44 1224 | 🟢 |
+
+## Country navigation
+
+- [Previous: France (FR)](../../west/fr/README.md)
+- [Next: Georgia (GE)](../../../asia/ge/README.md)

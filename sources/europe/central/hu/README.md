@@ -1,10 +1,10 @@
 ﻿# Hungary postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Central Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Haiti (HT)](../../../americas/north/ht/README.md)
+- [Next: Indonesia (ID)](../../../asia/id/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_HU].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| HU | HU-PE | 1007 | Budapest | 47.521038 | 19.042848 | 13578 | 1674014 | +36 1 | 🟢 |
+| HU | HU-PE | 1011 | Budapest | 47.504444 | 19.035556 | 13578 | 1674014 | +36 1 | 🟢 |
+| HU | HU-PE | 10111239 | Budapest | 47.498333 | 19.040833 | 3054643 | 1741041 | +36 1 | 🟢 |
+| HU | HU-PE | 1012 | Budapest | 47.504725 | 19.024990 | 3054643 | 1741041 | +36 1 | 🟢 |
+| HU | HU-PE | 1013 | Budapest | 47.492240 | 19.044360 | 3054643 | 1741041 | +36 1 | 🟢 |
+| HU | HU-PE | 1014 | Budapest | 47.495157 | 19.040289 | 13578 | 1674014 | +36 1 | 🟢 |
+| HU | HU-PE | 1015 | Budapest | 47.503950 | 19.034894 | 13578 | 1674014 | +36 1 | 🟢 |
+| HU | HU-PE | 1016 | Budapest | 47.486778 | 19.040722 | 13578 | 1674014 | +36 1 | 🟢 |
+| HU | HU-PE | 1021 | Budapest | 47.525944 | 18.983028 | 13578 | 1674014 | +36 1 | 🟢 |
+| HU | HU-PE | 1022 | Budapest | 47.511505 | 19.012401 | 3054643 | 1741041 | +36 1 | 🟢 |
+
+## Country navigation
+
+- [Previous: Haiti (HT)](../../../americas/north/ht/README.md)
+- [Next: Indonesia (ID)](../../../asia/id/README.md)

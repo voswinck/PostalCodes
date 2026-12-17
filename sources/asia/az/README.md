@@ -1,9 +1,10 @@
 ﻿# Azerbaijan postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Åland (AX)](../../europe/north/ax/README.md)
+- [Next: Bosnia and Herzegovina (BA)](../../europe/south/ba/README.md)
+
 
 ## Free/global reference sources
 
@@ -115,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_AZ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| AZ |  | 0200 | Aghdam | 39.983611 | 46.928611 | 148619 | 37700 |  | 🟡 |
+| AZ |  | 027 | Khankendi | 41.466667 | 48.800000 | 585970 | 431 |  | 🟡 |
+| AZ |  | 0300 | Aghjabadi | 40.633333 | 47.466667 | 587384 | 41200 |  | 🟡 |
+| AZ |  | 0400 | Aghjabadi | 40.052778 | 47.461389 | 587384 | 41200 |  | 🟡 |
+| AZ |  | 0800 | Belokany | 41.716700 | 46.400000 | 587070 | 14800 |  | 🟡 |
+| AZ |  | 0900 | Barda | 40.366667 | 47.116667 | 587057 | 41600 | +994 2020 | 🟡 |
+| AZ | AZ-BA | 1001 | Nizami Street | 40.372944 | 49.840395 |  |  |  | 🟡 |
+| AZ | AZ-BA | 1004 | Embassy of Hungary in Baku | 40.367083 | 49.835639 |  |  |  | 🟡 |
+| AZ |  | 1005 | Embassy of Belgium, Baku |  |  |  |  |  | 🟠 |
+| AZ |  | 1007 | Baku | 40.388450 | 49.840787 | 587084 | 2351300 | +994 12 | 🟡 |
+
+## Country navigation
+
+- [Previous: Åland (AX)](../../europe/north/ax/README.md)
+- [Next: Bosnia and Herzegovina (BA)](../../europe/south/ba/README.md)

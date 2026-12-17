@@ -1,5 +1,11 @@
 ﻿# Serbia postal sources
 
+## Country navigation
+
+- [Previous: Romania (RO)](../../east/ro/README.md)
+- [Next: Russia (RU)](../../east/ru/README.md)
+
+
 ## Navigation
 
 - [Up: South Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_RS].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| RS | RS-18 | 020 | Delimeđe | 42.954167 | 20.337222 | 791551 | 445 |  | 🟢 |
+| RS |  | 10000 | Grabovnica | 42.600000 | 21.200000 | 790271 | 238 |  | 🟡 |
+| RS | RS-06 | 101 | Sremska Kamenica | 45.252949 | 19.845989 | 3190104 | 14205 | +381 21 | 🟢 |
+| RS | RS-00 | 1100 | Belgrade | 44.820796 | 20.459115 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-00 | 11000 | Belgrade | 44.806550 | 20.468997 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-00 | 11000BELGRADE | Belgrade | 44.812557 | 20.484068 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-00 | 11010 | Belgrade | 44.765800 | 20.483000 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-00 | 11030 | Belgrade | 44.774023 | 20.414448 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-00 | 11031 | Belgrade | 44.824900 | 20.433100 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-00 | 11040 | Belgrade | 44.791712 | 20.442782 | 792680 | 1273651 | +381 11 | 🟢 |
+
+## Country navigation
+
+- [Previous: Romania (RO)](../../east/ro/README.md)
+- [Next: Russia (RU)](../../east/ru/README.md)

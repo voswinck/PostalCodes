@@ -1,9 +1,10 @@
 ﻿# Cyprus postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Christmas Island (CX)](../cx/README.md)
+- [Next: Czechia (CZ)](../../europe/central/cz/README.md)
+
 
 ## Free/global reference sources
 
@@ -115,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CY].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CY | CY-01 | 1010 | Nicosia | 35.169527 | 33.360866 | 146268 | 200452 |  | 🟢 |
+| CY | CY-01 | 10101107 | Nicosia | 35.172500 | 33.365000 |  | 56848 |  | 🟡 |
+| CY | CY-01 | 1011 | Nicosia | 35.169527 | 33.360866 | 146268 | 200452 |  | 🟢 |
+| CY | CY-01 | 1015 | Nicosia | 35.169527 | 33.360866 | 146268 | 200452 |  | 🟢 |
+| CY | CY-01 | 1016 | Nicosia | 35.169527 | 33.360866 | 146268 | 200452 |  | 🟢 |
+| CY | CY-01 | 1017 | Nicosia | 35.169527 | 33.360866 | 146268 | 200452 |  | 🟢 |
+| CY | CY-01 | 1020 | Nicosia | 35.175500 | 33.372000 | 146268 | 200452 | +357 | 🟢 |
+| CY | CY-01 | 1021 | Nicosia | 35.175500 | 33.372000 | 146268 | 200452 | +357 | 🟢 |
+| CY | CY-01 | 1022 | Nicosia | 35.175500 | 33.372000 | 146268 | 200452 | +357 | 🟢 |
+| CY | CY-01 | 1025 | Nicosia | 35.175500 | 33.372000 | 146268 | 200452 | +357 | 🟢 |
+
+## Country navigation
+
+- [Previous: Christmas Island (CX)](../cx/README.md)
+- [Next: Czechia (CZ)](../../europe/central/cz/README.md)

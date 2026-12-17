@@ -1,9 +1,10 @@
 ﻿# China postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Chile (CL)](../../americas/south/cl/README.md)
+- [Next: Colombia (CO)](../../americas/south/co/README.md)
+
 
 ## Free/global reference sources
 
@@ -115,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CN].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CN |  | 000852 | Ramada Wyndham Hong Kong Grand View | 22.291020 | 114.197380 |  |  |  | 🟠 |
+| CN | CN-NM | 010000 | Hohhot | 40.815070 | 111.662930 | 2036892 | 3446100 |  | 🟢 |
+| CN |  | 010010 | Hohhot | 40.856780 | 111.659180 | 2036892 | 3446100 |  | 🟡 |
+| CN |  | 010020 | Hohhot | 40.790700 | 111.695480 | 2036892 | 3446100 |  | 🟡 |
+| CN |  | 010021 | Hohhot | 40.811217 | 111.683386 | 2036892 | 3446100 |  | 🟡 |
+| CN |  | 010030 | Hohhot | 40.807270 | 111.618040 | 2036892 | 3446100 |  | 🟡 |
+| CN |  | 010031 | Horinger County | 40.377640 | 111.817650 |  | 169856 |  | 🟠 |
+| CN |  | 010100 | Hohhot | 40.717410 | 111.126370 | 2036892 | 3446100 |  | 🟡 |
+| CN |  | 010200 | Hohhot | 40.274540 | 111.190960 | 2036892 | 3446100 |  | 🟡 |
+| CN |  | 010300 | Hohhot | 40.810600 | 111.652200 | 2036892 | 3446100 | +86 | 🟡 |
+
+## Country navigation
+
+- [Previous: Chile (CL)](../../americas/south/cl/README.md)
+- [Next: Colombia (CO)](../../americas/south/co/README.md)

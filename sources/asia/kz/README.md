@@ -1,5 +1,11 @@
 ﻿# Kazakhstan postal sources
 
+## Country navigation
+
+- [Previous: Cayman Islands (KY)](../../americas/north/ky/README.md)
+- [Next: Laos (LA)](../la/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_KZ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| KZ | KZ-AST | 010000 | Astana | 51.165000 | 71.407000 | 1526273 | 1544142 | +7 717 | 🟢 |
+| KZ | KZ-AST | 010015 | Astana | 51.133333 | 71.433333 | 1526273 | 1544142 | +7 717 | 🟢 |
+| KZ | KZ-AKM | 010016 | Astana | 51.211597 | 71.113700 | 1526273 | 1544142 | +7 717 | 🟢 |
+| KZ | KZ-AKM | 010016010029 | Tselinograd District | 51.166670 | 71.250000 |  | 43063 |  | 🟡 |
+| KZ | KZ-AKM | 010017 | Shalqar | 50.843419 | 70.832109 |  | 765 |  | 🟡 |
+| KZ | KZ-AKM | 010018 | Zhalgyzqudyq | 50.683333 | 71.037500 |  | 1883 |  | 🟡 |
+| KZ | KZ-AKM | 010020 | Araily | 51.297100 | 71.007800 |  | 1792 |  | 🟡 |
+| KZ | KZ-AKM | 010022 | Manshuk | 50.741389 | 70.847778 |  | 817 |  | 🟡 |
+| KZ | KZ-AKM | 010023 | Jañaesil | 51.298003 | 70.725897 |  | 2179 |  | 🟡 |
+| KZ | KZ-AKM | 010024 | Orazaq | 50.936944 | 70.710278 |  | 1524 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Cayman Islands (KY)](../../americas/north/ky/README.md)
+- [Next: Laos (LA)](../la/README.md)

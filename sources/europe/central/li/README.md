@@ -1,5 +1,11 @@
 ﻿# Liechtenstein postal sources
 
+## Country navigation
+
+- [Previous: Lebanon (LB)](../../../asia/lb/README.md)
+- [Next: Sri Lanka (LK)](../../../asia/lk/README.md)
+
+
 ## Navigation
 
 - [Up: Central Europe index](../README.md)
@@ -118,3 +124,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_LI].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| LI | LI-02 | 9485 | Nendeln | 47.200000 | 9.547222 | 3042052 | 1407 | +423 | 🟢 |
+| LI | LI-10 | 94859498 | Triesenberg | 47.145000 | 9.553889 | 3042033 | 2643 |  | 🟢 |
+| LI | LI-04 | 9486 | Schaan | 47.216667 | 9.566667 | LI_LI00001005 | 6056 | +423 | 🟢 |
+| LI | LI-03 | 9487 | Bendern | 47.211111 | 9.507500 | 3042072 | 1664 | +423 | 🟢 |
+| LI | LI-08 | 9488 | Schellenberg | 47.228330 | 9.539510 | 3042037 | 1091 | +423 | 🟢 |
+| LI | LI-11 | 9490 | Vaduz | 47.140556 | 9.522222 | 3042030 | 5197 | +423 | 🟢 |
+| LI | LI-06 | 9491 | Ruggell | 47.245020 | 9.533230 | 3042046 | 2295 | +423 | 🟢 |
+| LI | LI-02 | 9492 | Eschen | 47.200000 | 9.516667 | 3042068 | 4459 | +423 | 🟢 |
+| LI | LI-04 | 9493 | Mauren | 47.219722 | 9.542778 | 3042055 | 4404 | +423 | 🟢 |
+| LI | LI-11 | 9494 | Schaan | 47.166667 | 9.516667 | 3042041 | 5998 | +423 | 🟢 |
+
+## Country navigation
+
+- [Previous: Lebanon (LB)](../../../asia/lb/README.md)
+- [Next: Sri Lanka (LK)](../../../asia/lk/README.md)

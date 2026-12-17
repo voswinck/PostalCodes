@@ -1,10 +1,10 @@
 ﻿# Colombia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: China (CN)](../../../asia/cn/README.md)
+- [Next: Costa Rica (CR)](../../central/cr/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_CO].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| CO | CO-ANT | 050001 | Medellín | 6.250200 | -75.567585 |  | 2529403 | +57 6042 | 🟢 |
+| CO | CO-ANT | 050002 | Medellin | 6.295700 | -75.542200 |  |  | +57 6042 | 🟢 |
+| CO | CO-ANT | 050003 | Medellin | 6.290500 | -75.551700 |  |  | +57 6042 | 🟢 |
+| CO | CO-ANT | 050004 | Medellin | 6.284200 | -75.560200 |  |  | +57 6042 | 🟢 |
+| CO | CO-ANT | 050005 | Medellin | 6.278600 | -75.545700 |  |  | +57 6042 | 🟢 |
+| CO | CO-ANT | 050006 | Medellin | 6.276600 | -75.561300 |  |  | +57 6042 | 🟢 |
+| CO | CO-ANT | 050007 | Medellin | 6.266300 | -75.508600 |  |  | +57 6042 | 🟢 |
+| CO | CO-ANT | 050010 | Medellín | 6.267431 | -75.569093 | 3674962 | 1999979 | +57 6042 | 🟢 |
+| CO | CO-ANT | 050011 | Medellin | 6.266100 | -75.545000 |  |  | +57 6042 | 🟢 |
+| CO | CO-ANT | 050012 | Medellín | 6.245750 | -75.571510 | 3674962 | 1999979 | +57 6042 | 🟢 |
+
+## Country navigation
+
+- [Previous: China (CN)](../../../asia/cn/README.md)
+- [Next: Costa Rica (CR)](../../central/cr/README.md)

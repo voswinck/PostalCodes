@@ -1,5 +1,11 @@
 ﻿# Palestine postal sources
 
+## Country navigation
+
+- [Previous: Puerto Rico (PR)](../../americas/north/pr/README.md)
+- [Next: Portugal (PT)](../../europe/south/pt/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PS].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PS | PS-GZZ | 00972 | Jabalia | 31.528056 | 34.483056 |  | 172704 |  | 🟡 |
+| PS | PS-WBK | 135 | Khan Al-Ahmar | 31.812500 | 35.337778 |  | 37 |  | 🟡 |
+| PS | PS-WBK | 181 | Beit Sahour | 31.700000 | 35.216667 |  | 15000 |  | 🟡 |
+| PS | PS-WBK | 182 | Beit Sahour | 31.700000 | 35.216667 |  | 15000 |  | 🟡 |
+| PS | PS-WBK | 183 | Dar Salah | 31.711856 | 35.251700 |  | 4588 |  | 🟡 |
+| PS | PS-WBK | 184 | al-Ubeidiya | 31.723278 | 35.290572 |  | 14460 |  | 🟡 |
+| PS | PS-WBK | 186 | Al Haddadiya | 31.716667 | 35.300000 |  |  |  | 🟡 |
+| PS | PS-WBK | 189 | Hindaza | 31.686203 | 35.215436 |  |  |  | 🟡 |
+| PS | PS-WBK | 194 | Jurat ash-Sham'a | 31.649175 | 35.168483 |  | 3678 |  | 🟡 |
+| PS | PS-WBK | 19482 | East Jerusalem | 31.780687 | 35.245948 | 7303419 | 428304 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Puerto Rico (PR)](../../americas/north/pr/README.md)
+- [Next: Portugal (PT)](../../europe/south/pt/README.md)

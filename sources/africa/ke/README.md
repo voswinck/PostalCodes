@@ -1,5 +1,11 @@
 ﻿# Kenya postal sources
 
+## Country navigation
+
+- [Previous: Japan (JP)](../../asia/jp/README.md)
+- [Next: Kyrgyzstan (KG)](../../asia/kg/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_KE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| KE | KE-30 | 00100 | Nairobi | -1.286389 | 36.817222 | 184745 | 4397073 | +254 2 | 🟢 |
+| KE | KE-30 | 00101 | Pumwani | -1.261500 | 36.790300 | 181501 | 29616 | +254 2 | 🟢 |
+| KE | KE-30 | 00102 | Nairobi | -1.261500 | 36.790300 | 184745 | 4397073 | +254 2 | 🟢 |
+| KE | KE-30 | 00200 | Imara Daima Estate | -1.282340 | 36.815740 | 8477754 | 52837 | +254 2 | 🟢 |
+| KE | KE-10 | 00202 | Nairobi | -1.595000 | 36.650600 | 184745 | 4397073 | +254 | 🟢 |
+| KE | KE-22 | 00204 | Athi River | -1.456300 | 36.978300 | 200787 | 81302 | +254 | 🟢 |
+| KE | KE-10 | 00205 | Magadi | -1.901200 | 36.287000 | 188408 | 14529 | +254 | 🟢 |
+| KE | KE-10 | 00206 | Kiserian | -1.427500 | 36.686500 | 191318 | 76903 | +254 | 🟢 |
+| KE | KE-10 | 00207 | Ongata Rongai | -1.595000 | 36.650600 | 189723 | 172569 | +254 | 🟢 |
+| KE | KE-10 | 00208 | Ngong |  |  | 183595 | 102323 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Japan (JP)](../../asia/jp/README.md)
+- [Next: Kyrgyzstan (KG)](../../asia/kg/README.md)

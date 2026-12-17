@@ -1,5 +1,11 @@
 ﻿# Mauritius postal sources
 
+## Country navigation
+
+- [Previous: Malta (MT)](../../europe/south/mt/README.md)
+- [Next: Maldives (MV)](../../asia/mv/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MU].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MU | MU-RR | 0000 | Bleu de Toi Boutique Guesthouse | -19.997150 | 57.587220 |  |  |  | 🟡 |
+| MU | MU-GP | 00230 | 3Ds International Tourist Home | -20.416717 | 57.705195 |  |  |  | 🟡 |
+| MU | MU-PW | 11202 | Hennessy Park Hotel | -20.243100 | 57.489040 |  |  |  | 🟡 |
+| MU |  | 21301 | Recif Attitude | -20.055367 | 57.522118 |  |  |  | 🟠 |
+| MU | MU-PA | 21304 | Le Méridien Ile Maurice | -20.070880 | 57.516920 |  |  |  | 🟡 |
+| MU | MU-PA | 22301 | Le Grand Bleu Hotel | -20.026112 | 57.551005 |  |  |  | 🟡 |
+| MU | MU-PA | 22302 | Trou aux Biches | -20.031710 | 57.547670 | 933953 | 14706 |  | 🟢 |
+| MU | MU-PA | 22310 | Verdun | -20.047090 | 57.529070 | 933933 | 2208 |  | 🟢 |
+| MU | MU-GP | 2261 | Le Peninsula Bay Beach | -20.445179 | 57.717415 |  |  |  | 🟡 |
+| MU | MU-RR | 30510 | Verdun | -20.008859 | 57.578681 | 933933 | 2208 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Malta (MT)](../../europe/south/mt/README.md)
+- [Next: Maldives (MV)](../../asia/mv/README.md)

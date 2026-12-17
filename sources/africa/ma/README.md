@@ -1,5 +1,11 @@
 ﻿# Morocco postal sources
 
+## Country navigation
+
+- [Previous: Latvia (LV)](../../europe/north/lv/README.md)
+- [Next: Monaco (MC)](../../europe/west/mc/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_MA].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| MA | MA-07 | 03759 | Marrakesh | 31.663940 | -7.899630 | 2542997 | 995871 |  | 🟢 |
+| MA |  | 10000 | International Micro Services |  |  |  |  |  | 🟠 |
+| MA | MA-04 | 1000010220 | Rabat | 34.021111 | -6.841389 |  | 515619 | +212 5372 | 🟢 |
+| MA | MA-04 | 10010 | Rabat | 34.015049 | -6.832720 | 2538475 | 1655753 | +212 5372 | 🟢 |
+| MA |  | 10170 | Embassy of Japan in Morocco |  |  |  |  |  | 🟠 |
+| MA | MA-04 | 11000 | Salé | 34.045556 | -6.817778 |  | 945101 | +212 5378 | 🟢 |
+| MA | MA-04 | 11022 | Bouknadel | 34.118500 | -6.738900 | 2535530 | 27577 | +212 5378 | 🟢 |
+| MA | MA-04 | 11023 | Salé Al Jadida | 34.118500 | -6.738900 | 10920963 | 200000 | +212 5378 | 🟢 |
+| MA | MA-04 | 11052 | Bouknadel | 34.118500 | -6.738900 | 2535530 | 27577 | +212 | 🟢 |
+| MA |  | 11103 | Policy Center for the New South |  |  |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Latvia (LV)](../../europe/north/lv/README.md)
+- [Next: Monaco (MC)](../../europe/west/mc/README.md)

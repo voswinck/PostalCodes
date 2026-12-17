@@ -1,5 +1,11 @@
 ﻿# Singapore postal sources
 
+## Country navigation
+
+- [Previous: Sweden (SE)](../../europe/north/se/README.md)
+- [Next: Saint Helena (SH)](../../africa/sh/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_SG].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| SG | SG-01 | 009567 | Bukit Merah Estate | 1.252839 | 103.820740 | 1880750 | 151250 |  | 🟢 |
+| SG | SG-01 | 018906 | Outram Park | 1.275800 | 103.849600 | 1882044 | 18340 | +65 | 🟢 |
+| SG | SG-01 | 018907 | Outram Park | 1.274900 | 103.851700 | 1882044 | 18340 | +65 | 🟢 |
+| SG | SG-03 | 018910 | Margaret Drive | 1.279600 | 103.869000 | 13118122 | 24160 | +65 | 🟢 |
+| SG | SG-01 | 018915 | Singapore | 1.273700 | 103.860100 | 1880252 | 5638700 | +65 | 🟢 |
+| SG | SG-01 | 018916 | Singapore | 1.279800 | 103.851500 | 1880252 | 5638700 | +65 | 🟢 |
+| SG | SG-01 | 018925 | Marina Centre | 1.276400 | 103.854600 | 13118132 | 20 | +65 | 🟢 |
+| SG | SG-01 | 018926 | Marina Centre | 1.276300 | 103.855400 | 13118132 | 20 | +65 | 🟢 |
+| SG | SG-01 | 018927 | Marina Centre | 1.275200 | 103.853700 | 13118132 | 20 | +65 | 🟢 |
+| SG | SG-01 | 018928 | Marina Centre | 1.277700 | 103.850300 | 13118132 | 20 | +65 | 🟢 |
+
+## Country navigation
+
+- [Previous: Sweden (SE)](../../europe/north/se/README.md)
+- [Next: Saint Helena (SH)](../../africa/sh/README.md)

@@ -1,5 +1,11 @@
 ﻿# Taiwan postal sources
 
+## Country navigation
+
+- [Previous: Trinidad and Tobago (TT)](../../americas/north/tt/README.md)
+- [Next: Tanzania (TZ)](../../africa/tz/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_TW].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| TW | TW-TPE | 100 | Taipei | 25.037500 | 121.562500 | 1668341 | 7871900 | +886 2 | 🟢 |
+| TW | TW-TPE | 100004 | Taipei | 25.044081 | 121.532218 | 1668341 | 7871900 | +886 2 | 🟢 |
+| TW | TW-TPE | 100005 | Zhongshan Hall | 25.043100 | 121.510000 |  |  |  | 🟡 |
+| TW | TW-TPE | 100006 | New Taipei City | 25.039986 | 121.510792 | 12908892 | 4004367 | +886 2 | 🟢 |
+| TW |  | 100022 | Q97752136 |  |  |  |  |  | 🟠 |
+| TW | TW-TPE | 10005 | Taipei | 25.044540 | 121.501460 | 1668341 | 7871900 | +886 2 | 🟢 |
+| TW | TW-TPE | 100052 | Taipei | 25.030900 | 121.512000 | 1668341 | 7871900 | +886 2 | 🟢 |
+| TW |  | 100216 | National Human Rights Commission |  |  |  |  |  | 🟠 |
+| TW | TW-TPE | 10029 | Neihu | 25.046090 | 121.506740 | 1671467 | 274538 | +886 2 | 🟢 |
+| TW | TW-TPE | 10042 | Zhongshan Hall | 25.043100 | 121.510000 |  |  |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Trinidad and Tobago (TT)](../../americas/north/tt/README.md)
+- [Next: Tanzania (TZ)](../../africa/tz/README.md)

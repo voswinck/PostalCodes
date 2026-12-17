@@ -1,5 +1,11 @@
 ﻿# Puerto Rico postal sources
 
+## Country navigation
+
+- [Previous: Pitcairn Islands (PN)](../../../oceania/pn/README.md)
+- [Next: Palestine (PS)](../../../asia/ps/README.md)
+
+
 ## Navigation
 
 - [Up: North Americas index](../README.md)
@@ -122,3 +128,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PR |  | 00601 | Adjuntas | 18.180555 | -66.749961 | 4562485 | 5080 | +1 787 | 🟡 |
+| PR |  | 00602 | Aguada | 18.352927 | -67.177532 | 4562502 | 4040 | +1 787 | 🟡 |
+| PR |  | 00603 | Aguadilla | 18.428833 | -67.153972 | 4562506 | 16073 | +1 787 | 🟡 |
+| PR |  | 00604 | Aguadilla | 18.427400 | -67.154100 | 4562506 | 16073 | +1 787 | 🟡 |
+| PR |  | 00605 | Aguadilla | 18.427400 | -67.154100 | 4562506 | 16073 | +1 787 | 🟡 |
+| PR |  | 00606 | Maricao | 18.158320 | -66.932928 | 4566178 | 1172 | +1 787 | 🟡 |
+| PR |  | 00610 | Añasco | 18.289616 | -67.117951 | 4562600 | 6136 | +1 787 | 🟡 |
+| PR |  | 00611 | Cayuco | 18.276316 | -66.807165 | 4563376 | 1284 | +1 787 | 🟡 |
+| PR |  | 00612 | Arecibo | 18.416727 | -66.700090 | 4562635 | 87754 | +1 787 | 🟡 |
+| PR |  | 00613 | Arecibo | 18.472400 | -66.715700 | 4562635 | 87754 | +1 787 | 🟡 |
+
+## Country navigation
+
+- [Previous: Pitcairn Islands (PN)](../../../oceania/pn/README.md)
+- [Next: Palestine (PS)](../../../asia/ps/README.md)

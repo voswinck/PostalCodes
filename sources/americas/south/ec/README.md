@@ -1,10 +1,10 @@
 ﻿# Ecuador postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Algeria (DZ)](../../../africa/dz/README.md)
+- [Next: Estonia (EE)](../../../europe/north/ee/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_EC].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| EC | EC-A | 010101 | Cuenca | -2.882222 | -79.004444 | 3658666 | 636996 |  | 🟢 |
+| EC | EC-A | 010102 | Cuenca | -2.900520 | -78.988540 | 3658666 | 636996 |  | 🟢 |
+| EC | EC-A | 010103 | Cuenca_Totorocoha | -2.890500 | -78.981800 |  |  | +593 | 🟢 |
+| EC | EC-A | 010104 | Cuenca_Totorocoha | -2.901600 | -78.990300 |  |  | +593 | 🟢 |
+| EC | EC-A | 010105 | Cuenca_Cañaribamba | -2.881000 | -79.011700 |  |  | +593 | 🟢 |
+| EC | EC-A | 010106 | Cuenca_San Blas | -2.852300 | -79.015800 |  |  | +593 | 🟢 |
+| EC | EC-A | 010107 | Cuenca_El Sagrario | -2.862900 | -78.984000 |  |  | +593 | 🟢 |
+| EC | EC-A | 010108 | Cuenca | -2.921639 | -79.064583 | 3658666 | 636996 |  | 🟢 |
+| EC | EC-A | 010109 | Cuenca_Bellavista | -2.866500 | -78.933400 |  |  | +593 | 🟢 |
+| EC | EC-A | 010110 | Cuenca_Bellavista | -2.863900 | -78.890200 |  |  | +593 | 🟢 |
+
+## Country navigation
+
+- [Previous: Algeria (DZ)](../../../africa/dz/README.md)
+- [Next: Estonia (EE)](../../../europe/north/ee/README.md)

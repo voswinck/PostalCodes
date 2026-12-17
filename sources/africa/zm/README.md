@@ -1,5 +1,11 @@
 ﻿# Zambia postal sources
 
+## Country navigation
+
+- [Previous: South Africa (ZA)](../za/README.md)
+- Next: none
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -113,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_ZM].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| ZM | ZM-02 | 10101 | Kabwe | -14.433333 | 28.450000 | 916095 | 288598 |  | 🟢 |
+| ZM |  | 30255 | Wildlife and Environmental Conservation Society of Zambia |  |  |  |  |  | 🟠 |
+| ZM | ZM-09 | 35450 | Madido | -15.416806 | 28.300665 | 13132727 | 80782 |  | 🟢 |
+| ZM | ZM-08 | 50100 | Kitwe | -12.795159 | 28.216564 | 911148 | 665961 |  | 🟢 |
+| ZM | ZM-09 | BOX320048LUSAKAPROVINCELUSAKAZAMBIA | Lusaka | -15.429145 | 28.342876 | 909137 | 2212301 |  | 🟢 |
+| ZM | ZM-08 | POBOX20382KITWE | Mufulira | -12.722800 | 28.152900 | 905395 | 169136 |  | 🟢 |
+| ZM | ZM-08 | POBOX240271NDOLAZAMBIA | Ndola | -12.980999 | 28.580012 | 901344 | 627503 |  | 🟢 |
+| ZM | ZM-08 | POBOX250093NDOLAZAMBIA | Ndola | -12.960792 | 28.629281 | 901344 | 627503 |  | 🟢 |
+| ZM | ZM-08 | POBOX260410 | Kalulushi | -12.838300 | 28.085600 | 914959 | 104046 |  | 🟢 |
+| ZM | ZM-09 | POBOX30029LUSAKAZAMBIA | Lusaka | -15.416870 | 28.288467 | 909137 | 2212301 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: South Africa (ZA)](../za/README.md)
+- Next: none

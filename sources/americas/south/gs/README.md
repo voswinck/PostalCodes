@@ -1,10 +1,10 @@
 ﻿# South Georgia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Greece (GR)](../../../europe/south/gr/README.md)
+- [Next: Guatemala (GT)](../../central/gt/README.md)
+
 
 ## Free/global reference sources
 
@@ -115,3 +115,27 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GS].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GS |  | SIQQ 1ZZ | South Georgia and the South Sandwich Islands | -56.000000 | -33.000000 |  |  |  | 🟠 |
+
+## Country navigation
+
+- [Previous: Greece (GR)](../../../europe/south/gr/README.md)
+- [Next: Guatemala (GT)](../../central/gt/README.md)

@@ -1,5 +1,11 @@
 ﻿# Iran postal sources
 
+## Country navigation
+
+- [Previous: Iraq (IQ)](../iq/README.md)
+- [Next: Iceland (IS)](../../europe/north/is/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_IR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| IR | IR-26 | 1111119999 | Tehran | 35.688889 | 51.389722 | 112931 | 7153309 |  | 🟢 |
+| IR | IR-26 | 1136917111 | Tehran | 35.687044 | 51.414611 | 112931 | 7153309 |  | 🟢 |
+| IR | IR-30 | 1333591886 | Mashhad | 36.297494 | 59.605923 | 124665 | 2307177 |  | 🟢 |
+| IR | IR-26 | 13ХХХ15ХХХ | Tehran | 35.688889 | 51.389722 | 112931 | 7153309 |  | 🟢 |
+| IR | IR-26 | 1815114653 | Shahrak-e ‘Alā’īn | 35.560502 | 51.396412 | 8080737 | 21594 |  | 🟢 |
+| IR | IR-26 | ۱۴۵۸۷۴۴۸۱۱ | Shahrak-e Goldasteh | 35.701530 | 51.351687 | 133166 | 7602 |  | 🟢 |
+| IR | IR-26 | ۱۸ | Tehran | 35.636400 | 51.415000 | 112931 | 7153309 |  | 🟢 |
+| IR | IR-26 | 3 | Ja‘farīyeh | 34.804730 | 50.612160 | 133677 | 9387 |  | 🟢 |
+| IR | IR-09 | 3110031999 | Karaj | 35.832778 | 50.991667 | 128747 | 1448075 |  | 🟢 |
+| IR | IR-26 | 37100 | Qom | 34.640000 | 50.876389 | 119208 | 900000 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Iraq (IQ)](../iq/README.md)
+- [Next: Iceland (IS)](../../europe/north/is/README.md)

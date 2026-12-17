@@ -1,10 +1,10 @@
 ﻿# French Guiana postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Georgia (GE)](../../../asia/ge/README.md)
+- [Next: Guernsey (GG)](../../../europe/north/gg/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GF].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GF |  | 97300 | Cayenne | 4.934596 | -52.318401 | 3382160 | 61550 | +594 | 🟡 |
+| GF |  | 97305 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
+| GF |  | 97306 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
+| GF |  | 97307 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
+| GF |  | 97308 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
+| GF |  | 97309 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
+| GF |  | 97310 | Kourou | 5.162474 | -52.646803 | 3381303 | 24029 | +594 | 🟡 |
+| GF |  | 97311 | Roura | 4.724013 | -52.350712 | 3380450 | 2229 | +594 | 🟡 |
+| GF |  | 97312 | Saint-Georges | 4.824822 | -53.288082 | 3380402 | 2742 | +594 | 🟡 |
+| GF |  | 97313 | Saint-Georges | 3.894362 | -51.801859 | 3380402 | 2742 | +594 | 🟡 |
+
+## Country navigation
+
+- [Previous: Georgia (GE)](../../../asia/ge/README.md)
+- [Next: Guernsey (GG)](../../../europe/north/gg/README.md)

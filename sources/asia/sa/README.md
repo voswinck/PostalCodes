@@ -1,5 +1,11 @@
 ﻿# Saudi Arabia postal sources
 
+## Country navigation
+
+- [Previous: Russia (RU)](../../europe/east/ru/README.md)
+- [Next: Sudan (SD)](../../africa/sd/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_SA].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| SA | SA-03 | 03 | Medina Province | 25.000000 | 39.500000 |  | 2132679 |  | 🟡 |
+| SA | SA-04 | 04 | Eastern Province | 22.500000 | 51.000000 |  | 4105780 |  | 🟡 |
+| SA | SA-05 | 05 | Buraydah | 26.361389 | 43.965833 | 107304 | 745353 |  | 🟢 |
+| SA | SA-01 | 11472 | Riyadh | 24.686355 | 46.683314 | 108410 | 4205961 |  | 🟢 |
+| SA | SA-01 | 1156412665 | Riyadh | 24.638333 | 46.715000 |  | 7009100 |  | 🟡 |
+| SA | SA-01 | 116 | Riyadh | 24.722778 | 46.772500 | 108410 | 4205961 |  | 🟢 |
+| SA |  | 11693 | Embassy of Mexico, Riyadh |  |  |  |  |  | 🟠 |
+| SA | SA-01 | 12213 | Hyatt Regency Riyadh Olaya | 24.698358 | 46.682396 |  |  |  | 🟡 |
+| SA | SA-01 | 12234 | Riyadh | 24.707290 | 46.708497 | 108410 | 4205961 |  | 🟢 |
+| SA | SA-01 | 12283 | Riyadh | 24.764665 | 46.657160 | 108410 | 4205961 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Russia (RU)](../../europe/east/ru/README.md)
+- [Next: Sudan (SD)](../../africa/sd/README.md)

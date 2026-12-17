@@ -1,10 +1,10 @@
 ﻿# Austria postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Central Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: American Samoa (AS)](../../../oceania/as/README.md)
+- [Next: Australia (AU)](../../../oceania/au/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_AT].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| AT | AT-9 | 1000 | Wien | 48.208500 | 16.372100 | 90001 | 0 | +43 | 🟢 |
+| AT | AT-9 | 10001239 | Vienna | 48.208333 | 16.372500 | 2761369 | 1691468 | +43 12 | 🟢 |
+| AT | AT-9 | 1004 | Wien | 48.208500 | 16.372100 | 90001 | 0 | +43 | 🟢 |
+| AT | AT-9 | 1006 | Wien | 48.208500 | 16.372100 | 90001 | 0 | +43 | 🟢 |
+| AT | AT-9 | 1010 | Innere Stadt | 48.209722 | 16.370000 | 2775260 | 16450 | +43 12 | 🟢 |
+| AT | AT-9 | 1011 | Vienna | 48.208500 | 16.372100 | 2761369 | 1691468 | +43 12 | 🟢 |
+| AT | AT-9 | 1015 | Wien | 48.208500 | 16.372100 | 90001 | 0 | +43 | 🟢 |
+| AT | AT-9 | 1020 | Innere Stadt | 48.210278 | 16.412222 | 2775260 | 16450 | +43 12 | 🟢 |
+| AT | AT-9 | 1021 | Vienna | 48.208500 | 16.372100 | 2761369 | 1691468 | +43 12 | 🟢 |
+| AT | AT-9 | 1024 | Wien | 48.203700 | 16.423200 | 90001 | 0 | +43 | 🟢 |
+
+## Country navigation
+
+- [Previous: American Samoa (AS)](../../../oceania/as/README.md)
+- [Next: Australia (AU)](../../../oceania/au/README.md)

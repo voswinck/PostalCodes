@@ -1,5 +1,11 @@
 ﻿# Türkiye postal sources
 
+## Country navigation
+
+- [Previous: Tunisia (TN)](../../africa/tn/README.md)
+- [Next: Trinidad and Tobago (TT)](../../americas/north/tt/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_TR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| TR | TR-53 | 00053 | Ulaş | 41.216111 | 41.197778 | 737309 | 139 |  | 🟢 |
+| TR | TR-01 | 01 | Havutlu | 36.926033 | 35.343285 | 312344 | 4639 |  | 🟢 |
+| TR | TR-01 | 01000 | Kurttepe | 37.058611 | 35.266667 | 305469 | 6978 |  | 🟢 |
+| TR | TR-01 | 0100001999 | Adana | 37.368333 | 35.706111 | 325363 | 1816750 | +90 322 | 🟢 |
+| TR | TR-01 | 01010 | Yalmanlı | 37.339700 | 35.632000 | 297807 | 579 | +90 | 🟢 |
+| TR | TR-01 | 01020 | Kuyumcular | 37.339700 | 35.632000 | 7642393 | 626 | +90 | 🟢 |
+| TR | TR-01 | 01030 | Sayca | 37.339700 | 35.632000 | 301425 | 312 | +90 | 🟢 |
+| TR | TR-01 | 01040 | Akkaya | 37.339700 | 35.632000 | 7643059 | 303 | +90 | 🟢 |
+| TR | TR-01 | 01050 | Gölbaşı | 37.339700 | 35.632000 | 7642390 | 772 | +90 | 🟢 |
+| TR | TR-01 | 01060 | Karakuyu | 37.339700 | 35.632000 | 310920 | 921 | +90 | 🟢 |
+
+## Country navigation
+
+- [Previous: Tunisia (TN)](../../africa/tn/README.md)
+- [Next: Trinidad and Tobago (TT)](../../americas/north/tt/README.md)

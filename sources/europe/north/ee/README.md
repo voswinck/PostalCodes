@@ -1,10 +1,10 @@
 ﻿# Estonia postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Ecuador (EC)](../../../americas/south/ec/README.md)
+- [Next: Egypt (EG)](../../../africa/eg/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_EE].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| EE | EE-37 | 10001 | Lasnamäe | 59.430000 | 24.794500 | 590775 | 115008 | +372 | 🟢 |
+| EE |  | 1004 | BSV Network OÜ |  |  |  |  |  | 🟠 |
+| EE | EE-37 | 10111 | Põhja-Tallinn | 59.444535 | 24.759534 | 8435741 | 63240 |  | 🟢 |
+| EE | EE-37 | 10112 | Lasnamäe | 59.410476 | 24.802532 | 590775 | 115008 | +372 | 🟢 |
+| EE | EE-37 | 10113 | Kesklinn | 59.429800 | 24.767500 | 795155 | 67766 | +372 | 🟢 |
+| EE | EE-37 | 10114 | Kesklinn | 59.430800 | 24.754500 | 795155 | 67766 | +372 | 🟢 |
+| EE | EE-37 | 10115 | Lasnamäe | 59.429449 | 24.780940 | 590775 | 115008 |  | 🟢 |
+| EE | EE-37 | 10116 | Kesklinn | 59.430500 | 24.750100 | 795155 | 67766 | +372 | 🟢 |
+| EE | EE-37 | 10117 | Kesklinn | 59.436300 | 24.760500 | 795155 | 67766 | +372 | 🟢 |
+| EE | EE-37 | 10118 | Kesklinn | 59.428600 | 24.750300 | 795155 | 67766 | +372 | 🟢 |
+
+## Country navigation
+
+- [Previous: Ecuador (EC)](../../../americas/south/ec/README.md)
+- [Next: Egypt (EG)](../../../africa/eg/README.md)

@@ -1,10 +1,10 @@
 ﻿# Dominican Republic postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: North Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Denmark (DK)](../../../europe/north/dk/README.md)
+- [Next: Algeria (DZ)](../../../africa/dz/README.md)
+
 
 ## Free/global reference sources
 
@@ -121,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_DO].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| DO | DO-01 | 10100 | Santo Domingo | 18.462500 | -69.936111 |  | 2201941 |  | 🟡 |
+| DO | DO-29 | 10101 | Cenoví | 18.688100 | -69.990500 | 3509921 | 599 | +1 809 | 🟢 |
+| DO | DO-29 | 10102 | Mata Palacio | 18.450000 | -69.933300 | 3496597 | 249 | +1 809 | 🟢 |
+| DO | DO-29 | 10103 | Zona Colonial | 18.688100 | -69.990500 | 7290233 | 8477 | +1 809 | 🟢 |
+| DO | DO-23 | 10104 | Santo Domingo | 18.766700 | -69.466700 | 3492908 | 2201941 | +1 809 | 🟢 |
+| DO | DO-29 | 10105 | Ciudad Nueva | 18.688100 | -69.990500 | 3509578 | 18756 | +1 809 | 🟢 |
+| DO | DO-19 | 10106 | Los Botados | 19.433300 | -70.400000 | 3499230 | 4054 | +1 809 | 🟢 |
+| DO | DO-21 | 10107 | Esperalvillo | 18.472467 | -69.917067 | 3505861 | 5445 | +1 809 | 🟢 |
+| DO | DO-29 | 10108 | Esperalvillo | 18.463998 | -69.923767 | 3505861 | 5445 | +1 809 | 🟢 |
+| DO | DO-01 | 10109 | La Julia | 18.466700 | -69.933300 | 3502052 | 12575 | +1 809 | 🟢 |
+
+## Country navigation
+
+- [Previous: Denmark (DK)](../../../europe/north/dk/README.md)
+- [Next: Algeria (DZ)](../../../africa/dz/README.md)

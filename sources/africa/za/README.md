@@ -1,5 +1,11 @@
 ﻿# South Africa postal sources
 
+## Country navigation
+
+- [Previous: Mayotte (YT)](../yt/README.md)
+- [Next: Zambia (ZM)](../zm/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_ZA].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| ZA | ZA-GP | 0001 | City of Tshwane Metropolitan Municipality | -25.666667 | 28.333333 |  | 3275152 |  | 🟡 |
+| ZA | ZA-GP | 00010002 | Pretoria | -25.746389 | 28.188056 | 964137 | 2112693 |  | 🟢 |
+| ZA | ZA-GP | 0002 | Pretoria | -25.757400 | 28.221500 | 964137 | 2112693 |  | 🟢 |
+| ZA | ZA-GP | 0003 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
+| ZA | ZA-GP | 0004 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
+| ZA | ZA-GP | 0005 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
+| ZA | ZA-GP | 0006 | Pretoria | -25.773333 | 28.071389 | 964137 | 2112693 |  | 🟢 |
+| ZA | ZA-GP | 0007 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
+| ZA | ZA-GP | 0008 | Pretoria | -25.756652 | 28.075735 | 964137 | 2112693 |  | 🟢 |
+| ZA | ZA-GP | 0009 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
+
+## Country navigation
+
+- [Previous: Mayotte (YT)](../yt/README.md)
+- [Next: Zambia (ZM)](../zm/README.md)

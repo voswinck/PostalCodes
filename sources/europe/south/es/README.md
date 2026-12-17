@@ -1,10 +1,10 @@
 ﻿# Spain postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Egypt (EG)](../../../africa/eg/README.md)
+- [Next: Ethiopia (ET)](../../../africa/et/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_ES].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| ES | ES-P | 01001 | Vitoria-Gasteiz | 42.849000 | -2.672400 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01002 | Vitoria-Gasteiz | 42.852500 | -2.661000 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01003 | Vitoria-Gasteiz | 42.845900 | -2.658200 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01004 | Vitoria-Gasteiz | 42.844200 | -2.666700 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01005 | Vitoria-Gasteiz | 42.843500 | -2.671500 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01006 | Vitoria-Gasteiz | 42.837600 | -2.665500 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01007 | Vitoria-Gasteiz | 42.832400 | -2.698200 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01008 | Vitoria-Gasteiz | 42.847200 | -2.683300 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01009 | Vitoria-Gasteiz | 42.853500 | -2.685000 | 01059 | 255423 | +34 | 🟢 |
+| ES | ES-P | 01010 | Vitoria-Gasteiz | 42.854800 | -2.701700 | 01059 | 255423 | +34 | 🟢 |
+
+## Country navigation
+
+- [Previous: Egypt (EG)](../../../africa/eg/README.md)
+- [Next: Ethiopia (ET)](../../../africa/et/README.md)

@@ -1,5 +1,11 @@
 ﻿# Mayotte postal sources
 
+## Country navigation
+
+- [Previous: Kosovo (XK)](../../europe/south/xk/README.md)
+- [Next: South Africa (ZA)](../za/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_YT].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| YT |  | 97600 | Mamoudzou | -12.779684 | 45.196253 | 921815 | 54831 | +262 | 🟡 |
+| YT |  | 97605 | Mamoudzou | -12.797302 | 45.196253 | 921815 | 54831 | +262 | 🟡 |
+| YT |  | 97615 | Pamandzi | -12.785519 | 45.285309 | 921707 | 11442 | +262 | 🟡 |
+| YT |  | 97620 | Chirongui | -12.907640 | 45.095600 | 1090415 | 6173 | +262 | 🟡 |
+| YT |  | 97625 | Kani-Kéli | -12.971648 | 45.126067 | 1090476 | 4854 | +262 | 🟡 |
+| YT |  | 97630 | Mtsamboro | -12.690469 | 45.074227 | 1090126 | 7724 | +262 | 🟡 |
+| YT |  | 97640 | Sada | -12.850105 | 45.102843 | 1090340 | 9832 | +262 | 🟡 |
+| YT |  | 97650 | Mamoudzou | -12.708994 | 45.118695 | 921815 | 54831 | +262 | 🟡 |
+| YT |  | 97660 | Dembeni | -12.843701 | 45.184304 | 921917 | 10141 | +262 | 🟡 |
+| YT |  | 97670 | Ouangani | -12.855694 | 45.140096 | 1090311 | 7272 | +262 | 🟡 |
+
+## Country navigation
+
+- [Previous: Kosovo (XK)](../../europe/south/xk/README.md)
+- [Next: South Africa (ZA)](../za/README.md)

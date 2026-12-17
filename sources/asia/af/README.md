@@ -1,9 +1,10 @@
 ﻿# Afghanistan postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Andorra (AD)](../../europe/south/ad/README.md)
+- [Next: Anguilla (AI)](../../americas/north/ai/README.md)
+
 
 ## Free/global reference sources
 
@@ -114,3 +115,32 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_AF].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| AF | AF-BDN | 3456 | Darayim District | 36.872500 | 70.468611 |  |  |  | 🟡 |
+| AF | AF-BDN | 3459 | Ambaran | 37.752200 | 70.387500 |  |  |  | 🟡 |
+| AF | AF-BDN | 3462 | Khash | 36.940278 | 70.725556 |  |  |  | 🟡 |
+| AF | AF-BDN | 3471 | Jurm | 36.561150 | 70.807470 |  |  |  | 🟡 |
+| AF | AF-BDN | 3473 | Ishkashim District | 36.706389 | 71.573056 |  |  |  | 🟡 |
+| AF |  | 8301 | Kandahār | 31.642100 | 65.683300 | 1138336 | 523300 | +93 30 | 🟡 |
+
+## Country navigation
+
+- [Previous: Andorra (AD)](../../europe/south/ad/README.md)
+- [Next: Anguilla (AI)](../../americas/north/ai/README.md)

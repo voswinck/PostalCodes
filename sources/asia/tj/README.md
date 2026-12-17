@@ -1,5 +1,11 @@
 ﻿# Tajikistan postal sources
 
+## Country navigation
+
+- [Previous: Thailand (TH)](../th/README.md)
+- [Next: Turkmenistan (TM)](../tm/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_TJ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| TJ | TJ-SU | 734 | Konibodom | 40.248056 | 70.340000 | 1514891 | 211100 |  | 🟢 |
+| TJ | TJ-DU | 734000 | Dushanbe | 38.573060 | 68.786390 | 1221874 | 679400 | +992 37 | 🟢 |
+| TJ | TJ-DU | 734003 | Dushanbe | 38.579722 | 68.754167 | 1221874 | 679400 | +992 37 | 🟢 |
+| TJ | TJ-DU | 734024 | Hilton Dushanbe | 38.562162 | 68.811395 |  |  |  | 🟡 |
+| TJ | TJ-DU | 734026 | Hyatt Regency Dushanbe | 38.573056 | 68.772222 |  |  |  | 🟡 |
+| TJ | TJ-RA | 734060 | Rasht District | 39.083333 | 70.500000 |  | 137328 |  | 🟡 |
+| TJ | TJ-SU | 735 | Bŭston | 40.521667 | 69.330833 | 1514913 | 13043 |  | 🟢 |
+| TJ | TJ-RA | 735000 | Tursunzoda | 38.510833 | 68.230278 | 1282601 | 37000 |  | 🟢 |
+| TJ | TJ-RA | 735020 | Hisor District (Tajikistan) | 38.533333 | 68.550000 |  | 331400 |  | 🟡 |
+| TJ | TJ-RA | 735100 | Dushanbe | 38.416667 | 68.833333 | 1221874 | 679400 | +992 37 | 🟢 |
+
+## Country navigation
+
+- [Previous: Thailand (TH)](../th/README.md)
+- [Next: Turkmenistan (TM)](../tm/README.md)

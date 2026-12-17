@@ -1,5 +1,11 @@
 ﻿# Papua New Guinea postal sources
 
+## Country navigation
+
+- [Previous: French Polynesia (PF)](../pf/README.md)
+- [Next: Philippines (PH)](../../asia/ph/README.md)
+
+
 ## Navigation
 
 - [Up: Oceania index](../README.md)
@@ -113,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PG].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PG | PG-NCD | 111 | Port Moresby | -9.478889 | 147.149444 | 2088122 | 283733 |  | 🟢 |
+| PG | PG-NCD | 121 | Ela Beach Hotel & Apartments | -9.479329 | 147.154527 |  |  |  | 🟡 |
+| PG |  | 211 | Alotau | -10.308304 | 150.448110 | 2133990 | 10025 |  | 🟡 |
+| PG | AU-NSW | 2302 | Lions Club Australia |  |  |  |  |  | 🟡 |
+| PG | PG-WPD | 281 | Highlander Hotel | -5.862558 | 144.225070 |  |  |  | 🟡 |
+| PG |  | 411 | Huon Gulf Hotel & Apartments | -6.750000 | 147.000000 |  |  |  | 🟠 |
+| PG | PG-EHG | 441 | Bird of Paradise Hotel and Apartments | -6.082138 | 145.387015 |  |  |  | 🟡 |
+| PG | PG-MPM | 511 | Madang | -5.208400 | 145.810397 | 2091996 | 27419 | +675 42 | 🟢 |
+| PG |  | 611 | Kulau Lodge Beach Resort | -4.200798 | 152.099823 |  |  |  | 🟠 |
+| PG | PG-EBR | 613 | Kokopo | -4.341810 | 152.270900 | 2093685 | 26273 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: French Polynesia (PF)](../pf/README.md)
+- [Next: Philippines (PH)](../../asia/ph/README.md)

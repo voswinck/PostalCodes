@@ -1,10 +1,10 @@
 ﻿# Guatemala postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Central Americas index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: South Georgia (GS)](../../south/gs/README.md)
+- [Next: Guam (GU)](../../../oceania/gu/README.md)
+
 
 ## Free/global reference sources
 
@@ -116,3 +116,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GT].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GT | GT-GU | 01001 | Chinautla | 14.642651 | -90.513231 | 3598529 | 104972 |  | 🟢 |
+| GT | GT-GU | 01002 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01003 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01004 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01005 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01006 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01007 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01008 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01009 | Chinautla | 14.632800 | -90.519900 | 3598529 | 104972 | +502 | 🟢 |
+| GT | GT-GU | 01010 | Chinautla |  |  | 3598529 | 104972 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: South Georgia (GS)](../../south/gs/README.md)
+- [Next: Guam (GU)](../../../oceania/gu/README.md)

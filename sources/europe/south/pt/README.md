@@ -1,5 +1,11 @@
 ﻿# Portugal postal sources
 
+## Country navigation
+
+- [Previous: Palestine (PS)](../../../asia/ps/README.md)
+- [Next: Palau (PW)](../../../oceania/pw/README.md)
+
+
 ## Navigation
 
 - [Up: South Europe index](../README.md)
@@ -117,3 +123,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PT].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PT | PT-04 | 010204 | Chavão |  |  | 2740767 | 2364 |  | 🟢 |
+| PT |  | 010401 | 3 de Fevereiro |  |  |  |  |  | 🟠 |
+| PT |  | 06106 | Santo António | 38.633056 | -7.157500 | 310305 | 25940 |  | 🟡 |
+| PT |  | 06107 | Vila Real | 38.725833 | -7.213611 | 171438 | 17343 | +351 259 | 🟡 |
+| PT | PT-11 | 1000-001 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-002 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-003 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-004 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-005 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-007 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+
+## Country navigation
+
+- [Previous: Palestine (PS)](../../../asia/ps/README.md)
+- [Next: Palau (PW)](../../../oceania/pw/README.md)

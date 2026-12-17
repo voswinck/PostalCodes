@@ -1,9 +1,10 @@
 ﻿# Ghana postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Africa index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Guernsey (GG)](../../europe/north/gg/README.md)
+- [Next: Gibraltar (GI)](../../europe/south/gi/README.md)
+
 
 ## Free/global reference sources
 
@@ -113,3 +114,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_GH].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| GH | GH-AA | 00233 | Accra New Town Experimental School |  |  |  |  |  | 🟡 |
+| GH |  | 0023321 | Anasin Clinic |  |  |  |  |  | 🟠 |
+| GH | GH-AA | 030 | Borteyman | 5.688921 | -0.080916 |  |  |  | 🟡 |
+| GH | GH-AA | 110 | Institute of African Arts and Technology |  |  |  |  |  | 🟡 |
+| GH | GH-AA | 14219 | Accra | 5.573360 | -0.250180 | 2306104 | 1963264 | +233 302 | 🟢 |
+| GH | GH-AH | 1993 | Kumasi | 6.703890 | -1.645830 | 2298890 | 2544530 | +233 3220 | 🟢 |
+| GH | GH-NP | 210ER | Kpalsi A.M.E zion primary school |  |  |  |  |  | 🟡 |
+| GH |  | 214512 | Bobiri | 54.632500 | 32.123056 |  |  |  | 🟠 |
+| GH | GH-CP | 233 | Kasoa | 5.521086 | -0.418682 | 2296458 | 86753 |  | 🟢 |
+| GH | GH-AA | 233302762389 | Accra | 5.568731 | -0.181614 | 2306104 | 1963264 | +233 302 | 🟢 |
+
+## Country navigation
+
+- [Previous: Guernsey (GG)](../../europe/north/gg/README.md)
+- [Next: Gibraltar (GI)](../../europe/south/gi/README.md)

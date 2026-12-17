@@ -1,5 +1,11 @@
 ﻿# Uzbekistan postal sources
 
+## Country navigation
+
+- [Previous: Uruguay (UY)](../../americas/south/uy/README.md)
+- [Next: Vatican City (VA)](../../europe/south/va/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_UZ].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| UZ | UZ-TK | 100000 | Tashkent | 41.311111 | 69.279722 | 1512569 | 1978028 |  | 🟢 |
+| UZ | UZ-TK | 100020 | Alisher Navoiy shoh ko'chasi | 41.320830 | 69.259170 |  |  |  | 🟡 |
+| UZ | UZ-TK | 100027 | Hilton Tashkent City | 41.312840 | 69.248660 |  |  |  | 🟡 |
+| UZ | UZ-TK | 100030 | Bektemir | 41.237778 | 69.345556 |  | 27500 |  | 🟡 |
+| UZ | UZ-TK | 100031 | Tashkent | 41.301103 | 69.259500 | 1512569 | 1978028 |  | 🟢 |
+| UZ | UZ-TK | 100047 | DoubleTree by Hilton Tashkent | 41.303283 | 69.319513 |  |  |  | 🟡 |
+| UZ | UZ-TK | 100052 | Yunusobod | 41.325739 | 69.296355 | 1512296 | 352000 |  | 🟢 |
+| UZ |  | 100060 | Bank Saderat Tashkent |  |  |  |  |  | 🟠 |
+| UZ | UZ-TK | 100084 | Yunusobod | 41.328586 | 69.293936 | 1512296 | 352000 |  | 🟢 |
+| UZ | UZ-TK | 100125 | Yunusobod | 41.338400 | 69.340880 | 1512296 | 352000 |  | 🟢 |
+
+## Country navigation
+
+- [Previous: Uruguay (UY)](../../americas/south/uy/README.md)
+- [Next: Vatican City (VA)](../../europe/south/va/README.md)

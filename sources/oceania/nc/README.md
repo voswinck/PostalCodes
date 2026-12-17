@@ -1,5 +1,11 @@
 ﻿# New Caledonia postal sources
 
+## Country navigation
+
+- [Previous: Namibia (NA)](../../africa/na/README.md)
+- [Next: Niger (NE)](../../africa/ne/README.md)
+
+
 ## Navigation
 
 - [Up: Oceania index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_NC].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| NC |  | 98800 | Nouméa | -22.263985 | 166.456205 | 2139521 | 93060 | +687 | 🟡 |
+| NC |  | 98809 | Mont-Dore | -22.228514 | 166.535211 | 2140066 | 24680 | +687 | 🟡 |
+| NC |  | 98810 | Mont-Dore | -22.265035 | 166.563938 | 2140066 | 24680 | +687 | 🟡 |
+| NC |  | 98811 | Wala | -19.702470 | 163.654560 | 2137713 | 890 | +687 | 🟡 |
+| NC |  | 98812 | Bouloupari | -21.862985 | 166.050959 | 2141722 | 2146 | +687 | 🟡 |
+| NC |  | 98813 | Canala | -21.520372 | 165.964955 | 2141658 | 3538 | +687 | 🟡 |
+| NC |  | 98814 | Ouvéa | -20.408440 | 166.536380 | 2141305 | 3401 | +687 | 🟡 |
+| NC |  | 98815 | Hienghène | -20.689369 | 164.944037 | 2141050 | 2668 | +687 | 🟡 |
+| NC |  | 98816 | Houaïlou | -21.278703 | 165.627046 | 2141006 | 4562 | +687 | 🟡 |
+| NC |  | 98817 | Kaala-Gomén | -20.667436 | 164.397440 | 2140915 | 1897 | +687 | 🟡 |
+
+## Country navigation
+
+- [Previous: Namibia (NA)](../../africa/na/README.md)
+- [Next: Niger (NE)](../../africa/ne/README.md)

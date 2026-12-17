@@ -1,10 +1,10 @@
 ﻿# France postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: West Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- [Previous: Faroe Islands (FO)](../../north/fo/README.md)
+- [Next: United Kingdom (GB)](../../north/gb/README.md)
+
 
 ## Free/global reference sources
 
@@ -119,3 +119,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_FR].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| FR | FR-ARA | 01000 | Bourg-en-Bresse | 46.203218 | 5.230194 | 01053 | 42372 | +33 5 | 🟢 |
+| FR | FR-ARA | 01001 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01002 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01003 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01004 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01005 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01006 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01007 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01008 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-ARA | 01009 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+
+## Country navigation
+
+- [Previous: Faroe Islands (FO)](../../north/fo/README.md)
+- [Next: United Kingdom (GB)](../../north/gb/README.md)

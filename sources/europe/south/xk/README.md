@@ -1,5 +1,11 @@
 ﻿# Kosovo postal sources
 
+## Country navigation
+
+- [Previous: Samoa (WS)](../../../oceania/ws/README.md)
+- [Next: Mayotte (YT)](../../../africa/yt/README.md)
+
+
 ## Navigation
 
 - [Up: South Europe index](../README.md)
@@ -116,3 +122,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_XK].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| XK |  | 10000 | Pristina | 42.666667 | 21.166667 | 786714 | 550000 |  | 🟡 |
+| XK |  | 10000PRISHTINA | Pristina | 42.640879 | 21.142200 | 786714 | 550000 |  | 🟡 |
+| XK |  | 10000PRISHTINË | Pristina | 42.658052 | 21.159536 | 786714 | 550000 |  | 🟡 |
+| XK | RS-25 | 11000 | Podujeva Municipality | 42.900000 | 21.183333 |  | 88499 |  | 🟡 |
+| XK |  | 11050 | Podujeva | 42.854167 | 21.094444 | 786950 | 35000 |  | 🟡 |
+| XK |  | 12000 | Kosovo Polje | 42.638333 | 21.097500 | 789228 | 16154 |  | 🟡 |
+| XK |  | 13000 | Glogovac | 42.628330 | 20.893890 | 790701 | 58579 |  | 🟡 |
+| XK |  | 14000 | Lipljan | 42.521670 | 21.125830 | 788652 | 9047 |  | 🟡 |
+| XK |  | 15000 | Obiliq | 42.690000 | 21.077778 | 787534 | 11612 |  | 🟡 |
+| XK |  | 16000 | Novo Brdo | 42.600000 | 21.433333 | 787589 | 6720 |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Samoa (WS)](../../../oceania/ws/README.md)
+- [Next: Mayotte (YT)](../../../africa/yt/README.md)

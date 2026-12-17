@@ -1,9 +1,10 @@
 ﻿# Bhutan postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: Asia index](../README.md)
-- [Global source taxonomy](../../README.md)
+- [Previous: Brazil (BR)](../../americas/south/br/README.md)
+- [Next: Belarus (BY)](../../europe/east/by/README.md)
+
 
 ## Free/global reference sources
 
@@ -114,3 +115,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_BT].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| BT | BT-15 | 00975 | Dorji Elements | 27.478400 | 89.638900 |  |  |  | 🟡 |
+| BT | BT-15 | 0194 | Thimphu | 27.470900 | 89.639600 | 1252416 | 98676 | +975 2 | 🟢 |
+| BT | BT-15 | 11001 | Pajo | 27.448900 | 89.659100 | 1252495 | 3032 |  | 🟢 |
+| BT | BT-15 | 11002 | Hotel Osel | 27.475200 | 89.636000 |  |  |  | 🟡 |
+| BT | BT-11 | 12001 | The Village Lodge | 27.444413 | 89.384970 |  |  |  | 🟡 |
+| BT | BT-11 | 12002 | Le Meridien Paro, Riverfront | 27.384896 | 89.447057 |  |  |  | 🟡 |
+| BT | BT-11 | 12008 | Olathang Hotel | 27.428900 | 89.400039 |  |  |  | 🟡 |
+| BT | BT-23 | 13001 | Gasa | 27.623941 | 89.835203 | 1252578 | 548 |  | 🟢 |
+| BT | BT-12 | 21006 | Gedu | 26.930000 | 89.500000 |  |  |  | 🟡 |
+| BT | BT-33 | 32002 | Amankora | 27.556573 | 90.746866 |  |  |  | 🟡 |
+
+## Country navigation
+
+- [Previous: Brazil (BR)](../../americas/south/br/README.md)
+- [Next: Belarus (BY)](../../europe/east/by/README.md)

@@ -1,5 +1,11 @@
 ﻿# Philippines postal sources
 
+## Country navigation
+
+- [Previous: Papua New Guinea (PG)](../../oceania/pg/README.md)
+- [Next: Pakistan (PK)](../pk/README.md)
+
+
 ## Navigation
 
 - [Up: Asia index](../README.md)
@@ -115,3 +121,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_PH].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| PH | PH-00 | 0400 | Pasig City | 14.575000 | 121.060900 | 7290466 | 853050 | +63 | 🟢 |
+| PH | PH-00 | 0401 | Mandaluyong City | 14.587600 | 121.059600 | 1701966 | 465902 | +63 | 🟢 |
+| PH | PH-00 | 0410 | Bel Air | 14.601400 | 121.036500 | 1725627 | 36007 | +63 | 🟢 |
+| PH | PH-00 | 0420 | Pasig City | 14.603300 | 121.044800 | 7290466 | 853050 | +63 | 🟢 |
+| PH | PH-00 | 0550 | Valenzuela | 14.687900 | 120.995100 | 1680102 | 725173 | +63 | 🟢 |
+| PH | PH-00 | 0560 | Bagong Barrio | 14.689400 | 120.980000 | 1729048 | 77490 | +63 | 🟢 |
+| PH | PH-00 | 0800 | Pasig City | 14.605800 | 121.062100 | 7290466 | 853050 | +63 | 🟢 |
+| PH | PH-00 | 0801 | Camachile | 14.605800 | 121.062100 | 1719966 | 2767 | +63 | 🟢 |
+| PH | PH-00 | 0802 | Camachile | 14.605800 | 121.062100 | 1719966 | 2767 | +63 | 🟢 |
+| PH | PH-00 | 0810 | Arayat | 14.605800 | 121.062100 | 1730225 | 87987 | +63 | 🟢 |
+
+## Country navigation
+
+- [Previous: Papua New Guinea (PG)](../../oceania/pg/README.md)
+- [Next: Pakistan (PK)](../pk/README.md)

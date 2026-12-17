@@ -1,5 +1,11 @@
 ﻿# Namibia postal sources
 
+## Country navigation
+
+- [Previous: Mozambique (MZ)](../mz/README.md)
+- [Next: New Caledonia (NC)](../../oceania/nc/README.md)
+
+
 ## Navigation
 
 - [Up: Africa index](../README.md)
@@ -114,3 +120,36 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_NA].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| NA | NA-KH | 10000 | Windhoek Office of Exchange |  |  |  |  | +264 61 | 🟢 |
+| NA | NA-KH | 10001 | Parcel Depot |  |  |  |  | +264 | 🟢 |
+| NA | NA-KH | 10002 | Omeya Kiosk |  |  |  |  | +264 | 🟢 |
+| NA | NA-KH | 10003 | GAME Kiosk |  |  |  |  | +264 | 🟢 |
+| NA | NA-KH | 10004 | Hybrid Mail |  |  |  |  | +264 | 🟢 |
+| NA | NA-KH | 10005 | Windhoek |  |  |  |  | +264 61 | 🟢 |
+| NA | NA-KH | 10006 | Wika Service Station Kiosk |  |  |  |  | +264 | 🟢 |
+| NA | NA-KH | 10007 | Bachbrecht |  |  |  |  | +264 | 🟢 |
+| NA | NA-KH | 10008 | Dordabis |  |  |  |  | +264 62573 | 🟢 |
+| NA | NA-KH | 10009 | Eros |  |  |  |  | +264 | 🟢 |
+
+## Country navigation
+
+- [Previous: Mozambique (MZ)](../mz/README.md)
+- [Next: New Caledonia (NC)](../../oceania/nc/README.md)

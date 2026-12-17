@@ -1,10 +1,10 @@
 ﻿# Andorra postal sources
 
-## Navigation
+## Country navigation
 
-- [Up: South Europe index](../README.md)
-- [Continent index](../../README.md)
-- [Global source taxonomy](../../../README.md)
+- Previous: none
+- [Next: Afghanistan (AF)](../../../asia/af/README.md)
+
 
 ## Free/global reference sources
 
@@ -117,3 +117,34 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
+
+## Top 10 canonical postal-code records
+
+Generated from:
+
+``sql
+SELECT TOP (10)
+       [CountryIso], [StateIso], [PostalCode], [City],
+       [Latitude], [Longitude], [StatKey], [Population],
+       [InternationalAreaCode]
+FROM [PostalCodes_AD].[geo].[vwPostalCode]
+ORDER BY [PostalCode], [ObservationId];
+``
+
+The Quality check is a deterministic completeness emoji generated from the displayed row: StateIso (2), city (2), coordinates (2), StatKey (1), population (1), and international area code (1); 8+ = 🟢, 6-7 = 🟡, 4-5 = 🟠, below 4 = 🔴.
+
+| CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | InternationalAreaCode | Quality check |
+|---|---|---|---|---|---|---|---|---|---|
+| AD | AD-03 | 200AD | Pas de la Casa |  |  | 3039604 | 2996 |  | 🟢 |
+| AD | AD-02 | AD100 | Canillo | 42.566378 | 1.600940 | 3041204 | 3292 |  | 🟢 |
+| AD | AD-03 | AD200 | Encamp | 42.536111 | 1.582778 | 3040686 | 11223 |  | 🟢 |
+| AD | AD-05 | AD300 | Ordino | 42.555000 | 1.533056 | 3039678 | 3066 |  | 🟢 |
+| AD | AD-05 | AD400 | la Massana | 42.544167 | 1.516389 | 3040132 | 7211 |  | 🟢 |
+| AD | AD-07 | AD500 | Andorra la Vella | 42.507222 | 1.522222 | 3041563 | 20430 |  | 🟢 |
+| AD | AD-06 | AD600 | Sant Julià de Lòria | 42.470000 | 1.490000 | 3039163 | 8022 |  | 🟢 |
+| AD | AD-08 | AD700 | les Escaldes | 42.508889 | 1.540833 | 3040051 | 15853 |  | 🟢 |
+
+## Country navigation
+
+- Previous: none
+- [Next: Afghanistan (AF)](../../../asia/af/README.md)
