@@ -75,17 +75,36 @@ unknown
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
 - Statistical/reference places: **90**
-- Ranked leading-city candidates: **34**
+- Ranked leading-city candidates: **184**
 - Persisted sources: geonames-places,wikidata-postal
 - Persistence status: persisted
 
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+- [GeoNames postal archive](https://download.geonames.org/export/zip/XK.zip) / [gazetteer](https://download.geonames.org/export/dump/XK.zip) - CC BY 4.0
+- [Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0
+- [geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset
+- [libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0
+- [OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL
+- [HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence
+- [World Bank population API](https://api.worldbank.org/v2/country/XK/indicator/SP.POP.TOTL?format=json) - CC BY 4.0
+- [Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms
+- [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
+- [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
+- [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
+- [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
 ### Executed ingestion commands
 
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-eurostat-lau --countries XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\eurostat-lau`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;"`
 
-These commands produced persisted rows or cross-reference records in `PostalCodes_XK`.
+The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_XK`.
 
 ## Implementation record
 

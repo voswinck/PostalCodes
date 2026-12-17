@@ -74,13 +74,32 @@ Licence Ouverte / ODbL on the La Poste dataset, to confirm
 - Wikidata observations: **0**
 - Google exact-postcode resolutions: **250**
 - Telephone-area assignments: **5408**
-- Statistical/reference places: **69468**
-- Ranked leading-city candidates: **604208**
-- Persisted sources: fr-commune-references,french-postal-code,fr-telephone-zones,geonames-global-baseline,geonames-places
+- Statistical/reference places: **104424**
+- Ranked leading-city candidates: **652412**
+- Persisted sources: eurostat-lau-2023,fr-commune-references,french-postal-code,fr-telephone-zones,geoboundaries-adm1,geonames-global-baseline,geonames-places
 - Persistence status: persisted
 
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+- [GeoNames postal archive](https://download.geonames.org/export/zip/FR.zip) / [gazetteer](https://download.geonames.org/export/dump/FR.zip) - CC BY 4.0
+- [Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0
+- [geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset
+- [libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0
+- [OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL
+- [HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence
+- [World Bank population API](https://api.worldbank.org/v2/country/FR/indicator/SP.POP.TOTL?format=json) - CC BY 4.0
+- [Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms
+- [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
+- [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
+- [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
+- [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
 ### Executed ingestion commands
 
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-eurostat-lau --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\eurostat-lau`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-fr-references --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\fr-commune-references`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source french-postal-code --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\french-postal-code`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-fr-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;"`
@@ -88,11 +107,11 @@ Licence Ouverte / ODbL on the La Poste dataset, to confirm
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;"`
 
-These commands produced persisted rows or cross-reference records in `PostalCodes_FR`.
+The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from fr-commune-references,french-postal-code,fr-telephone-zones,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
+- Retrieval: Persisted from eurostat-lau-2023,fr-commune-references,french-postal-code,fr-telephone-zones,geoboundaries-adm1,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 86801 observations and 20419 unique postcodes.

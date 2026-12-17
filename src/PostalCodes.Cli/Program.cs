@@ -40,6 +40,7 @@ static async Task<int> RunAsync(string[] args)
             "ingest-libphone-geocoding" => await IngestLibPhoneGeocodingAsync(options),
             "ingest-geoboundaries-state" => await IngestGeoBoundariesStateAsync(options),
             "ingest-us-area-code-geolocation" => await IngestUsAreaCodeGeolocationAsync(options),
+            "ingest-ca-area-code-geolocation" => await IngestCanadianAreaCodesAsync(options),
             "improve-global-quality" => await ImproveGlobalQualityAsync(options),
             "register-country-databases" => await RegisterCountryDatabasesAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
@@ -131,6 +132,7 @@ static async Task<int> ProbeSourceAsync(IReadOnlyDictionary<string, string> opti
         new WikidataPostalAdapter(httpClient),
         new WikipediaPostalTableAdapter(httpClient),
         new DanishPostalAdapter(httpClient),
+        new CanadianPostalCsvAdapter(httpClient),
         new SwisstopoPostalAdapter(httpClient),
         new JapanPostAdapter(httpClient),
         new CensusZctaAdapter(httpClient),
@@ -231,6 +233,7 @@ static async Task<int> IngestAsync(IReadOnlyDictionary<string, string> options)
             new WikidataPostalAdapter(httpClient),
             new WikipediaPostalTableAdapter(httpClient),
             new DanishPostalAdapter(httpClient),
+            new CanadianPostalCsvAdapter(httpClient),
             new SwisstopoPostalAdapter(httpClient),
             new JapanPostAdapter(httpClient),
             new CensusZctaAdapter(httpClient),
@@ -283,6 +286,7 @@ static async Task<int> IngestDetailAsync(IReadOnlyDictionary<string, string> opt
         new GeoNamesPostalAdapter(http),
         new WikidataPostalAdapter(http),
         new WikipediaPostalTableAdapter(http),
+        new CanadianPostalCsvAdapter(http),
         new FrenchPostalDatasetAdapter(http),
         new SwisstopoPostalAdapter(http),
         new JapanPostAdapter(http),
@@ -634,6 +638,23 @@ static async Task<int> IngestUsAreaCodeGeolocationAsync(
         http, GetConnectionString(options));
     var result = await service.RunAsync(
         GetOption(options, "cache", Path.Combine("cache", "us-area-codes")),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"Cities: {result.Cities:N0}; area-code definitions: {result.Definitions:N0}; "
+        + $"postcode assignments: {result.Assignments:N0}");
+    return 0;
+}
+
+static async Task<int> IngestCanadianAreaCodesAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+Canadian area-code geolocation)");
+    var service = new CanadianAreaCodeService(
+        http, GetConnectionString(options));
+    var result = await service.RunAsync(
+        GetOption(options, "cache", Path.Combine("cache", "ca-area-codes")),
         CancellationToken.None);
     Console.WriteLine(
         $"Cities: {result.Cities:N0}; area-code definitions: {result.Definitions:N0}; "
@@ -1010,6 +1031,9 @@ static void PrintHelp()
                [--connection <country-database-connection-string>]
                [--cache <directory>]
            ingest-us-area-code-geolocation
+               [--connection <country-database-connection-string>]
+               [--cache <directory>]
+           ingest-ca-area-code-geolocation
                [--connection <country-database-connection-string>]
                [--cache <directory>]
            improve-global-quality [--countries US,CA] [--google-max-calls 12000]

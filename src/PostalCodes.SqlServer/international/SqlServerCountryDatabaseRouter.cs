@@ -326,6 +326,17 @@ public sealed class SqlServerCountryDatabaseRouter
             ) AS resolution
             OUTER APPLY
             (
+                SELECT TOP (1) boundary.StateIso
+                FROM geo.PostalCodeResolution AS boundary
+                WHERE boundary.CountryIso = observation.KeyCountryIso
+                  AND boundary.PostalCodeNormalized =
+                      observation.PostalCodeNormalized
+                  AND boundary.SourceId = N'geoboundaries-adm1'
+                  AND NULLIF(LTRIM(RTRIM(boundary.StateIso)), N'') IS NOT NULL
+                ORDER BY boundary.RetrievedAtUtc DESC
+            ) AS boundaryState
+            OUTER APPLY
+            (
                 SELECT TOP (1)
                     place.Name AS City, place.StateIso, place.StatKey, place.Population,
                     place.PopulationYear, place.PopulationGeography,
@@ -380,9 +391,44 @@ public sealed class SqlServerCountryDatabaseRouter
             OUTER APPLY
             (
                 SELECT CASE
+                    WHEN observation.KeyCountryIso = N'CA' THEN
+                        CASE LEFT(observation.PostalCodeNormalized, 1)
+                            WHEN N'A' THEN N'CA-NL'
+                            WHEN N'B' THEN N'CA-NS'
+                            WHEN N'C' THEN N'CA-PE'
+                            WHEN N'E' THEN N'CA-NB'
+                            WHEN N'G' THEN N'CA-QC'
+                            WHEN N'H' THEN N'CA-QC'
+                            WHEN N'J' THEN N'CA-QC'
+                            WHEN N'K' THEN N'CA-ON'
+                            WHEN N'L' THEN N'CA-ON'
+                            WHEN N'M' THEN N'CA-ON'
+                            WHEN N'N' THEN N'CA-ON'
+                            WHEN N'P' THEN N'CA-ON'
+                            WHEN N'R' THEN N'CA-MB'
+                            WHEN N'S' THEN N'CA-SK'
+                            WHEN N'T' THEN N'CA-AB'
+                            WHEN N'V' THEN N'CA-BC'
+                            WHEN N'X' THEN CASE
+                                WHEN observation.PostalCodeNormalized LIKE N'X0[ABC]%'
+                                    THEN N'CA-NU'
+                                WHEN observation.PostalCodeNormalized LIKE N'X0[EG]%'
+                                  OR observation.PostalCodeNormalized LIKE N'X1A%'
+                                    THEN N'CA-NT'
+                                ELSE NULL
+                            END
+                            WHEN N'Y' THEN N'CA-YT'
+                            ELSE NULL
+                        END
+                    ELSE NULL
+                END AS StateIso
+            ) AS derivedState
+            OUTER APPLY
+            (
+                SELECT CASE
                     WHEN observation.KeyCountryIso = N'DE'
                      AND COALESCE(
-                         resolution.StateIso, primaryCity.StateIso,
+                         boundaryState.StateIso, derivedState.StateIso, resolution.StateIso, primaryCity.StateIso,
                          candidateState.StateIso, postalState.StateIso,
                          observation.StateIso) IN
                          (N'BW', N'BY', N'BE', N'BB', N'HB', N'HH', N'HE',
@@ -391,11 +437,11 @@ public sealed class SqlServerCountryDatabaseRouter
                     THEN CONCAT(
                         N'DE-',
                         COALESCE(
-                            resolution.StateIso, primaryCity.StateIso,
+                            boundaryState.StateIso, derivedState.StateIso, resolution.StateIso, primaryCity.StateIso,
                             candidateState.StateIso, postalState.StateIso,
                             observation.StateIso))
                     ELSE COALESCE(
-                        resolution.StateIso, primaryCity.StateIso,
+                        boundaryState.StateIso, derivedState.StateIso, resolution.StateIso, primaryCity.StateIso,
                         candidateState.StateIso, postalState.StateIso,
                         observation.StateIso)
                 END AS StateIso

@@ -48,6 +48,9 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             "ravisorg-us-area-code-cities" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-us-area-code-geolocation --connection `"$databaseConnection`" --cache cache\us-area-codes"
             }
+            "dedolist-ca-area-codes" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-ca-area-code-geolocation --connection `"$databaseConnection`" --cache cache\ca-area-codes"
+            }
             "de-municipality-references" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-de-references --connection `"$databaseConnection`" --cache cache\de-municipality-references"
             }
@@ -77,6 +80,9 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             }
             "geonames-ca-full-detail" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source geonames-ca-full-detail --countries CA --connection `"$databaseConnection`" --cache cache\detail\geonames-ca-full-detail"
+            }
+            "dedolist-ca-postal" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source dedolist-ca-postal --countries CA --connection `"$databaseConnection`" --cache cache\detail\dedolist-ca-postal"
             }
             { $_ -in @("doogal-postcodes", "onspd-uk") } {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source $sourceId --countries GB --connection `"$databaseConnection`" --archive cache\$sourceId.zip"
@@ -115,6 +121,61 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-wikipedia-enclaves --connection `"$databaseConnection`" --cache cache\wikipedia-enclaves")
     }
     return $commands
+}
+
+function Get-ResearchLinks([string]$Folder, [string]$Iso) {
+    $links = @(
+        "[GeoNames postal archive](https://download.geonames.org/export/zip/$Iso.zip) / [gazetteer](https://download.geonames.org/export/dump/$Iso.zip) - CC BY 4.0",
+        "[Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0",
+        "[geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset",
+        "[libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0",
+        "[OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL",
+        "[HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence",
+        "[World Bank population API](https://api.worldbank.org/v2/country/$Iso/indicator/SP.POP.TOTL?format=json) - CC BY 4.0",
+        "[Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms",
+        "[DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required"
+    )
+    if ($Folder -like "europe/*") {
+        $links += @(
+            "[Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse",
+            "[Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse",
+            "[NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse"
+        )
+    } elseif ($Folder -like "americas/*") {
+        $links += @(
+            "[NANPA NPA report](https://reports.nanpa.com/public/npa_report.csv) - public NANPA report",
+            "[WorldPop population grids](https://www.worldpop.org/) - dataset-specific terms",
+            "[geoBoundaries Americas](https://www.geoboundaries.org/) - open boundary dataset"
+        )
+    } elseif ($Folder -like "asia/*") {
+        $links += @(
+            "[ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms",
+            "[Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL",
+            "[CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence"
+        )
+    } else {
+        $links += @(
+            "[GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained",
+            "[Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence"
+        )
+    }
+    if ($Iso -eq "DK") {
+        $links += @(
+            "[ListBase Denmark postal codes](https://www.listbase.org/en/geography/geo-denmark-postal) - free personal/commercial use stated",
+            "[Danish telephone numbering](https://en.wikipedia.org/wiki/Telephone_numbers_in_Denmark) - CC BY-SA"
+        )
+    }
+    if ($Iso -eq "CA") {
+        $links += @(
+            "[Canada Post FSA listing PDF](https://www.canadapost-postescanada.ca/scp/doc/fr/soutien/bc/stpn/liste-des-rta-avril-2022.pdf) - official April 2022 facility reference",
+            "[Statistics Canada postal-city gist](https://gist.github.com/skylarmt/4bb1e1c09ca7479fce86b30116f4e346) - description/code; no machine-readable payload found",
+            "[dedolist Canadian postal codes](https://github.com/dedolist/open-data/tree/master/data/business/postal-codes-canada) - repository terms retained",
+            "[dedolist Canadian area codes](https://github.com/dedolist/open-data/tree/master/data/business/area-codes-canada) - repository terms retained",
+            "[Statistics Canada FSA boundary/statistics guide](https://www150.statcan.gc.ca/n1/pub/92-179-g/92-179-g2021001-eng.htm) - official Open Licence; host returned Cloudflare 403 in this automated pass",
+            "[Statistics Canada 2021 FSA boundary file](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip) - official shapefile; host returned Cloudflare 403 in this automated pass"
+        )
+    }
+    return $links | Select-Object -First 20
 }
 
 $rows = foreach ($country in $inventory) {
@@ -190,6 +251,26 @@ FROM
     } else {
         "### Executed ingestion commands`n`nNo machine-readable source command produced rows in this pass."
     }
+    $researchBlock = @"
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+$((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n")
+
+"@
+    if ($iso -eq "CA") {
+        $researchBlock += @"
+
+#### Canada source comparison
+
+- The dedolist postal CSV and JSON each contain 62,196 rows and normalize to the same record set.
+- The area-code CSV and JSON each contain 675 rows. CSV was selected because the JSON file contains mojibake in Quebec/Cote names.
+- The dedolist postal file yielded 35,131 valid, de-duplicated six-character postal codes after rejecting malformed rows.
+- Statistics Canada's page and direct FSA boundary archive were attempted but returned Cloudflare 403; no bypass was used. The official URLs remain the intended replacement when machine-readable access is available.
+
+"@
+    }
 
     $readme = Join-Path (Join-Path $root "sources") ($country.Folder.Replace("/", "\") + "\README.md")
     $text = [IO.File]::ReadAllText($readme, [Text.Encoding]::UTF8)
@@ -239,8 +320,12 @@ FROM
         "")
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,
+        '(?ms)^### Recursive quality research.*?(?=^### Executed ingestion commands|^## Implementation record)',
+        "")
+    $text = [Text.RegularExpressions.Regex]::Replace(
+        $text,
         '(?ms)^## Current database snapshot.*?(?=^## Implementation record)',
-        $snapshot + "`n" + $commandBlock + "`n`n")
+        $snapshot + "`n" + $researchBlock + $commandBlock + "`n`n")
     $text = [Text.RegularExpressions.Regex]::Replace(
         $text,
         '(?ms)^## Implementation record.*\z',

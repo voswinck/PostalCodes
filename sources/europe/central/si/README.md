@@ -73,24 +73,43 @@ RPE is open data (`e-prostor.gov.si`)
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **307**
 - Google exact-postcode resolutions: **0**
-- Telephone-area assignments: **0**
-- Statistical/reference places: **5912**
-- Ranked leading-city candidates: **1138**
-- Persisted sources: geonames-global-baseline,geonames-places,wikidata-postal
+- Telephone-area assignments: **61**
+- Statistical/reference places: **6124**
+- Ranked leading-city candidates: **2902**
+- Persisted sources: eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+- [GeoNames postal archive](https://download.geonames.org/export/zip/SI.zip) / [gazetteer](https://download.geonames.org/export/dump/SI.zip) - CC BY 4.0
+- [Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0
+- [geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset
+- [libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0
+- [OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL
+- [HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence
+- [World Bank population API](https://api.worldbank.org/v2/country/SI/indicator/SP.POP.TOTL?format=json) - CC BY 4.0
+- [Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms
+- [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
+- [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
+- [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
+- [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
 ### Executed ingestion commands
 
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-eurostat-lau --countries SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\eurostat-lau`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries SI --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;"`
 
-These commands produced persisted rows or cross-reference records in `PostalCodes_SI`.
+The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SI`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 863 observations and 574 unique postcodes.

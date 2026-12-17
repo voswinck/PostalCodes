@@ -67,21 +67,40 @@ OSM data is ODbL; GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **31900**
-- Unique postcodes: **11283**
+- Canonical observations: **31554**
+- Unique postcodes: **10937**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
-- Wikidata observations: **8604**
+- Wikidata observations: **8258**
 - Google exact-postcode resolutions: **120**
-- Telephone-area assignments: **23284**
-- Statistical/reference places: **24635**
-- Ranked leading-city candidates: **53510**
+- Telephone-area assignments: **49657**
+- Statistical/reference places: **35625**
+- Ranked leading-city candidates: **129469**
 - German postcode-reference matches: **5462**
-- Persisted sources: bnetza-onb,de-municipality-references,geonames-global-baseline,geonames-places,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves
+- Persisted sources: bnetza-onb,de-municipality-references,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves
 - Persistence status: persisted
 
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+- [GeoNames postal archive](https://download.geonames.org/export/zip/DE.zip) / [gazetteer](https://download.geonames.org/export/dump/DE.zip) - CC BY 4.0
+- [Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0
+- [geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset
+- [libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0
+- [OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL
+- [HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence
+- [World Bank population API](https://api.worldbank.org/v2/country/DE/indicator/SP.POP.TOTL?format=json) - CC BY 4.0
+- [Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms
+- [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
+- [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
+- [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
+- [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
 ### Executed ingestion commands
 
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country DE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country DE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-eurostat-lau --countries DE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\eurostat-lau`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-de-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\bnetza-onb`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-de-references --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\de-municipality-references`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries DE --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
@@ -92,14 +111,14 @@ OSM data is ODbL; GN CC BY
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-postal-codes-net --country DE --country-slug germany --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\postal-codes-net\DE`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-wikipedia-enclaves --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikipedia-enclaves`
 
-These commands produced persisted rows or cross-reference records in `PostalCodes_DE`.
+The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from bnetza-onb,de-municipality-references,geonames-global-baseline,geonames-places,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves; this run supersedes prior research-only status.
+- Retrieval: Persisted from bnetza-onb,de-municipality-references,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 31900 observations and 11283 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 31554 observations and 10937 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

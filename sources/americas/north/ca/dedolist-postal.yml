@@ -1,0 +1,12 @@
+id: dedolist-ca-postal
+name: Canadian postal codes from dedolist open-data
+adapter: dedolist-ca-postal
+provider: dedolist/open-data
+url: https://github.com/dedolist/open-data/tree/master/data/business/postal-codes-canada
+documentation: https://raw.githubusercontent.com/dedolist/open-data/master/data/business/postal-codes-canada/data.csv
+license: Repository terms; provenance retained and needs redistribution review
+attribution: dedolist/open-data contributors
+priority: 10
+enabled: true
+countries:
+  - CA

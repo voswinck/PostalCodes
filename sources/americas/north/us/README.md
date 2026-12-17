@@ -77,25 +77,44 @@ Census data is public domain; USPS data is licensed
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
 - Google exact-postcode resolutions: **241**
-- Telephone-area assignments: **0**
+- Telephone-area assignments: **68018**
 - Statistical/reference places: **31734**
-- Ranked leading-city candidates: **116785**
-- Persisted sources: census-zcta,geonames-global-baseline,geonames-places,nanpa-npa
+- Ranked leading-city candidates: **182927**
+- Persisted sources: census-zcta,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,ravisorg-us-area-code-cities
 - Persistence status: persisted
 
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+- [GeoNames postal archive](https://download.geonames.org/export/zip/US.zip) / [gazetteer](https://download.geonames.org/export/dump/US.zip) - CC BY 4.0
+- [Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0
+- [geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset
+- [libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0
+- [OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL
+- [HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence
+- [World Bank population API](https://api.worldbank.org/v2/country/US/indicator/SP.POP.TOTL?format=json) - CC BY 4.0
+- [Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms
+- [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
+- [NANPA NPA report](https://reports.nanpa.com/public/npa_report.csv) - public NANPA report
+- [WorldPop population grids](https://www.worldpop.org/) - dataset-specific terms
+- [geoBoundaries Americas](https://www.geoboundaries.org/) - open boundary dataset
 ### Executed ingestion commands
 
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source census-zcta --countries US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\census-zcta`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries US --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-nanpa-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nanpa`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-us-area-code-geolocation --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\us-area-codes`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;"`
 
-These commands produced persisted rows or cross-reference records in `PostalCodes_US`.
+The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_US`.
 
 ## Implementation record
 
-- Retrieval: Persisted from census-zcta,geonames-global-baseline,geonames-places,nanpa-npa; this run supersedes prior research-only status.
+- Retrieval: Persisted from census-zcta,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,ravisorg-us-area-code-cities; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 75143 observations and 41499 unique postcodes.

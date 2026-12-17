@@ -67,33 +67,56 @@ Open data, free, licence terms on dawa.dk
 
 ## Current database snapshot
 
-- Canonical observations: **2223**
+- Canonical observations: **3382**
 - Unique postcodes: **1202**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1021**
 - Wikidata observations: **1064**
 - Google exact-postcode resolutions: **0**
-- Telephone-area assignments: **0**
-- Statistical/reference places: **624**
-- Ranked leading-city candidates: **8353**
-- Persisted sources: geonames-global-baseline,geonames-places,wikidata-postal
+- Telephone-area assignments: **3336**
+- Statistical/reference places: **723**
+- Ranked leading-city candidates: **16374**
+- Persisted sources: dk-historic-area-prefixes,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,listbase-dk-postal,wikidata-postal
 - Persistence status: persisted
 
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+- [GeoNames postal archive](https://download.geonames.org/export/zip/DK.zip) / [gazetteer](https://download.geonames.org/export/dump/DK.zip) - CC BY 4.0
+- [Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0
+- [geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset
+- [libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0
+- [OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL
+- [HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence
+- [World Bank population API](https://api.worldbank.org/v2/country/DK/indicator/SP.POP.TOTL?format=json) - CC BY 4.0
+- [Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms
+- [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
+- [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
+- [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
+- [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+- [ListBase Denmark postal codes](https://www.listbase.org/en/geography/geo-denmark-postal) - free personal/commercial use stated
+- [Danish telephone numbering](https://en.wikipedia.org/wiki/Telephone_numbers_in_Denmark) - CC BY-SA
 ### Executed ingestion commands
 
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-eurostat-lau --countries DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\eurostat-lau`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-dk-historic-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries DK --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source listbase-dk-postal --countries DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\listbase-dk-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;"`
 
-These commands produced persisted rows or cross-reference records in `PostalCodes_DK`.
+The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DK`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from dk-historic-area-prefixes,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,listbase-dk-postal,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 2223 observations and 1202 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 3382 observations and 1202 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

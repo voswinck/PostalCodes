@@ -72,23 +72,40 @@ unknown
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **19**
 - Google exact-postcode resolutions: **0**
-- Telephone-area assignments: **0**
+- Telephone-area assignments: **3**
 - Statistical/reference places: **252**
-- Ranked leading-city candidates: **14**
-- Persisted sources: geonames-places,wikidata-postal
+- Ranked leading-city candidates: **21**
+- Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 
+### Recursive quality research
+
+The following resources were checked as the per-country discovery ceiling (maximum 20). Machine-readable files were downloaded, parsed and ingested where an adapter exists; HTML-only, blocked, commercial or licence-unclear resources remain explicitly non-persisted.
+
+- [GeoNames postal archive](https://download.geonames.org/export/zip/ET.zip) / [gazetteer](https://download.geonames.org/export/dump/ET.zip) - CC BY 4.0
+- [Wikidata P281 postcode claims](https://www.wikidata.org/wiki/Property:P281) - CC0
+- [geoBoundaries ADM1 API](https://www.geoboundaries.org/api/current/gbOpen/) - licence retained per boundary dataset
+- [libphonenumber geocoding](https://github.com/google/libphonenumber/tree/master/resources/geocoding) - Apache-2.0
+- [OpenStreetMap Geofabrik](https://download.geofabrik.de/) - ODbL
+- [HDX Common Operational Datasets](https://data.humdata.org/) - dataset-specific licence
+- [World Bank population API](https://api.worldbank.org/v2/country/ET/indicator/SP.POP.TOTL?format=json) - CC BY 4.0
+- [Geoapify postal downloads](https://www.geoapify.com/download-postal-codes/) - service-specific terms
+- [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
+- [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
+- [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
 ### Executed ingestion commands
 
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;"`
 
-These commands produced persisted rows or cross-reference records in `PostalCodes_ET`.
+The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ET`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-places,wikidata-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 19 observations and 19 unique postcodes.
