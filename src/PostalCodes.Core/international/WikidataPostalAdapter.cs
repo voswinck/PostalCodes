@@ -32,6 +32,8 @@ public sealed class WikidataPostalAdapter(HttpClient httpClient) : ISourceAdapte
                 cancellationToken.ThrowIfCancellationRequested();
                 if (result.PostalCode.Length > 40)
                     continue;
+                if (!IsPlausiblePostalShape(country, result.PostalCode))
+                    continue;
                 yield return new PostalCodeRecord
                 {
                     CountryIso = country,
@@ -53,5 +55,17 @@ public sealed class WikidataPostalAdapter(HttpClient httpClient) : ISourceAdapte
                 };
             }
         }
+    }
+
+    private static bool IsPlausiblePostalShape(string countryIso, string postalCode)
+    {
+        return countryIso switch
+        {
+            "DE" => postalCode.Length == 5
+                && postalCode.All(char.IsAsciiDigit),
+            "DK" => postalCode.Length == 4
+                && postalCode.All(char.IsAsciiDigit),
+            _ => true
+        };
     }
 }

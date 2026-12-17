@@ -35,6 +35,7 @@ static async Task<int> RunAsync(string[] args)
             "ingest-nanpa-area-codes" => await IngestNanpaAreaCodesAsync(options),
             "ingest-geonames-places" => await IngestGeoNamesPlacesAsync(options),
             "ingest-geonames-global" => await IngestGeoNamesGlobalAsync(options),
+            "ingest-eurostat-lau" => await IngestEurostatLauAsync(options),
             "improve-global-quality" => await ImproveGlobalQualityAsync(options),
             "register-country-databases" => await RegisterCountryDatabasesAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
@@ -125,6 +126,7 @@ static async Task<int> ProbeSourceAsync(IReadOnlyDictionary<string, string> opti
         new GeoNamesPostalAdapter(httpClient),
         new WikidataPostalAdapter(httpClient),
         new WikipediaPostalTableAdapter(httpClient),
+        new DanishPostalAdapter(httpClient),
         new SwisstopoPostalAdapter(httpClient),
         new JapanPostAdapter(httpClient),
         new CensusZctaAdapter(httpClient),
@@ -224,6 +226,7 @@ static async Task<int> IngestAsync(IReadOnlyDictionary<string, string> options)
             new GeoNamesPostalAdapter(httpClient),
             new WikidataPostalAdapter(httpClient),
             new WikipediaPostalTableAdapter(httpClient),
+            new DanishPostalAdapter(httpClient),
             new SwisstopoPostalAdapter(httpClient),
             new JapanPostAdapter(httpClient),
             new CensusZctaAdapter(httpClient),
@@ -540,6 +543,31 @@ static async Task<int> IngestGeoNamesGlobalAsync(IReadOnlyDictionary<string, str
         + $"empty: {scans.Count(scan => scan.Status == "EmptyArchive"):N0}; "
         + $"failed: {scans.Count(scan => scan.Status == "Failed"):N0}");
     Console.WriteLine($"Report: {Path.GetFullPath(report)}");
+    return 0;
+}
+
+static async Task<int> IngestEurostatLauAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    var countries = RequireOption(options, "countries")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+Eurostat LAU municipality references)");
+    foreach (var country in countries)
+    {
+        var service = new EurostatLauIngestionService(
+            http,
+            GetConnectionString(options));
+        var result = await service.RunAsync(
+            country,
+            GetOption(options, "cache", Path.Combine("cache", "eurostat-lau")),
+            GetBooleanOption(options, "force-download"),
+            CancellationToken.None);
+        Console.WriteLine(
+            $"{country.ToUpperInvariant()}: LAU read={result.Read:N0}; "
+            + $"written={result.Written:N0}");
+    }
     return 0;
 }
 
@@ -901,6 +929,9 @@ static void PrintHelp()
            ingest-geonames-global [--countries US,DE] [--max-records 50000]
                [--connection <connection-string>] [--cache <directory>]
                [--report <csv-path>] [--force-download]
+           ingest-eurostat-lau --countries DE,DK
+               [--connection <country-database-connection-string>]
+               [--cache <directory>] [--force-download]
            improve-global-quality [--countries US,CA] [--google-max-calls 12000]
                [--skip-wikidata] [--connection <connection-string>]
            register-country-databases --countries US,CA

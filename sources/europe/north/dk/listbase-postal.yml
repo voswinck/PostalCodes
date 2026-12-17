@@ -1,0 +1,12 @@
+id: listbase-dk-postal
+name: Denmark postal codes with places and regions
+adapter: listbase-dk-postal
+provider: ListBase / zauberware
+url: https://www.listbase.org/en/geography/geo-denmark-postal
+documentation: https://github.com/zauberware/postal-codes-json-xml-csv
+license: Site states free for personal and commercial use; upstream source attribution retained
+attribution: ListBase; zauberware postal-codes-json-xml-csv
+priority: 10
+enabled: true
+countries:
+  - DK

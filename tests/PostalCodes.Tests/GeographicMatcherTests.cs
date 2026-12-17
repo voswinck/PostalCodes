@@ -78,6 +78,21 @@ public sealed class GeographicMatcherTests
     }
 
     [Fact]
+    public void RankPlaces_RejectsExactNameHundredsOfKilometersAway()
+    {
+        var postal = Postal(
+            "03437", "Neusitz", latitude: 51.228m, longitude: 12.759m);
+        var far = Place("DE:BY:NEUSITZ", "Neusitz", 2_000, "BY") with
+        {
+            Latitude = 49.37m,
+            Longitude = 10.22m
+        };
+
+        GeographicMatcher.RankPlaces(postal, [Input(postal, far)])
+            .Should().BeEmpty();
+    }
+
+    [Fact]
     public void RankAreaCodes_PrefersPolygonOverlapToWeakNameOnlyMatch()
     {
         var postal = Postal("10115", "Berlin", state: "BE");

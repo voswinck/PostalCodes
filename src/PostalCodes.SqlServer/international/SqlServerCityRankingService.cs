@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 using PostalCodes.Core;
 
@@ -7,6 +8,27 @@ namespace PostalCodes.SqlServer;
 public sealed class SqlServerCityRankingService
 {
     private const int MaximumCandidatesPerObservation = 10;
+    private static readonly Regex OrganizationLikeCity =
+        new(
+            @"(?i)\b(museum|library|bibliothek|universit|college|school|"
+            + @"hospital|airport|station|church|monument|milestone|"
+            + @"research|institute|institut|archive|archives|office|"
+            + @"headquarters|factory|industrial|business|company|museum|"
+            + @"pakkecent\w*|postcent\w*|postkontor|distribution|depot)\b|^Q\d+$",
+            RegexOptions.CultureInvariant);
+    private static readonly MatchRankingOptions NearbyPlaceRanking = new()
+    {
+        NameWeight = 0,
+        Admin1Weight = 0,
+        Admin2Weight = 0,
+        SpatialWeight = 20,
+        PopulationWeight = 20,
+        AdministrativeCenterWeight = 2,
+        MinimumNameSimilarity = 100,
+        MaximumSpatialDistanceKilometers = 25,
+        HighConfidenceScore = 40,
+        MediumConfidenceScore = 20
+    };
 
     private const string SelectStatisticalPlacesSql =
         """
@@ -143,6 +165,15 @@ public sealed class SqlServerCityRankingService
                 x => x.Key,
                 x => x.ToArray(),
                 StringComparer.OrdinalIgnoreCase);
+        var placesByCoordinateCell = places
+            .Where(place =>
+                place.Place.Latitude.HasValue && place.Place.Longitude.HasValue)
+            .GroupBy(place => CoordinateCell(
+                (double)place.Place.Latitude!.Value,
+                (double)place.Place.Longitude!.Value))
+            .ToDictionary(
+                group => group.Key,
+                group => group.ToArray());
 
         long observationsRanked = 0;
         long candidatesWritten = 0;
@@ -152,6 +183,8 @@ public sealed class SqlServerCityRankingService
         {
             var postalRecord = observation.Record;
             var possiblePlaces = new HashSet<StoredStatisticalPlace>(PlaceIdentityComparer.Instance);
+            var organizationLike = OrganizationLikeCity.IsMatch(
+                postalRecord.City ?? string.Empty);
             if (!string.IsNullOrWhiteSpace(postalRecord.City)
                 && placesByNormalizedName.TryGetValue(
                     GeographicMatcher.NormalizePlaceName(postalRecord.City),
@@ -188,21 +221,60 @@ public sealed class SqlServerCityRankingService
                 }
             }
 
-            var ranked = GeographicMatcher.RankPlaces(
-                postalRecord,
-                possiblePlaces.Select(x => new PlaceMatchInput(
+            if (organizationLike
+                && postalRecord.Latitude.HasValue
+                && postalRecord.Longitude.HasValue)
+            {
+                possiblePlaces.Clear();
+                AddNearbyPlaces(
+                    possiblePlaces,
+                    placesByCoordinateCell,
+                    postalRecord.Latitude.Value,
+                    postalRecord.Longitude.Value);
+            }
+
+            var ranked = organizationLike
+                ? RankOrganizationPlaces(postalRecord, possiblePlaces)
+                : GeographicMatcher.RankPlaces(
                     postalRecord,
-                    x.Place,
-                    string.Equals(
-                        postalRecord.StatKey,
-                        x.Place.StatKey,
-                        StringComparison.OrdinalIgnoreCase),
-                    x.Place.CrossReferencePostalCodes.Contains(
-                        postalRecord.PostalCodeNormalized,
-                        StringComparer.OrdinalIgnoreCase))),
-                MatchRankingOptions.Default)
-                .Take(MaximumCandidatesPerObservation)
-                .ToArray();
+                    possiblePlaces.Select(x => new PlaceMatchInput(
+                        postalRecord,
+                        x.Place,
+                        string.Equals(
+                            postalRecord.StatKey,
+                            x.Place.StatKey,
+                            StringComparison.OrdinalIgnoreCase),
+                        x.Place.CrossReferencePostalCodes.Contains(
+                            postalRecord.PostalCodeNormalized,
+                            StringComparer.OrdinalIgnoreCase))),
+                    MatchRankingOptions.Default)
+                    .Take(MaximumCandidatesPerObservation)
+                    .ToArray();
+            if (ranked.Length == 0
+                && postalRecord.Latitude.HasValue
+                && postalRecord.Longitude.HasValue)
+            {
+                AddNearbyPlaces(
+                    possiblePlaces,
+                    placesByCoordinateCell,
+                    postalRecord.Latitude.Value,
+                    postalRecord.Longitude.Value);
+                ranked = GeographicMatcher.RankPlaces(
+                    postalRecord,
+                    possiblePlaces.Select(x => new PlaceMatchInput(
+                        postalRecord,
+                        x.Place,
+                        string.Equals(
+                            postalRecord.StatKey,
+                            x.Place.StatKey,
+                            StringComparison.OrdinalIgnoreCase),
+                        x.Place.CrossReferencePostalCodes.Contains(
+                            postalRecord.PostalCodeNormalized,
+                            StringComparer.OrdinalIgnoreCase))),
+                    organizationLike ? NearbyPlaceRanking : MatchRankingOptions.Default)
+                    .Take(MaximumCandidatesPerObservation)
+                    .ToArray();
+            }
 
             candidateWrites.AddRange(ranked.Select(match => CreateCandidateWrite(
                 observation.ObservationId,
@@ -240,6 +312,114 @@ public sealed class SqlServerCityRankingService
             target.UnionWith(places);
         }
     }
+
+    private static double DistanceKilometers(
+        double latitude1, double longitude1,
+        double latitude2, double longitude2)
+    {
+        const double radius = 6371d;
+        var lat1 = latitude1 * Math.PI / 180d;
+        var lat2 = latitude2 * Math.PI / 180d;
+        var deltaLat = (latitude2 - latitude1) * Math.PI / 180d;
+        var deltaLon = (longitude2 - longitude1) * Math.PI / 180d;
+        var a = Math.Sin(deltaLat / 2d) * Math.Sin(deltaLat / 2d)
+            + Math.Cos(lat1) * Math.Cos(lat2)
+            * Math.Sin(deltaLon / 2d) * Math.Sin(deltaLon / 2d);
+        return radius * 2d * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1d - a));
+    }
+
+    private static void AddNearbyPlaces(
+        HashSet<StoredStatisticalPlace> target,
+        IReadOnlyDictionary<(int Latitude, int Longitude),
+            StoredStatisticalPlace[]> placesByCoordinateCell,
+        decimal latitude,
+        decimal longitude)
+    {
+        var latitudeCell = Math.Floor((double)latitude);
+        var longitudeCell = Math.Floor((double)longitude);
+        var nearby = new List<StoredStatisticalPlace>();
+        for (var latitudeOffset = -1; latitudeOffset <= 1; latitudeOffset++)
+        for (var longitudeOffset = -1; longitudeOffset <= 1; longitudeOffset++)
+        {
+            if (placesByCoordinateCell.TryGetValue(
+                    ((int)(latitudeCell + latitudeOffset),
+                     (int)(longitudeCell + longitudeOffset)),
+                    out var cell))
+                nearby.AddRange(cell);
+        }
+        target.UnionWith(nearby
+            .Select(place => new
+            {
+                Place = place,
+                Distance = DistanceKilometers(
+                    (double)latitude,
+                    (double)longitude,
+                    (double)place.Place.Latitude!.Value,
+                    (double)place.Place.Longitude!.Value)
+            })
+            .Where(candidate => candidate.Distance <= 25)
+            .OrderBy(candidate => candidate.Distance)
+            .Take(10)
+            .Select(candidate => candidate.Place));
+    }
+
+    private static RankedPlaceMatch[] RankOrganizationPlaces(
+        PostalCodeRecord postal,
+        IReadOnlyCollection<StoredStatisticalPlace> places)
+    {
+        if (!postal.Latitude.HasValue || !postal.Longitude.HasValue)
+            return [];
+        return places
+            .Where(place =>
+                place.Place.Latitude.HasValue
+                && place.Place.Longitude.HasValue
+                && (string.IsNullOrWhiteSpace(postal.StateIso)
+                    || string.IsNullOrWhiteSpace(place.Place.StateIso)
+                    || string.Equals(
+                        postal.StateIso, place.Place.StateIso,
+                        StringComparison.OrdinalIgnoreCase)))
+            .Select(place =>
+            {
+                var distance = DistanceKilometers(
+                    (double)postal.Latitude.Value,
+                    (double)postal.Longitude.Value,
+                    (double)place.Place.Latitude!.Value,
+                    (double)place.Place.Longitude!.Value);
+                var populationScore = place.Place.Population is > 0
+                    ? Math.Min(1d, Math.Log10(place.Place.Population.Value + 1d) / 7d)
+                    : 0d;
+                var score = 60d * Math.Max(0d, 1d - distance / 25d)
+                    + 40d * populationScore;
+                return new
+                {
+                    Place = place.Place,
+                    Distance = distance,
+                    Score = score
+                };
+            })
+            .Where(candidate => candidate.Distance <= 25)
+            .OrderByDescending(candidate => candidate.Score)
+            .ThenBy(candidate => candidate.Distance)
+            .ThenByDescending(candidate => candidate.Place.Population)
+            .Take(MaximumCandidatesPerObservation)
+            .Select((candidate, index) => new RankedPlaceMatch
+            {
+                Place = candidate.Place,
+                Method = "organization-to-nearest-populated-place",
+                Confidence = candidate.Distance <= 5 && candidate.Place.Population > 10_000
+                    ? "high"
+                    : "medium",
+                Score = Math.Round((decimal)candidate.Score, 4),
+                NameSimilarity = 0,
+                DistanceKilometers = candidate.Distance,
+                Rank = index + 1
+            })
+            .ToArray();
+    }
+
+    private static (int Latitude, int Longitude) CoordinateCell(
+        double latitude, double longitude) =>
+        ((int)Math.Floor(latitude), (int)Math.Floor(longitude));
 
     private static async Task<List<StoredStatisticalPlace>> LoadPlacesAsync(
         SqlConnection connection,

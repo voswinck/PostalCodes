@@ -135,8 +135,7 @@ public static class GeographicMatcher
 
         if (!statisticalKeyMatch
             && !postalCodeReferenceMatch
-            && nameSimilarity < options.MinimumNameSimilarity
-            && !administrativeMatch
+            && distance.HasValue
             && distance > options.MaximumSpatialDistanceKilometers)
         {
             return null;

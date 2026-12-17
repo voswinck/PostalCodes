@@ -321,22 +321,22 @@ public static class GermanMunicipalityWorkbookParser
     {
         return code switch
         {
-            "01" => "SH",
-            "02" => "HH",
-            "03" => "NI",
-            "04" => "HB",
-            "05" => "NW",
-            "06" => "HE",
-            "07" => "RP",
-            "08" => "BW",
-            "09" => "BY",
-            "10" => "SL",
-            "11" => "BE",
-            "12" => "BB",
-            "13" => "MV",
-            "14" => "SN",
-            "15" => "ST",
-            "16" => "TH",
+            "01" => "DE-SH",
+            "02" => "DE-HH",
+            "03" => "DE-NI",
+            "04" => "DE-HB",
+            "05" => "DE-NW",
+            "06" => "DE-HE",
+            "07" => "DE-RP",
+            "08" => "DE-BW",
+            "09" => "DE-BY",
+            "10" => "DE-SL",
+            "11" => "DE-BE",
+            "12" => "DE-BB",
+            "13" => "DE-MV",
+            "14" => "DE-SN",
+            "15" => "DE-ST",
+            "16" => "DE-TH",
             _ => null
         };
     }
