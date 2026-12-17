@@ -96,6 +96,35 @@ public sealed class SqlServerCountryDatabaseRouter
             databases = names.ToArray();
         }
 
+        await using (var connection = new SqlConnection(_controlConnectionString))
+        {
+            await connection.OpenAsync(cancellationToken);
+            var union = databases.Length == 0
+                ? """
+                  SELECT TOP (0) *
+                  FROM geo.vwPostalCode
+                  """
+                : string.Join(
+                    "\nUNION ALL\n",
+                    databases.Select(database =>
+                        $"SELECT * FROM [{database.Replace("]", "]]")}].geo.vwPostalCode"));
+            await using var create = new SqlCommand(
+                """
+                IF OBJECT_ID(N'geo.vwGlobalPostalCode', N'V') IS NULL
+                    EXEC(N'CREATE VIEW geo.vwGlobalPostalCode AS SELECT 1 AS Placeholder;');
+                """,
+                connection);
+            await create.ExecuteNonQueryAsync(cancellationToken);
+            await using var alter = new SqlCommand(
+                $"ALTER VIEW geo.vwGlobalPostalCode AS\n{union};",
+                connection)
+            {
+                CommandTimeout = 600
+            };
+            await alter.ExecuteNonQueryAsync(cancellationToken);
+        }
+    }
+
         private static async Task OptimizeCountrySchemaAsync(
             string connectionString,
             string countryIso,
@@ -103,8 +132,8 @@ public sealed class SqlServerCountryDatabaseRouter
         {
             await using var connection = new SqlConnection(connectionString);
             await connection.OpenAsync(cancellationToken);
-            if (countryIso == "GB") return;
             var drop = new List<string>();
+            drop.Add("U:ingest.CountryDatabase");
             if (countryIso != "GB")
             {
                 drop.AddRange(
@@ -145,7 +174,8 @@ public sealed class SqlServerCountryDatabaseRouter
             }
 
             await DropObjectsAsync(connection, drop, cancellationToken);
-            await RecreateGenericPostalViewAsync(connection, cancellationToken);
+            await RecreateGenericPostalViewAsync(
+                connection, countryIso, cancellationToken);
             await DropObjectsAsync(connection, drop, cancellationToken);
     }
 
@@ -181,9 +211,20 @@ public sealed class SqlServerCountryDatabaseRouter
 
         private static async Task RecreateGenericPostalViewAsync(
             SqlConnection connection,
+                string countryIso,
             CancellationToken cancellationToken)
         {
-            await using var command = new SqlCommand(GenericPostalViewSql, connection)
+            await using (var create = new SqlCommand(
+                """
+                IF OBJECT_ID(N'geo.vwPostalCode', N'V') IS NULL
+                    EXEC(N'CREATE VIEW geo.vwPostalCode AS SELECT 1 AS Placeholder;');
+                """,
+                connection))
+            {
+                await create.ExecuteNonQueryAsync(cancellationToken);
+            }
+            await using var command = new SqlCommand(
+                PostalViewSql(countryIso), connection)
             {
                 CommandTimeout = 600
             };
@@ -191,9 +232,6 @@ public sealed class SqlServerCountryDatabaseRouter
         }
 
         private const string GenericPostalViewSql = """
-            IF OBJECT_ID(N'geo.vwPostalCode', N'V') IS NULL
-                EXEC(N'CREATE VIEW geo.vwPostalCode AS SELECT 1 AS Placeholder;');
-
             ALTER VIEW geo.vwPostalCode
             AS
             WITH postalKeys AS
@@ -329,33 +367,41 @@ public sealed class SqlServerCountryDatabaseRouter
             ) AS area;
             """;
 
-        await using (var connection = new SqlConnection(_controlConnectionString))
-        {
-            await connection.OpenAsync(cancellationToken);
-            var union = databases.Length == 0
-                ? """
-                  SELECT TOP (0) *
-                  FROM geo.vwPostalCode
-                  """
-                : string.Join(
-                    "\nUNION ALL\n",
-                    databases.Select(database =>
-                        $"SELECT * FROM [{database.Replace("]", "]]")}].geo.vwPostalCode"));
-            await using var create = new SqlCommand(
-                """
-                IF OBJECT_ID(N'geo.vwGlobalPostalCode', N'V') IS NULL
-                    EXEC(N'CREATE VIEW geo.vwGlobalPostalCode AS SELECT 1 AS Placeholder;');
-                """,
-                connection);
-            await create.ExecuteNonQueryAsync(cancellationToken);
-            await using var alter = new SqlCommand(
-                $"ALTER VIEW geo.vwGlobalPostalCode AS\n{union};",
-                connection)
-            {
-                CommandTimeout = 600
-            };
-            await alter.ExecuteNonQueryAsync(cancellationToken);
-        }
+    private static string PostalViewSql(string countryIso)
+    {
+            if (countryIso != "GB") return GenericPostalViewSql;
+            var gb = GenericPostalViewSql
+                .Replace(
+                    "COALESCE(resolution.City, primaryCity.City, observation.City)",
+                    "COALESCE(royalMail.City, doogalCity.City, resolution.City, "
+                    + "primaryCity.City, observation.City)",
+                    StringComparison.Ordinal)
+                .Replace(
+                    "observation.SuburbOrAddress AS [Suburb/Address]",
+                    "COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, "
+                    + "doogal.Road) AS [Suburb/Address]",
+                    StringComparison.Ordinal)
+                .Replace(
+                    "COALESCE(primaryCity.StatKey, observation.StatKey)",
+                    "COALESCE(doogal.StatKey, primaryCity.StatKey, observation.StatKey)",
+                    StringComparison.Ordinal)
+                .Replace(
+                    "FROM observations AS observation",
+                    """
+                    FROM observations AS observation
+                    LEFT JOIN geo.RoyalMailPostcodeCity AS royalMail
+                      ON royalMail.CountryIso = observation.KeyCountryIso
+                     AND royalMail.PostalCodeNormalized = observation.PostalCodeNormalized
+                    LEFT JOIN geo.DoogalPostcodeEnrichment AS doogal
+                      ON observation.KeyCountryIso = N'GB'
+                     AND doogal.PostalCodeNormalized = observation.PostalCodeNormalized
+                    LEFT JOIN geo.DoogalPostcodeCity AS doogalCity
+                      ON observation.KeyCountryIso = N'GB'
+                     AND doogalCity.PostalCodeNormalized = observation.PostalCodeNormalized
+                
+                    """,
+                    StringComparison.Ordinal);
+            return gb;
     }
 
     public async Task FinalizeCountryIndexesAsync(

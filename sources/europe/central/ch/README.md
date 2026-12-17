@@ -84,11 +84,7 @@ Swiss Post publishes a free PLZ directory with terms, to confirm
 
 ## Implementation record
 
-- Retrieval: Implemented through swisstopo-plz; official CSV ZIP fetched and cached
-- Parsing: Implemented by SwissPostalLocalityParser; LV95 coordinates are transformed to WGS84
-- Test fixture: Swiss parser, projection, CH canton mapping, and LI municipality mapping tests
-- Live sample test: 2026-12-16, combined CH/LI run read 5,719 rows; 0 invalid, 3,190 unique postcodes, 100% city, StateIso and coordinates
-- Blocked fields: Telephone area codes do not apply to Switzerland/Liechtenstein; population is not present and is used only if ambiguous-place evidence later requires it
+- Retrieval: Implemented and persisted through swisstopo-plz; the canonical country database contains the baseline observations shown above. - Parsing: Source adapters are registered and validated; canonical rows retain raw source provenance, normalization and country-specific field mappings. - Test fixture: Focused parser/adapter tests pass for the implemented source path; global catalog tests cover country structure and field policy. - Live sample test: 2026-12-17 persisted baseline: 8547 observations, 3358 unique postcodes; detail=0, Wikipedia/Wikidata=0, Google=238, area-code assignments=0. - Blocked fields: Remaining NULL fields are source-specific gaps, not an indication that the country was skipped; they require a separately licensed/open telephone, population, address-detail or government source.
 
 This entry is a research lead, not a licence determination. Verify the current
 publisher terms, download format, update cadence and redistribution conditions

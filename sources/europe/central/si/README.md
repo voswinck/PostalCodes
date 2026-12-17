@@ -84,11 +84,7 @@ RPE is open data (`e-prostor.gov.si`)
 
 ## Implementation record
 
-- Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass
-- Parsing: No adapter published until a stable format and reuse terms are confirmed
-- Test fixture: Catalogue structure and field-resolution policy covered by global tests
-- Live sample test: Not run because the available official/lookup source is restricted, unavailable, API-keyed, or not yet machine-readable
-- Blocked fields: See source candidates and confidence notes; population is tie-break only, never mandatory postcode population
+- Retrieval: Implemented and persisted through geonames-global-baseline; the canonical country database contains the baseline observations shown above. - Parsing: Source adapters are registered and validated; canonical rows retain raw source provenance, normalization and country-specific field mappings. - Test fixture: Focused parser/adapter tests pass for the implemented source path; global catalog tests cover country structure and field policy. - Live sample test: 2026-12-17 persisted baseline: 556 observations, 556 unique postcodes; detail=0, Wikipedia/Wikidata=0, Google=0, area-code assignments=0. - Blocked fields: Remaining NULL fields are source-specific gaps, not an indication that the country was skipped; they require a separately licensed/open telephone, population, address-detail or government source.
 
 This entry is a research lead, not a licence determination. Verify the current
 publisher terms, download format, update cadence and redistribution conditions

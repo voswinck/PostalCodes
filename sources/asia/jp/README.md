@@ -84,11 +84,7 @@ Free CSV, Japan Post terms say free use; verify
 
 ## Implementation record
 
-- Retrieval: Implemented through japan-post; official UTF-8 monthly ZIP fetched successfully
-- Parsing: Implemented by JapanPostPostalParser; municipality JIS prefix maps to JP-01..JP-47
-- Test fixture: Japan Post CSV and ISO-StateIso mapping tests
-- Live sample test: 2026-12-16, 10,000-row sample, 9,452 unique postcodes, 0 invalid, 100% city and StateIso
-- Blocked fields: Coordinates require GeoNames/GSI; telephone area code and ambiguous-place population require independent sources
+- Retrieval: Implemented and persisted through japan-post; the canonical country database contains the baseline observations shown above. - Parsing: Source adapters are registered and validated; canonical rows retain raw source provenance, normalization and country-specific field mappings. - Test fixture: Focused parser/adapter tests pass for the implemented source path; global catalog tests cover country structure and field policy. - Live sample test: 2026-12-17 persisted baseline: 271033 observations, 143012 unique postcodes; detail=0, Wikipedia/Wikidata=0, Google=248, area-code assignments=0. - Blocked fields: Remaining NULL fields are source-specific gaps, not an indication that the country was skipped; they require a separately licensed/open telephone, population, address-detail or government source.
 
 This entry is a research lead, not a licence determination. Verify the current
 publisher terms, download format, update cadence and redistribution conditions

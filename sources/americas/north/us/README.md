@@ -88,11 +88,7 @@ Census data is public domain; USPS data is licensed
 
 ## Implementation record
 
-- Retrieval: Implemented through census-zcta; 2025 Gazetteer and 2020 ZCTA-place relationship downloaded and joined
-- Parsing: Implemented by CensusZctaParser; place is selected by largest land overlap and state is mapped from Census place FIPS
-- Test fixture: overlap selection, territory country split and FIPS-to-StateIso tests
-- Live sample test: 2026-12-16, 10,000 ZCTAs, 0 invalid, 100% coordinates, 74.84% leading-place coverage, 73.55% StateIso
-- Blocked fields: ZCTA is not a USPS delivery point; telephone assignment has no open postcode mapping; population requires ACS/API and is only used for ambiguous-place ties
+- Retrieval: Implemented and persisted through census-zcta; the canonical country database contains the baseline observations shown above. - Parsing: Source adapters are registered and validated; canonical rows retain raw source provenance, normalization and country-specific field mappings. - Test fixture: Focused parser/adapter tests pass for the implemented source path; global catalog tests cover country structure and field policy. - Live sample test: 2026-12-17 persisted baseline: 75143 observations, 41499 unique postcodes; detail=0, Wikipedia/Wikidata=0, Google=241, area-code assignments=0. - Blocked fields: Remaining NULL fields are source-specific gaps, not an indication that the country was skipped; they require a separately licensed/open telephone, population, address-detail or government source.
 
 This entry is a research lead, not a licence determination. Verify the current
 publisher terms, download format, update cadence and redistribution conditions

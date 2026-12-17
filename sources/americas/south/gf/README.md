@@ -84,11 +84,7 @@ see FR
 
 ## Implementation record
 
-- Retrieval: Implemented through French-postal-code; official French postal cities dataset fetched
-- Parsing: Implemented by the shared French adapter with overseas department-to-ISO country mapping
-- Test fixture: country-code and calling-code mapping tests
-- Live sample test: 2026-12-16, combined overseas run read 298 records/275 unique postcodes, 0 invalid, 100% city and coordinates; StateIso intentionally NULL for independent ISO territory
-- Blocked fields: Telephone area code and ambiguous-place population require independent La Poste/INSEE/telecom evidence
+- Retrieval: Implemented and persisted through French-postal-code; the canonical country database contains the baseline observations shown above. - Parsing: Source adapters are registered and validated; canonical rows retain raw source provenance, normalization and country-specific field mappings. - Test fixture: Focused parser/adapter tests pass for the implemented source path; global catalog tests cover country structure and field policy. - Live sample test: 2026-12-17 persisted baseline: 102 observations, 77 unique postcodes; detail=0, Wikipedia/Wikidata=0, Google=2, area-code assignments=0. - Blocked fields: Remaining NULL fields are source-specific gaps, not an indication that the country was skipped; they require a separately licensed/open telephone, population, address-detail or government source.
 
 This entry is a research lead, not a licence determination. Verify the current
 publisher terms, download format, update cadence and redistribution conditions

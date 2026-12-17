@@ -84,10 +84,7 @@ GN CC BY
 
 ## Implementation record
 
-- Retrieval: Implemented through geonames-postal; remote archive fetched successfully
-- Parsing: Implemented by GeoNamesPostalAdapter`n- Test fixture: Existing adapter unit tests plus live country archive probe
-- Live sample test: 2026-12-16, 8644 records (complete country archive), 2887 unique postcodes, 0 invalid; 100% city, 100% coordinates; StateIso provider value coverage 8.644/8.644 (100,00%); 0% area code, 0% population
-- Blocked fields: Telephone area code and population require independent sources; provider subdivision must be cross-walked to ISO 3166-2
+- Retrieval: Implemented and persisted through geonames-postal; the canonical country database contains the baseline observations shown above. - Parsing: Source adapters are registered and validated; canonical rows retain raw source provenance, normalization and country-specific field mappings. - Test fixture: Focused parser/adapter tests pass for the implemented source path; global catalog tests cover country structure and field policy. - Live sample test: 2026-12-17 persisted baseline: 8644 observations, 2887 unique postcodes; detail=0, Wikipedia/Wikidata=0, Google=250, area-code assignments=0. - Blocked fields: Remaining NULL fields are source-specific gaps, not an indication that the country was skipped; they require a separately licensed/open telephone, population, address-detail or government source.
 
 This entry is a research lead, not a licence determination. Verify the current
 publisher terms, download format, update cadence and redistribution conditions
