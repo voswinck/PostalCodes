@@ -41,6 +41,7 @@ static async Task<int> RunAsync(string[] args)
             "ingest-geoboundaries-state" => await IngestGeoBoundariesStateAsync(options),
             "ingest-us-area-code-geolocation" => await IngestUsAreaCodeGeolocationAsync(options),
             "ingest-ca-area-code-geolocation" => await IngestCanadianAreaCodesAsync(options),
+            "ingest-statcan-boundaries" => await IngestStatCanBoundariesAsync(options),
             "improve-global-quality" => await ImproveGlobalQualityAsync(options),
             "register-country-databases" => await RegisterCountryDatabasesAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
@@ -662,6 +663,21 @@ static async Task<int> IngestCanadianAreaCodesAsync(
     return 0;
 }
 
+static async Task<int> IngestStatCanBoundariesAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    var service = new StatCanBoundaryIngestionService(
+        GetConnectionString(options));
+    var result = await service.RunAsync(
+        GetOption(options, "directory", Path.Combine(
+            "cache", "statcan-boundaries")),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"Statistics Canada boundaries read: {result.Read:N0}; "
+        + $"written: {result.Written:N0}");
+    return 0;
+}
+
 static async Task<int> ImproveGlobalQualityAsync(IReadOnlyDictionary<string, string> options)
 {
     var countries = GetOption(options, "countries", string.Empty)
@@ -1036,6 +1052,8 @@ static void PrintHelp()
            ingest-ca-area-code-geolocation
                [--connection <country-database-connection-string>]
                [--cache <directory>]
+           ingest-statcan-boundaries [--directory <extracted-boundaries-directory>]
+               [--connection <country-database-connection-string>]
            improve-global-quality [--countries US,CA] [--google-max-calls 12000]
                [--skip-wikidata] [--connection <connection-string>]
            register-country-databases --countries US,CA

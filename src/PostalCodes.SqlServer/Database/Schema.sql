@@ -511,6 +511,53 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'stats.StatisticalBoundary', N'U') IS NULL
+BEGIN
+    CREATE TABLE stats.StatisticalBoundary
+    (
+        StatisticalBoundaryId bigint IDENTITY(1,1) NOT NULL
+            CONSTRAINT PK_StatisticalBoundary PRIMARY KEY,
+        SourceId nvarchar(80) NOT NULL
+            CONSTRAINT FK_StatisticalBoundary_DataSource
+            REFERENCES ingest.DataSource(SourceId),
+        SourceVersion nvarchar(100) NOT NULL,
+        CountryIso char(2) NOT NULL,
+        BoundaryType nvarchar(20) NOT NULL,
+        BoundaryKey nvarchar(100) NOT NULL,
+        [Name] nvarchar(200) NULL,
+        StateIso nvarchar(20) NULL,
+        Boundary geometry NOT NULL,
+        Latitude decimal(9,6) NULL,
+        Longitude decimal(9,6) NULL,
+        SourceUrl nvarchar(2048) NOT NULL,
+        RetrievedAtUtc datetimeoffset(7) NOT NULL,
+        CONSTRAINT UQ_StatisticalBoundary
+            UNIQUE (SourceId, SourceVersion, BoundaryType, BoundaryKey)
+    );
+    CREATE SPATIAL INDEX SX_StatisticalBoundary_Geometry
+        ON stats.StatisticalBoundary(Boundary)
+        USING GEOMETRY_AUTO_GRID
+        WITH (BOUNDING_BOX = (-180, 40, -40, 84));
+    CREATE INDEX IX_StatisticalBoundary_Lookup
+        ON stats.StatisticalBoundary(CountryIso, BoundaryType, StateIso);
+END;
+GO
+
+IF OBJECT_ID(N'stats.StatisticalBoundary', N'U') IS NOT NULL
+   AND NOT EXISTS
+   (
+       SELECT 1 FROM sys.indexes
+       WHERE object_id = OBJECT_ID(N'stats.StatisticalBoundary')
+         AND name = N'SX_StatisticalBoundary_Geometry'
+   )
+BEGIN
+    CREATE SPATIAL INDEX SX_StatisticalBoundary_Geometry
+        ON stats.StatisticalBoundary(Boundary)
+        USING GEOMETRY_AUTO_GRID
+        WITH (BOUNDING_BOX = (-180, 40, -40, 84));
+END;
+GO
+
 IF OBJECT_ID(N'stats.IrishTownBoundary', N'U') IS NULL
 BEGIN
     CREATE TABLE stats.IrishTownBoundary
