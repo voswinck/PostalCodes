@@ -72,6 +72,16 @@ Maa-amet data is open
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
+## Current database snapshot
+
+- Canonical observations: **5398**
+- Unique postcodes: **5293**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **1814**
+- Google exact-postcode resolutions: **59**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

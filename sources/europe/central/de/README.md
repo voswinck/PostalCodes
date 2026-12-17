@@ -72,6 +72,16 @@ OSM data is ODbL; GN CC BY
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
+## Current database snapshot
+
+- Canonical observations: **23296**
+- Unique postcodes: **10815**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **120**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

@@ -72,6 +72,16 @@ Swiss Post publishes a free PLZ directory with terms, to confirm
 - Status: Ingested.
 - Enrichment/result: swisstopo-plz: read 5.699, written 4.061, rejected 0; GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
+## Current database snapshot
+
+- Canonical observations: **8547**
+- Unique postcodes: **3358**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **238**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through swisstopo-plz; official CSV ZIP fetched and cached

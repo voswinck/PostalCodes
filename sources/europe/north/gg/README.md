@@ -72,6 +72,16 @@ UK PAF format; GN GG
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 7; ranked 14, candidates 13
 
+## Current database snapshot
+
+- Canonical observations: **14**
+- Unique postcodes: **10**
+- Separate detail-tier rows: **3300**
+- Wikipedia/Wikidata resolutions: **3**
+- Google exact-postcode resolutions: **2**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

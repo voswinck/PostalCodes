@@ -76,6 +76,16 @@ GN CC BY
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 15; ranked 133, candidates 170; NANPA definitions 476, postcode assignments 133
 
+## Current database snapshot
+
+- Canonical observations: **133**
+- Unique postcodes: **102**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **133**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

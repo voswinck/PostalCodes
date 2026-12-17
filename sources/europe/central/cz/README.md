@@ -72,6 +72,16 @@ RÚIAN is open data under CC BY 4.0 per ČÚZK, to confirm
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
+## Current database snapshot
+
+- Canonical observations: **15507**
+- Unique postcodes: **2694**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **2**
+- Google exact-postcode resolutions: **249**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

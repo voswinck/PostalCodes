@@ -72,6 +72,16 @@ RPE is open data (`e-prostor.gov.si`)
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 5.912; ranked 556, candidates 1.007
 
+## Current database snapshot
+
+- Canonical observations: **556**
+- Unique postcodes: **556**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

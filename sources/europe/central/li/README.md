@@ -72,6 +72,16 @@ see CH
 - Status: Ingested.
 - Enrichment/result: swisstopo-plz: read 20, written 13, rejected 0; GeoNames places: 16; ranked 26, candidates 19
 
+## Current database snapshot
+
+- Canonical observations: **26**
+- Unique postcodes: **13**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **13**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through swisstopo-plz; official CSV ZIP fetched and cached

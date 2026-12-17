@@ -72,6 +72,16 @@ Open data, free, licence terms on dawa.dk
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
+## Current database snapshot
+
+- Canonical observations: **1159**
+- Unique postcodes: **1159**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **1021**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

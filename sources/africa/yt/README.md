@@ -71,6 +71,16 @@ see FR
 - Status: Ingested.
 - Enrichment/result: french-postal-code: read 18, written 18, rejected 0; GeoNames places: 72; ranked 39, candidates 20
 
+## Current database snapshot
+
+- Canonical observations: **39**
+- Unique postcodes: **11**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **6**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

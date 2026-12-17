@@ -72,6 +72,16 @@ UK/Royal Mail terms may apply; verify Jersey Post terms before redistribution.
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 5; ranked 5, candidates 1
 
+## Current database snapshot
+
+- Canonical observations: **5**
+- Unique postcodes: **4**
+- Separate detail-tier rows: **3233**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **1**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

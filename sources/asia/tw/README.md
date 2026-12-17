@@ -62,7 +62,17 @@ Open data on data.gov.tw, check licence
 
 ## Follow-up search
 
-`ä¸­è¯éƒµæ”¿ 郵遞區號 è³‡æ–™ä¸‹è¼‰ æ”¿åºœè³‡æ–™é–‹æ”¾å¹³è‡º`
+`中華郵政 郵遞區號 資料下載 政府資料開放平台`
+
+## Current database snapshot
+
+- Canonical observations: **0**
+- Unique postcodes: **0**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: blocked
 
 ## Implementation record
 

@@ -107,7 +107,11 @@ public sealed class GlobalSourceCatalogTests
                     throwOnInvalidBytes: true).GetString(bytes);
                 return markers
                     .Where(marker => text.Contains(marker, StringComparison.Ordinal))
-                    .Select(marker => $"{path}: {marker}");
+                    .Select(marker => $"{path}: {marker}")
+                    .Concat(text.Any(character => char.IsControl(character)
+                                                  && character is not '\r' and not '\n' and not '\t')
+                        ? new[] { $"{path}: control character" }
+                        : Array.Empty<string>());
             })
             .ToArray();
 

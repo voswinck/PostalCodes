@@ -72,6 +72,16 @@ see NO
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 9; ranked 8, candidates 24
 
+## Current database snapshot
+
+- Canonical observations: **8**
+- Unique postcodes: **8**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

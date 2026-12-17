@@ -72,6 +72,16 @@ GN CC BY
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 417; ranked 494, candidates 3.915
 
+## Current database snapshot
+
+- Canonical observations: **494**
+- Unique postcodes: **489**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **366**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

@@ -44,6 +44,8 @@ public sealed class SqlServerCountryDatabaseRouter
         {
             await repository.InitializeAsync(cancellationToken);
         }
+        await OptimizeCountrySchemaAsync(
+            countryConnection, countryIso.ToUpperInvariant(), cancellationToken);
 
         await EnsureControlSchemaAsync(cancellationToken);
         await using (var connection = new SqlConnection(_controlConnectionString))
@@ -93,6 +95,239 @@ public sealed class SqlServerCountryDatabaseRouter
                 names.Add(reader.GetString(0));
             databases = names.ToArray();
         }
+
+        private static async Task OptimizeCountrySchemaAsync(
+            string connectionString,
+            string countryIso,
+            CancellationToken cancellationToken)
+        {
+            await using var connection = new SqlConnection(connectionString);
+            await connection.OpenAsync(cancellationToken);
+            if (countryIso == "GB") return;
+            var drop = new List<string>();
+            if (countryIso != "GB")
+            {
+                drop.AddRange(
+                [
+                    "V:geo.vwGbLocalityEnrichment",
+                    "V:telephony.vwUkPostalAreaCodeEstimate",
+                    "U:telephony.UkTelephoneDirectoryEntry",
+                    "U:geo.GbLicensedLocalityScope",
+                    "U:geo.GbWikipediaPostcodeArea",
+                    "U:stats.GbWikipediaPlace",
+                    "U:geo.RoyalMailPostcodeCity",
+                    "U:geo.DoogalPostcodeEnrichment",
+                    "U:geo.DoogalPostcodeSnapshot",
+                    "U:geo.DoogalPostcodeCity"
+                ]);
+            }
+            if (countryIso != "DE")
+            {
+                drop.AddRange(
+                [
+                    "U:geo.PostalCodesNetEnrichment",
+                    "U:geo.PlzPostleitzahlCity",
+                    "U:geo.WikipediaEnclaveEnrichment"
+                ]);
+            }
+            if (countryIso != "IE")
+            {
+                drop.AddRange(
+                [
+                    "V:stats.vwIrishTownPostalPointMatch",
+                    "V:stats.vwIrishPostalTownCoverage",
+                    "V:geo.vwIrishWikipediaRoutingTown",
+                    "U:stats.IrishTownPostalPointMatch",
+                    "U:stats.IrishTownBoundary",
+                    "U:geo.IrishWikipediaRoutingCounty",
+                    "U:geo.IrishWikipediaRoutingTown"
+                ]);
+            }
+
+            await DropObjectsAsync(connection, drop, cancellationToken);
+            await RecreateGenericPostalViewAsync(connection, cancellationToken);
+            await DropObjectsAsync(connection, drop, cancellationToken);
+    }
+
+    private static async Task DropObjectsAsync(
+            SqlConnection connection,
+            IReadOnlyCollection<string> entries,
+            CancellationToken cancellationToken)
+    {
+            foreach (var entry in entries)
+            {
+                var objectType = entry[..1];
+                var objectName = entry[2..];
+                await using var command = new SqlCommand(
+                    $"""
+                     IF OBJECT_ID(N'{objectName}', N'{objectType}') IS NOT NULL
+                         DROP {(objectType == "V" ? "VIEW" : "TABLE")} {objectName};
+                     """,
+                    connection)
+                {
+                    CommandTimeout = 180
+                };
+                try
+                {
+                    await command.ExecuteNonQueryAsync(cancellationToken);
+                }
+                catch (SqlException exception)
+                    when (exception.Number is 3729 or 3730)
+                {
+                    // The owning country view still depends on the object.
+                }
+            }
+        }
+
+        private static async Task RecreateGenericPostalViewAsync(
+            SqlConnection connection,
+            CancellationToken cancellationToken)
+        {
+            await using var command = new SqlCommand(GenericPostalViewSql, connection)
+            {
+                CommandTimeout = 600
+            };
+            await command.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        private const string GenericPostalViewSql = """
+            IF OBJECT_ID(N'geo.vwPostalCode', N'V') IS NULL
+                EXEC(N'CREATE VIEW geo.vwPostalCode AS SELECT 1 AS Placeholder;');
+
+            ALTER VIEW geo.vwPostalCode
+            AS
+            WITH postalKeys AS
+            (
+                SELECT CountryIso, PostalCodeNormalized
+                FROM geo.PostalCodeObservation
+                GROUP BY CountryIso, PostalCodeNormalized
+            ),
+            observations AS
+            (
+                SELECT
+                    observation.*,
+                    postalKey.CountryIso AS KeyCountryIso
+                FROM postalKeys AS postalKey
+                CROSS APPLY
+                (
+                    SELECT TOP (1) alternative.ObservationId
+                    FROM geo.PostalCodeObservation AS alternative
+                    INNER JOIN ingest.DataSource AS source
+                        ON source.SourceId = alternative.SourceId
+                    WHERE alternative.CountryIso = postalKey.CountryIso
+                      AND alternative.PostalCodeNormalized = postalKey.PostalCodeNormalized
+                      AND source.IsActive = 1
+                    ORDER BY source.Priority,
+                             alternative.CoordinateAddressCount DESC,
+                             alternative.RetrievedAtUtc DESC,
+                             alternative.City,
+                             alternative.ObservationId
+                ) AS winner
+                INNER JOIN geo.PostalCodeObservation AS observation
+                    ON observation.ObservationId = winner.ObservationId
+            )
+            SELECT
+                observation.ObservationId,
+                observation.KeyCountryIso AS CountryIso,
+                COALESCE(resolution.StateIso, observation.StateIso) AS StateIso,
+                observation.PostalCode,
+                CAST(COALESCE(resolution.City, primaryCity.City, observation.City)
+                    AS nvarchar(200)) AS City,
+                observation.SuburbOrAddress AS [Suburb/Address],
+                COALESCE(resolution.Latitude, observation.Latitude) AS Latitude,
+                COALESCE(resolution.Longitude, observation.Longitude) AS Longitude,
+                observation.Hasc,
+                observation.HascRegionName,
+                CAST(COALESCE(primaryCity.StatKey, observation.StatKey)
+                    AS nvarchar(100)) AS StatKey,
+                COALESCE(primaryCity.Population, observation.Population) AS Population,
+                primaryCity.PopulationYear,
+                CAST(primaryCity.PopulationGeography AS nvarchar(200)) AS PopulationGeography,
+                observation.TimeZone,
+                CAST(COALESCE(resolution.City, primaryCity.City, observation.City)
+                    AS nvarchar(200)) AS LeadingCity,
+                followUp.FollowUpCities,
+                COALESCE(area.CountryCallingCode, observation.CountryCallingCode)
+                    AS CountryCallingCode,
+                CAST(CASE
+                    WHEN COALESCE(area.CountryCallingCode, observation.CountryCallingCode)
+                         IS NOT NULL
+                     AND COALESCE(area.AreaCode, observation.AreaCode) IS NOT NULL
+                    THEN CONCAT(
+                        COALESCE(area.CountryCallingCode, observation.CountryCallingCode),
+                        ' ',
+                        COALESCE(area.AreaCode, observation.AreaCode))
+                    ELSE COALESCE(
+                        area.AreaCode, observation.AreaCode,
+                        observation.CountryCallingCode, area.CountryCallingCode)
+                END AS nvarchar(61)) AS InternationalAreaCode,
+                COALESCE(area.AreaCode, observation.AreaCode) AS AreaCode,
+                observation.CoordinateAccuracy,
+                COALESCE(resolution.SourceId, observation.CoordinateSource)
+                    AS CoordinateSource,
+                observation.CoordinateAddressCount,
+                observation.SourceId,
+                observation.SourceUrl,
+                observation.RetrievedAtUtc,
+                CAST(primaryCity.StatKeyYear AS int) AS StatKeyYear,
+                CAST(primaryCity.StatKeySourceUrl AS nvarchar(2048)) AS StatKeySourceUrl,
+                CAST(NULL AS nvarchar(2048)) AS AddressSourceUrl,
+                CAST(primaryCity.PopulationSourceUrl AS nvarchar(2048))
+                    AS PopulationSourceUrl
+            FROM observations AS observation
+            OUTER APPLY
+            (
+                SELECT TOP (1)
+                    candidate.City, candidate.StateIso, candidate.Latitude,
+                    candidate.Longitude, candidate.SourceId
+                FROM geo.PostalCodeResolution AS candidate
+                WHERE candidate.CountryIso = observation.KeyCountryIso
+                  AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+                ORDER BY candidate.PrecisionScore DESC,
+                         candidate.RetrievedAtUtc DESC, candidate.ResolutionId DESC
+            ) AS resolution
+            OUTER APPLY
+            (
+                SELECT TOP (1)
+                    place.Name AS City, place.StatKey, place.Population,
+                    place.PopulationYear, place.PopulationGeography,
+                    place.RetrievedAtUtc,
+                    CAST(NULL AS int) AS StatKeyYear,
+                    place.SourceUrl AS StatKeySourceUrl,
+                    place.SourceUrl AS PopulationSourceUrl
+                FROM geo.PostalCityCandidate AS candidate
+                INNER JOIN stats.StatisticalPlace AS place
+                    ON place.StatisticalPlaceId = candidate.StatisticalPlaceId
+                WHERE candidate.ObservationId = observation.ObservationId
+                ORDER BY candidate.IsPrimary DESC,
+                         candidate.CandidateRank, candidate.MatchScore DESC
+            ) AS primaryCity
+            OUTER APPLY
+            (
+                SELECT STRING_AGG(
+                    CAST(CONCAT(place.Name, N' (rank ', candidate.CandidateRank, N')')
+                        AS nvarchar(max)),
+                    N' | ')
+                    WITHIN GROUP (ORDER BY candidate.CandidateRank) AS FollowUpCities
+                FROM geo.PostalCityCandidate AS candidate
+                INNER JOIN stats.StatisticalPlace AS place
+                    ON place.StatisticalPlaceId = candidate.StatisticalPlaceId
+                WHERE candidate.ObservationId = observation.ObservationId
+                  AND candidate.CandidateRank > 1
+            ) AS followUp
+            OUTER APPLY
+            (
+                SELECT TOP (1) definition.AreaCode, definition.CountryCallingCode
+                FROM telephony.PostalAreaCodeAssignment AS assignment
+                INNER JOIN telephony.AreaCodeDefinition AS definition
+                    ON definition.AreaCodeDefinitionId = assignment.AreaCodeDefinitionId
+                WHERE assignment.ObservationId = observation.ObservationId
+                ORDER BY assignment.IsPrimary DESC,
+                         COALESCE(assignment.MatchScore, 0) DESC,
+                         assignment.CandidateRank,
+                         definition.AreaCode
+            ) AS area;
+            """;
 
         await using (var connection = new SqlConnection(_controlConnectionString))
         {

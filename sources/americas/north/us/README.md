@@ -76,6 +76,16 @@ Census data is public domain; USPS data is licensed
 - Status: Ingested.
 - Enrichment/result: GeoNames source plus official US Census ZCTA 2025: 33,653 rows, 0 rejected; population remains place-bound/tie-break only.
 
+## Current database snapshot
+
+- Canonical observations: **75143**
+- Unique postcodes: **41499**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **241**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through census-zcta; 2025 Gazetteer and 2020 ZCTA-place relationship downloaded and joined

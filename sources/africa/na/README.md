@@ -64,6 +64,16 @@ unknown
 
 `NamPost postal codes`
 
+## Current database snapshot
+
+- Canonical observations: **0**
+- Unique postcodes: **0**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: blocked
+
 ## Implementation record
 
 - Retrieval: Implemented through `nampost`; public official region table fetched and cached

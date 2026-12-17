@@ -71,6 +71,16 @@ GN CC BY
 - Status: OverLimit.
 - Enrichment/result: Above 50.000-row full-ingestion threshold.
 
+## Current database snapshot
+
+- Canonical observations: **81058**
+- Unique postcodes: **8266**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **3749**
+- Google exact-postcode resolutions: **177**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

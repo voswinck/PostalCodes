@@ -62,6 +62,16 @@ Record-only until an official postal authority or UPU source is verified.
 
 `Antarctica postal code BIQQ 1ZZ`
 
+## Current database snapshot
+
+- Canonical observations: **0**
+- Unique postcodes: **0**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: blocked
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

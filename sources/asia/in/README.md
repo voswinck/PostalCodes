@@ -71,6 +71,16 @@ OGD India licence (GODL-India), to confirm
 - Status: OverLimit.
 - Enrichment/result: Above 50.000-row full-ingestion threshold.
 
+## Current database snapshot
+
+- Canonical observations: **155558**
+- Unique postcodes: **19238**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **240**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

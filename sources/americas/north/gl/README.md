@@ -72,6 +72,16 @@ GN CC BY
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 94; ranked 33, candidates 28
 
+## Current database snapshot
+
+- Canonical observations: **33**
+- Unique postcodes: **33**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **18**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

@@ -64,6 +64,16 @@ unknown
 
 `Eswatini Post postal codes`
 
+## Current database snapshot
+
+- Canonical observations: **0**
+- Unique postcodes: **0**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: blocked
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

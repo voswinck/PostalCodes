@@ -72,6 +72,16 @@ ABS data is CC BY 4.0, to confirm. POA is an approximation of postcodes
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
+## Current database snapshot
+
+- Canonical observations: **18559**
+- Unique postcodes: **3170**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **2673**
+- Google exact-postcode resolutions: **209**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

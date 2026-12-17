@@ -98,7 +98,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | FR | France | europe/west/fr | A | `https://www.data.gouv.fr/fr/datasets/base-officielle-des-codes-postaux/` (HTTP 200); La Poste dataset on the same portal; BAN (`adresse.data.gouv.fr`) | S (commune), U (BAN) | Licence Ouverte / ODbL on the La Poste dataset, to confirm | H | `base officielle des codes postaux La Poste data.gouv` |
 | DE | Germany | europe/central/de | A | Deutsche Post has no free official list; open route is OSM-derived or the federal geodata portal; GN DE | S | OSM data is ODbL; GN CC BY | M | `Deutschland Postleitzahlen Open Data Gebiete` |
 | GI | Gibraltar | europe/south/gi | A | Gibraltar Post (`royalgibraltar.post`) single code GX11 1AA; GN GI | single | n/a | H | `Gibraltar postcode GX11 1AA` |
-| GR | Greece | europe/south/gr | A | ELTA (`elta.gr`) and ELSTAT; no GN | S | unknown | L | `Î•Î›Î¤Î‘ Ï„Î±Ï‡Ï…Î´ÏÎ¿Î¼Î¹ÎºÎ¿Î¯ ÎºÏŽÎ´Î¹ÎºÎµÏ‚ Î»Î¯ÏƒÏ„Î±` |
+| GR | Greece | europe/south/gr | A | ELTA (`elta.gr`) and ELSTAT; no GN | S | unknown | L | `ΕΛΤΑ ταχυδρομικοί κώδικες λίστα` |
 | GG | Guernsey | europe/north/gg | O | Guernsey Post (`guernseypost.com`); GN GG | U | UK PAF format; GN GG | M | `Guernsey postcodes list GY` |
 | HU | Hungary | europe/central/hu | A | Magyar Posta (`posta.hu`) irányítószám list; GN HU | S | GN CC BY | M | `Magyar Posta irányítószám törzs letöltés` |
 | IS | Iceland | europe/north/is | A | Íslandspóstur/Pósturinn (`postur.is`) and Registers Iceland HMS (`hms.is`); GN IS | S | HMS data open | M | `Pósturinn póstnúmeraskrá opin gögn` |
@@ -146,7 +146,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | BT | Bhutan | asia/bt | A | Bhutan Post; GN missing | S | unknown | L | `Bhutan Post postal code list` |
 | BN | Brunei | asia/bn | A | Brunei Postal Services; no GN | S | unknown | L | `Brunei postcode list Postal Services` |
 | KH | Cambodia | asia/kh | R | Cambodia Post; no GN | A | unknown | L | `Cambodia postal codes list` |
-| CN | China | asia/cn | A | China Post (`chinapost.com.cn`); NBS administrative codes; GN CN (only codes ending 00) | S | Full China Post code list is restricted. GN partial | M | `ä¸­å›½é‚®æ”¿ç¼–ç  æŸ¥è¯¢ æ•°æ®` |
+| CN | China | asia/cn | A | China Post (`chinapost.com.cn`); NBS administrative codes; GN CN (only codes ending 00) | S | Full China Post code list is restricted. GN partial | M | `中国邮政编码 查询 数据` |
 | GE | Georgia | asia/ge | R | Georgian Post (`gpost.ge`); GN missing | S | unknown | L | `Georgian Post postal codes list` |
 | HK | Hong Kong | asia/hk | A | No postal code system | none | see section 5; GN lists HK | H | `Hong Kong postal code system` |
 | IN | India | asia/in | A | India Post PIN directory on `data.gov.in` (All India Pincode Directory); GN IN | S | OGD India licence (GODL-India), to confirm | H | `data.gov.in all India pincode directory` |
@@ -158,7 +158,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | JO | Jordan | asia/jo | R | Jordan Post; GN missing | S | unknown | L | `Jordan Post postal code list` |
 | KZ | Kazakhstan | asia/kz | R | Kazpost (`post.kz`); GN missing | U | unknown | L | `Казпочта почтовые индексы список` |
 | KP | North Korea | asia/kp | R | No code system | none | see section 5 | M | n/a |
-| KR | South Korea | asia/kr | A | Korea Post (`epost.go.kr`, HTTP 200) road-name zip code DB; juso.go.kr; GN KR | U | Korea Post provides a free zip-code database download with terms; verify | H | `ìš°íŽ¸ë²ˆí˜¸ DB ë‹¤ìš´ë¡œë“œ ìš°ì²´êµ­ ë„ë¡œëª…ì£¼ì†Œ` |
+| KR | South Korea | asia/kr | A | Korea Post (`epost.go.kr`, HTTP 200) road-name zip code DB; juso.go.kr; GN KR | U | Korea Post provides a free zip-code database download with terms; verify | H | `우편번호 DB 다운로드 우체국 도로명주소` |
 | KW | Kuwait | asia/kw | R | Kuwait Post; GN missing | S | unknown | L | `Kuwait postal code list` |
 | KG | Kyrgyzstan | asia/kg | R | Kyrgyz Post; GN missing | S | unknown | L | `Kyrgyz Post postal indexes list` |
 | LA | Laos | asia/la | R | Lao Post; GN missing | S | unknown | L | `Lao postal codes list` |
@@ -178,7 +178,7 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | SG | Singapore | asia/sg | A | Singapore Post (`singpost.com`); data.gov.sg / OneMap; GN SG | U | data.gov.sg Singapore Open Data Licence, verify; `mti.gov.sg` returned 200 | M | `OneMap SG postal code open data` |
 | LK | Sri Lanka | asia/lk | A | Sri Lanka Post; GN LK | S | GN CC BY | M | `Sri Lanka Post postal codes list` |
 | SY | Syria | asia/sy | R | no code system | none | see section 5 | M | n/a |
-| TW | Taiwan | asia/tw | A | Chunghwa Post (`post.gov.tw`) 3+2/3+3 zip files; data.gov.tw | S, U | Open data on data.gov.tw, check licence | M | `ä¸­è¯éƒµæ”¿ 郵遞區號 è³‡æ–™ä¸‹è¼‰ æ”¿åºœè³‡æ–™é–‹æ”¾å¹³è‡º` |
+| TW | Taiwan | asia/tw | A | Chunghwa Post (`post.gov.tw`) 3+2/3+3 zip files; data.gov.tw | S, U | Open data on data.gov.tw, check licence | M | `中華郵政 郵遞區號 資料下載 政府資料開放平台` |
 | TJ | Tajikistan | asia/tj | R | Tajik Post; GN missing | S | unknown | L | `Tajik postal codes list` |
 | TH | Thailand | asia/th | A | Thailand Post (`thailandpost.com`); GN TH | S | GN CC BY | M | `Thailand Post à¸£à¸«à¸±à¸ªà¹„à¸›à¸£à¸©à¸“à¸µà¸¢à¹Œ à¸‚à¹‰à¸­à¸¡à¸¹à¸¥` |
 | TL | Timor-Leste | asia/tl | R | no code system | none | see section 5 | M | n/a |

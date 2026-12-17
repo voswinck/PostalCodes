@@ -71,6 +71,16 @@ GN CC BY
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
 
+## Current database snapshot
+
+- Canonical observations: **1349**
+- Unique postcodes: **1349**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **334**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

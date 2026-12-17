@@ -76,6 +76,16 @@ Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold; NANPA definitions 476, postcode assignments 0
 
+## Current database snapshot
+
+- Canonical observations: **1657**
+- Unique postcodes: **1653**
+- Separate detail-tier rows: **900676**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **1**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass

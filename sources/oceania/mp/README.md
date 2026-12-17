@@ -71,6 +71,16 @@ see US
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 14; ranked 3, candidates 4; NANPA definitions 476, postcode assignments 3
 
+## Current database snapshot
+
+- Canonical observations: **3**
+- Unique postcodes: **3**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **3**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

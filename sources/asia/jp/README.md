@@ -72,6 +72,16 @@ Free CSV, Japan Post terms say free use; verify
 - Status: OverLimit.
 - Enrichment/result: Above 50.000-row full-ingestion threshold.
 
+## Current database snapshot
+
+- Canonical observations: **271033**
+- Unique postcodes: **143012**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **248**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through japan-post; official UTF-8 monthly ZIP fetched successfully

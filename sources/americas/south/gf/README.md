@@ -72,9 +72,19 @@ see FR
 - Status: Ingested.
 - Enrichment/result: french-postal-code: read 25, written 25, rejected 0; GeoNames places: 23; ranked 102, candidates 122
 
+## Current database snapshot
+
+- Canonical observations: **102**
+- Unique postcodes: **77**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **2**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
-- Retrieval: Implemented through rench-postal-code; official French postal cities dataset fetched
+- Retrieval: Implemented through French-postal-code; official French postal cities dataset fetched
 - Parsing: Implemented by the shared French adapter with overseas department-to-ISO country mapping
 - Test fixture: country-code and calling-code mapping tests
 - Live sample test: 2026-12-16, combined overseas run read 298 records/275 unique postcodes, 0 invalid, 100% city and coordinates; StateIso intentionally NULL for independent ISO territory

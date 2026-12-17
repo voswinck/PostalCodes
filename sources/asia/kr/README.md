@@ -62,7 +62,7 @@ Korea Post provides a free zip-code database download with terms; verify
 
 ## Follow-up search
 
-`ìš°íŽ¸ë²ˆí˜¸ DB ë‹¤ìš´ë¡œë“œ ìš°ì²´êµ­ ë„ë¡œëª…ì£¼ì†Œ`
+`우편번호 DB 다운로드 우체국 도로명주소`
 
 ## Country split baseline run
 
@@ -70,6 +70,16 @@ Korea Post provides a free zip-code database download with terms; verify
 - GeoNames archive: 35583 records; 34249 unique postcodes; 35583 written; 0 rejected.
 - Status: Ingested.
 - Enrichment/result: GeoNames places skipped: archive absent or above 10,000-row sample threshold
+
+## Current database snapshot
+
+- Canonical observations: **35583**
+- Unique postcodes: **34249**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **245**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
 
 ## Implementation record
 

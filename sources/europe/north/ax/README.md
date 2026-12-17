@@ -72,6 +72,16 @@ Posti CSV is free for use, terms to confirm
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 23; ranked 37, candidates 121
 
+## Current database snapshot
+
+- Canonical observations: **37**
+- Unique postcodes: **37**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Implemented through geonames-postal; remote archive fetched successfully

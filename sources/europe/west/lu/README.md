@@ -72,6 +72,16 @@ Luxembourg open data portal, licence per dataset
 - Status: Ingested.
 - Enrichment/result: GeoNames places: 480; ranked 4.519, candidates 6.902
 
+## Current database snapshot
+
+- Canonical observations: **4519**
+- Unique postcodes: **4330**
+- Separate detail-tier rows: **0**
+- Wikipedia/Wikidata resolutions: **0**
+- Google exact-postcode resolutions: **0**
+- Telephone-area assignments: **0**
+- Persistence status: tested-implemented
+
 ## Implementation record
 
 - Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass
