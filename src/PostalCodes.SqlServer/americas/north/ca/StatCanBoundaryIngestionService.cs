@@ -17,6 +17,7 @@ public sealed class StatCanBoundaryIngestionService(string connectionString)
 
     public async Task<StatCanBoundaryIngestionResult> RunAsync(
         string directory,
+        bool spatialOnly,
         CancellationToken cancellationToken)
     {
         var layers = new[]
@@ -39,18 +40,21 @@ public sealed class StatCanBoundaryIngestionService(string connectionString)
         long written = 0;
         try
         {
-            foreach (var layer in layers)
+            if (!spatialOnly)
             {
-                cancellationToken.ThrowIfCancellationRequested();
-                var shapePath = Directory.EnumerateFiles(
-                        Path.Combine(directory, layer.BaseName),
-                        "*.shp", SearchOption.AllDirectories)
-                    .Single();
-                var records = await ReadLayerAsync(
-                    layer, shapePath, cancellationToken);
-                read += records.Count;
-                written += await PersistLayerAsync(
-                    source, records, cancellationToken);
+                foreach (var layer in layers)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    var shapePath = Directory.EnumerateFiles(
+                            Path.Combine(directory, layer.BaseName),
+                            "*.shp", SearchOption.AllDirectories)
+                        .Single();
+                    var records = await ReadLayerAsync(
+                        layer, shapePath, cancellationToken);
+                    read += records.Count;
+                    written += await PersistLayerAsync(
+                        source, records, cancellationToken);
+                }
             }
             await CreateSpatialMatchesAsync(cancellationToken);
             await repository.CompleteRunAsync(
@@ -306,6 +310,7 @@ public sealed class StatCanBoundaryIngestionService(string connectionString)
             FROM geo.PostalCodeObservation observation
             INNER JOIN stats.StatisticalBoundary boundary
               ON boundary.CountryIso = N'CA'
+              AND boundary.BoundaryType IN (N'FSA', N'CSD', N'PC', N'PR')
              AND boundary.Boundary.STContains(
                     geometry::Point(
                         observation.Longitude, observation.Latitude, 4326)) = 1

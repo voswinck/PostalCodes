@@ -671,6 +671,7 @@ static async Task<int> IngestStatCanBoundariesAsync(
     var result = await service.RunAsync(
         GetOption(options, "directory", Path.Combine(
             "cache", "statcan-boundaries")),
+        GetBooleanOption(options, "spatial-only"),
         CancellationToken.None);
     Console.WriteLine(
         $"Statistics Canada boundaries read: {result.Read:N0}; "
@@ -1053,6 +1054,7 @@ static void PrintHelp()
                [--connection <country-database-connection-string>]
                [--cache <directory>]
            ingest-statcan-boundaries [--directory <extracted-boundaries-directory>]
+               [--spatial-only]
                [--connection <country-database-connection-string>]
            improve-global-quality [--countries US,CA] [--google-max-calls 12000]
                [--skip-wikidata] [--connection <connection-string>]
