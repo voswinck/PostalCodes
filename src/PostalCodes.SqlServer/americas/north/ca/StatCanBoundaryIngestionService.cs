@@ -300,17 +300,12 @@ public sealed class StatCanBoundaryIngestionService(string connectionString)
                    ROW_NUMBER() OVER
                    (
                        PARTITION BY observation.PostalCodeNormalized
-                       ORDER BY CASE boundary.BoundaryType
-                                    WHEN N'FSA' THEN 1
-                                    WHEN N'CSD' THEN 2
-                                    WHEN N'PC' THEN 3
-                                    ELSE 4
-                                END
+                       ORDER BY boundary.BoundaryKey
                    ) RankValue
             FROM geo.PostalCodeObservation observation
             INNER JOIN stats.StatisticalBoundary boundary
               ON boundary.CountryIso = N'CA'
-              AND boundary.BoundaryType IN (N'FSA', N'CSD', N'PC', N'PR')
+              AND boundary.BoundaryType = N'FSA'
              AND boundary.Boundary.STContains(
                     geometry::Point(
                         observation.Longitude, observation.Latitude, 4326)) = 1

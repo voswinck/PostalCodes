@@ -51,6 +51,9 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             "dedolist-ca-area-codes" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-ca-area-code-geolocation --connection `"$databaseConnection`" --cache cache\ca-area-codes"
             }
+            "statcan-2021-boundaries" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-statcan-boundaries --directory cache\statcan-boundaries --connection `"$databaseConnection`""
+            }
             "de-municipality-references" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-de-references --connection `"$databaseConnection`" --cache cache\de-municipality-references"
             }
@@ -171,8 +174,8 @@ function Get-ResearchLinks([string]$Folder, [string]$Iso) {
             "[Statistics Canada postal-city gist](https://gist.github.com/skylarmt/4bb1e1c09ca7479fce86b30116f4e346) - description/code; no machine-readable payload found",
             "[dedolist Canadian postal codes](https://github.com/dedolist/open-data/tree/master/data/business/postal-codes-canada) - repository terms retained",
             "[dedolist Canadian area codes](https://github.com/dedolist/open-data/tree/master/data/business/area-codes-canada) - repository terms retained",
-            "[Statistics Canada FSA boundary/statistics guide](https://www150.statcan.gc.ca/n1/pub/92-179-g/92-179-g2021001-eng.htm) - official Open Licence; host returned Cloudflare 403 in this automated pass",
-            "[Statistics Canada 2021 FSA boundary file](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip) - official shapefile; host returned Cloudflare 403 in this automated pass"
+            "[Statistics Canada FSA boundary/statistics guide](https://www150.statcan.gc.ca/n1/pub/92-179-g/92-179-g2021001-eng.htm) - official Open Licence; official archives supplied by user",
+            "[Statistics Canada 2021 FSA boundary file](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip) - official shapefile; ingested from supplied archive"
         )
     }
     return $links | Select-Object -First 20
@@ -288,13 +291,30 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
 - The dedolist postal CSV and JSON each contain 62,196 rows and normalize to the same record set.
 - The area-code CSV and JSON each contain 675 rows. CSV was selected because the JSON file contains mojibake in Quebec/Cote names.
 - The dedolist postal file yielded 35,131 valid, de-duplicated six-character postal codes after rejecting malformed rows.
-- Statistics Canada's page and direct FSA boundary archive were attempted but returned Cloudflare 403; no bypass was used. The official URLs remain the intended replacement when machine-readable access is available.
+- The user-provided official 2021 CBF archives were ingested directly: provinces/territories, census subdivisions, population centres, FSAs and dissemination areas.
+- Statistics Canada's page still protects automated direct downloads with Cloudflare, but the supplied official archives avoided scraping or token reuse and provided the intended machine-readable source.
+
+"@
+    }
+    if ($iso -eq "DK") {
+        $researchBlock += @"
+
+#### Denmark canonical locality and telephone normalization
+
+- Postal observations are restricted to four numeric characters; malformed concatenated/range-like Wikidata values are removed.
+- Copenhagen variants in canonical city output are localized as **København**, including district suffixes and municipality wording.
+- Historic 01–09 prefixes are retained in evidence but canonical area codes use the 1989–approximately-1999 mapping: 01→31, 02→42, 03→53, 04→74, 05→75, 06→86, 07→97, 08→98, 09→6.
 
 "@
     }
 
     $readme = Join-Path (Join-Path $root "sources") ($country.Folder.Replace("/", "\") + "\README.md")
     $text = [IO.File]::ReadAllText($readme, [Text.Encoding]::UTF8)
+    if ($iso -eq "CA") {
+        $text = $text.Replace(
+            "Canada Post (`canadapost.ca`) PCCF/postal database is commercial. Open fallback: Statistics Canada FSA boundaries (`www12.statcan.gc.ca`, 403 to my probe); GN CA, first part only",
+            "Canada Post PCCF remains commercial. The open production route now uses Statistics Canada 2021 CBF boundaries plus dedolist full postal-code detail and StatsCan population-centre/CSD geometry; GeoNames remains a secondary fallback only.")
+    }
     $snapshot = @"
 ## Current database snapshot
 

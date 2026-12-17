@@ -74,10 +74,10 @@ Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post
 - Wikidata observations: **6880**
 - Google exact-postcode resolutions: **1**
 - Telephone-area assignments: **7050**
-- Statistical/reference places: **4454**
-- Ranked leading-city candidates: **37131**
+- Statistical/reference places: **10641**
+- Ranked leading-city candidates: **47764**
 - Legacy country-specific DB objects: **0**
-- Persisted sources: dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,wikidata-postal
+- Persisted sources: dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,statcan-2021-boundaries,wikidata-postal
 - Persistence status: persisted
 
 ### Recursive quality research
@@ -100,15 +100,16 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Statistics Canada postal-city gist](https://gist.github.com/skylarmt/4bb1e1c09ca7479fce86b30116f4e346) - description/code; no machine-readable payload found
 - [dedolist Canadian postal codes](https://github.com/dedolist/open-data/tree/master/data/business/postal-codes-canada) - repository terms retained
 - [dedolist Canadian area codes](https://github.com/dedolist/open-data/tree/master/data/business/area-codes-canada) - repository terms retained
-- [Statistics Canada FSA boundary/statistics guide](https://www150.statcan.gc.ca/n1/pub/92-179-g/92-179-g2021001-eng.htm) - official Open Licence; host returned Cloudflare 403 in this automated pass
-- [Statistics Canada 2021 FSA boundary file](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip) - official shapefile; host returned Cloudflare 403 in this automated pass
+- [Statistics Canada FSA boundary/statistics guide](https://www150.statcan.gc.ca/n1/pub/92-179-g/92-179-g2021001-eng.htm) - official Open Licence; official archives supplied by user
+- [Statistics Canada 2021 FSA boundary file](https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip) - official shapefile; ingested from supplied archive
 
 #### Canada source comparison
 
 - The dedolist postal CSV and JSON each contain 62,196 rows and normalize to the same record set.
 - The area-code CSV and JSON each contain 675 rows. CSV was selected because the JSON file contains mojibake in Quebec/Cote names.
 - The dedolist postal file yielded 35,131 valid, de-duplicated six-character postal codes after rejecting malformed rows.
-- Statistics Canada's page and direct FSA boundary archive were attempted but returned Cloudflare 403; no bypass was used. The official URLs remain the intended replacement when machine-readable access is available.
+- The user-provided official 2021 CBF archives were ingested directly: provinces/territories, census subdivisions, population centres, FSAs and dissemination areas.
+- Statistics Canada's page still protects automated direct downloads with Cloudflare, but the supplied official archives avoided scraping or token reuse and provided the intended machine-readable source.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -119,6 +120,7 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries CA --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-nanpa-area-codes --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\nanpa`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-statcan-boundaries --directory cache\statcan-boundaries --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;"`
 
@@ -126,7 +128,7 @@ The commands were executed in this pass. Persisted source IDs are listed above; 
 
 ## Implementation record
 
-- Retrieval: Persisted from dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,wikidata-postal; this run supersedes prior research-only status.
+- Retrieval: Persisted from dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,statcan-2021-boundaries,wikidata-postal; this run supersedes prior research-only status.
 - Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 8537 observations and 8246 unique postcodes.
