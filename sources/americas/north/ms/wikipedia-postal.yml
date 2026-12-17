@@ -1,0 +1,15 @@
+id: ms-wikipedia-postal
+name: Montserrat postal codes from Wikipedia
+adapter: wikipedia-postal-table
+provider: Wikipedia contributors
+url: https://en.wikipedia.org/wiki/Postal_codes_in_Montserrat
+documentation: https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/msrEn.pdf
+license: Creative Commons Attribution-ShareAlike
+attribution: Wikipedia contributors; Montserrat Postal Service cited as source
+priority: 40
+enabled: true
+countries:
+  - MS
+settings:
+  pageUrl: https://en.wikipedia.org/w/index.php?title=Postal_codes_in_Montserrat&action=raw
+  codeRegex: MSR[0-9]{4}

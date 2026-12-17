@@ -1,0 +1,15 @@
+id: vg-wikipedia-postal
+name: British Virgin Islands postal codes from Wikipedia
+adapter: wikipedia-postal-table
+provider: Wikipedia contributors
+url: https://en.wikipedia.org/wiki/Postal_codes_in_the_British_Virgin_Islands
+documentation: https://www.upu.int/
+license: Creative Commons Attribution-ShareAlike
+attribution: Wikipedia contributors
+priority: 40
+enabled: true
+countries:
+  - VG
+settings:
+  pageUrl: https://en.wikipedia.org/w/index.php?title=Postal_codes_in_the_British_Virgin_Islands&action=raw
+  codeRegex: VG[0-9]{4}

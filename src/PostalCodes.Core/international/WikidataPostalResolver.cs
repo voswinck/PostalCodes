@@ -1,4 +1,5 @@
 using System.Net;
+using System.Diagnostics;
 using System.Text.Json;
 
 namespace PostalCodes.Core;
@@ -64,23 +65,13 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
             }
             LIMIT 100000
             """;
-        using var content = new FormUrlEncodedContent(
-        [
-            new KeyValuePair<string, string>("format", "json"),
-            new KeyValuePair<string, string>("query", query)
-        ]);
-        using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint)
-        {
-            Content = content
-        };
-        request.Headers.UserAgent.ParseAdd(
-            "PostalCodesIngest/1.0 (+Wikidata postal enrichment)");
-        request.Headers.Accept.ParseAdd("application/sparql-results+json");
-        using var response = await httpClient.SendAsync(request, cancellationToken);
+        using var response = await SendWithRetryAsync(query, cancellationToken);
         if (!response.IsSuccessStatusCode)
         {
             if (response.StatusCode is HttpStatusCode.TooManyRequests
-                or HttpStatusCode.GatewayTimeout)
+                or HttpStatusCode.BadGateway
+                or HttpStatusCode.GatewayTimeout
+                or HttpStatusCode.ServiceUnavailable)
                 return [];
             throw new InvalidOperationException(
                 $"Wikidata query returned HTTP {(int)response.StatusCode} for {countryIso}.");
@@ -137,6 +128,41 @@ public sealed class WikidataPostalResolver(HttpClient httpClient)
                 .ThenBy(result => result.City, StringComparer.Ordinal)
                 .First())
             .ToArray();
+    }
+
+    private async Task<HttpResponseMessage> SendWithRetryAsync(
+        string query,
+        CancellationToken cancellationToken)
+    {
+        for (var attempt = 1; attempt <= 4; attempt++)
+        {
+            using var content = new FormUrlEncodedContent(
+            [
+                new KeyValuePair<string, string>("format", "json"),
+                new KeyValuePair<string, string>("query", query)
+            ]);
+            using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint)
+            {
+                Content = content
+            };
+            request.Headers.UserAgent.ParseAdd(
+                "PostalCodesIngest/1.0 (+Wikidata postal enrichment)");
+            request.Headers.Accept.ParseAdd("application/sparql-results+json");
+            var response = await httpClient.SendAsync(request, cancellationToken);
+            if (response.IsSuccessStatusCode
+                || response.StatusCode != HttpStatusCode.TooManyRequests
+                    && response.StatusCode != HttpStatusCode.BadGateway
+                    && response.StatusCode != HttpStatusCode.ServiceUnavailable
+                    && response.StatusCode != HttpStatusCode.GatewayTimeout
+                || attempt == 4)
+                return response;
+            var retryAfter = response.Headers.RetryAfter?.Delta;
+            response.Dispose();
+            await Task.Delay(
+                retryAfter ?? TimeSpan.FromSeconds(Math.Pow(2, attempt)),
+                cancellationToken);
+        }
+        throw new UnreachableException();
     }
 
     private static bool TryParsePoint(

@@ -84,12 +84,15 @@ see US
 - Wikipedia/Wikidata resolutions: **0**
 - Google exact-postcode resolutions: **1**
 - Telephone-area assignments: **22**
-- Persistence status: tested-implemented
+- Persisted sources: census-zcta,geonames-global-baseline
+- Persistence status: persisted
 
 ## Implementation record
 
-- Retrieval: Implemented and persisted through geonames-postal; the canonical country database contains the baseline observations shown above. - Parsing: Source adapters are registered and validated; canonical rows retain raw source provenance, normalization and country-specific field mappings. - Test fixture: Focused parser/adapter tests pass for the implemented source path; global catalog tests cover country structure and field policy. - Live sample test: 2026-12-17 persisted baseline: 22 observations, 16 unique postcodes; detail=0, Wikipedia/Wikidata=0, Google=1, area-code assignments=22. - Blocked fields: Remaining NULL fields are source-specific gaps, not an indication that the country was skipped; they require a separately licensed/open telephone, population, address-detail or government source.
+- Retrieval: Persisted from census-zcta,geonames-global-baseline; this run supersedes prior research-only status.
+- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
+- Live sample test: Completed against the local SQL Server country database with 22 observations and 16 unique postcodes.
+- Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
-This entry is a research lead, not a licence determination. Verify the current
-publisher terms, download format, update cadence and redistribution conditions
-before implementing an adapter or ingesting the dataset.
+This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

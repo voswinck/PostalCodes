@@ -1,0 +1,12 @@
+id: ba-wikipedia-postal
+name: Bosnia and Herzegovina postcode list from Wikipedia
+adapter: ba-wikipedia-postal
+provider: Wikipedia contributors
+url: https://en.wikipedia.org/w/index.php?title=Postal_codes_in_Bosnia_and_Herzegovina&action=raw
+documentation: https://en.wikipedia.org/wiki/Postal_codes_in_Bosnia_and_Herzegovina
+license: Creative Commons Attribution-ShareAlike
+attribution: Wikipedia contributors; page revision and retrieval retained
+priority: 40
+enabled: true
+countries:
+  - BA

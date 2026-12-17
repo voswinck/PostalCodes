@@ -66,22 +66,21 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **0**
-- Unique postcodes: **0**
+- Canonical observations: **81**
+- Unique postcodes: **81**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persistence status: blocked
+- Persisted sources: wikidata-postal
+- Persistence status: persisted
 
 ## Implementation record
 
-- Retrieval: Blocked; no unrestricted machine-readable source was verified for this country in the current pass
-- Parsing: No adapter published until a stable format and reuse terms are confirmed
-- Test fixture: Catalogue structure and field-resolution policy covered by global tests
-- Live sample test: Not run because the available official/lookup source is restricted, unavailable, API-keyed, or not yet machine-readable
-- Blocked fields: See source candidates and confidence notes; population is tie-break only, never mandatory postcode population
+- Retrieval: Persisted from wikidata-postal; this run supersedes prior research-only status.
+- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
+- Live sample test: Completed against the local SQL Server country database with 81 observations and 81 unique postcodes.
+- Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
-This entry is a research lead, not a licence determination. Verify the current
-publisher terms, download format, update cadence and redistribution conditions
-before implementing an adapter or ingesting the dataset.
+This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

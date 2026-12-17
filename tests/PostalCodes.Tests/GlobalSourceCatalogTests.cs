@@ -61,7 +61,7 @@ public sealed class GlobalSourceCatalogTests
             }
         }
 
-        inventory.Should().HaveCount(187);
+        inventory.Should().HaveCount(184);
         missing.Should().BeEmpty();
     }
 
@@ -75,7 +75,7 @@ public sealed class GlobalSourceCatalogTests
             .Select(ParseCsv)
             .ToArray();
 
-        rows.Should().HaveCount(187);
+        rows.Should().HaveCount(184);
         rows.Count(row => row[2].Length > 0).Should().Be(119);
         rows.Count(row => row[4].Length > 0).Should().Be(4);
         rows.Should().OnlyContain(row =>

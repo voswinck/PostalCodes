@@ -66,23 +66,21 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **0**
-- Unique postcodes: **0**
+- Canonical observations: **149**
+- Unique postcodes: **149**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persistence status: blocked
+- Persisted sources: nampost
+- Persistence status: persisted
 
 ## Implementation record
 
-- Retrieval: Implemented through `nampost`; public official region table fetched and cached
-ampost; public official region table fetched and cached
-- Parsing: Implemented by NamPostPostalParser; every row maps to an ISO 3166-2 Namibia region
-- Test fixture: HTML table and StateIso mapping test
-- Live sample test: 2026-12-16, 149 records/149 unique postcodes, 0 invalid, 100% city and StateIso
-- Blocked fields: Coordinates require OSM/Wikidata/geocoder evidence; telephone and population require independent sources
+- Retrieval: Persisted from nampost; this run supersedes prior research-only status.
+- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
+- Live sample test: Completed against the local SQL Server country database with 149 observations and 149 unique postcodes.
+- Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
-This entry is a research lead, not a licence determination. Verify the current
-publisher terms, download format, update cadence and redistribution conditions
-before implementing an adapter or ingesting the dataset.
+This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

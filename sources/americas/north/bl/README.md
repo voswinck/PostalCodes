@@ -67,22 +67,21 @@ see FR
 
 ## Current database snapshot
 
-- Canonical observations: **0**
-- Unique postcodes: **0**
+- Canonical observations: **1**
+- Unique postcodes: **1**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **0**
-- Persistence status: blocked
+- Persisted sources: french-postal-code
+- Persistence status: persisted
 
 ## Implementation record
 
-- Retrieval: Implemented through French-postal-code; official French postal cities dataset fetched
-- Parsing: Implemented by the shared French adapter with overseas department-to-ISO country mapping
-- Test fixture: country-code and calling-code mapping tests
-- Live sample test: 2026-12-16, combined overseas run read 298 records/275 unique postcodes, 0 invalid, 100% city and coordinates; StateIso intentionally NULL for independent ISO territory
-- Blocked fields: Telephone area code and ambiguous-place population require independent La Poste/INSEE/telecom evidence
+- Retrieval: Persisted from french-postal-code; this run supersedes prior research-only status.
+- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
+- Live sample test: Completed against the local SQL Server country database with 1 observations and 1 unique postcodes.
+- Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
-This entry is a research lead, not a licence determination. Verify the current
-publisher terms, download format, update cadence and redistribution conditions
-before implementing an adapter or ingesting the dataset.
+This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

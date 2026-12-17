@@ -1,0 +1,15 @@
+id: um-wikipedia-postal
+name: US Minor Outlying Islands postal code from Wikipedia
+adapter: wikipedia-postal-table
+provider: Wikipedia contributors
+url: https://en.wikipedia.org/wiki/Wake_Island
+documentation: https://en.wikipedia.org/wiki/ZIP_Code
+license: Creative Commons Attribution-ShareAlike
+attribution: Wikipedia contributors; USPS ZIP code terminology
+priority: 40
+enabled: true
+countries:
+  - UM
+settings:
+  pageUrl: https://en.wikipedia.org/w/index.php?title=Wake_Island&action=raw
+  codeRegex: 96898

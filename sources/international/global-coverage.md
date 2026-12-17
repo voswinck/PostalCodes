@@ -235,7 +235,6 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | AR | Argentina | americas/south/ar | A | Correo Argentino (`correoargentino.com.ar`) CPA; GN AR (first 5 positions only) | A (CP), U (CPA) | Full CPA data is licensed | M | `Correo Argentino CPA base de datos licencia` |
 | AW | Aruba | americas/north/aw | R | no code system | none | see section 5 | M | n/a |
 | BS | Bahamas | americas/north/bs | R | no code system | none | see section 5 | M | n/a |
-| BB | Barbados | americas/north/bb | A | Barbados Postal Service; no GN | S | unknown | L | `Barbados Postal Service postcode list` |
 | BZ | Belize | americas/central/bz | R | no code system | none | see section 5 | M | n/a |
 | BM | Bermuda | americas/north/bm | A | Bermuda Post Office; GN BM | S | GN CC BY | M | `Bermuda postal codes list` |
 | BO | Bolivia | americas/south/bo | R | no code system | none | see section 5 | M | n/a |
@@ -261,7 +260,6 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | GY | Guyana | americas/south/gy | R | no code system | none | see section 5 | M | n/a |
 | HT | Haiti | americas/north/ht | R | Haiti Post; GN HT | S | GN CC BY | M | `Haïti code postal liste` |
 | HN | Honduras | americas/central/hn | R | Honducor; GN HN | S | GN CC BY | M | `Honduras código postal lista` |
-| JM | Jamaica | americas/north/jm | A | Jamaica Post (`jamaicapost.gov.jm`); no GN | A | unknown | L | `Jamaica Post postal zones list` |
 | MQ | Martinique | americas/north/mq | A | La Poste base, 972xx; GN MQ | S | see FR | H | see FR |
 | MX | Mexico | americas/north/mx | A | SEPOMEX catálogo nacional de códigos postales (`correosdemexico.gob.mx`); GN MX | S | Free download from Correos de México, terms to confirm; `sepomex.gob.mx` not checked | H | `SEPOMEX catálogo nacional de códigos postales descarga` |
 | MS | Montserrat | americas/north/ms | A | single code MSR 1110-1350; GN missing | A | n/a | L | `Montserrat postcode MSR` |
@@ -272,7 +270,6 @@ asia/{iso2}   africa/{iso2}   oceania/{iso2}   international/{aq,tf,...}
 | PR | Puerto Rico | americas/north/pr | A | USPS ZIP; Census ZCTA; GN PR | A (ZCTA) | see US | H | see US |
 | BL | Saint Barthélemy | americas/north/bl | A | La Poste 97133 | single | see FR | H | see FR |
 | KN | St Kitts and Nevis | americas/north/kn | R | no postal-code system in practice; KN format | none | see section 5 | L | `St Kitts Nevis postal code` |
-| LC | Saint Lucia | americas/north/lc | R | Saint Lucia postal code LC format | A | unknown | L | `Saint Lucia postal code LC` |
 | MF | Saint Martin (FR) | americas/north/mf | A | La Poste 97150 | single | see FR | H | see FR |
 | PM | Saint-Pierre and Miquelon | americas/north/pm | A | La Poste 97500; GN PM | single | see FR | H | see FR |
 | VC | St Vincent and the Grenadines | americas/north/vc | R | VC postal code format; no source | A | unknown | L | `St Vincent postal code VC` |

@@ -1,0 +1,12 @@
+id: tercet-gr-postal
+name: Eurostat TERCET Greece postcode to NUTS3
+adapter: tercet-gr-postal
+provider: Eurostat GISCO
+url: https://gisco-services.ec.europa.eu/tercet/NUTS-2024/pc2025_EL_NUTS-2024_v1.0.zip
+documentation: https://gisco-services.ec.europa.eu/tercet/flat-files
+license: Eurostat/GISCO terms; verify current redistribution conditions
+attribution: European Union, Eurostat/GISCO
+priority: 20
+enabled: true
+countries:
+  - GR

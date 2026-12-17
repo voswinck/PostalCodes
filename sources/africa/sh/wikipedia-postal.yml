@@ -1,0 +1,15 @@
+id: sh-wikipedia-postal
+name: Saint Helena, Ascension and Tristan da Cunha postal codes from Wikipedia
+adapter: wikipedia-postal-table
+provider: Wikipedia contributors
+url: https://en.wikipedia.org/wiki/Saint_Helena,_Ascension_and_Tristan_da_Cunha
+documentation: https://www.sainthelena.gov.sh/
+license: Creative Commons Attribution-ShareAlike
+attribution: Wikipedia contributors; territory article infobox
+priority: 40
+enabled: true
+countries:
+  - SH
+settings:
+  pageUrl: https://en.wikipedia.org/w/index.php?title=Saint_Helena,_Ascension_and_Tristan_da_Cunha&action=raw
+  codeRegex: (?:STHL|ASCN|TDCU) 1ZZ

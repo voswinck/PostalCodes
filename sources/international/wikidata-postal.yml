@@ -1,0 +1,10 @@
+id: wikidata-postal
+name: Wikidata postal-code claims by country
+adapter: wikidata-postal
+provider: Wikidata contributors
+url: https://www.wikidata.org/
+documentation: https://www.wikidata.org/wiki/Property:P281
+license: Creative Commons CC0
+attribution: Wikidata contributors; entity URLs and retrieval dates retained
+priority: 20
+enabled: true

@@ -1,0 +1,15 @@
+id: aq-wikipedia-postal
+name: British Antarctic Territory postal code from Wikipedia
+adapter: wikipedia-postal-table
+provider: Wikipedia contributors
+url: https://en.wikipedia.org/wiki/British_Antarctic_Territory
+documentation: https://www.bas.ac.uk/polar-operations/life-in-the-field/communications/
+license: Creative Commons Attribution-ShareAlike
+attribution: Wikipedia contributors; British Antarctic Territory reference code
+priority: 40
+enabled: true
+countries:
+  - AQ
+settings:
+  pageUrl: https://en.wikipedia.org/w/index.php?title=British_Antarctic_Territory&action=raw
+  codeRegex: BIQQ 1ZZ
