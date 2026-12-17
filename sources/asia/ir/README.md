@@ -67,8 +67,8 @@ the national postcode lookup is a service, not a download
 
 ## Current database snapshot
 
-- Canonical observations: **58**
-- Unique postcodes: **58**
+- Postal-code source observations: **58**
+- Unique observed postal-code keys: **58**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **58**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries IR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries IR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 58 observations and 58 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,10 +137,10 @@ The final column is a deterministic completeness indicator generated from the di
 | IR | IR-26 | 1136917111 | Tehran | 35.687044 | 51.414611 | 112931 | 7153309 |  | 🟢 |
 | IR | IR-30 | 1333591886 | Mashhad | 36.297494 | 59.605923 | 124665 | 2307177 |  | 🟢 |
 | IR | IR-26 | 13ХХХ15ХХХ | Tehran | 35.688889 | 51.389722 | 112931 | 7153309 |  | 🟢 |
-| IR | IR-26 | 1815114653 | Shahrak-e ‘Alā’īn | 35.560502 | 51.396412 | 8080737 | 21594 |  | 🟢 |
-| IR | IR-26 | ۱۴۵۸۷۴۴۸۱۱ | Shahrak-e Goldasteh | 35.701530 | 51.351687 | 133166 | 7602 |  | 🟢 |
+| IR |  | 1815114653 | Navid Selfon | 35.560502 | 51.396412 |  |  |  | 🟠 |
+| IR |  | ۱۴۵۸۷۴۴۸۱۱ | Sharif University of Technology, Department of Electrical Engineering | 35.701530 | 51.351687 |  |  |  | 🟠 |
 | IR | IR-26 | ۱۸ | Tehran | 35.636400 | 51.415000 | 112931 | 7153309 |  | 🟢 |
-| IR | IR-26 | 3 | Ja‘farīyeh | 34.804730 | 50.612160 | 133677 | 9387 |  | 🟢 |
+| IR | IR-26 | 3 | mahmudabad | 34.804730 | 50.612160 |  |  |  | 🟡 |
 | IR | IR-09 | 3110031999 | Karaj | 35.832778 | 50.991667 | 128747 | 1448075 |  | 🟢 |
 | IR | IR-26 | 37100 | Qom | 34.640000 | 50.876389 | 119208 | 900000 |  | 🟢 |
 

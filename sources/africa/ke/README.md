@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **944**
-- Unique postcodes: **891**
+- Postal-code source observations: **944**
+- Unique observed postal-code keys: **891**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **54**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries KE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries KE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KE;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 944 observations and 891 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,7 +136,7 @@ The final column is a deterministic completeness indicator generated from the di
 | KE | KE-30 | 00100 | Nairobi | -1.286389 | 36.817222 | 184745 | 4397073 | +254 2 | 🟢 |
 | KE | KE-30 | 00101 | Pumwani | -1.261500 | 36.790300 | 181501 | 29616 | +254 2 | 🟢 |
 | KE | KE-30 | 00102 | Nairobi | -1.261500 | 36.790300 | 184745 | 4397073 | +254 2 | 🟢 |
-| KE | KE-30 | 00200 | Imara Daima Estate | -1.282340 | 36.815740 | 8477754 | 52837 | +254 2 | 🟢 |
+| KE | KE-30 | 00200 | Institute of Advanced Technology | -1.282340 | 36.815740 |  |  | +254 2 | 🟡 |
 | KE | KE-10 | 00202 | Nairobi | -1.595000 | 36.650600 | 184745 | 4397073 | +254 | 🟢 |
 | KE | KE-22 | 00204 | Athi River | -1.456300 | 36.978300 | 200787 | 81302 | +254 | 🟢 |
 | KE | KE-10 | 00205 | Magadi | -1.901200 | 36.287000 | 188408 | 14529 | +254 | 🟢 |

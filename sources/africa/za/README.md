@@ -67,8 +67,8 @@ GN CC BY; official data restricted
 
 ## Current database snapshot
 
-- Canonical observations: **5275**
-- Unique postcodes: **3489**
+- Postal-code source observations: **5275**
+- Unique observed postal-code keys: **3489**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1355**
@@ -95,6 +95,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_South_Africa)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country ZA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ZA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -104,12 +109,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries ZA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ZA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries ZA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ZA;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ZA`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ZA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 5275 observations and 3489 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,7 +139,6 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | ZA | ZA-GP | 0001 | City of Tshwane Metropolitan Municipality | -25.666667 | 28.333333 |  | 3275152 |  | 🟡 |
-| ZA | ZA-GP | 00010002 | Pretoria | -25.746389 | 28.188056 | 964137 | 2112693 |  | 🟢 |
 | ZA | ZA-GP | 0002 | Pretoria | -25.757400 | 28.221500 | 964137 | 2112693 |  | 🟢 |
 | ZA | ZA-GP | 0003 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
 | ZA | ZA-GP | 0004 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
@@ -143,6 +147,7 @@ The final column is a deterministic completeness indicator generated from the di
 | ZA | ZA-GP | 0007 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
 | ZA | ZA-GP | 0008 | Pretoria | -25.756652 | 28.075735 | 964137 | 2112693 |  | 🟢 |
 | ZA | ZA-GP | 0009 | Pretoria | -25.706900 | 28.229400 | 964137 | 2112693 | +27 | 🟢 |
+| ZA | ZA-GP | 0010 | Pretoria | -25.802822 | 28.279418 | 964137 | 2112693 |  | 🟢 |
 
 ## Country navigation
 

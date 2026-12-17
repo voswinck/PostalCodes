@@ -67,8 +67,8 @@ RPE is open data (`e-prostor.gov.si`)
 
 ## Current database snapshot
 
-- Canonical observations: **863**
-- Unique postcodes: **574**
+- Postal-code source observations: **863**
+- Unique observed postal-code keys: **574**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **307**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SI;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SI`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SI`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 863 observations and 574 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,12 +137,12 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | SI |  | 1000 | Ljubljana | 46.054400 | 14.508700 | 3196359 | 272220 | +386 1 | 🟡 |
 | SI |  | 1000LJUBLJANA | Faculty of Computer and Information Science |  |  |  |  |  | 🔴 |
-| SI |  | 1001 | Ljubljana | 46.051100 | 14.505100 | 3196359 | 272220 | +386 1 | 🟡 |
-| SI |  | 1005 | Ljubljana | 46.054400 | 14.508700 | 3196359 | 272220 | +386 1 | 🟡 |
+| SI |  | 1001 | Ljubljana - poštni predali | 46.051100 | 14.505100 |  |  | +386 1 | 🟠 |
+| SI |  | 1005 | Ljubljana City Municipality | 46.054400 | 14.508700 |  | 296228 | +386 1 | 🟡 |
 | SI |  | 1107 | Embassy of Romania, Ljubljana |  |  |  |  |  | 🔴 |
 | SI |  | 1110 | Španski Borci |  |  |  |  |  | 🔴 |
 | SI | SI-061 | 1210 | Ljubljana | 46.120833 | 14.438056 | 3196359 | 272220 | +386 1 | 🟢 |
-| SI | SI-061 | 1211 | Ljubljana | 46.128056 | 14.488889 | 3196359 | 272220 | +386 1 | 🟢 |
+| SI | SI-061 | 1211 | Zgornje Gameljne | 46.128056 | 14.488889 |  | 574 | +386 1 | 🟢 |
 | SI |  | 1215 | Medvode | 46.130490 | 14.402720 | 3195281 | 5380 |  | 🟡 |
 | SI |  | 1216 | Smlednik | 46.164200 | 14.432500 | 3190474 | 500 | +386 | 🟡 |
 

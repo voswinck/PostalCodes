@@ -9,6 +9,12 @@ public static class PostalCodeValidator
             && !string.IsNullOrWhiteSpace(record.PostalCode)
             && !string.IsNullOrWhiteSpace(record.PostalCodeNormalized)
             && !string.IsNullOrWhiteSpace(record.SourceRecordKey)
+            && IsValidFrenchPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidCanadianPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidLuxembourgPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidFixedNumericPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidUsPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidArgentinePostalCode(record.CountryIso, record.PostalCodeNormalized)
             && (!record.Latitude.HasValue || record.Latitude is >= -90m and <= 90m)
             && (!record.Longitude.HasValue || record.Longitude is >= -180m and <= 180m);
     }
@@ -21,4 +27,92 @@ public static class PostalCodeValidator
             .Select(char.ToUpperInvariant)
             .ToArray());
     }
+
+    private static bool IsValidFrenchPostalCode(string countryIso, string normalizedPostalCode)
+    {
+        if (countryIso is not ("FR" or "MC" or "GP" or "MQ" or "GF" or "RE" or "PM"
+            or "YT" or "BL" or "MF" or "WF" or "PF" or "NC"))
+        {
+            return true;
+        }
+
+        return normalizedPostalCode.Length == 5
+            && normalizedPostalCode.All(char.IsAsciiDigit);
+    }
+
+    private static bool IsValidCanadianPostalCode(
+        string countryIso, string normalizedPostalCode)
+    {
+        if (countryIso != "CA")
+        {
+            return true;
+        }
+
+        const string firstPositionLetters = "ABCEGHJKLMNPRSTVXY";
+        const string otherLetterPositions = "ABCEGHJKLMNPRSTVWXYZ";
+        return normalizedPostalCode.Length == 6
+            && firstPositionLetters.Contains(normalizedPostalCode[0])
+            && char.IsAsciiDigit(normalizedPostalCode[1])
+            && otherLetterPositions.Contains(normalizedPostalCode[2])
+            && char.IsAsciiDigit(normalizedPostalCode[3])
+            && otherLetterPositions.Contains(normalizedPostalCode[4])
+            && char.IsAsciiDigit(normalizedPostalCode[5]);
+    }
+
+    private static bool IsValidFixedNumericPostalCode(
+        string countryIso, string normalizedPostalCode)
+    {
+        var expectedLength = countryIso switch
+        {
+            "DK" or "NO" or "BG" or "ZA" or "CH" or "AU" or "HU" => 4,
+            "PT" => 7,
+            "RO" or "IN" or "RU" or "CO" or "BY" or "CN" or "KZ" or "PY" => 6,
+            "SG" => 6,
+            "JP" => 7,
+            "KR" or "MX" or "PL" or "SE" or "ID" or "EE"
+                or "UA" or "ES" or "DE" or "IT" or "SK" or "TR" or "MY"
+                or "FI" or "DZ" => 5,
+            "BR" => 8,
+            _ => 0
+        };
+        return expectedLength == 0
+            || (normalizedPostalCode.Length == expectedLength
+                && IsAsciiDigits(normalizedPostalCode));
+    }
+
+    private static bool IsValidLuxembourgPostalCode(
+        string countryIso, string normalizedPostalCode) =>
+        countryIso != "LU"
+        || (normalizedPostalCode.Length == 4 && IsAsciiDigits(normalizedPostalCode))
+        || (normalizedPostalCode.Length == 5
+            && normalizedPostalCode[0] == 'L'
+            && IsAsciiDigits(normalizedPostalCode[1..]));
+
+    private static bool IsValidUsPostalCode(
+        string countryIso, string normalizedPostalCode) =>
+        countryIso != "US"
+        || (normalizedPostalCode.Length is 5 or 9
+            && IsAsciiDigits(normalizedPostalCode));
+
+    private static bool IsValidArgentinePostalCode(
+        string countryIso, string normalizedPostalCode)
+    {
+        if (countryIso != "AR")
+        {
+            return true;
+        }
+
+        return (normalizedPostalCode.Length == 4
+                && IsAsciiDigits(normalizedPostalCode))
+            || (normalizedPostalCode.Length == 5
+                && char.IsAsciiLetter(normalizedPostalCode[0])
+                && IsAsciiDigits(normalizedPostalCode[1..]))
+            || (normalizedPostalCode.Length == 8
+                && char.IsAsciiLetter(normalizedPostalCode[0])
+                && IsAsciiDigits(normalizedPostalCode.Substring(1, 4))
+                && normalizedPostalCode[5..].All(char.IsAsciiLetter));
+    }
+
+    private static bool IsAsciiDigits(string value) =>
+        value.All(char.IsAsciiDigit);
 }

@@ -67,8 +67,8 @@ Open data on data.gov.tw, check licence
 
 ## Current database snapshot
 
-- Canonical observations: **732**
-- Unique postcodes: **732**
+- Postal-code source observations: **732**
+- Unique observed postal-code keys: **732**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **732**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries TW --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TW;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries TW --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TW;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TW`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TW`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 732 observations and 732 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,14 +134,14 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | TW | TW-TPE | 100 | Taipei | 25.037500 | 121.562500 | 1668341 | 7871900 | +886 2 | 🟢 |
-| TW | TW-TPE | 100004 | Taipei | 25.044081 | 121.532218 | 1668341 | 7871900 | +886 2 | 🟢 |
+| TW | TW-TPE | 100004 | Mozilla Community Space Taipei | 25.044081 | 121.532218 |  |  | +886 2 | 🟡 |
 | TW | TW-TPE | 100005 | Zhongshan Hall | 25.043100 | 121.510000 |  |  |  | 🟡 |
-| TW | TW-TPE | 100006 | New Taipei City | 25.039986 | 121.510792 | 12908892 | 4004367 | +886 2 | 🟢 |
+| TW | TW-TPE | 100006 | Academia Historica | 25.039986 | 121.510792 |  |  | +886 2 | 🟡 |
 | TW |  | 100022 | Q97752136 |  |  |  |  |  | 🔴 |
-| TW | TW-TPE | 10005 | Taipei | 25.044540 | 121.501460 | 1668341 | 7871900 | +886 2 | 🟢 |
+| TW | TW-TPE | 10005 | Hotel Riverview Taipei | 25.044540 | 121.501460 |  |  | +886 2 | 🟡 |
 | TW | TW-TPE | 100052 | Taipei | 25.030900 | 121.512000 | 1668341 | 7871900 | +886 2 | 🟢 |
 | TW |  | 100216 | National Human Rights Commission |  |  |  |  |  | 🔴 |
-| TW | TW-TPE | 10029 | Neihu | 25.046090 | 121.506740 | 1671467 | 274538 | +886 2 | 🟢 |
+| TW | TW-TPE | 10029 | ONETEL | 25.046090 | 121.506740 |  |  | +886 2 | 🟡 |
 | TW | TW-TPE | 10042 | Zhongshan Hall | 25.043100 | 121.510000 |  |  |  | 🟡 |
 
 ## Country navigation

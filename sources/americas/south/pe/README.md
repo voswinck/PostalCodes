@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **98764**
-- Unique postcodes: **2685**
+- Postal-code source observations: **98764**
+- Unique observed postal-code keys: **2685**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1821**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PE;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 98764 observations and 2685 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,7 +136,7 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | PE | PE-AMA | 01000 | Huancas | -6.174113 | -77.865418 | 3696454 | 803 |  | 🟢 |
 | PE | PE-AMA | 01001 | Chachapoyas | -6.230000 | -77.870000 | 3698540 | 32026 |  | 🟢 |
-| PE | PE-AMA | 01100 | Santa Rosa | -6.042580 | -77.919300 | 6383085 | 58 |  | 🟢 |
+| PE | PE-AMA | 01100 | San Pablo | -6.042580 | -77.919300 |  | 285 |  | 🟡 |
 | PE | PE-AMA | 01110 | Churuja | -6.019670 | -77.951750 | 3698056 | 248 |  | 🟢 |
 | PE | PE-AMA | 01120 | San Carlos | -5.965970 | -77.945240 | 3692611 | 295 |  | 🟢 |
 | PE | PE-AMA | 01130 | Alumbre | -5.945400 | -78.023400 |  |  | +51 | 🟡 |

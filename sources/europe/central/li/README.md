@@ -67,8 +67,8 @@ see CH
 
 ## Current database snapshot
 
-- Canonical observations: **40**
-- Unique postcodes: **14**
+- Postal-code source observations: **40**
+- Unique observed postal-code keys: **14**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **13**
 - Wikidata observations: **14**
@@ -107,12 +107,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries LI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries LI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LI;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LI`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LI`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,swisstopo-plz,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,swisstopo-plz,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 40 observations and 14 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,8 +137,8 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | LI | LI-02 | 9485 | Nendeln | 47.200000 | 9.547222 | 3042052 | 1407 | +423 | 🟢 |
-| LI | LI-10 | 94859498 | Triesenberg | 47.145000 | 9.553889 | 3042033 | 2643 |  | 🟢 |
-| LI | LI-04 | 9486 | Schaan | 47.216667 | 9.566667 | LI_LI00001005 | 6056 | +423 | 🟢 |
+| LI | LI-10 | 94859498 | Liechtenstein | 47.145000 | 9.553889 |  | 37922 |  | 🟡 |
+| LI | LI-04 | 9486 | Schaanwald | 47.216667 | 9.566667 |  |  | +423 | 🟡 |
 | LI | LI-03 | 9487 | Bendern | 47.211111 | 9.507500 | 3042072 | 1664 | +423 | 🟢 |
 | LI | LI-08 | 9488 | Schellenberg | 47.228330 | 9.539510 | 3042037 | 1091 | +423 | 🟢 |
 | LI | LI-11 | 9490 | Vaduz | 47.140556 | 9.522222 | 3042030 | 5197 | +423 | 🟢 |

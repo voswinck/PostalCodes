@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **702**
-- Unique postcodes: **570**
+- Postal-code source observations: **702**
+- Unique observed postal-code keys: **570**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **150**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BA;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BA`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from ba-wikipedia-postal,geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include ba-wikipedia-postal,geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 702 observations and 570 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,16 +135,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| BA | BA-SRP* | 2236 | Sokolac | 43.814167 | 18.790000 | 3190385 | 8842 |  | 🟢 |
-| BA | BA-SRP* | 228729 | Balabani | 44.675556 | 17.243333 | 3246081 | 1 |  | 🟢 |
-| BA | BA-SRP* | 228737 | Ristići | 44.648900 | 17.264200 | 3248418 | 1 |  | 🟢 |
-| BA | BA-SRP* | 228745 | Prnjavor | 44.777778 | 17.555000 | 3192327 | 7099 |  | 🟢 |
-| BA | BA-SRP* | 58000 | Šipovo | 44.465833 | 17.562500 | 3190837 | 10738 |  | 🟢 |
+| BA | BA-SRP* | 2236 | Ponor | 43.814167 | 18.790000 |  |  |  | 🟡 |
+| BA | BA-SRP* | 228729 | Balte | 44.675556 | 17.243333 |  | 149 |  | 🟡 |
+| BA | BA-SRP* | 228737 | Basići | 44.648900 | 17.264200 |  | 28 |  | 🟡 |
+| BA | BA-SRP* | 228745 | Branešci Donji | 44.777778 | 17.555000 |  | 584 |  | 🟡 |
+| BA | BA-SRP* | 58000 | Šiprage | 44.465833 | 17.562500 |  | 788 |  | 🟡 |
 | BA | BA-BIH* | 70101 | Jajce | 44.340253 | 17.257233 | 3198934 | 9763 |  | 🟢 |
 | BA |  | 70202 | Vinac |  |  |  |  | +387 | 🔴 |
 | BA |  | 70204 | Divičani |  |  | 3202014 | 7251 | +387 | 🟠 |
 | BA |  | 70206 | Jezero |  |  | 3248273 | 1144 | +387 | 🟠 |
-| BA |  | 70210 | Dobrljin |  |  | 3201928 | 3582 | +387 53 | 🟠 |
+| BA |  | 70210 | Dobretići |  |  |  |  | +387 53 | 🔴 |
 
 ## Country navigation
 

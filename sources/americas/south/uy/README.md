@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **2212**
-- Unique postcodes: **301**
+- Postal-code source observations: **2212**
+- Unique observed postal-code keys: **301**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **248**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries UY --connection "Server=.\SQLEXPRESS;Database=PostalCodes_UY;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries UY --connection "Server=.\SQLEXPRESS;Database=PostalCodes_UY;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_UY`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_UY`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 2212 observations and 301 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,15 +134,15 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| UY | UY-MO | 11000 | Montevideo | -34.908026 | -56.206331 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 11000 | Montevideo | -34.908026 | -56.206331 |  |  | +598 2 | 🟡 |
 | UY | UY-MO | 1100012000 | Montevideo | -34.905917 | -56.191311 |  | 1302954 | +598 2 | 🟢 |
 | UY | UY-MO | 1100013000 | Montevideo | -34.883611 | -56.181944 | 3441575 | 1270737 | +598 2 | 🟢 |
-| UY | UY-MO | 11100 | Montevideo | -34.904517 | -56.195162 | 3441575 | 1270737 | +598 2 | 🟢 |
-| UY | UY-MO | 11200 | Abayuba | -34.905706 | -56.175619 | 3480817 | 924 | +598 2 | 🟢 |
-| UY | UY-MO | 11300 | Montevideo | -34.910021 | -56.150499 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 11100 | Montevideo | -34.904517 | -56.195162 |  |  | +598 2 | 🟡 |
+| UY | UY-MO | 11200 | Montevideo | -34.905706 | -56.175619 |  |  | +598 2 | 🟡 |
+| UY | UY-MO | 11300 | Montevideo | -34.910021 | -56.150499 |  |  | +598 2 | 🟡 |
 | UY | UY-MO | 11400 | Montevideo | -34.884623 | -56.108646 |  |  |  | 🟡 |
 | UY | UY-MO | 11500 | Paso de Carrasco | -34.880320 | -56.064024 | 3441292 | 15393 | +598 2 | 🟢 |
-| UY | UY-MO | 11600 | Montevideo | -34.888907 | -56.153289 | 3441575 | 1270737 | +598 2 | 🟢 |
+| UY | UY-MO | 11600 | Montevideo | -34.888907 | -56.153289 |  |  | +598 2 | 🟡 |
 | UY | UY-MO | 11700 | Capurro | -34.863833 | -56.197954 | 3443377 | 771 |  | 🟢 |
 
 ## Country navigation

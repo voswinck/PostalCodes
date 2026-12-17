@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **1964**
-- Unique postcodes: **1068**
+- Postal-code source observations: **1964**
+- Unique observed postal-code keys: **1068**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1061**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries TH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TH;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries TH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TH;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TH`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TH`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1964 observations and 1068 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,13 +136,13 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | TH | TH-10 | 10 | Bangkok | 13.750000 | 100.516667 | 1609350 | 5104476 |  | 🟢 |
 | TH | TH-10 | 10100 | Pom Prap Sattru Phai | 13.758056 | 100.513056 |  | 49280 |  | 🟡 |
-| TH | TH-10 | 10110 | Uttaradit | 13.708056 | 100.583889 | 1605215 | 58313 |  | 🟢 |
-| TH | TH-10 | 10120 | Uttaradit | 13.693333 | 100.502500 | 1605215 | 58313 |  | 🟢 |
+| TH | TH-10 | 10110 | Khlong Toei | 13.708056 | 100.583889 |  | 107221 |  | 🟡 |
+| TH | TH-10 | 10120 | Bang Kho Laem | 13.693333 | 100.502500 |  | 82733 |  | 🟡 |
 | TH | TH-11 | 10130 | Phra Pradaeng | 13.658333 | 100.533889 |  | 200005 |  | 🟡 |
 | TH | TH-10 | 10140 | Thung Khru | 13.628889 | 100.510000 |  | 123700 |  | 🟡 |
 | TH | TH-10 | 10150 | Bang Khun Thian | 13.660833 | 100.435833 |  | 173144 |  | 🟡 |
 | TH | TH-10 | 10160 | Bang Khae | 13.696111 | 100.409444 |  | 193303 |  | 🟡 |
-| TH | TH-10 | 10170 | Uttaradit | 13.776944 | 100.456667 | 1605215 | 58313 |  | 🟢 |
+| TH | TH-10 | 10170 | Taling Chan | 13.776944 | 100.456667 |  | 105857 |  | 🟡 |
 | TH | TH-10 | 10200 | Phra Nakhon District | 13.764444 | 100.499167 |  | 55373 |  | 🟡 |
 
 ## Country navigation

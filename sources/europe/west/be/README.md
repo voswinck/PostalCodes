@@ -67,8 +67,8 @@ bpost publishes free reference file, terms unverified
 
 ## Current database snapshot
 
-- Canonical observations: **4097**
-- Unique postcodes: **1314**
+- Postal-code source observations: **4097**
+- Unique observed postal-code keys: **1314**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1145**
 - Wikidata observations: **1312**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BE;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 4097 observations and 1314 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,10 +136,10 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | BE | BE-BRU | 1000 | Ixelles | 50.846667 | 4.351667 | 2795011 | 86671 | +32 2 | 🟢 |
-| BE | BE-WAL | 1008 | Chapelle-à-Wattines |  |  | 2800502 | 893 | +32 71 | 🟡 |
-| BE | BE-BRU | 1009 | Archennes | 50.847399 | 4.364273 | 2803098 | 1571 |  | 🟢 |
-| BE | BE-BRU | 1010 | Finnevaux | 50.852778 | 4.364444 | 2798340 | 214 |  | 🟢 |
-| BE | BE-BRU | 1011 | Saint-Josse-ten-Noode | 50.848105 | 4.367744 | 2787387 | 27366 | +32 2 | 🟢 |
+| BE |  | 1008 | Chamber of Representatives |  |  |  |  | +32 71 | 🔴 |
+| BE | BE-BRU | 1009 | Archief van de senaat | 50.847399 | 4.364273 |  |  |  | 🟡 |
+| BE | BE-BRU | 1010 | Finance Tower | 50.852778 | 4.364444 |  |  |  | 🟡 |
+| BE | BE-BRU | 1011 | Vlaams Parlement - COMINFER | 50.848105 | 4.367744 |  |  | +32 2 | 🟡 |
 | BE |  | 1017SG | Het Theaterfestival |  |  |  |  |  | 🔴 |
 | BE | BE-BRU | 1020 | Brussels | 50.846667 | 4.351667 | 2800866 | 1019022 | +32 2 | 🟢 |
 | BE | BE-BRU | 1030 | Schaerbeek | 50.867500 | 4.373611 | 2787149 | 132761 |  | 🟢 |

@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **54**
-- Unique postcodes: **54**
+- Postal-code source observations: **54**
+- Unique observed postal-code keys: **54**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **54**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MM;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MM`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MM`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 54 observations and 54 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -133,13 +133,13 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| MM | MM-06 | 001111 | Ahlone | 16.781122 | 96.151829 | 1329548 | 41200 | +95 11 | 🟢 |
-| MM | MM-04 | 00952 | Mandalay | 21.987440 | 96.111770 | 1311874 | 1208099 | +95 2422 | 🟢 |
-| MM | MM-01 | 02309 | Monywa | 22.109606 | 95.138381 | 1308522 | 182011 | +95 71470 | 🟢 |
+| MM | MM-06 | 001111 | Asia Plaza Hotel | 16.781122 | 96.151829 |  |  | +95 11 | 🟡 |
+| MM | MM-04 | 00952 | The Hotel by the Red Canal | 21.987440 | 96.111770 |  |  | +95 2422 | 🟡 |
+| MM | MM-01 | 02309 | King & Queen Hotel | 22.109606 | 95.138381 |  |  | +95 71470 | 🟡 |
 | MM | MM-04 | 0500005999 | Mandalay | 21.974730 | 96.083590 | 1311874 | 1208099 | +95 2422 | 🟢 |
-| MM | MM-04 | 05011 | Amarapura | 21.979700 | 96.086800 | 1329221 | 237618 | +95 256 | 🟢 |
+| MM | MM-04 | 05011 | Amazing Mandalay Hotel | 21.979700 | 96.086800 |  |  | +95 256 | 🟡 |
 | MM | MM-04 | 05021 | Mandalay | 21.981499 | 96.105860 | 1311874 | 1208099 | +95 2422 | 🟢 |
-| MM | MM-04 | 05041 | Mandalay | 21.944022 | 96.093301 | 1311874 | 1208099 | +95 2422 | 🟢 |
+| MM | MM-04 | 05041 | Pullman Mandalay Mingalar | 21.944022 | 96.093301 |  |  | +95 2422 | 🟡 |
 | MM | MM-04 | 05081 | Tat-oo Dhamma Yeikthar |  |  |  |  |  | 🟠 |
 | MM | MM-16 | 07162 | Maei | 19.341360 | 94.138488 |  |  |  | 🟡 |
 | MM | MM-16 | 07171 | Pyay | 18.466680 | 94.375150 | 1299154 | 135308 |  | 🟢 |

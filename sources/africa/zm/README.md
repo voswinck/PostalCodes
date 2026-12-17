@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **20**
-- Unique postcodes: **20**
+- Postal-code source observations: **20**
+- Unique observed postal-code keys: **20**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **20**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries ZM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ZM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries ZM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ZM;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ZM`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ZM`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 20 observations and 20 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,13 +134,13 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | ZM | ZM-02 | 10101 | Kabwe | -14.433333 | 28.450000 | 916095 | 288598 |  | 🟢 |
 | ZM |  | 30255 | Wildlife and Environmental Conservation Society of Zambia |  |  |  |  |  | 🔴 |
-| ZM | ZM-09 | 35450 | Madido | -15.416806 | 28.300665 | 13132727 | 80782 |  | 🟢 |
+| ZM | ZM-09 | 35450 | The Pamodzi Hotel | -15.416806 | 28.300665 |  |  |  | 🟡 |
 | ZM | ZM-08 | 50100 | Kitwe | -12.795159 | 28.216564 | 911148 | 665961 |  | 🟢 |
 | ZM | ZM-09 | BOX320048LUSAKAPROVINCELUSAKAZAMBIA | Lusaka | -15.429145 | 28.342876 | 909137 | 2212301 |  | 🟢 |
-| ZM | ZM-08 | POBOX20382KITWE | Mufulira | -12.722800 | 28.152900 | 905395 | 169136 |  | 🟢 |
-| ZM | ZM-08 | POBOX240271NDOLAZAMBIA | Ndola | -12.980999 | 28.580012 | 901344 | 627503 |  | 🟢 |
+| ZM | ZM-08 | POBOX20382KITWE | Mukuba University | -12.722800 | 28.152900 |  |  |  | 🟡 |
+| ZM | ZM-08 | POBOX240271NDOLAZAMBIA | Northrise University | -12.980999 | 28.580012 |  |  |  | 🟡 |
 | ZM | ZM-08 | POBOX250093NDOLAZAMBIA | Ndola | -12.960792 | 28.629281 | 901344 | 627503 |  | 🟢 |
-| ZM | ZM-08 | POBOX260410 | Kalulushi | -12.838300 | 28.085600 | 914959 | 104046 |  | 🟢 |
+| ZM | ZM-08 | POBOX260410 | Zambia Catholic University | -12.838300 | 28.085600 |  |  |  | 🟡 |
 | ZM | ZM-09 | POBOX30029LUSAKAZAMBIA | Lusaka | -15.416870 | 28.288467 | 909137 | 2212301 |  | 🟢 |
 
 ## Country navigation

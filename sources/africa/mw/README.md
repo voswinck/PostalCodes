@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **494**
-- Unique postcodes: **493**
+- Postal-code source observations: **494**
+- Unique observed postal-code keys: **493**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **3**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MW --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MW;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MW --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MW;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MW`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MW`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 494 observations and 493 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,12 +134,12 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | MW | MW-N | 101100 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
-| MW | MW-N | 101101 | Chitipa | -9.566700 | 33.083300 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101101 | Kameme | -9.566700 | 33.083300 |  |  | +265 | 🟡 |
 | MW | MW-N | 101102 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
 | MW | MW-N | 101103 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
 | MW | MW-N | 101104 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
 | MW | MW-N | 101105 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
-| MW | MW-N | 101106 | Chitipa | -10.112100 | 33.574200 | 235751 | 20011 | +265 | 🟢 |
+| MW | MW-N | 101106 | Mwenewenya | -10.112100 | 33.574200 |  |  | +265 | 🟡 |
 | MW | MW-N | 101107 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |
 | MW | MW-N | 101108 | Chitipa | -10.334900 | 33.625700 | 235751 | 20011 | +265 | 🟢 |
 | MW | MW-N | 101109 | Chitipa | -9.927300 | 33.425400 | 235751 | 20011 | +265 | 🟢 |

@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **52052**
-- Unique postcodes: **38306**
+- Postal-code source observations: **52052**
+- Unique observed postal-code keys: **38306**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **14137**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **six numeric digits; current system introduced in 2003** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Romania)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country RO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RO;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries RO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RO;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries RO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RO;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RO`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RO`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 52052 observations and 38306 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,16 +140,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| RO | RO-B | 010000019999 | Sector 1 | 44.435278 | 26.102778 | 11048317 | 225453 |  | 🟢 |
-| RO | RO-B | 010011 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
-| RO | RO-B | 010011062397 | Bucharest | 44.413361 | 26.097778 | 683506 | 1877155 |  | 🟢 |
-| RO | RO-B | 010012 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
-| RO | RO-B | 010013 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
-| RO | RO-B | 010014 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
-| RO | RO-B | 010015 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
-| RO | RO-B | 010016 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
-| RO | RO-B | 010017 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
-| RO | RO-B | 010018 | Bucureşci | 44.491400 | 26.060200 | 88868 | 1395 | +40 | 🟢 |
+| RO | RO-B | 010011 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010012 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010013 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010014 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010015 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010016 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010017 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010018 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010019 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
+| RO | RO-B | 010021 | Bucureşti 15 | 44.491400 | 26.060200 |  |  | +40 | 🟡 |
 
 ## Country navigation
 

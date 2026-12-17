@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **1609**
-- Unique postcodes: **1609**
+- Postal-code source observations: **1609**
+- Unique observed postal-code keys: **1609**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1609**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries NG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries NG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_NG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_NG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1609 observations and 1609 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -132,10 +132,10 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| NG | NG-ZA | 000234 | Maru | 12.177587 | 6.662765 | 2330717 | 11496 |  | 🟢 |
+| NG | NG-ZA | 000234 | Mareri foundation | 12.177587 | 6.662765 |  |  |  | 🟡 |
 | NG | NG-SO | 000333 | Kara, Wood Market Sokoto | 13.062759 | 5.227416 |  |  |  | 🟡 |
 | NG | NG-JI | 002 | Chakwama | 12.079020 | 9.623024 | 12129605 | 200000 |  | 🟢 |
-| NG | NG-KD | 008241 | Kaduna | 10.500324 | 7.444505 | 2335727 | 1850000 | +234 2062 | 🟢 |
+| NG | NG-KD | 008241 | Cart & Carry Supermarket | 10.500324 | 7.444505 |  |  | +234 2062 | 🟡 |
 | NG | NG-AB | 01021110018 | Eziukwu Primary Health Centre | 5.100900 | 7.373350 |  |  |  | 🟡 |
 | NG | NG-AB | 01021220030 | Aba | 5.107727 | 7.362122 | 2353151 | 1160000 | +234 2082 | 🟢 |
 | NG | NG-AD | 02010101 | Shebore Primary School |  |  |  |  |  | 🟠 |

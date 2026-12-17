@@ -67,8 +67,8 @@ see FR
 
 ## Current database snapshot
 
-- Canonical observations: **135**
-- Unique postcodes: **95**
+- Postal-code source observations: **135**
+- Unique observed postal-code keys: **95**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries MQ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MQ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MQ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MQ;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MQ`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MQ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include french-postal-code,geonames-global-baseline,geonames-places.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 135 observations and 95 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,15 +135,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | MQ |  | 97200 | Fort-de-France | 14.613582 | -61.061428 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97201 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97202 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97203 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97204 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97205 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97206 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97207 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97208 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
-| MQ |  | 97209 CEDEX | Fort-de-France | 14.608900 | -61.073300 | 3570675 | 89995 | +596 | 🟡 |
+| MQ |  | 97211 | Rivière-Pilote | 14.517541 | -60.903097 | 3569970 | 13359 | +596 | 🟡 |
+| MQ |  | 97212 | Saint-Joseph | 14.669806 | -61.036430 | 3569915 | 16974 | +596 | 🟡 |
+| MQ |  | 97213 | Le Gros-Morne | 14.718101 | -61.035491 | 3570584 | 11025 | +596 | 🟡 |
+| MQ |  | 97214 | Le Lorrain | 14.822492 | -61.065045 | 3570427 | 8341 | +596 | 🟡 |
+| MQ |  | 97215 | Rivière-Pilote | 14.522153 | -60.962745 | 3569970 | 13359 | +596 | 🟡 |
+| MQ |  | 97216 | L'Ajoupa-Bouillon | 14.821192 | -61.112479 | 3570501 | 1815 | +596 | 🟡 |
+| MQ |  | 97217 | Les Trois-Îlets | 14.489093 | -61.073799 | 3570396 | 5657 | +596 | 🟡 |
+| MQ |  | 97218 | Basse-Pointe | 14.839284 | -61.151972 | 3571097 | 4037 | +596 | 🟡 |
+| MQ |  | 97220 | La Trinité | 14.739361 | -60.963799 | 3570446 | 15040 | +596 | 🟡 |
 
 ## Country navigation
 

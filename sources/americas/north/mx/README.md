@@ -67,8 +67,8 @@ Free download from Correos de México, terms to confirm; `sepomex.gob.mx` not ch
 
 ## Current database snapshot
 
-- Canonical observations: **147161**
-- Unique postcodes: **33366**
+- Postal-code source observations: **147161**
+- Unique observed postal-code keys: **33366**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **2506**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [NANPA NPA report](https://reports.nanpa.com/public/npa_report.csv) - public NANPA report
 - [WorldPop population grids](https://www.worldpop.org/) - dataset-specific terms
 - [geoBoundaries Americas](https://www.geoboundaries.org/) - open boundary dataset
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Mexico)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country MX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MX;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MX;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MX --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MX;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MX`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MX`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 147161 observations and 33366 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,7 +140,6 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | MX | MX-MEX | 01000 | Álvaro Obregón | 19.345040 | -99.189710 | 3514663 | 726664 |  | 🟢 |
-| MX | MX-MEX | 0100016999 | Mexico City | 19.353773 | -99.135890 | 3530597 | 12294193 |  | 🟢 |
 | MX | MX-MEX | 01010 | Álvaro Obregón | 19.356900 | -99.210000 | 3514663 | 726664 | +52 | 🟢 |
 | MX | MX-MEX | 01020 | Álvaro Obregón | 19.351150 | -99.186600 | 3514663 | 726664 |  | 🟢 |
 | MX | MX-MEX | 01029 | Cuauhtlamila | 19.336200 | -99.246800 | 8866798 | 326 | +52 | 🟢 |
@@ -144,6 +148,7 @@ The final column is a deterministic completeness indicator generated from the di
 | MX | MX-MEX | 01048 | Álvaro Obregón | 19.354600 | -99.194400 | 3514663 | 726664 | +52 | 🟢 |
 | MX | MX-MEX | 01049 | Tlacopanco | 19.353600 | -99.196900 | 8882891 | 87 | +52 | 🟢 |
 | MX | MX-MEX | 01050 | Cuauhtlamila | 19.361900 | -99.190400 | 8866798 | 326 | +52 | 🟢 |
+| MX | MX-MEX | 01060 | Álvaro Obregón | 19.346900 | -99.191300 | 3514663 | 726664 | +52 | 🟢 |
 
 ## Country navigation
 

@@ -75,6 +75,45 @@ public sealed class GeoNamesPostalAdapterTests
     }
 
     [Theory]
+    [InlineData("FR", "01001 CEDEX", "01001", "Bourg-en-Bresse CEDEX")]
+    [InlineData("FR", "01014 CEDEX 9", "01014", "Bourg-en-Bresse CEDEX 9")]
+    [InlineData("FR", "01015 CEDEX 123", "01015", "Bourg-en-Bresse CEDEX 123")]
+    [InlineData("RE", "97401 CEDEX", "97401", "Saint-Denis CEDEX")]
+    public void TryParse_MovesFrenchCedexSuffixIntoCity(
+        string countryIso, string sourcePostalCode, string postalCode, string city)
+    {
+        var line =
+            $"{countryIso}\t{sourcePostalCode}\t{city.Split(" CEDEX")[0]}\t\t\t\t\t\t\t-21.1\t55.5";
+
+        GeoNamesPostalAdapter.TryParse(
+            line,
+            new Uri("https://example.test/FR.zip"),
+            DateTimeOffset.UtcNow,
+            out var record).Should().BeTrue();
+
+        record.PostalCode.Should().Be(postalCode);
+        record.PostalCodeNormalized.Should().Be(postalCode);
+        record.City.Should().Be(city);
+        PostalCodeValidator.IsValid(record).Should().BeTrue();
+    }
+
+    [Fact]
+    public void TryParse_DoesNotMoveCedexForNonFrenchCountries()
+    {
+        const string line =
+            "DE\t01001 CEDEX 9\tBourg-en-Bresse\t\t\t\t\t\t\t48.2\t5.2";
+
+        GeoNamesPostalAdapter.TryParse(
+            line,
+            new Uri("https://example.test/DE.zip"),
+            DateTimeOffset.UtcNow,
+            out var record).Should().BeTrue();
+
+        record.PostalCode.Should().Be("01001 CEDEX 9");
+        record.City.Should().Be("Bourg-en-Bresse");
+    }
+
+    [Theory]
     [InlineData("US\t35270\tBirmingham\tAlabama\tAL\tJefferson\t073\t\t\t33.5206\t-86.8025\t")]
     [InlineData("US\t35270\tBirmingham\tAlabama\tAL\tJefferson\t073\t\t\t33.5206\t-86.8025")]
     public void TryParse_AllowsMissingAccuracy(string line)

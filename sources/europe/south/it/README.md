@@ -67,8 +67,8 @@ ISTAT is CC BY 4.0, to confirm
 
 ## Current database snapshot
 
-- Canonical observations: **18415**
-- Unique postcodes: **4736**
+- Postal-code source observations: **18415**
+- Unique observed postal-code keys: **4736**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Italy)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country IT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries IT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries IT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IT;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IT`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IT`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 18415 observations and 4736 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,7 +140,7 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | IT | IT-62 | 00010 | Casape | 41.922811 | 12.874495 | 058021 | 643 | +39 | 🟢 |
-| IT | IT-62 | 00011 | Bagni di Lucca | 42.010200 | 12.750100 | 046002 | 6 | +39 | 🟢 |
+| IT | IT-62 | 00011 | Bagni Di Tivol | 42.010200 | 12.750100 |  |  | +39 | 🟡 |
 | IT | IT-62 | 00012 | Guidonia Montecelio | 41.952400 | 12.698700 | 058047 | 89 | +39 | 🟢 |
 | IT | IT-62 | 00013 | Fonte Nuova | 42.005200 | 12.639500 | 058122 | 32 | +39 | 🟢 |
 | IT | IT-62 | 00015 | Monterotondo | 42.051600 | 12.619700 | 058065 | 41 | +39 | 🟢 |

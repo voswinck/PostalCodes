@@ -28,6 +28,198 @@ public sealed class PostalCodeValidatorTests
         PostalCodeValidator.IsValid(ValidRecord()).Should().BeTrue();
     }
 
+    [Theory]
+    [InlineData("FR", "01001", true)]
+    [InlineData("FR", "01001AIR", false)]
+    [InlineData("GP", "97100", true)]
+    [InlineData("RE", "97401CEDEX", false)]
+    public void IsValid_EnforcesFrenchPostalCodeShape(
+        string countryIso, string postalCode, bool expected)
+    {
+        var record = ValidRecord() with
+        {
+            CountryIso = countryIso,
+            PostalCode = postalCode,
+            PostalCodeNormalized = postalCode
+        };
+
+        PostalCodeValidator.IsValid(record).Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("K1A0B1", true)]
+    [InlineData("K1A 0B1", true)]
+    [InlineData("W1A0B1", false)]
+    [InlineData("KAA0B1", false)]
+    [InlineData("K1A0B", false)]
+    public void IsValid_EnforcesCanadianPostalCodeShape(
+        string postalCode, bool expected)
+    {
+        var record = ValidRecord() with
+        {
+            CountryIso = "CA",
+            PostalCode = postalCode,
+            PostalCodeNormalized = PostalCodeValidator.NormalizePostalCode(postalCode)
+        };
+
+        PostalCodeValidator.IsValid(record).Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("1050", true)]
+    [InlineData("5B", false)]
+    [InlineData("10500", false)]
+    public void IsValid_EnforcesDanishPostalCodeShape(
+        string postalCode, bool expected)
+    {
+        var record = ValidRecord() with
+        {
+            CountryIso = "DK",
+            PostalCode = postalCode,
+            PostalCodeNormalized = postalCode
+        };
+
+        PostalCodeValidator.IsValid(record).Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("1000-001", true)]
+    [InlineData("1234567", true)]
+    [InlineData("010204", false)]
+    [InlineData("1250", false)]
+    [InlineData("1049-046LISBOA", false)]
+    public void IsValid_EnforcesPortuguesePostalCodeShape(
+        string postalCode, bool expected)
+    {
+        var record = ValidRecord() with
+        {
+            CountryIso = "PT",
+            PostalCode = postalCode,
+            PostalCodeNormalized = PostalCodeValidator.NormalizePostalCode(postalCode)
+        };
+
+        PostalCodeValidator.IsValid(record).Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("SG", "569933", true)]
+    [InlineData("SG", "9", false)]
+    [InlineData("RO", "010001", true)]
+    [InlineData("RO", "12345", false)]
+    [InlineData("KR", "06123", true)]
+    [InlineData("KR", "120010", false)]
+    [InlineData("MX", "01000", true)]
+    [InlineData("MX", "0100", false)]
+    [InlineData("IN", "110001", true)]
+    [InlineData("IN", "PINCODE110001", false)]
+    [InlineData("JP", "100-0001", true)]
+    [InlineData("JP", "100000", false)]
+    [InlineData("RU", "101000", true)]
+    [InlineData("RU", "10100", false)]
+    [InlineData("PL", "00-001", true)]
+    [InlineData("PL", "02135WARSZAWA", false)]
+    [InlineData("UA", "01001", true)]
+    [InlineData("UA", "0100", false)]
+    [InlineData("SE", "113 51", true)]
+    [InlineData("SE", "619XX", false)]
+    [InlineData("BR", "13010-111", true)]
+    [InlineData("BR", "13010", false)]
+    [InlineData("ID", "10110", true)]
+    [InlineData("ID", "101100", false)]
+    [InlineData("EE", "10111", true)]
+    [InlineData("EE", "1004", false)]
+    [InlineData("LU", "1234", true)]
+    [InlineData("LU", "L-1234", true)]
+    [InlineData("LU", "L12345", false)]
+    [InlineData("LU", "12345678", false)]
+    [InlineData("IT", "00100", true)]
+    [InlineData("IT", "0010", false)]
+    [InlineData("BG", "1000", true)]
+    [InlineData("BG", "563", false)]
+    [InlineData("SK", "01001", true)]
+    [InlineData("SK", "01302POSTA", false)]
+    [InlineData("CO", "110111", true)]
+    [InlineData("CO", "11", false)]
+    [InlineData("BY", "220030", true)]
+    [InlineData("BY", "1593", false)]
+    [InlineData("FI", "00100", true)]
+    [InlineData("FI", "0010000990", false)]
+    [InlineData("DZ", "16000", true)]
+    [InlineData("DZ", "1600", false)]
+    [InlineData("ZA", "2000", true)]
+    [InlineData("ZA", "B1900B1916", false)]
+    [InlineData("CH", "8001", true)]
+    [InlineData("CH", "89257", false)]
+    [InlineData("CN", "100000", true)]
+    [InlineData("CN", "11004X", false)]
+    [InlineData("TR", "06000", true)]
+    [InlineData("TR", "01", false)]
+    [InlineData("AU", "2000", true)]
+    [InlineData("AU", "872", false)]
+    [InlineData("HU", "1051", true)]
+    [InlineData("HU", "10111239", false)]
+    [InlineData("PY", "001001", true)]
+    [InlineData("PY", "1110", false)]
+    [InlineData("KZ", "010000", true)]
+    [InlineData("KZ", "F45A", false)]
+    [InlineData("MY", "50000", true)]
+    [InlineData("MY", "5000", false)]
+    [InlineData("ES", "28001", true)]
+    [InlineData("ES", "280010", false)]
+    [InlineData("DE", "10115", true)]
+    [InlineData("DE", "1011", false)]
+    [InlineData("NO", "0150", true)]
+    [InlineData("NO", "150", false)]
+    public void IsValid_EnforcesCurrentNumericPostalCodeShapes(
+        string countryIso, string postalCode, bool expected)
+    {
+        var record = ValidRecord() with
+        {
+            CountryIso = countryIso,
+            PostalCode = postalCode,
+            PostalCodeNormalized = PostalCodeValidator.NormalizePostalCode(postalCode)
+        };
+
+        PostalCodeValidator.IsValid(record).Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("55401", true)]
+    [InlineData("55401-1234", true)]
+    [InlineData("5540", false)]
+    [InlineData("ABCDE", false)]
+    public void IsValid_EnforcesUsZipAndZipPlusFourShapes(
+        string postalCode, bool expected)
+    {
+        var record = ValidRecord() with
+        {
+            CountryIso = "US",
+            PostalCode = postalCode,
+            PostalCodeNormalized = PostalCodeValidator.NormalizePostalCode(postalCode)
+        };
+
+        PostalCodeValidator.IsValid(record).Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("1414", true)]
+    [InlineData("C1414", true)]
+    [InlineData("C1000ABF", true)]
+    [InlineData("C1414QH", false)]
+    [InlineData("1425EID", false)]
+    public void IsValid_EnforcesArgentinePostalCodeFormats(
+        string postalCode, bool expected)
+    {
+        var record = ValidRecord() with
+        {
+            CountryIso = "AR",
+            PostalCode = postalCode,
+            PostalCodeNormalized = PostalCodeValidator.NormalizePostalCode(postalCode)
+        };
+
+        PostalCodeValidator.IsValid(record).Should().Be(expected);
+    }
+
     private static PostalCodeRecord ValidRecord() => new()
     {
         CountryIso = "US",

@@ -71,8 +71,8 @@ n/a
 
 ## Current database snapshot
 
-- Canonical observations: **6**
-- Unique postcodes: **6**
+- Postal-code source observations: **6**
+- Unique observed postal-code keys: **6**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -109,12 +109,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source vg-wikipedia-postal --countries VG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_VG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\vg-wikipedia-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries VG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_VG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_VG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_VG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-places,nanpa-npa,vg-wikipedia-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-places,nanpa-npa,vg-wikipedia-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 6 observations and 6 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.

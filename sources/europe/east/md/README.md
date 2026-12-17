@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **3081**
-- Unique postcodes: **1410**
+- Postal-code source observations: **3081**
+- Unique observed postal-code keys: **1410**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1328**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MD --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MD;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MD --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MD;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MD`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MD`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 3081 observations and 1410 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,14 +136,14 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | MD |  | 2001 | Embassy of the Czech Republic, Chișinău |  |  |  |  |  | 🔴 |
-| MD | MD-CU | 2004 | Chisinau | 47.030000 | 28.830278 | 618426 | 635994 | +373 22 | 🟢 |
+| MD | MD-CU | 2004 | Embassy of Hungary, Chișinău | 47.030000 | 28.830278 |  |  | +373 22 | 🟡 |
 | MD |  | 2009 | Embassy of Austria, Chișinău |  |  |  |  |  | 🔴 |
 | MD |  | 2012 | Embassy of Germany, Chișinău |  |  |  |  |  | 🔴 |
 | MD |  | 2062 | "Nicolae Iorga" Lyceum |  |  |  |  |  | 🔴 |
 | MD | MD-CU | 2085 | Cruzești | 47.081100 | 28.972100 |  | 1709 |  | 🟡 |
 | MD | MD-CU | 2092 | Tohatin | 47.050000 | 28.933333 |  | 4045 |  | 🟡 |
 | MD | MD-CU | 2093 | Grătiești | 47.098056 | 28.823889 |  | 7299 |  | 🟡 |
-| MD | MD-ED | 246 | Edineţ | 48.166667 | 27.250000 | 617076 | 22872 | +373 246 | 🟢 |
+| MD | MD-ED | 246 | Edineț District | 48.166667 | 27.250000 |  | 50429 | +373 246 | 🟢 |
 | MD |  | 277012 | Embassy of Romania, Chișinău |  |  |  |  |  | 🔴 |
 
 ## Country navigation

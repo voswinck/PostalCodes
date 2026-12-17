@@ -67,8 +67,8 @@ Open data
 
 ## Current database snapshot
 
-- Canonical observations: **7241**
-- Unique postcodes: **1412**
+- Postal-code source observations: **7241**
+- Unique observed postal-code keys: **1412**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1140**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries LV --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LV;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries LV --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LV;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LV`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LV`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 7241 observations and 1412 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,14 +136,14 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | LV |  | 1001 | ABL investicijas |  |  |  |  |  | 🔴 |
-| LV | LV-RIX | 1002 | Mežaparks | 56.938116 | 24.079539 | 457388 | 4457 |  | 🟢 |
-| LV | LV-RIX | 1003 | Riga | 56.935656 | 24.140139 | 456172 | 742572 |  | 🟢 |
-| LV | LV-RIX | 1004 | Vecrīga | 56.909475 | 24.125488 | 6615326 | 2140 |  | 🟢 |
+| LV | LV-RIX | 1002 | A2Z Pharma | 56.938116 | 24.079539 |  |  |  | 🟡 |
+| LV | LV-RIX | 1003 | Agritech | 56.935656 | 24.140139 |  |  |  | 🟡 |
+| LV | LV-RIX | 1004 | 8 CBR | 56.909475 | 24.125488 |  |  |  | 🟡 |
 | LV |  | 1005 | AFI Investicijas |  |  |  |  |  | 🔴 |
-| LV | LV-RIX | 1006 | Čiekurkalns | 56.980333 | 24.193051 | 460557 | 7764 |  | 🟢 |
-| LV | LV-RIX | 1007 | Riga | 56.966084 | 24.072190 | 456172 | 742572 |  | 🟢 |
+| LV | LV-RIX | 1006 | Adsol international | 56.980333 | 24.193051 |  |  |  | 🟡 |
+| LV | LV-RIX | 1007 | ATTA-1 | 56.966084 | 24.072190 |  |  |  | 🟡 |
 | LV |  | 1009 | Belam-Rīga |  |  |  |  |  | 🔴 |
-| LV | LV-RIX | 1010 | Riga | 56.954730 | 24.102368 | 456172 | 742572 |  | 🟢 |
+| LV | LV-RIX | 1010 | 3M Latvija | 56.954730 | 24.102368 |  |  |  | 🟡 |
 | LV |  | 1011 | 24 T |  |  |  |  |  | 🔴 |
 
 ## Country navigation

@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **153**
-- Unique postcodes: **146**
+- Postal-code source observations: **153**
+- Unique observed postal-code keys: **146**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **7**
 - Wikidata observations: **23**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries FO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FO;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries FO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FO;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FO`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FO`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 153 observations and 146 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -144,7 +144,7 @@ The final column is a deterministic completeness indicator generated from the di
 | FO |  | 177 | Sydradalur, Streymoy | 62.016700 | -6.900000 |  |  | +298 | 🟠 |
 | FO |  | 178 | Norðradalur | 62.033300 | -6.916700 | 2616143 | 19 | +298 | 🟡 |
 | FO |  | 180 | Kaldbak | 62.050000 | -6.816700 | 2619192 | 258 | +298 | 🟡 |
-| FO |  | 185 | Kaldbak | 62.046000 | -6.799500 | 2619192 | 258 | +298 | 🟡 |
+| FO |  | 185 | Kaldbaksbotnur | 62.046000 | -6.799500 |  |  | +298 | 🟠 |
 
 ## Country navigation
 

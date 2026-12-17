@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **7235**
-- Unique postcodes: **4129**
+- Postal-code source observations: **7235**
+- Unique observed postal-code keys: **4129**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **2002**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Slovakia)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country SK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SK;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SK`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SK`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 7235 observations and 4129 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -141,7 +146,7 @@ The final column is a deterministic completeness indicator generated from the di
 | SK | SK-ZI | 010 07 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
 | SK | SK-ZI | 010 08 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
 | SK | SK-ZI | 010 09 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
-| SK | SK-ZI | 010 10 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
+| SK | SK-ZI | 010 10 | Žilina 10 | 49.223100 | 18.739400 |  |  | +421 41 | 🟡 |
 | SK | SK-ZI | 010 14 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
 | SK | SK-ZI | 010 15 | Žilina | 49.223100 | 18.739400 | 517402 | 81219 | +421 41 | 🟢 |
 | SK | SK-ZI | 010 24 | Žilina | 49.215600 | 18.724900 | 517402 | 81219 | +421 41 | 🟢 |

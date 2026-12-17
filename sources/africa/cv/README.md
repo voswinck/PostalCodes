@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **22**
-- Unique postcodes: **22**
+- Postal-code source observations: **22**
+- Unique observed postal-code keys: **22**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **22**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries CV --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CV;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries CV --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CV;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_CV`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_CV`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 22 observations and 22 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -139,7 +139,7 @@ The final column is a deterministic completeness indicator generated from the di
 | CV | CV-SV | 163 | Ribeira de Julião | 16.864114 | -24.986038 | 13645924 | 2261 |  | 🟢 |
 | CV | CV-SV | 2110 | Mindelo | 16.891353 | -24.987983 |  | 70468 |  | 🟡 |
 | CV | CV-TS | 3121 | Tarrafal de São Nicolau | 16.566667 | -24.355556 |  |  |  | 🟡 |
-| CV | CV-SL | 4111 | Vila Verde | 16.595099 | -22.916969 | 13645898 | 115 |  | 🟢 |
+| CV | CV-SL | 4111 | Hilton Cabo Verde Sal Resort | 16.595099 | -22.916969 |  |  |  | 🟡 |
 | CV | CV-BV | 5110 | Boa Vista | 16.103333 | -22.803611 |  | 12000 |  | 🟡 |
 | CV | CV-BV | 5111 | Rabil | 16.129292 | -22.886622 | 3374301 | 1401 |  | 🟢 |
 

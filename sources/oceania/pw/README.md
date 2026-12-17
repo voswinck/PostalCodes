@@ -67,8 +67,8 @@ see US
 
 ## Current database snapshot
 
-- Canonical observations: **3**
-- Unique postcodes: **2**
+- Postal-code source observations: **3**
+- Unique observed postal-code keys: **2**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1**
 - Wikidata observations: **2**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PW --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PW;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PW --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PW;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PW`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PW`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 3 observations and 2 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -133,7 +133,7 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| PW | PW-212 | 96939 | Ngerkeai | 7.500556 | 134.624167 | 4038014 | 223 |  | 🟢 |
+| PW | PW-212 | 96939 | Ngerulmud | 7.500556 | 134.624167 |  | 0 |  | 🟡 |
 | PW | PW-150 | 96940 | Koror | 7.343330 | 134.480420 |  | 8744 |  | 🟡 |
 
 ## Country navigation

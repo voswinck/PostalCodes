@@ -68,8 +68,8 @@ DNE is a paid licence; IBGE is open. GN only covers major codes
 
 ## Current database snapshot
 
-- Canonical observations: **16626**
-- Unique postcodes: **14249**
+- Postal-code source observations: **16626**
+- Unique observed postal-code keys: **14249**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **11101**
@@ -97,6 +97,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [NANPA NPA report](https://reports.nanpa.com/public/npa_report.csv) - public NANPA report
 - [WorldPop population grids](https://www.worldpop.org/) - dataset-specific terms
 - [geoBoundaries Americas](https://www.geoboundaries.org/) - open boundary dataset
+
+#### Current postal-code format validation
+
+- The retained normalized format is **eight numeric digits (written NNNNN-NNN)** ([format reference](https://en.wikipedia.org/wiki/C%C3%B3digo_de_Endere%C3%A7amento_Postal)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country BR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 16626 observations and 14249 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,15 +141,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | BR | BR-SP | 01000000 | São Paulo | -23.547778 | -46.635556 | 3448439 | 12400232 | +55 1 | 🟢 |
-| BR | BR-SP | 01000000A19999999 | Boa Esperança do Sul | -22.070000 | -48.433611 | 3469910 | 12978 | +55 1 | 🟢 |
-| BR | BR-SP | 01001001 | Liberdade | -23.550523 | -46.634298 | 3458611 | 66056 | +55 1 | 🟢 |
-| BR | BR-SP | 01001900 | Consolação | -23.549903 | -46.636503 | 7521912 | 53249 | +55 1 | 🟢 |
+| BR | BR-SP | 01001001 | Abertura | -23.550523 | -46.634298 |  |  | +55 1 | 🟡 |
+| BR | BR-SP | 01001900 | Centro de Documentação e Memória da Unesp | -23.549903 | -46.636503 |  |  | +55 1 | 🟡 |
 | BR | BR-SP | 01002001 | Guinle Building | -23.548861 | -46.634278 |  |  |  | 🟡 |
-| BR | BR-SP | 01003000 | Liberdade | -23.546586 | -46.636777 | 3458611 | 66056 | +55 1 | 🟢 |
-| BR | BR-SP | 01005010 | Bom Retiro | -23.549810 | -46.636670 | 3469399 | 33520 | +55 1 | 🟢 |
-| BR | BR-SP | 01007040 | Guaianases | -23.545795 | -46.636573 | 3462011 | 109316 |  | 🟢 |
+| BR | BR-SP | 01003000 | Giuseppe Verdi by Amadeo Zani | -23.546586 | -46.636777 |  |  | +55 1 | 🟡 |
+| BR | BR-SP | 01005010 | Beijo eterno | -23.549810 | -46.636670 |  |  | +55 1 | 🟡 |
+| BR | BR-SP | 01007040 | Guanabara | -23.545795 | -46.636573 |  |  |  | 🟡 |
 | BR |  | 01008000 | Q10369244 |  |  |  |  |  | 🔴 |
 | BR |  | 01009000 | Secretariat of Public Security, State of São Paulo |  |  |  |  |  | 🔴 |
+| BR | BR-SP | 01009906 | Fundação para o Desenvolvimento da UNESP | -23.546445 | -46.638987 |  |  | +55 1 | 🟡 |
 
 ## Country navigation
 

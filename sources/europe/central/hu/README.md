@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **6470**
-- Unique postcodes: **3078**
+- Postal-code source observations: **6470**
+- Unique observed postal-code keys: **3078**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **2870**
 - Wikidata observations: **2899**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Hungary)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country HU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_HU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries HU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_HU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries HU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_HU;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_HU`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_HU`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 6470 observations and 3078 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,7 +142,6 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | HU | HU-PE | 1007 | Budapest | 47.521038 | 19.042848 | 13578 | 1674014 | +36 1 | 🟢 |
 | HU | HU-PE | 1011 | Budapest | 47.504444 | 19.035556 | 13578 | 1674014 | +36 1 | 🟢 |
-| HU | HU-PE | 10111239 | Budapest | 47.498333 | 19.040833 | 3054643 | 1741041 | +36 1 | 🟢 |
 | HU | HU-PE | 1012 | Budapest | 47.504725 | 19.024990 | 3054643 | 1741041 | +36 1 | 🟢 |
 | HU | HU-PE | 1013 | Budapest | 47.492240 | 19.044360 | 3054643 | 1741041 | +36 1 | 🟢 |
 | HU | HU-PE | 1014 | Budapest | 47.495157 | 19.040289 | 13578 | 1674014 | +36 1 | 🟢 |
@@ -145,6 +149,7 @@ The final column is a deterministic completeness indicator generated from the di
 | HU | HU-PE | 1016 | Budapest | 47.486778 | 19.040722 | 13578 | 1674014 | +36 1 | 🟢 |
 | HU | HU-PE | 1021 | Budapest | 47.525944 | 18.983028 | 13578 | 1674014 | +36 1 | 🟢 |
 | HU | HU-PE | 1022 | Budapest | 47.511505 | 19.012401 | 3054643 | 1741041 | +36 1 | 🟢 |
+| HU | HU-PE | 1023 | Budapest |  |  | 13578 | 1674014 | +36 1 | 🟡 |
 
 ## Country navigation
 

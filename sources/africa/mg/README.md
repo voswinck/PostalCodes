@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **25**
-- Unique postcodes: **25**
+- Postal-code source observations: **25**
+- Unique observed postal-code keys: **25**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **25**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 25 observations and 25 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -132,16 +132,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| MG |  | 00101 | Antananarivo | -18.910000 | 47.525000 | 1070940 | 1349501 | +261 2022 | 🟡 |
-| MG |  | 00105 | Ambohidratrimo | -18.833910 | 47.462850 | 1080522 | 25163 | +261 2022 | 🟡 |
-| MG |  | 00601 | Toliara | -23.150003 | 43.616699 | 1055429 | 178725 |  | 🟡 |
+| MG |  | 00101 | Hotel Du Louvre | -18.910000 | 47.525000 |  |  | +261 2022 | 🟠 |
+| MG |  | 00105 | Relais des Plateaux | -18.833910 | 47.462850 |  |  | +261 2022 | 🟠 |
+| MG |  | 00601 | Les Dunes D Ifaty | -23.150003 | 43.616699 |  |  |  | 🟠 |
 | MG |  | 101 | Antananarivo | -18.910000 | 47.525000 | 1070940 | 1349501 | +261 2022 | 🟡 |
-| MG |  | 103 | Ambohitseheno | -18.900602 | 47.599692 | 1079681 | 6000 |  | 🟡 |
-| MG |  | 104 | Ambatolampy | -19.433300 | 47.500000 | 1082992 | 34198 |  | 🟡 |
-| MG |  | 105 | Antananarivo | -18.914000 | 47.527000 | 1070940 | 1349501 | +261 2022 | 🟡 |
-| MG |  | 108 | Miarinarivo | -18.716889 | 47.132308 | 1059011 | 13883 |  | 🟡 |
-| MG |  | 109 | Ambatolampy | -19.683300 | 47.416700 | 1082992 | 34198 | +261 2047 | 🟡 |
-| MG |  | 110 | Fandriana | -20.200000 | 47.316700 | 1065222 | 30958 |  | 🟡 |
+| MG |  | 103 | Ambohimangakely | -18.900602 | 47.599692 |  |  |  | 🟠 |
+| MG |  | 104 | Ambatondrakalavao | -19.433300 | 47.500000 |  | 13138 |  | 🟠 |
+| MG |  | 105 | Les Hautes Terres Hotel | -18.914000 | 47.527000 |  |  | +261 2022 | 🟠 |
+| MG |  | 108 | Miantso | -18.716889 | 47.132308 |  |  |  | 🟠 |
+| MG |  | 109 | Ambatomiady | -19.683300 | 47.416700 |  | 25062 | +261 2047 | 🟡 |
+| MG |  | 110 | Alakamisy, Antsirabe II | -20.200000 | 47.316700 |  |  |  | 🟠 |
 
 ## Country navigation
 

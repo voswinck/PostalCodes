@@ -68,8 +68,8 @@ Free CSV, Japan Post terms say free use; verify
 
 ## Current database snapshot
 
-- Canonical observations: **271033**
-- Unique postcodes: **143012**
+- Postal-code source observations: **271033**
+- Unique observed postal-code keys: **143012**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -97,6 +97,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **seven numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Japan)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country JP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JP;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source japan-post --countries JP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JP;Integrated Security=True;TrustServerCertificate=True;" --cache cache\japan-post`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries JP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JP;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_JP`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_JP`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,japan-post,libphonenumber-geocoding; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,japan-post,libphonenumber-geocoding.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 271033 observations and 143012 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.

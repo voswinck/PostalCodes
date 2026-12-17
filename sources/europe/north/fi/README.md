@@ -67,8 +67,8 @@ Statistics Finland boundaries CC BY 4.0, to confirm
 
 ## Current database snapshot
 
-- Canonical observations: **4529**
-- Unique postcodes: **3648**
+- Postal-code source observations: **4529**
+- Unique observed postal-code keys: **3648**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **881**
 - Wikidata observations: **953**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Finland)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country FI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries FI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FI;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries FI --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FI;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FI`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FI`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 4529 observations and 3648 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,14 +142,14 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | FI | FI-06 | 00002 | Helsinki | 61.080600 | 24.273700 | 091 | 664 | +358 9 | 🟢 |
 | FI | FI-18 | 00014 | Helsinki | 60.170301 | 24.950314 | 658225 | 658864 | +358 9 | 🟢 |
-| FI | FI-18 | 00014HELSINGINYLIOPISTO | Helsinki | 60.170301 | 24.950314 | 658225 | 658864 | +358 9 | 🟢 |
-| FI |  | 00024YLE | Yle Huvudstadsregionen |  |  |  |  |  | 🔴 |
 | FI | FI-18 | 00100 | Helsinki | 60.173752 | 24.942149 | 658225 | 658864 | +358 9 | 🟢 |
-| FI | FI-18 | 0010000990 | Helsinki | 60.170833 | 24.937500 | 091 | 664 | +358 9 | 🟢 |
 | FI | FI-04 | 00101 | Helsinki | 60.167190 | 24.921685 | 091 | 664 | +358 9 | 🟢 |
 | FI | FI-18 | 00102 | Kruununhaka | 60.172500 | 24.932800 | 650744 | 7222 | +358 9 | 🟢 |
 | FI | FI-18 | 00120 | Helsinki | 60.162023 | 24.936869 | 658225 | 658864 | +358 9 | 🟢 |
-| FI | FI-18 | 0012001770 | Vantaa | 60.294444 | 25.040278 | 092 | 243 |  | 🟢 |
+| FI | FI-18 | 00121 | Helsinki | 60.169500 | 24.935400 | 658225 | 658864 | +358 9 | 🟢 |
+| FI | FI-18 | 00130 | Helsinki | 60.165767 | 24.950074 | 658225 | 658864 | +358 9 | 🟢 |
+| FI | FI-18 | 00131 | Helsinki | 60.169500 | 24.935400 | 658225 | 658864 | +358 9 | 🟢 |
+| FI | FI-18 | 00140 | Helsinki | 60.156944 | 24.956944 | 658225 | 658864 | +358 9 | 🟢 |
 
 ## Country navigation
 

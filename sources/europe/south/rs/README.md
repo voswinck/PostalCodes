@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **2362**
-- Unique postcodes: **1278**
+- Postal-code source observations: **2362**
+- Unique observed postal-code keys: **1278**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1207**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries RS --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RS;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries RS --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RS;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RS`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RS`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 2362 observations and 1278 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,14 +135,14 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| RS | RS-18 | 020 | Delimeđe | 42.954167 | 20.337222 | 791551 | 445 |  | 🟢 |
-| RS |  | 10000 | Grabovnica | 42.600000 | 21.200000 | 790271 | 238 |  | 🟡 |
-| RS | RS-06 | 101 | Sremska Kamenica | 45.252949 | 19.845989 | 3190104 | 14205 | +381 21 | 🟢 |
-| RS | RS-00 | 1100 | Belgrade | 44.820796 | 20.459115 | 792680 | 1273651 | +381 11 | 🟢 |
-| RS | RS-00 | 11000 | Belgrade | 44.806550 | 20.468997 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-18 | 020 | Dulebe | 42.954167 | 20.337222 |  |  |  | 🟡 |
+| RS |  | 10000 | Gračanica | 42.600000 | 21.200000 |  |  |  | 🟠 |
+| RS | RS-06 | 101 | Building Gallery memorial collection "Pavle Beljanski" | 45.252949 | 19.845989 |  |  | +381 21 | 🟡 |
+| RS | RS-00 | 1100 | Gallery "Zvono" | 44.820796 | 20.459115 |  |  | +381 11 | 🟡 |
+| RS | RS-00 | 11000 | Roman Catholic Archdiocese of Belgrade | 44.806550 | 20.468997 |  | 5136900 | +381 11 | 🟢 |
 | RS | RS-00 | 11000BELGRADE | Belgrade | 44.812557 | 20.484068 | 792680 | 1273651 | +381 11 | 🟢 |
-| RS | RS-00 | 11010 | Belgrade | 44.765800 | 20.483000 | 792680 | 1273651 | +381 11 | 🟢 |
-| RS | RS-00 | 11030 | Belgrade | 44.774023 | 20.414448 | 792680 | 1273651 | +381 11 | 🟢 |
+| RS | RS-00 | 11010 | Faculty of Transport and Traffic Engineering, University of Belgrade | 44.765800 | 20.483000 |  |  | +381 11 | 🟡 |
+| RS | RS-00 | 11030 | Gallery '73 | 44.774023 | 20.414448 |  |  | +381 11 | 🟡 |
 | RS | RS-00 | 11031 | Belgrade | 44.824900 | 20.433100 | 792680 | 1273651 | +381 11 | 🟢 |
 | RS | RS-00 | 11040 | Belgrade | 44.791712 | 20.442782 | 792680 | 1273651 | +381 11 | 🟢 |
 

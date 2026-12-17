@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **3917**
-- Unique postcodes: **2194**
+- Postal-code source observations: **3917**
+- Unique observed postal-code keys: **2194**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1600**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PH;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PH --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PH;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PH`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PH`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 3917 observations and 2194 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,15 +135,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | PH | PH-00 | 0400 | Pasig City | 14.575000 | 121.060900 | 7290466 | 853050 | +63 | 🟢 |
-| PH | PH-00 | 0401 | Mandaluyong City | 14.587600 | 121.059600 | 1701966 | 465902 | +63 | 🟢 |
-| PH | PH-00 | 0410 | Bel Air | 14.601400 | 121.036500 | 1725627 | 36007 | +63 | 🟢 |
+| PH | PH-00 | 0401 | Asian Development Bank | 14.587600 | 121.059600 |  |  | +63 | 🟡 |
+| PH | PH-00 | 0410 | Radio Bible Class | 14.601400 | 121.036500 |  |  | +63 | 🟡 |
 | PH | PH-00 | 0420 | Pasig City | 14.603300 | 121.044800 | 7290466 | 853050 | +63 | 🟢 |
 | PH | PH-00 | 0550 | Valenzuela | 14.687900 | 120.995100 | 1680102 | 725173 | +63 | 🟢 |
-| PH | PH-00 | 0560 | Bagong Barrio | 14.689400 | 120.980000 | 1729048 | 77490 | +63 | 🟢 |
-| PH | PH-00 | 0800 | Pasig City | 14.605800 | 121.062100 | 7290466 | 853050 | +63 | 🟢 |
-| PH | PH-00 | 0801 | Camachile | 14.605800 | 121.062100 | 1719966 | 2767 | +63 | 🟢 |
-| PH | PH-00 | 0802 | Camachile | 14.605800 | 121.062100 | 1719966 | 2767 | +63 | 🟢 |
-| PH | PH-00 | 0810 | Arayat | 14.605800 | 121.062100 | 1730225 | 87987 | +63 | 🟢 |
+| PH | PH-00 | 0560 | Far East Broadcasting Corporation | 14.689400 | 120.980000 |  |  | +63 | 🟡 |
+| PH | PH-00 | 0800 | Social Security System | 14.605800 | 121.062100 |  |  | +63 | 🟡 |
+| PH | PH-00 | 0801 | Camp Crame | 14.605800 | 121.062100 |  |  | +63 | 🟡 |
+| PH | PH-00 | 0802 | Camp Aguinaldo | 14.605800 | 121.062100 |  |  | +63 | 🟡 |
+| PH | PH-00 | 0810 | Araneta Center | 14.605800 | 121.062100 |  |  | +63 | 🟡 |
 
 ## Country navigation
 

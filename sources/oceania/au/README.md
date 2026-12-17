@@ -68,8 +68,8 @@ ABS data is CC BY 4.0, to confirm. POA is an approximation of postcodes
 
 ## Current database snapshot
 
-- Canonical observations: **21280**
-- Unique postcodes: **3218**
+- Postal-code source observations: **21280**
+- Unique observed postal-code keys: **3218**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **2673**
 - Wikidata observations: **2721**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postcodes_in_Australia)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries AU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries AU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AU;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_AU`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_AU`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 21280 observations and 3218 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.

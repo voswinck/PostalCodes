@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **2228**
-- Unique postcodes: **1378**
+- Postal-code source observations: **2228**
+- Unique observed postal-code keys: **1378**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1187**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries GR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries GR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,tercet-gr-postal,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,tercet-gr-postal,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 2228 observations and 1378 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -139,12 +139,12 @@ The final column is a deterministic completeness indicator generated from the di
 | GR | GR-AT | 1040010699 | Athens | 37.984167 | 23.728056 | 264371 | 664046 |  | 🟢 |
 | GR |  | 10431 |  |  |  | EL303 |  | +30 | 🔴 |
 | GR |  | 10432 | ITX Hellas |  |  |  |  |  | 🔴 |
-| GR | GR-AT | 10433 | Papágou | 37.990757 | 23.730834 | 256342 | 13962 |  | 🟢 |
-| GR | GR-AT | 10434 | Athens | 37.992662 | 23.731680 | 264371 | 664046 |  | 🟢 |
+| GR | GR-AT | 10433 | Papaleonardou Apartment Building | 37.990757 | 23.730834 |  |  |  | 🟡 |
+| GR | GR-AT | 10434 | Apartment building at Patision 64 & Heyden | 37.992662 | 23.731680 |  |  |  | 🟡 |
 | GR | GR-AT | 10435 | Athens | 37.980900 | 23.712500 | 264371 | 664046 |  | 🟢 |
 | GR |  | 10436 |  |  |  | EL303 |  | +30 | 🔴 |
-| GR | GR-AT | 10437 | Theológos | 37.986637 | 23.720516 | 252963 | 499 |  | 🟢 |
-| GR | GR-AT | 10438 | Athens | 37.987404 | 23.725629 | 264371 | 664046 |  | 🟢 |
+| GR | GR-AT | 10437 | Theatro Stathmos | 37.986637 | 23.720516 |  |  |  | 🟡 |
+| GR | GR-AT | 10438 | National Conservatory of Athens | 37.987404 | 23.725629 |  |  |  | 🟡 |
 
 ## Country navigation
 

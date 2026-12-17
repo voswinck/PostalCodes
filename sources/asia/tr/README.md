@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **37787**
-- Unique postcodes: **3348**
+- Postal-code source observations: **37787**
+- Unique observed postal-code keys: **3348**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1480**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Turkey)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country TR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries TR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries TR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 37787 observations and 3348 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +139,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| TR | TR-53 | 00053 | Ulaş | 41.216111 | 41.197778 | 737309 | 139 |  | 🟢 |
-| TR | TR-01 | 01 | Havutlu | 36.926033 | 35.343285 | 312344 | 4639 |  | 🟢 |
+| TR | TR-53 | 00053 | Sulak | 41.216111 | 41.197778 |  | 406 |  | 🟡 |
 | TR | TR-01 | 01000 | Kurttepe | 37.058611 | 35.266667 | 305469 | 6978 |  | 🟢 |
-| TR | TR-01 | 0100001999 | Adana | 37.368333 | 35.706111 | 325363 | 1816750 | +90 322 | 🟢 |
 | TR | TR-01 | 01010 | Yalmanlı | 37.339700 | 35.632000 | 297807 | 579 | +90 | 🟢 |
 | TR | TR-01 | 01020 | Kuyumcular | 37.339700 | 35.632000 | 7642393 | 626 | +90 | 🟢 |
 | TR | TR-01 | 01030 | Sayca | 37.339700 | 35.632000 | 301425 | 312 | +90 | 🟢 |
 | TR | TR-01 | 01040 | Akkaya | 37.339700 | 35.632000 | 7643059 | 303 | +90 | 🟢 |
 | TR | TR-01 | 01050 | Gölbaşı | 37.339700 | 35.632000 | 7642390 | 772 | +90 | 🟢 |
 | TR | TR-01 | 01060 | Karakuyu | 37.339700 | 35.632000 | 310920 | 921 | +90 | 🟢 |
+| TR | TR-01 | 01070 | Meydan | 37.339700 | 35.632000 |  |  | +90 | 🟡 |
+| TR | TR-01 | 01080 | Tepecikören | 37.339700 | 35.632000 | 299327 | 1105 | +90 | 🟢 |
 
 ## Country navigation
 

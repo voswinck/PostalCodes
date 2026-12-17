@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **42**
-- Unique postcodes: **42**
+- Postal-code source observations: **42**
+- Unique observed postal-code keys: **42**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **42**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MU;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MU`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MU`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 42 observations and 42 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -138,10 +138,10 @@ The final column is a deterministic completeness indicator generated from the di
 | MU |  | 21301 | Recif Attitude | -20.055367 | 57.522118 |  |  |  | 🟠 |
 | MU | MU-PA | 21304 | Le Méridien Ile Maurice | -20.070880 | 57.516920 |  |  |  | 🟡 |
 | MU | MU-PA | 22301 | Le Grand Bleu Hotel | -20.026112 | 57.551005 |  |  |  | 🟡 |
-| MU | MU-PA | 22302 | Trou aux Biches | -20.031710 | 57.547670 | 933953 | 14706 |  | 🟢 |
-| MU | MU-PA | 22310 | Verdun | -20.047090 | 57.529070 | 933933 | 2208 |  | 🟢 |
+| MU | MU-PA | 22302 | Trou aux Biches Beachcomber Golf Resort & Spa | -20.031710 | 57.547670 |  |  |  | 🟡 |
+| MU | MU-PA | 22310 | Veranda Pointe Aux Biches Hotel & Spa | -20.047090 | 57.529070 |  |  |  | 🟡 |
 | MU | MU-GP | 2261 | Le Peninsula Bay Beach | -20.445179 | 57.717415 |  |  |  | 🟡 |
-| MU | MU-RR | 30510 | Verdun | -20.008859 | 57.578681 | 933933 | 2208 |  | 🟢 |
+| MU | MU-RR | 30510 | Veranda Grand Baie | -20.008859 | 57.578681 |  |  |  | 🟡 |
 
 ## Country navigation
 

@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **2710**
-- Unique postcodes: **2581**
+- Postal-code source observations: **2710**
+- Unique observed postal-code keys: **2581**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **147**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PK;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PK`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PK`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 2710 observations and 2581 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,8 +134,8 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| PK | PK-PB | 039150 | Jaranwala | 31.125000 | 73.505000 | 1176106 | 150380 |  | 🟢 |
-| PK | PK-PB | 039461 | Sharqpur Sharif | 31.573889 | 74.195556 | 1165260 | 31855 | +92 422 | 🟢 |
+| PK | PK-PB | 039150 | Syedwala | 31.125000 | 73.505000 |  |  |  | 🟡 |
+| PK | PK-PB | 039461 | Burj Attari | 31.573889 | 74.195556 |  |  | +92 422 | 🟡 |
 | PK | PK-PB | 051010 | Kot Ghulam Muhammad | 32.337778 | 74.498056 | 1173272 | 20897 | +92 522 | 🟢 |
 | PK | PK-JK | 10010 | Watala | 32.902300 | 74.296200 |  |  | +92 | 🟡 |
 | PK | PK-JK | 10012 | Moil | 32.840300 | 74.348500 |  |  | +92 | 🟡 |

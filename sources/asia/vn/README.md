@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **292**
-- Unique postcodes: **288**
+- Postal-code source observations: **292**
+- Unique observed postal-code keys: **288**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **278**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries VN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_VN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries VN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_VN;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_VN`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_VN`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 292 observations and 288 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +134,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| VN |  | 00000 | Phu Quoc | 10.317195 | 103.857118 | 8531735 | 294419 |  | 🟡 |
-| VN | VN-HN | 000004 | Hanoi | 21.029970 | 105.846710 | 1581130 | 8053663 |  | 🟢 |
-| VN | VN-24 | 000052 | Đồng Hới | 17.479000 | 106.634000 | 1582886 | 133672 |  | 🟢 |
-| VN | VN-40 | 000062 | Phan Thiết | 10.943000 | 108.194000 | 1571058 | 228536 |  | 🟢 |
-| VN | VN-HN | 000084 | Hanoi | 21.031894 | 105.848152 | 1581130 | 8053663 |  | 🟢 |
-| VN | VN-26 | 000543 | Huế | 16.472000 | 107.595000 | 1580240 | 1380000 |  | 🟢 |
-| VN | VN-HN | 000844 | Hoàn Kiếm | 21.029400 | 105.844000 | 8616124 | 135618 |  | 🟢 |
-| VN | VN-HN | 001000 | Gia Lâm | 21.031200 | 105.856000 | 9871722 | 309353 |  | 🟢 |
-| VN | VN-34 | 0058 | Cam Ranh | 12.095976 | 109.189167 | 1586350 | 146771 |  | 🟢 |
-| VN | VN-HN | 0084 | Hoàn Kiếm | 21.043000 | 105.840000 | 8616124 | 135618 |  | 🟢 |
+| VN |  | 00000 | Crowne Plaza Phu Quoc Starbay | 10.317195 | 103.857118 |  |  |  | 🟠 |
+| VN | VN-HN | 000004 | Hanoi Royal Palace Hotel 2 | 21.029970 | 105.846710 |  |  |  | 🟡 |
+| VN | VN-24 | 000052 | Sun Spa Resort | 17.479000 | 106.634000 |  |  |  | 🟡 |
+| VN | VN-40 | 000062 | Seahorse Resort & Spa | 10.943000 | 108.194000 |  |  |  | 🟡 |
+| VN | VN-HN | 000084 | Camellia Ha Noi Hotel | 21.031894 | 105.848152 |  |  |  | 🟡 |
+| VN | VN-26 | 000543 | Hue Holiday Diamond Hotel | 16.472000 | 107.595000 |  |  |  | 🟡 |
+| VN | VN-HN | 000844 | Apt EZ Holidays Hotel | 21.029400 | 105.844000 |  |  |  | 🟡 |
+| VN | VN-HN | 001000 | Gia Bao Hotel Hanoi | 21.031200 | 105.856000 |  |  |  | 🟡 |
+| VN | VN-34 | 0058 | Cam Ranh Riviera Beach Resort & Spa | 12.095976 | 109.189167 |  |  |  | 🟡 |
+| VN | VN-HN | 0084 | Royal Gate Hotel | 21.043000 | 105.840000 |  |  |  | 🟡 |
 
 ## Country navigation
 

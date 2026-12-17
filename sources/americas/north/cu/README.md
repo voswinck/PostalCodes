@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **65**
-- Unique postcodes: **65**
+- Postal-code source observations: **65**
+- Unique observed postal-code keys: **65**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **65**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries CU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries CU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CU;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_CU`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_CU`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 65 observations and 65 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,10 +135,10 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | CU |  | 07006 | Blau Hotels & Resorts | 39.566121 | 2.662914 |  |  |  | 🟠 |
 | CU | CU-03 | 1000019999 | Havana | 23.136667 | -82.358889 |  | 2492618 |  | 🟡 |
-| CU | CU-03 | 10100 | Matanzas | 23.135944 | -82.358333 | 3547398 | 146733 |  | 🟢 |
+| CU | CU-03 | 10100 | Old Havana | 23.135944 | -82.358333 |  | 79845 |  | 🟡 |
 | CU | CU-03 | 10200 | Centro Habana | 23.134806 | -82.370083 |  | 132451 |  | 🟡 |
 | CU | CU-03 | 10400 | Plaza de la Revolución | 23.124444 | -82.386111 |  | 139135 |  | 🟡 |
-| CU | CU-03 | 10900 | La Habana Vieja | 23.159167 | -82.271056 | 3746184 | 95383 |  | 🟢 |
+| CU | CU-03 | 10900 | Habana del Este | 23.159167 | -82.271056 |  | 173457 |  | 🟡 |
 | CU | CU-03 | 11100 | Guanabacoa | 23.125180 | -82.300670 |  | 128666 |  | 🟡 |
 | CU | CU-03 | 11300 | Playa | 23.094167 | -82.448889 |  | 178601 |  | 🟡 |
 | CU | CU-03 | 11400 | Marianao | 23.081880 | -82.431501 | 3547640 | 134057 |  | 🟢 |

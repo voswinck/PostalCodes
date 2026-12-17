@@ -67,8 +67,8 @@ Korea Post provides a free zip-code database download with terms; verify
 
 ## Current database snapshot
 
-- Canonical observations: **35843**
-- Unique postcodes: **34279**
+- Postal-code source observations: **35843**
+- Unique observed postal-code keys: **34279**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **260**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits; current system introduced in 2015** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_South_Korea)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country KR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries KR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries KR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 35843 observations and 34279 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +139,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| KR | KR-41 | 01000 | Seoul | 37.669800 | 127.007500 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 0100001200 | Seoul | 37.560000 | 126.990000 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01001 | Seoul | 37.661200 | 127.013800 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01002 | Seoul | 37.661800 | 127.010000 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01003 | Seoul | 37.658600 | 127.010900 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01004 | Seoul | 37.660000 | 127.012800 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01005 | Seoul | 37.657500 | 127.012800 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01006 | Seoul | 37.655200 | 127.012300 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01007 | Seoul | 37.653500 | 127.010100 | 1835848 | 10349312 | +82 2 | 🟢 |
-| KR | KR-11 | 01008 | Seoul | 37.651200 | 127.009000 | 1835848 | 10349312 | +82 2 | 🟢 |
+| KR | KR-41 | 01000 | 강북구 | 37.669800 | 127.007500 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01001 | 강북구 | 37.661200 | 127.013800 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01002 | 강북구 | 37.661800 | 127.010000 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01003 | 강북구 | 37.658600 | 127.010900 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01004 | 강북구 | 37.660000 | 127.012800 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01005 | 강북구 | 37.657500 | 127.012800 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01006 | 강북구 | 37.655200 | 127.012300 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01007 | 강북구 | 37.653500 | 127.010100 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01008 | 강북구 | 37.651200 | 127.009000 |  |  | +82 2 | 🟡 |
+| KR | KR-11 | 01009 | 강북구 | 37.649400 | 127.011200 |  |  | +82 2 | 🟡 |
 
 ## Country navigation
 

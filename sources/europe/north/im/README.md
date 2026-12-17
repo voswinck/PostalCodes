@@ -67,8 +67,8 @@ UK PAF format; GN IM
 
 ## Current database snapshot
 
-- Canonical observations: **120**
-- Unique postcodes: **38**
+- Postal-code source observations: **120**
+- Unique observed postal-code keys: **38**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **4**
 - Wikidata observations: **33**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries IM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries IM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IM;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IM`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IM`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 120 observations and 38 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,15 +136,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | IM |  | IM1 | Douglas | 54.151500 | -4.481900 | 3042237 | 26218 | +44 | 🟡 |
-| IM |  | IM11ET | Douglas | 54.150410 | -4.481560 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM11ET | Isle of Man Information Commissioner | 54.150410 | -4.481560 |  |  |  | 🟠 |
 | IM |  | IM12AY | Douglas | 54.148612 | -4.478703 | 3042237 | 26218 |  | 🟡 |
-| IM |  | IM12EA | Douglas | 54.150222 | -4.478167 | 3042237 | 26218 |  | 🟡 |
-| IM |  | IM13LY | Douglas | 54.222072 | -4.697526 | 3042237 | 26218 |  | 🟡 |
+| IM |  | IM12EA | The Conister Arms | 54.150222 | -4.478167 |  |  |  | 🟠 |
+| IM |  | IM13LY | House of Manannan | 54.222072 | -4.697526 |  |  |  | 🟠 |
 | IM |  | IM1IM2 | Douglas | 54.150000 | -4.477500 | 3042237 | 26218 |  | 🟡 |
 | IM |  | IM2 | Douglas | 54.150000 | -4.483300 | 3042237 | 26218 | +44 | 🟡 |
 | IM |  | IM24NR | Douglas | 54.167282 | -4.456689 | 3042237 | 26218 |  | 🟡 |
-| IM |  | IM262B | Douglas | 54.168110 | -4.480050 | 3042237 | 26218 |  | 🟡 |
-| IM |  | IM3 | Douglas | 54.173000 | -4.447000 | 3042237 | 26218 | +44 | 🟡 |
+| IM |  | IM262B | Douglas Borough Cemetery | 54.168110 | -4.480050 |  |  |  | 🟠 |
+| IM |  | IM3 | Onchan | 54.173000 | -4.447000 |  |  | +44 | 🟠 |
 
 ## Country navigation
 

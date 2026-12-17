@@ -67,8 +67,8 @@ see FR
 
 ## Current database snapshot
 
-- Canonical observations: **300**
-- Unique postcodes: **83**
+- Postal-code source observations: **300**
+- Unique observed postal-code keys: **83**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries PF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PF;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PF;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PF`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PF`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline,geonames-places,libphonenumber-geocoding; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include french-postal-code,geonames-global-baseline,geonames-places,libphonenumber-geocoding.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 300 observations and 83 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,10 +136,10 @@ The final column is a deterministic completeness indicator generated from the di
 | PF |  | 98701 | Arue | -17.049600 | -149.546300 | 4034636 | 9458 | +689 | 🟡 |
 | PF |  | 98703 | Punaauia | -17.592920 | -149.606367 | 4033779 | 25750 | +689 | 🟡 |
 | PF |  | 98704 | Faaa | -17.552669 | -149.600011 | 4034561 | 29851 | +689 | 🟡 |
-| PF |  | 98705 | Hitiaa | -17.591571 | -149.382863 | 4034402 | 1826 | +689 | 🟡 |
-| PF |  | 98706 | Hitiaa | -17.591571 | -149.382863 | 4034402 | 1826 | +689 | 🟡 |
+| PF |  | 98705 | Hitiaa O Te Ra | -17.591571 | -149.382863 | 98722 |  | +689 | 🟠 |
+| PF |  | 98706 | Hitiaa O Te Ra | -17.591571 | -149.382863 | 98722 |  | +689 | 🟠 |
 | PF |  | 98707 | Papeete | -17.591571 | -149.382863 | 4033936 | 26357 | +689 | 🟡 |
-| PF |  | 98708 | Hitiaa | -17.591571 | -149.382863 | 4034402 | 1826 | +689 | 🟡 |
+| PF |  | 98708 | Hitiaa O Te Ra | -17.591571 | -149.382863 | 98722 |  | +689 | 🟠 |
 | PF |  | 98709 | Mahina | -17.505858 | -149.487398 | 4034307 | 14369 | +689 | 🟡 |
 | PF |  | 98710 | Mahina | -17.505858 | -149.487398 | 4034307 | 14369 | +689 | 🟡 |
 | PF |  | 98711 | Paea | -17.689001 | -149.584933 | 4034005 | 12084 | +689 | 🟡 |

@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **221**
-- Unique postcodes: **221**
+- Postal-code source observations: **221**
+- Unique observed postal-code keys: **221**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **221**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries KG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries KG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 221 observations and 221 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,14 +134,14 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | KG | KG-B | 715200 | Kyzyl-Kiya | 40.250000 | 72.116667 |  | 51300 |  | 🟡 |
-| KG | KG-O | 715333 | Nookat | 40.250000 | 72.550000 | 1528339 | 18228 |  | 🟢 |
+| KG | KG-O | 715333 | Yangi-Naukat | 40.250000 | 72.550000 |  | 21049 |  | 🟡 |
 | KG | KG-J | 715622 | Kochkor-Ata | 41.035833 | 72.481389 |  | 14814 |  | 🟡 |
 | KG | KG-C | 720000 | Bishkek | 42.873900 | 74.557900 | 1528675 | 900000 |  | 🟢 |
 | KG | KG-C | 720000720085 | Bishkek | 42.866667 | 74.566667 | 1528675 | 900000 |  | 🟢 |
 | KG | KG-C | 720005 | Kyrgyz National Agrarian University | 42.850909 | 74.605048 |  |  |  | 🟡 |
 | KG | KG-C | 720011 | Embassy of Hungary to Kyrgyzstan | 42.871944 | 74.620556 |  |  |  | 🟡 |
 | KG |  | 720021 | Sky Mobile |  |  |  |  |  | 🔴 |
-| KG | KG-C | 720040 | Bishkek | 42.871182 | 74.609178 | 1528675 | 900000 |  | 🟢 |
+| KG | KG-C | 720040 | BAKAI Travel | 42.871182 | 74.609178 |  |  |  | 🟡 |
 | KG | KG-O | 720096 | Kyzyl-Alay | 39.860000 | 73.280000 |  |  |  | 🟡 |
 
 ## Country navigation

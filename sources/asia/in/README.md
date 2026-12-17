@@ -67,8 +67,8 @@ OGD India licence (GODL-India), to confirm
 
 ## Current database snapshot
 
-- Canonical observations: **171011**
-- Unique postcodes: **21094**
+- Postal-code source observations: **171011**
+- Unique observed postal-code keys: **21094**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **15453**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **six numeric digits (PIN)** ([format reference](https://en.wikipedia.org/wiki/Postal_Index_Number)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country IN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries IN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries IN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IN;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IN`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IN`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 171011 observations and 21094 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +139,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| IN | IN-AS | 02248 | Diphu | 25.833333 | 93.433333 | 1272525 | 61797 |  | 🟢 |
-| IN | IN-UP | 0643 | Fatehganj West | 28.463000 | 79.306000 | 1271929 | 23810 |  | 🟢 |
-| IN | IN-KA | 08152 | Hutagalli | 12.150000 | 77.100000 | 10896944 | 18308 |  | 🟢 |
 | IN |  | 100006 | State Bank of India, S N Marg, New Dl branch |  |  |  |  |  | 🔴 |
-| IN | IN-DL | 110000110999 | Delhi | 28.666667 | 77.216667 |  | 26495000 |  | 🟡 |
 | IN | IN-DL | 110001 | Delhi | 28.613889 | 77.208889 | 1273294 | 11034555 | +91 11 | 🟢 |
-| IN | IN-DL | 110002 | Karol Bāgh | 28.629133 | 77.232018 | 1267696 | 505241 | +91 11 | 🟢 |
+| IN | IN-DL | 110002 | HDFC Bank Ito Bsz Marg branch | 28.629133 | 77.232018 |  |  | +91 11 | 🟡 |
 | IN | IN-DL | 110003 | Delhi Kannada Senior Secondary School |  |  |  |  |  | 🟠 |
 | IN | IN-DL | 110004 | Rashtrapati Bhawan | 28.645500 | 77.205000 |  |  | +91 | 🟡 |
 | IN | IN-DL | 110005 | Karol Bāgh | 28.643285 | 77.179660 | 1267696 | 505241 | +91 11 | 🟢 |
+| IN | IN-DL | 110006 | Delhi | 28.646000 | 77.222900 | 1273294 | 11034555 | +91 11 | 🟢 |
+| IN | IN-DL | 110007 | HDFC Bank Malka Ganj branch |  |  |  |  |  | 🟠 |
+| IN | IN-DL | 110008 | HDFC Bank East Patel Nagar branch |  |  |  |  |  | 🟠 |
+| IN | IN-DL | 110009 | Derawal Nagar | 28.697400 | 77.189500 |  |  |  | 🟡 |
 
 ## Country navigation
 

@@ -67,15 +67,15 @@ Statistics Canada Open Licence for FSA boundaries; do not scrape Canada Post
 
 ## Current database snapshot
 
-- Canonical observations: **8537**
-- Unique postcodes: **8246**
+- Postal-code source observations: **43662**
+- Unique observed postal-code keys: **41398**
 - Separate detail-tier rows: **935807**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **6880**
 - Google exact-postcode resolutions: **1**
-- Telephone-area assignments: **7050**
+- Telephone-area assignments: **34573**
 - Statistical/reference places: **10641**
-- Ranked leading-city candidates: **47764**
+- Ranked leading-city candidates: **118637**
 - Legacy country-specific DB objects: **0**
 - Persisted sources: dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,statcan-2021-boundaries,wikidata-postal
 - Persistence status: persisted
@@ -107,15 +107,18 @@ The following resources were checked as the per-country discovery ceiling (maxim
 
 - The dedolist postal CSV and JSON each contain 62,196 rows and normalize to the same record set.
 - The area-code CSV and JSON each contain 675 rows. CSV was selected because the JSON file contains mojibake in Quebec/Cote names.
-- The dedolist postal file yielded 35,131 valid, de-duplicated six-character postal codes after rejecting malformed rows.
+- The dedolist postal file yielded 35,131 de-duplicated six-character candidates; 35,125 passed strict national format validation, and six were rejected.
+- The dedolist postal adapter is ingested as a primary observation source so its validated postal codes participate in the canonical view.
+- The refreshed canonical view has 39635 codes, StateIso on 39635, local area codes on 31975, StatKeys on 27595, and population on 2007.
 - The user-provided official 2021 CBF archives were ingested directly: provinces/territories, census subdivisions, population centres, FSAs and dissemination areas.
 - Statistics Canada's page still protects automated direct downloads with Cloudflare, but the supplied official archives avoided scraping or token reuse and provided the intended machine-readable source.
+- The canonical view only exposes six-character Canadian postal codes matching the national letter-digit pattern ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Canada#Format)); malformed source observations remain available for audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-ca-area-code-geolocation --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\ca-area-codes`
-- `dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source dedolist-ca-postal --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\detail\dedolist-ca-postal`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- run --source dedolist-ca-postal --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\dedolist-ca-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source geonames-ca-full-detail --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\detail\geonames-ca-full-detail`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries CA --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
@@ -124,14 +127,14 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_CA`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_CA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,statcan-2021-boundaries,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include dedolist-ca-area-codes,dedolist-ca-postal,geonames-ca-full-detail,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,statcan-2021-boundaries,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 8537 observations and 8246 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 43662 observations and 41398 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
@@ -153,16 +156,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| CA |  | 05673 | Northern Forest Canoe Trail | 43.925000 | -74.477900 |  |  | +1 343 | 🟠 |
-| CA | CA-AB | 13750 | Woodcroft | 53.566858 | -113.558450 | 6184075 | 2598 | +1 587 | 🟢 |
-| CA | CA-ON | 15531 | Amherstburg | 42.100138 | -83.100400 | 5884472 | 13910 | +1 226 | 🟢 |
-| CA | CA-QC | 23194 | Chisasibi | 53.833333 | -78.993889 | 5921588 | 5397 |  | 🟢 |
-| CA | CA-QC | 2423027 | Q125918955 |  |  |  |  |  | 🟠 |
-| CA | CA-ON | 2712359 | Sagamok | 46.158200 | -82.100720 | 3557071 |  | +1 705 | 🟢 |
-| CA | CA-NT | 32409 | Sand Hills | 71.755250 | -124.245760 |  |  |  | 🟡 |
-| CA | CA-ON | 3340033499 | Pickering | 43.906944 | -79.130833 | 6104111 | 91771 | +1 289 | 🟢 |
-| CA | CA-NB | 5B | Saint Andrews | 45.073989 | -67.052089 | 6137411 | 2048 | +1 506 | 🟢 |
-| CA | CA-QC | 6128 | Dollard-Des Ormeaux | 45.507896 | -73.809639 | 5940956 | 48930 | +1 418 | 🟢 |
+| CA | CA-NL | A0A1A0 | Fermeuse | 46.967500 | -52.959000 | 1001136 |  | +1 709 | 🟢 |
+| CA | CA-NL | A0A1B0 | Avondale | 47.425400 | -53.175000 | 1001464 |  | +1 709 | 🟢 |
+| CA | CA-NL | A0A1C0 | Bay Bulls | 47.283800 | -52.835700 | 1001557 |  | +1 709 | 🟢 |
+| CA | CA-NL | A0A1E0 | Bay de Verde | 48.106900 | -52.912200 | 1001347 |  | +1 709 | 🟢 |
+| CA | CA-NL | A0A1G0 | Bay Roberts | 47.425400 | -53.175000 | 1001409 |  | +1 709 | 🟢 |
+| CA | CA-NL | A0A1H0 | Bell Island Front | 47.641200 | -52.942000 |  |  | +1 709 | 🟡 |
+| CA | CA-NL | A0A1K0 | Brigus | 47.089000 | -52.956300 | 1001446 |  | +1 709 | 🟢 |
+| CA | CA-NL | A0A1L0 | Broad Cove Bdv | 47.855900 | -53.098100 |  |  | +1 709 | 🟡 |
+| CA | CA-NL | A0A1M0 | Burnt Point Bdv | 47.982600 | -53.005000 |  |  | +1 709 | 🟡 |
+| CA | CA-NL | A0A1N0 | Calvert | 47.089000 | -52.956300 |  |  | +1 709 | 🟡 |
 
 ## Country navigation
 

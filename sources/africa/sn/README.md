@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **15**
-- Unique postcodes: **15**
+- Postal-code source observations: **15**
+- Unique observed postal-code keys: **15**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **15**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SN;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SN`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SN`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 15 observations and 15 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -132,14 +132,14 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| SN | SN-MT | 04 | Thilogne | 16.006667 | -13.690278 | 2244797 | 15044 |  | 🟢 |
+| SN | SN-MT | 04 | Agnam Lidoubé | 16.006667 | -13.690278 |  |  |  | 🟡 |
 | SN | SN-DK | 10168 | Guédiawaye | 14.772966 | -17.408652 | 2595778 | 329659 | +221 338 | 🟢 |
 | SN |  | 10700 | Embassy of Argentina, Dakar |  |  |  |  |  | 🔴 |
 | SN | SN-DK | 11000 | Dakar | 14.672556 | -17.432000 | 2253354 | 2646503 | +221 338 | 🟢 |
 | SN | SN-DK | 12500DAKAR | Dakar | 14.712022 | -17.478204 | 2253354 | 2646503 | +221 338 | 🟢 |
 | SN | SN-DK | 15000 | Guédiawaye | 14.777114 | -17.423513 | 2595778 | 329659 | +221 338 | 🟢 |
-| SN | SN-DK | 17097 | Dakar | 14.725403 | -17.466633 | 2253354 | 2646503 | +221 338 | 🟢 |
-| SN | SN-TH | 21000 | Thiès | 14.765375 | -16.936345 | 2244802 | 317763 |  | 🟢 |
+| SN | SN-DK | 17097 | Oxygen Africa | 14.725403 | -17.466633 |  |  | +221 338 | 🟡 |
+| SN | SN-TH | 21000 | Lycée de Fahu | 14.765375 | -16.936345 |  |  |  | 🟡 |
 | SN | SN-DB | 21600 | Diourbel | 14.655000 | -16.231389 | 2252309 | 157554 |  | 🟢 |
 | SN | SN-DK | 220 | Dakar | 14.661397 | -17.436805 | 2253354 | 2646503 | +221 338 | 🟢 |
 

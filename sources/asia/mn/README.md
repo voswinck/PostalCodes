@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **393**
-- Unique postcodes: **365**
+- Postal-code source observations: **393**
+- Unique observed postal-code keys: **365**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **39**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MN;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MN`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MN`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 393 observations and 365 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -140,10 +140,10 @@ The final column is a deterministic completeness indicator generated from the di
 | MN | MN-1 | 14200 | Embassy of Hungary in Ulaanbaatar | 47.922417 | 106.921000 |  |  |  | 🟡 |
 | MN | MN-1 | 210 | Ulan Bator | 47.921357 | 106.905515 | 2028462 | 844818 | +976 11 | 🟢 |
 | MN | MN-061 | 21010 | Halhgol | 48.183300 | 114.900000 | 2031072 | 3203 | +976 | 🟢 |
-| MN | MN-061 | 21020 | Choibalsan | 46.953400 | 115.294000 | 2032054 | 44835 | +976 | 🟢 |
-| MN | MN-061 | 21030 | Halhgol | 49.700000 | 114.300000 | 2031072 | 3203 | +976 | 🟢 |
+| MN | MN-061 | 21020 | Matad | 46.953400 | 115.294000 |  |  | +976 | 🟡 |
+| MN | MN-061 | 21030 | Chuluunhoroot | 49.700000 | 114.300000 |  |  | +976 | 🟡 |
 | MN | MN-061 | 21040 | Choibalsan | 48.072600 | 114.532600 | 2032054 | 44835 | +976 | 🟢 |
-| MN | MN-061 | 21050 | Choibalsan | 48.050000 | 114.366700 | 2032054 | 44835 | +976 | 🟢 |
+| MN | MN-061 | 21050 | Bayantümen | 48.050000 | 114.366700 |  |  | +976 | 🟡 |
 
 ## Country navigation
 

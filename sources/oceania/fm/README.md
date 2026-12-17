@@ -67,8 +67,8 @@ see US
 
 ## Current database snapshot
 
-- Canonical observations: **9**
-- Unique postcodes: **5**
+- Postal-code source observations: **9**
+- Unique observed postal-code keys: **5**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **4**
 - Wikidata observations: **5**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries FM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries FM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FM;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FM`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FM`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 9 observations and 5 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -133,10 +133,10 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| FM | FM-PNI | 96941 | Kolonia Town | 6.900000 | 158.225000 | 2082038 | 5681 |  | 🟢 |
-| FM |  | 96942 | Onoun | 7.416667 | 151.783333 | 7628272 | 633 |  | 🟡 |
-| FM | FM-YAP | 96943 | Fais | 9.533333 | 138.116667 | 7645769 | 215 |  | 🟢 |
-| FM | FM-KSA | 96944 | Tofol | 5.313333 | 162.973889 | 2081342 | 9686 |  | 🟢 |
+| FM | FM-PNI | 96941 | Pohnpei | 6.900000 | 158.225000 |  | 26102 |  | 🟡 |
+| FM |  | 96942 | Chuuk | 7.416667 | 151.783333 |  | 33885 |  | 🟠 |
+| FM | FM-YAP | 96943 | Yap | 9.533333 | 138.116667 |  | 11377 |  | 🟡 |
+| FM | FM-KSA | 96944 | Kosrae | 5.313333 | 162.973889 |  | 5092 |  | 🟡 |
 | FM |  | FM96941 | Embassy of the People's Republic of China, Palikir |  |  |  |  |  | 🔴 |
 
 ## Country navigation

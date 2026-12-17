@@ -67,8 +67,8 @@ Maa-amet data is open
 
 ## Current database snapshot
 
-- Canonical observations: **7317**
-- Unique postcodes: **5398**
+- Postal-code source observations: **7317**
+- Unique observed postal-code keys: **5398**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1814**
 - Wikidata observations: **1919**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/List_of_postal_codes)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country EE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries EE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries EE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EE;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_EE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_EE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 7317 observations and 5398 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,7 +141,6 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | EE | EE-37 | 10001 | Lasnamäe | 59.430000 | 24.794500 | 590775 | 115008 | +372 | 🟢 |
-| EE |  | 1004 | BSV Network OÜ |  |  |  |  |  | 🔴 |
 | EE | EE-37 | 10111 | Põhja-Tallinn | 59.444535 | 24.759534 | 8435741 | 63240 |  | 🟢 |
 | EE | EE-37 | 10112 | Lasnamäe | 59.410476 | 24.802532 | 590775 | 115008 | +372 | 🟢 |
 | EE | EE-37 | 10113 | Kesklinn | 59.429800 | 24.767500 | 795155 | 67766 | +372 | 🟢 |
@@ -145,6 +149,7 @@ The final column is a deterministic completeness indicator generated from the di
 | EE | EE-37 | 10116 | Kesklinn | 59.430500 | 24.750100 | 795155 | 67766 | +372 | 🟢 |
 | EE | EE-37 | 10117 | Kesklinn | 59.436300 | 24.760500 | 795155 | 67766 | +372 | 🟢 |
 | EE | EE-37 | 10118 | Kesklinn | 59.428600 | 24.750300 | 795155 | 67766 | +372 | 🟢 |
+| EE | EE-37 | 10119 | Kesklinn | 59.430400 | 24.742800 | 795155 | 67766 | +372 | 🟢 |
 
 ## Country navigation
 

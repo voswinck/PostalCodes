@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **13**
-- Unique postcodes: **13**
+- Postal-code source observations: **13**
+- Unique observed postal-code keys: **13**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **13**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 13 observations and 13 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,14 +134,14 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | PG | PG-NCD | 111 | Port Moresby | -9.478889 | 147.149444 | 2088122 | 283733 |  | 🟢 |
 | PG | PG-NCD | 121 | Ela Beach Hotel & Apartments | -9.479329 | 147.154527 |  |  |  | 🟡 |
-| PG |  | 211 | Alotau | -10.308304 | 150.448110 | 2133990 | 10025 |  | 🟡 |
+| PG |  | 211 | Alotau International Hotel | -10.308304 | 150.448110 |  |  |  | 🟠 |
 | PG | AU-NSW | 2302 | Lions Club Australia |  |  |  |  |  | 🟠 |
 | PG | PG-WPD | 281 | Highlander Hotel | -5.862558 | 144.225070 |  |  |  | 🟡 |
 | PG |  | 411 | Huon Gulf Hotel & Apartments | -6.750000 | 147.000000 |  |  |  | 🟠 |
 | PG | PG-EHG | 441 | Bird of Paradise Hotel and Apartments | -6.082138 | 145.387015 |  |  |  | 🟡 |
-| PG | PG-MPM | 511 | Madang | -5.208400 | 145.810397 | 2091996 | 27419 | +675 42 | 🟢 |
+| PG | PG-MPM | 511 | Madang Resort Hotel | -5.208400 | 145.810397 |  |  | +675 42 | 🟡 |
 | PG |  | 611 | Kulau Lodge Beach Resort | -4.200798 | 152.099823 |  |  |  | 🟠 |
-| PG | PG-EBR | 613 | Kokopo | -4.341810 | 152.270900 | 2093685 | 26273 |  | 🟢 |
+| PG | PG-EBR | 613 | Kokopo Beach Bungalow Resort | -4.341810 | 152.270900 |  |  |  | 🟡 |
 
 ## Country navigation
 

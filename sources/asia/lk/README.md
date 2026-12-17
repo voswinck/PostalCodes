@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **1910**
-- Unique postcodes: **1842**
+- Postal-code source observations: **1910**
+- Unique observed postal-code keys: **1842**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **73**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries LK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries LK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LK;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LK`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LK`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1910 observations and 1842 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,7 +137,7 @@ The final column is a deterministic completeness indicator generated from the di
 | LK | LK-1 | 0000009999 | Colombo | 6.926667 | 79.860556 |  | 647557 | +94 11 | 🟢 |
 | LK | LK-1 | 00100 | Fort | 6.925833 | 79.841667 |  |  |  | 🟡 |
 | LK | LK-2 | 00200 | Colombo | 6.919933 | 79.854027 |  |  |  | 🟡 |
-| LK | LK-1 | 00300 | Kolonnawa | 6.900556 | 79.853333 | 1239593 | 64887 |  | 🟢 |
+| LK | LK-1 | 00300 | Kollupitiya | 6.900556 | 79.853333 |  |  |  | 🟡 |
 | LK | LK-1 | 00400 | Bambalapitiya | 6.891400 | 79.852200 |  |  | +94 | 🟡 |
 | LK | LK-1 | 00500 | Havelock Town | 6.879444 | 79.865278 |  |  |  | 🟡 |
 | LK | LK-1 | 00600 | Colombo | 6.872048 | 79.864949 |  |  | +94 | 🟡 |

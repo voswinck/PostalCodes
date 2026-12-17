@@ -67,8 +67,8 @@ data.gov.sg Singapore Open Data Licence, verify; `mti.gov.sg` returned 200
 
 ## Current database snapshot
 
-- Canonical observations: **121728**
-- Unique postcodes: **121157**
+- Postal-code source observations: **121728**
+- Unique observed postal-code keys: **121157**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **574**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **six numeric digits; older district formats are obsolete** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Singapore)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country SG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 121728 observations and 121157 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +139,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| SG | SG-01 | 009567 | Bukit Merah Estate | 1.252839 | 103.820740 | 1880750 | 151250 |  | 🟢 |
-| SG | SG-01 | 018906 | Outram Park | 1.275800 | 103.849600 | 1882044 | 18340 | +65 | 🟢 |
-| SG | SG-01 | 018907 | Outram Park | 1.274900 | 103.851700 | 1882044 | 18340 | +65 | 🟢 |
-| SG | SG-03 | 018910 | Margaret Drive | 1.279600 | 103.869000 | 13118122 | 24160 | +65 | 🟢 |
-| SG | SG-01 | 018915 | Singapore | 1.273700 | 103.860100 | 1880252 | 5638700 | +65 | 🟢 |
-| SG | SG-01 | 018916 | Singapore | 1.279800 | 103.851500 | 1880252 | 5638700 | +65 | 🟢 |
-| SG | SG-01 | 018925 | Marina Centre | 1.276400 | 103.854600 | 13118132 | 20 | +65 | 🟢 |
-| SG | SG-01 | 018926 | Marina Centre | 1.276300 | 103.855400 | 13118132 | 20 | +65 | 🟢 |
-| SG | SG-01 | 018927 | Marina Centre | 1.275200 | 103.853700 | 13118132 | 20 | +65 | 🟢 |
-| SG | SG-01 | 018928 | Marina Centre | 1.277700 | 103.850300 | 13118132 | 20 | +65 | 🟢 |
+| SG |  | 009567 | The Barracks Hotel Sentosa by Far East Hospitality | 1.252839 | 103.820740 |  |  |  | 🟠 |
+| SG |  | 018906 | Straits Boulevard | 1.275800 | 103.849600 |  |  | +65 | 🟠 |
+| SG |  | 018907 | Straits Boulevard | 1.274900 | 103.851700 |  |  | +65 | 🟠 |
+| SG |  | 018910 | Margaret Drive | 1.279600 | 103.869000 | 13118122 | 24160 | +65 | 🟡 |
+| SG |  | 018915 | Central Boulevard | 1.273700 | 103.860100 |  |  | +65 | 🟠 |
+| SG |  | 018916 | Central Boulevard | 1.279800 | 103.851500 |  |  | +65 | 🟠 |
+| SG |  | 018925 | Park Street | 1.276400 | 103.854600 |  |  | +65 | 🟠 |
+| SG |  | 018926 | Park Street | 1.276300 | 103.855400 |  |  | +65 | 🟠 |
+| SG |  | 018927 | Park Street | 1.275200 | 103.853700 |  |  | +65 | 🟠 |
+| SG |  | 018928 | Park Street | 1.277700 | 103.850300 |  |  | +65 | 🟠 |
 
 ## Country navigation
 

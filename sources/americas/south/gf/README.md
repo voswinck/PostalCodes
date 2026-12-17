@@ -67,8 +67,8 @@ see FR
 
 ## Current database snapshot
 
-- Canonical observations: **102**
-- Unique postcodes: **77**
+- Postal-code source observations: **102**
+- Unique observed postal-code keys: **77**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries GF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GF;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries GF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GF;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GF`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GF`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include french-postal-code,geonames-global-baseline,geonames-places.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 102 observations and 77 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,15 +135,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | GF |  | 97300 | Cayenne | 4.934596 | -52.318401 | 3382160 | 61550 | +594 | 🟡 |
-| GF |  | 97305 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
-| GF |  | 97306 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
-| GF |  | 97307 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
-| GF |  | 97308 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
-| GF |  | 97309 CEDEX | Cayenne | 4.933300 | -52.333300 | 3382160 | 61550 | +594 | 🟡 |
 | GF |  | 97310 | Kourou | 5.162474 | -52.646803 | 3381303 | 24029 | +594 | 🟡 |
 | GF |  | 97311 | Roura | 4.724013 | -52.350712 | 3380450 | 2229 | +594 | 🟡 |
 | GF |  | 97312 | Saint-Georges | 4.824822 | -53.288082 | 3380402 | 2742 | +594 | 🟡 |
 | GF |  | 97313 | Saint-Georges | 3.894362 | -51.801859 | 3380402 | 2742 | +594 | 🟡 |
+| GF |  | 97314 | Saül | 3.623262 | -53.208869 | 3380341 | 277 | +594 | 🟡 |
+| GF |  | 97315 | Sinnamary | 5.376740 | -52.955906 | 3380290 | 3180 | +594 | 🟡 |
+| GF |  | 97316 | Apatou | 4.029578 | -53.997677 | 3382527 | 10059 | +594 | 🟡 |
+| GF |  | 97317 | Apatou | 5.159869 | -54.336036 | 3382527 | 10059 | +594 | 🟡 |
+| GF |  | 97318 | Mana | 4.995500 | -53.678400 | 3381041 | 5885 | +594 | 🟡 |
 
 ## Country navigation
 

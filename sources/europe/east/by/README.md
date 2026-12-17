@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **6271**
-- Unique postcodes: **3704**
+- Postal-code source observations: **6271**
+- Unique observed postal-code keys: **3704**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **3139**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **six numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Belarus)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country BY --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BY;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BY --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BY;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BY --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BY;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BY`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BY`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 6271 observations and 3704 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,16 +140,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| BY | BY-HR | 1593 | Baruny | 54.199167 | 26.015000 | 629697 | 2500 | +375 1593 | 🟢 |
-| BY | BY-VI | 201752 | Dzisna | 55.667500 | 28.456389 | 629055 | 1500 |  | 🟢 |
-| BY | BY-MI | 202111 | Sarachy | 52.803611 | 27.834167 | 622406 | 1350 | +375 174 | 🟢 |
+| BY | BY-VI | 201752 | Hramošča | 55.667500 | 28.456389 |  | 145 |  | 🟡 |
+| BY | BY-MI | 202111 | Juškavičy | 52.803611 | 27.834167 |  | 114 | +375 174 | 🟢 |
 | BY | BY-MI | 202115 | Hantsavichy | 52.983333 | 26.416667 | 627909 | 13155 |  | 🟢 |
-| BY | BY-MI | 202128 | Pyatryshki | 54.163333 | 27.162778 | 623577 | 1946 |  | 🟢 |
-| BY | BY-MI | 202135 | Barysaw | 54.323889 | 28.337500 | 630376 | 133700 |  | 🟢 |
-| BY | BY-MI | 202136 | Barysaw | 54.378611 | 28.575278 | 630376 | 133700 |  | 🟢 |
-| BY | BY-MI | 202143 | Slutsk | 53.002500 | 27.403330 | 621741 | 58995 | +375 1795 | 🟢 |
-| BY | BY-MI | 202148 | Urechcha | 53.116389 | 28.036944 | 620558 | 3300 |  | 🟢 |
-| BY | BY-MI | 202154 | Kurkovo | 54.162778 | 28.088611 | 8248231 | 351 |  | 🟢 |
+| BY | BY-MI | 202128 | Putniki | 54.163333 | 27.162778 |  | 165 |  | 🟡 |
+| BY | BY-MI | 202135 | Bryli | 54.323889 | 28.337500 |  | 98 |  | 🟡 |
+| BY | BY-MI | 202136 | Juzafova | 54.378611 | 28.575278 |  | 255 |  | 🟡 |
+| BY | BY-MI | 202143 | Sielišča | 53.002500 | 27.403330 |  | 699 | +375 1795 | 🟢 |
+| BY | BY-MI | 202148 | Karycišča | 53.116389 | 28.036944 |  | 7 |  | 🟡 |
+| BY | BY-MI | 202154 | Jurjeva | 54.162778 | 28.088611 |  | 352 |  | 🟡 |
+| BY | BY-MI | 202155 | Prusy | 52.888333 | 27.432222 |  | 187 | +375 1795 | 🟢 |
 
 ## Country navigation
 

@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **29**
-- Unique postcodes: **29**
+- Postal-code source observations: **29**
+- Unique observed postal-code keys: **29**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **29**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries IQ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IQ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries IQ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IQ;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IQ`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IQ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 29 observations and 29 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -141,7 +141,7 @@ The final column is a deterministic completeness indicator generated from the di
 | IQ | IQ-AN | 31005 | Anah | 34.368611 | 41.981944 |  | 17025 |  | 🟡 |
 | IQ | IQ-AN | 31006 | Rawa | 34.479167 | 41.908333 |  | 19629 |  | 🟡 |
 | IQ | IQ-AN | 31007 | Hīt | 33.641667 | 42.825000 | 95788 | 31901 |  | 🟢 |
-| IQ | IQ-AN | 31008 | Habhab | 33.383333 | 43.583333 | 92362 | 21373 |  | 🟢 |
+| IQ | IQ-AN | 31008 | Habbaniyah | 33.383333 | 43.583333 |  |  |  | 🟡 |
 | IQ | IQ-AN | 31010 | Al-Khalidiya | 33.383333 | 43.533333 |  |  |  | 🟡 |
 
 ## Country navigation

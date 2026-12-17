@@ -67,10 +67,10 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **7690**
-- Unique postcodes: **917**
+- Postal-code source observations: **7690**
+- Unique observed postal-code keys: **917**
 - Separate detail-tier rows: **0**
-- Wikipedia/Wikidata resolutions: **308**
+- Wikipedia/Wikidata resolutions: **310**
 - Wikidata observations: **916**
 - Google exact-postcode resolutions: **246**
 - Telephone-area assignments: **29**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries HR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_HR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries HR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_HR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_HR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_HR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 7690 observations and 917 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,8 +136,8 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | HR | HR-21 | 10000 | Zagreb | 45.834846 | 15.970761 | 3186886 | 663592 | +385 1 | 🟢 |
-| HR | HR-21 | 10001 | Zagreb | 45.816103 | 15.978273 | 3186886 | 663592 | +385 1 | 🟢 |
-| HR | HR-21 | 10002 | Novi Zagreb | 45.795312 | 15.971833 | 3209408 | 5000 | +385 1 | 🟢 |
+| HR | HR-21 | 10001 | Zagreb City Theater Komedija | 45.816103 | 15.978273 |  |  | +385 1 | 🟡 |
+| HR | HR-21 | 10002 | Faculty of Mechanical Engineering and Naval Architecture, Zagreb | 45.795312 | 15.971833 |  |  | +385 1 | 🟡 |
 | HR | HR-21 | 10010 | Buzin | 45.757699 | 16.000214 | 3202934 | 1074 | +385 1 | 🟢 |
 | HR | HR-21 | 10020 | Odra | 45.730701 | 15.951316 | 3194216 | 2630 | +385 1 | 🟢 |
 | HR | HR-21 | 10040 | Zagreb | 45.841111 | 16.055639 | 3186886 | 663592 | +385 1 | 🟢 |

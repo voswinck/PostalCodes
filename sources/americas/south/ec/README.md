@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **1373**
-- Unique postcodes: **1361**
+- Postal-code source observations: **1373**
+- Unique observed postal-code keys: **1361**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **12**
 - Wikidata observations: **148**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries EC --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EC;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries EC --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EC;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_EC`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_EC`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1373 observations and 1361 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -141,7 +141,7 @@ The final column is a deterministic completeness indicator generated from the di
 | EC | EC-A | 010105 | Cuenca_Cañaribamba | -2.881000 | -79.011700 |  |  | +593 | 🟡 |
 | EC | EC-A | 010106 | Cuenca_San Blas | -2.852300 | -79.015800 |  |  | +593 | 🟡 |
 | EC | EC-A | 010107 | Cuenca_El Sagrario | -2.862900 | -78.984000 |  |  | +593 | 🟡 |
-| EC | EC-A | 010108 | Cuenca | -2.921639 | -79.064583 | 3658666 | 636996 |  | 🟢 |
+| EC | EC-A | 010108 | Baños, Azuay | -2.921639 | -79.064583 |  | 16851 |  | 🟡 |
 | EC | EC-A | 010109 | Cuenca_Bellavista | -2.866500 | -78.933400 |  |  | +593 | 🟡 |
 | EC | EC-A | 010110 | Cuenca_Bellavista | -2.863900 | -78.890200 |  |  | +593 | 🟡 |
 

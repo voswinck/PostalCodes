@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **85683**
-- Unique postcodes: **9142**
+- Postal-code source observations: **85683**
+- Unique observed postal-code keys: **9142**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **3749**
 - Wikidata observations: **4625**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Indonesia)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country ID --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ID;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries ID --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ID;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries ID --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ID;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ID`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ID`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 85683 observations and 9142 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +139,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| ID | ID-JI | 0 | Malang | -7.799613 | 112.516674 | 1636722 | 889359 |  | 🟢 |
-| ID |  | 000 | STKIP Modern Ngawi |  |  |  |  |  | 🔴 |
-| ID | ID-SU | 0000 | Medan | 3.601399 | 98.646894 | 1214520 | 2486283 | +62 61 | 🟢 |
-| ID | ID-JT | 00000 | Pekalongan | -6.888743 | 109.662379 | 1631766 | 324564 |  | 🟢 |
-| ID | ID-JI | 00126 | Surabaya | -7.275836 | 112.699710 | 1625822 | 3018022 | +62 31 | 🟢 |
-| ID |  | 014180 | Akademi Kebidanan Baruna Husada Sibuhuan |  |  |  |  |  | 🔴 |
-| ID | ID-AC | 0651 | Banda Aceh | 5.550000 | 95.317500 |  | 235305 |  | 🟡 |
-| ID | ID-SS | 0711 | Palembang | -2.983333 | 104.764444 |  | 1535952 | +62 711 | 🟢 |
-| ID | ID-RI | 0761 | Pekanbaru | 0.533333 | 101.450000 |  | 983356 | +62 761 | 🟢 |
-| ID | ID-BA | 08771 | Banjar Wangsian | -8.693814 | 115.488446 | 7055418 | 2353 |  | 🟢 |
+| ID | ID-JT | 00000 | OYO 3934 Hotel Istana Syariah | -6.888743 | 109.662379 |  |  |  | 🟡 |
+| ID | ID-JI | 00126 | OYO 90935 Rumah Kost Metroliving | -7.275836 | 112.699710 |  |  | +62 31 | 🟡 |
+| ID | ID-BA | 08771 | Wait Garden Cottage | -8.693814 | 115.488446 |  |  |  | 🟡 |
+| ID | ID-JK | 10020 | Jakarta | -6.210172 | 106.821218 | 1642911 | 8540121 |  | 🟢 |
+| ID | ID-JK | 10110 | Amaris Hotel Pancoran Jakarta | -6.246403 | 106.843134 |  |  |  | 🟡 |
+| ID | ID-JK | 10120 | Amaris Hotel Juanda - Jakarta | -6.167000 | 106.829000 |  |  |  | 🟡 |
+| ID | ID-JK | 10130 | Harmoni | -6.162692 | 106.819920 |  |  |  | 🟡 |
+| ID | ID-JK | 10140 | RedDoorz Plus @ Cideng Barat | -6.164747 | 106.810164 |  |  |  | 🟡 |
+| ID | ID-JK | 10150 | Nite & Day Jakarta Roxy | -6.167303 | 106.808433 |  |  |  | 🟡 |
+| ID | ID-JK | 10160 | CAN’S Gallery | -6.175345 | 106.817157 |  |  |  | 🟡 |
 
 ## Country navigation
 

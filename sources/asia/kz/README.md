@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **2833**
-- Unique postcodes: **2833**
+- Postal-code source observations: **2833**
+- Unique observed postal-code keys: **2833**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **2833**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **six numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Kazakhstan)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country KZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KZ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -104,12 +109,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries KZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KZ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries KZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KZ;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KZ`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_KZ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 2833 observations and 2833 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -133,16 +138,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| KZ | KZ-AST | 010000 | Astana | 51.165000 | 71.407000 | 1526273 | 1544142 | +7 717 | 🟢 |
+| KZ | KZ-AST | 010000 | Daily Rent Astana | 51.165000 | 71.407000 |  |  | +7 717 | 🟡 |
 | KZ | KZ-AST | 010015 | Astana | 51.133333 | 71.433333 | 1526273 | 1544142 | +7 717 | 🟢 |
-| KZ | KZ-AKM | 010016 | Astana | 51.211597 | 71.113700 | 1526273 | 1544142 | +7 717 | 🟢 |
-| KZ | KZ-AKM | 010016010029 | Tselinograd District | 51.166670 | 71.250000 |  | 43063 |  | 🟡 |
+| KZ | KZ-AKM | 010016 | Nuresil | 51.211597 | 71.113700 |  | 1690 | +7 717 | 🟢 |
 | KZ | KZ-AKM | 010017 | Shalqar | 50.843419 | 70.832109 |  | 765 |  | 🟡 |
 | KZ | KZ-AKM | 010018 | Zhalgyzqudyq | 50.683333 | 71.037500 |  | 1883 |  | 🟡 |
 | KZ | KZ-AKM | 010020 | Araily | 51.297100 | 71.007800 |  | 1792 |  | 🟡 |
 | KZ | KZ-AKM | 010022 | Manshuk | 50.741389 | 70.847778 |  | 817 |  | 🟡 |
 | KZ | KZ-AKM | 010023 | Jañaesil | 51.298003 | 70.725897 |  | 2179 |  | 🟡 |
 | KZ | KZ-AKM | 010024 | Orazaq | 50.936944 | 70.710278 |  | 1524 |  | 🟡 |
+| KZ | KZ-AKM | 010025 | Rodina | 51.298082 | 70.551284 |  | 1032 |  | 🟡 |
 
 ## Country navigation
 

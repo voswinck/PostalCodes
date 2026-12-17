@@ -67,8 +67,8 @@ Licence Ouverte / ODbL on the La Poste dataset, to confirm
 
 ## Current database snapshot
 
-- Canonical observations: **86801**
-- Unique postcodes: **20419**
+- Postal-code source observations: **86801**
+- Unique observed postal-code keys: **20415**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -96,6 +96,15 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### France CEDEX postal-code normalization
+
+- French postal codes remain five numeric digits; CEDEX is a recipient/post-office label and belongs with the city name ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_France#CEDEX)).
+- GeoNames ingestion now moves a trailing CEDEX label and optional numeric suffix into City, preserving the five-digit postcode and source-record lineage.
+- Canonical City and LeadingCity preserve a CEDEX city label instead of replacing it with a municipality match.
+- The refreshed French canonical view retains CEDEX on **14331** rows.
+- The canonical view excludes non-five-digit French keys such as AIR, SP 07 and CITYSSIMO while retaining those raw source observations for audit.
+- Re-ingesting the French GeoNames archive produced **14,332** CEDEX city observations and reduced duplicate canonical postcode keys from 20,419 to 20,415 before format filtering.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -108,14 +117,14 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries FR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_FR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_FR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,fr-commune-references,french-postal-code,fr-telephone-zones,geoboundaries-adm1,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,fr-commune-references,french-postal-code,fr-telephone-zones,geoboundaries-adm1,geonames-global-baseline,geonames-places.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 86801 observations and 20419 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 86801 observations and 20415 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.
@@ -138,15 +147,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | FR | FR-ARA | 01000 | Bourg-en-Bresse | 46.203218 | 5.230194 | 01053 | 42372 | +33 5 | 🟢 |
-| FR | FR-ARA | 01001 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01002 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01003 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01004 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01005 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01006 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01007 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01008 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
-| FR | FR-ARA | 01009 CEDEX | Bourg-en-Bresse | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01001 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01002 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01003 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01004 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01005 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01006 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01007 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01008 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
+| FR | FR-84 | 01009 | Bourg-en-Bresse CEDEX | 46.205700 | 5.225800 | 3031009 | 45340 | +33 | 🟢 |
 
 ## Country navigation
 

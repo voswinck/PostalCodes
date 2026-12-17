@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **297**
-- Unique postcodes: **297**
+- Postal-code source observations: **297**
+- Unique observed postal-code keys: **297**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **297**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries TN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TN;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries TN --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TN;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TN`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TN`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 297 observations and 297 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -133,14 +133,14 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | TN | TN-11 | 1000 | Tunis | 36.800833 | 10.180000 |  | 602560 |  | 🟡 |
-| TN | TN-11 | 10001099 | Tunis | 36.800000 | 10.170000 | 2464470 | 693210 |  | 🟢 |
+| TN | TN-11 | 10001099 | Tunis Governorate | 36.800000 | 10.170000 |  | 1056247 |  | 🟡 |
 | TN | TN-11 | 1002 | Tunis | 36.817264 | 10.178682 | 2464470 | 693210 | +216 70 | 🟢 |
 | TN |  | 1006 | Bab Bnet Avenue |  |  |  |  |  | 🔴 |
-| TN | TN-11 | 1007 | Mégrine | 36.797779 | 10.159803 | 2469230 | 25863 | +216 70 | 🟢 |
-| TN | TN-11 | 1009 | Fouchana | 36.760000 | 10.186362 | 2471055 | 45107 | +216 70 | 🟢 |
-| TN | TN-11 | 1013 | Douar Hicher | 36.850827 | 10.149409 | 13132711 | 82532 |  | 🟢 |
-| TN | TN-11 | 1046 | Djebibina | 36.768916 | 10.200077 | 2473643 | 7567 |  | 🟢 |
-| TN | TN-11 | 1057 | La Marsa | 36.911436 | 10.301828 | 2473540 | 92987 |  | 🟢 |
+| TN | TN-11 | 1007 | Mellassine | 36.797779 | 10.159803 |  |  | +216 70 | 🟡 |
+| TN | TN-11 | 1009 | La Cagna | 36.760000 | 10.186362 |  |  | +216 70 | 🟡 |
+| TN | TN-11 | 1013 | Istituto Scolastico Italiano "Giovan Battista Hodierna" | 36.850827 | 10.149409 |  |  |  | 🟡 |
+| TN | TN-11 | 1046 | Djebel Jelloud | 36.768916 | 10.200077 |  |  |  | 🟡 |
+| TN | TN-11 | 1057 | Gammarth | 36.911436 | 10.301828 |  |  |  | 🟡 |
 | TN |  | 1073 | Q2933313 |  |  |  |  |  | 🔴 |
 
 ## Country navigation

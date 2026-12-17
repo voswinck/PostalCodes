@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **1428**
-- Unique postcodes: **1375**
+- Postal-code source observations: **1428**
+- Unique observed postal-code keys: **1375**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **103**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MA;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MA`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1428 observations and 1375 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -133,7 +133,7 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| MA | MA-07 | 03759 | Marrakesh | 31.663940 | -7.899630 | 2542997 | 995871 |  | 🟢 |
+| MA | MA-07 | 03759 | Iberostar Waves Club Palmeraie Marrakech | 31.663940 | -7.899630 |  |  |  | 🟡 |
 | MA |  | 10000 | International Micro Services |  |  |  |  |  | 🔴 |
 | MA | MA-04 | 1000010220 | Rabat | 34.021111 | -6.841389 |  | 515619 | +212 5372 | 🟢 |
 | MA | MA-04 | 10010 | Rabat | 34.015049 | -6.832720 | 2538475 | 1655753 | +212 5372 | 🟢 |

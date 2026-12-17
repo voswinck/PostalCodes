@@ -85,6 +85,112 @@ public sealed class GlobalSourceCatalogTests
     }
 
     [Fact]
+    public void FranceDocumentsCedexPostcodeNormalization()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            FindRepositoryRoot(), "sources", "europe", "west", "fr", "README.md"));
+
+        text.Should().Contain("#### France CEDEX postal-code normalization");
+        text.Should().Contain("14,332** CEDEX city observations");
+        text.Should().Contain("Canonical City and LeadingCity preserve a CEDEX city label");
+        text.Should().Contain("canonical view retains CEDEX on **");
+        text.Should().Contain("non-five-digit French keys such as AIR, SP 07 and CITYSSIMO");
+        text.Should().Contain("20,419 to 20,415 before format filtering.");
+        text.Should().Contain("Postal_codes_in_France#CEDEX");
+    }
+
+    [Fact]
+    public void CanadaDocumentsCanonicalPostcodeShape()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            FindRepositoryRoot(), "sources", "americas", "north", "ca", "README.md"));
+
+        text.Should().Contain(
+            "canonical view only exposes six-character Canadian postal codes matching the national letter-digit pattern");
+        text.Should().Contain("run --source dedolist-ca-postal");
+        text.Should().NotContain("run-detail --source dedolist-ca-postal");
+    }
+
+    [Fact]
+    public void DenmarkDocumentsCanonicalPostcodeShape()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            FindRepositoryRoot(), "sources", "europe", "north", "dk", "README.md"));
+
+        text.Should().Contain(
+            "canonical view only exposes four-digit Danish postal codes");
+    }
+
+    [Fact]
+    public void PortugalDocumentsCanonicalPostcodeShape()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            FindRepositoryRoot(), "sources", "europe", "south", "pt", "README.md"));
+
+        text.Should().Contain("#### Portugal postal-code format validation");
+        text.Should().Contain(
+            "The current Portuguese format is four digits, a hyphen and three digits");
+        text.Should().Contain("invalid source observations remain unchanged");
+        text.Should().Contain("preserve a non-empty source-provided Portuguese locality name");
+    }
+
+    [Theory]
+    [InlineData("US", "five or nine numeric digits")]
+    [InlineData("JP", "seven numeric digits")]
+    [InlineData("RU", "six numeric digits")]
+    [InlineData("IT", "five numeric digits")]
+    [InlineData("SG", "six numeric digits")]
+    [InlineData("RO", "six numeric digits")]
+    [InlineData("KR", "five numeric digits")]
+    [InlineData("MX", "five numeric digits")]
+    [InlineData("BG", "four numeric digits")]
+    [InlineData("SK", "five numeric digits")]
+    [InlineData("CO", "six numeric digits")]
+    [InlineData("BY", "six numeric digits")]
+    [InlineData("FI", "five numeric digits")]
+    [InlineData("DZ", "five numeric digits")]
+    [InlineData("ZA", "four numeric digits")]
+    [InlineData("CH", "four numeric digits")]
+    [InlineData("CN", "six numeric digits")]
+    [InlineData("TR", "five numeric digits")]
+    [InlineData("AU", "four numeric digits")]
+    [InlineData("HU", "four numeric digits")]
+    [InlineData("PY", "six numeric digits")]
+    [InlineData("KZ", "six numeric digits")]
+    [InlineData("MY", "five numeric digits")]
+    [InlineData("LU", "four numeric digits")]
+    [InlineData("UA", "five numeric digits")]
+    [InlineData("IN", "six numeric digits")]
+    [InlineData("PL", "five numeric digits")]
+    [InlineData("SE", "five numeric digits")]
+    [InlineData("BR", "eight numeric digits")]
+    [InlineData("ID", "five numeric digits")]
+    [InlineData("ES", "five numeric digits")]
+    [InlineData("DE", "five numeric digits")]
+    [InlineData("NO", "four numeric digits")]
+    [InlineData("AR", "NNNN, ANNNN, or ANNNNAAA")]
+    [InlineData("EE", "five numeric digits")]
+    public void CountryReadmesDocumentValidatedPostalCodeShapes(
+        string countryIso, string format)
+    {
+        var root = FindRepositoryRoot();
+        var inventory = File.ReadAllLines(Path.Combine(
+                root, "sources", "international", "country-inventory.csv"))
+            .Skip(1)
+            .Select(ParseCsv)
+            .Single(row => row[0] == countryIso);
+        var readmePath = Path.Combine(
+            root,
+            "sources",
+            inventory[2].Replace('/', Path.DirectorySeparatorChar),
+            "README.md");
+        var text = File.ReadAllText(readmePath);
+
+        text.Should().Contain("#### Current postal-code format validation");
+        text.Should().Contain(format);
+    }
+
+    [Fact]
     public void GlobalFreeSourceCoverageMatchesVerifiedDirectory()
     {
         var root = FindRepositoryRoot();

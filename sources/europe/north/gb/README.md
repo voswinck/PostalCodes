@@ -67,8 +67,8 @@ ONSPD under OGL v3 with Royal Mail and OS caveats; contains Royal Mail data, so 
 
 ## Current database snapshot
 
-- Canonical observations: **27450**
-- Unique postcodes: **3002**
+- Postal-code source observations: **27450**
+- Unique observed postal-code keys: **3002**
 - Separate detail-tier rows: **3607346**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -107,12 +107,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source onspd-uk --countries GB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GB;Integrated Security=True;TrustServerCertificate=True;" --archive cache\onspd-uk.zip`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries GB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GB;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GB`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GB`.
 
 ## Implementation record
 
-- Retrieval: Persisted from doogal-postcodes,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,onspd-uk; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include doogal-postcodes,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,onspd-uk.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 27450 observations and 3002 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.

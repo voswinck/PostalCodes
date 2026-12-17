@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **12**
-- Unique postcodes: **12**
+- Postal-code source observations: **12**
+- Unique observed postal-code keys: **12**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **12**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BT;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BT`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BT`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 12 observations and 12 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,12 +135,12 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | BT | BT-15 | 00975 | Dorji Elements | 27.478400 | 89.638900 |  |  |  | 🟡 |
 | BT | BT-15 | 0194 | Thimphu | 27.470900 | 89.639600 | 1252416 | 98676 | +975 2 | 🟢 |
-| BT | BT-15 | 11001 | Pajo | 27.448900 | 89.659100 | 1252495 | 3032 |  | 🟢 |
+| BT | BT-15 | 11001 | Ariya Hotel | 27.448900 | 89.659100 |  |  |  | 🟡 |
 | BT | BT-15 | 11002 | Hotel Osel | 27.475200 | 89.636000 |  |  |  | 🟡 |
 | BT | BT-11 | 12001 | The Village Lodge | 27.444413 | 89.384970 |  |  |  | 🟡 |
 | BT | BT-11 | 12002 | Le Meridien Paro, Riverfront | 27.384896 | 89.447057 |  |  |  | 🟡 |
 | BT | BT-11 | 12008 | Olathang Hotel | 27.428900 | 89.400039 |  |  |  | 🟡 |
-| BT | BT-23 | 13001 | Gasa | 27.623941 | 89.835203 | 1252578 | 548 |  | 🟢 |
+| BT | BT-23 | 13001 | Amankora Punakha | 27.623941 | 89.835203 |  |  |  | 🟡 |
 | BT | BT-12 | 21006 | Gedu | 26.930000 | 89.500000 |  |  |  | 🟡 |
 | BT | BT-33 | 32002 | Amankora | 27.556573 | 90.746866 |  |  |  | 🟡 |
 

@@ -67,8 +67,8 @@ see NO
 
 ## Current database snapshot
 
-- Canonical observations: **8**
-- Unique postcodes: **8**
+- Postal-code source observations: **8**
+- Unique observed postal-code keys: **8**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries SJ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SJ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SJ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SJ;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SJ`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SJ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,libphonenumber-geocoding; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,libphonenumber-geocoding.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 8 observations and 8 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -138,7 +138,7 @@ The final column is a deterministic completeness indicator generated from the di
 | SJ |  | 9170 | Longyearbyen | 78.223300 | 15.646900 | 2729907 | 2368 | +47 | 🟡 |
 | SJ |  | 9171 | Longyearbyen | 78.223300 | 15.646900 | 2729907 | 2368 | +47 | 🟡 |
 | SJ |  | 9173 | Ny-Ålesund | 78.923700 | 11.925000 | 7535963 | 35 | +47 | 🟡 |
-| SJ |  | 9174 | Nybyen | 76.623800 | 25.270800 | 2729456 | 113 | +47 | 🟡 |
+| SJ |  | 9174 | Hopen | 76.623800 | 25.270800 |  |  | +47 | 🟠 |
 | SJ |  | 9175 | Longyearbyen | 77.900300 | 16.720100 | 2729907 | 2368 | +47 | 🟡 |
 | SJ |  | 9176 | Herwighamma | 74.448200 | 19.014000 | 13680027 | 9 | +47 | 🟡 |
 | SJ |  | 9178 | Barentsburg | 78.064400 | 14.211700 | 2731990 | 297 | +47 | 🟡 |

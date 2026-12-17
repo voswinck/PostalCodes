@@ -67,8 +67,8 @@ CTT PT7 dataset licensed; do not redistribute
 
 ## Current database snapshot
 
-- Canonical observations: **208420**
-- Unique postcodes: **198540**
+- Postal-code source observations: **208420**
+- Unique observed postal-code keys: **198540**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **1478**
@@ -96,6 +96,13 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Portugal postal-code format validation
+
+- The current Portuguese format is four digits, a hyphen and three digits; its normalized key is seven numeric digits ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Portugal)).
+- The canonical view exposes **197797** standard postal codes and excludes **743** non-conforming keys, including obsolete four-digit forms and malformed or foreign codes.
+- The **743** invalid source observations remain unchanged for provenance and audit.
+- Canonical City and LeadingCity preserve a non-empty source-provided Portuguese locality name instead of replacing it with a ranked English GeoNames label.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country PT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +113,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PT;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PT`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PT`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 208420 observations and 198540 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,16 +142,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| PT | PT-04 | 010204 | Chavão |  |  | 2740767 | 2364 |  | 🟡 |
-| PT |  | 010401 | 3 de Fevereiro |  |  |  |  |  | 🔴 |
-| PT |  | 06106 | Santo António | 38.633056 | -7.157500 | 310305 | 25940 |  | 🟡 |
-| PT |  | 06107 | Vila Real | 38.725833 | -7.213611 | 171438 | 17343 | +351 259 | 🟡 |
-| PT | PT-11 | 1000-001 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
-| PT | PT-11 | 1000-002 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
-| PT | PT-11 | 1000-003 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
-| PT | PT-11 | 1000-004 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
-| PT | PT-11 | 1000-005 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
-| PT | PT-11 | 1000-007 | Lisbon | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-001 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-002 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-003 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-004 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-005 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-007 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-008 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-009 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-010 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
+| PT | PT-11 | 1000-011 | Lisboa | 38.716700 | -9.133300 | 2267057 | 517802 | +351 21 | 🟢 |
 
 ## Country navigation
 

@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **16771**
-- Unique postcodes: **3635**
+- Postal-code source observations: **16771**
+- Unique observed postal-code keys: **3635**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **347**
 - Wikidata observations: **820**
@@ -95,6 +95,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Algeria)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country DZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DZ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -104,12 +109,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries DZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DZ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries DZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DZ;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DZ`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DZ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 16771 observations and 3635 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -140,7 +145,7 @@ The final column is a deterministic completeness indicator generated from the di
 | DZ | DZ-01 | 01004 | Izrafine | 26.709900 | 0.194300 |  |  | +213 | 🟡 |
 | DZ | DZ-01 | 01005 | Adrar 1er Nov 54 | 28.070000 | 0.115800 |  |  | +213 | 🟡 |
 | DZ | DZ-01 | 01006 | Adrar Cite Administrative | 28.070000 | 0.115800 |  |  | +213 | 🟡 |
-| DZ | DZ-01 | 01007 | Tamest | 27.216700 | -0.200000 | 2478102 | 1133 |  | 🟢 |
+| DZ | DZ-01 | 01007 | Zaouiet Kounta | 27.216700 | -0.200000 |  | 17116 |  | 🟡 |
 | DZ | DZ-01 | 01008 | Baamar | 28.214500 | -0.133500 |  |  | +213 | 🟡 |
 | DZ | DZ-01 | 01009 | Sali | 26.983333 | -0.033333 | 2482428 | 3948 |  | 🟢 |
 

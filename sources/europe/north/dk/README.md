@@ -67,8 +67,8 @@ Open data, free, licence terms on dawa.dk
 
 ## Current database snapshot
 
-- Canonical observations: **3723**
-- Unique postcodes: **1166**
+- Postal-code source observations: **3723**
+- Unique observed postal-code keys: **1166**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1021**
 - Wikidata observations: **1405**
@@ -101,7 +101,7 @@ The following resources were checked as the per-country discovery ceiling (maxim
 
 #### Denmark canonical locality and telephone normalization
 
-- Postal observations are restricted to four numeric characters; malformed concatenated/range-like Wikidata values are removed.
+- The canonical view only exposes four-digit Danish postal codes; malformed concatenated/range-like source values remain available for audit.
 - Copenhagen variants in canonical city output use the Danish local spelling, including district suffixes and municipality wording.
 - Historic 01-09 prefixes are retained in evidence but canonical area codes use the 1989-to-approximately-1999 mapping: 01 to 31, 02 to 42, 03 to 53, 04 to 74, 05 to 75, 06 to 86, 07 to 97, 08 to 98, 09 to 6.
 ### Executed ingestion commands
@@ -116,12 +116,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries DK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DK;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DK`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DK`.
 
 ## Implementation record
 
-- Retrieval: Persisted from dk-historic-area-prefixes,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,listbase-dk-postal,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include dk-historic-area-prefixes,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,listbase-dk-postal,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 3723 observations and 1166 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.

@@ -14,6 +14,43 @@ $qualityGreen = [char]::ConvertFromUtf32(0x1F7E2)
 $qualityYellow = [char]::ConvertFromUtf32(0x1F7E1)
 $qualityOrange = [char]::ConvertFromUtf32(0x1F7E0)
 $qualityRed = [char]::ConvertFromUtf32(0x1F534)
+$postalFormatDocumentation = @{
+    US = @{ Format = "five or nine numeric digits (ZIP and ZIP+4)"; Reference = "https://pe.usps.com/text/pub28/welcome.htm" }
+    JP = @{ Format = "seven numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Japan" }
+    RU = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Russia" }
+    SG = @{ Format = "six numeric digits; older district formats are obsolete"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Singapore" }
+    RO = @{ Format = "six numeric digits; current system introduced in 2003"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Romania" }
+    KR = @{ Format = "five numeric digits; current system introduced in 2015"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_South_Korea" }
+    MX = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Mexico" }
+    UA = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Ukraine" }
+    IN = @{ Format = "six numeric digits (PIN)"; Reference = "https://en.wikipedia.org/wiki/Postal_Index_Number" }
+    PL = @{ Format = "five numeric digits (written NN-NNN)"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Poland" }
+    SE = @{ Format = "five numeric digits (written NNN NN)"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Sweden" }
+    BR = @{ Format = "eight numeric digits (written NNNNN-NNN)"; Reference = "https://en.wikipedia.org/wiki/C%C3%B3digo_de_Endere%C3%A7amento_Postal" }
+    ID = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Indonesia" }
+    ES = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Spain" }
+    DE = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Germany" }
+    NO = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Norway" }
+    IT = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Italy" }
+    BG = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Bulgaria" }
+    SK = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Slovakia" }
+    CO = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Colombia" }
+    BY = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Belarus" }
+    FI = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Finland" }
+    DZ = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Algeria" }
+    ZA = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_South_Africa" }
+    CH = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Switzerland" }
+    CN = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_China" }
+    TR = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Turkey" }
+    AU = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postcodes_in_Australia" }
+    HU = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Hungary" }
+    PY = @{ Format = "six numeric digits (introduced in 2018)"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
+    KZ = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Kazakhstan" }
+    MY = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Malaysia" }
+    LU = @{ Format = "four numeric digits (source records may prefix L; canonical output strips it)"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Luxembourg" }
+    AR = @{ Format = "NNNN, ANNNN, or ANNNNAAA; the four-digit base remains in use"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Argentina" }
+    EE = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
+}
 
 function Invoke-SqlJson([string]$Database, [string]$Query) {
     $value = & $Sqlcmd -S $Server -d $Database -E -C -y 0 -Q "SET NOCOUNT ON; $Query"
@@ -169,9 +206,6 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             }
             "geonames-ca-full-detail" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source geonames-ca-full-detail --countries CA --connection `"$databaseConnection`" --cache cache\detail\geonames-ca-full-detail"
-            }
-            "dedolist-ca-postal" {
-                "dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source dedolist-ca-postal --countries CA --connection `"$databaseConnection`" --cache cache\detail\dedolist-ca-postal"
             }
             { $_ -in @("doogal-postcodes", "onspd-uk") } {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- run-detail --source $sourceId --countries GB --connection `"$databaseConnection`" --archive cache\$sourceId.zip"
@@ -378,7 +412,7 @@ FROM
     $commandBlock = if ($commands.Count -gt 0) {
         "### Executed ingestion commands`n`n" +
         (($commands | ForEach-Object { "- ``$_``" }) -join "`n") +
-        "`n`nThe commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in ``PostalCodes_$iso``."
+        "`n`nCommands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in ``PostalCodes_$iso``."
     } else {
         "### Executed ingestion commands`n`nNo machine-readable source command produced rows in this pass."
     }
@@ -391,15 +425,27 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
 
 "@
     if ($iso -eq "CA") {
+        $canadaQualityMetrics = (Invoke-SqlScalar $database @"
+SELECT COUNT_BIG(*),
+       SUM(CASE WHEN StateIso IS NOT NULL THEN 1 ELSE 0 END),
+       SUM(CASE WHEN InternationalAreaCode LIKE N'+1 [0-9][0-9][0-9]%' THEN 1 ELSE 0 END),
+       SUM(CASE WHEN StatKey IS NOT NULL THEN 1 ELSE 0 END),
+       SUM(CASE WHEN Population IS NOT NULL THEN 1 ELSE 0 END)
+FROM geo.vwPostalCode
+WHERE CountryIso = N'CA';
+"@).Split("|")
         $researchBlock += @"
 
 #### Canada source comparison
 
 - The dedolist postal CSV and JSON each contain 62,196 rows and normalize to the same record set.
 - The area-code CSV and JSON each contain 675 rows. CSV was selected because the JSON file contains mojibake in Quebec/Cote names.
-- The dedolist postal file yielded 35,131 valid, de-duplicated six-character postal codes after rejecting malformed rows.
+- The dedolist postal file yielded 35,131 de-duplicated six-character candidates; 35,125 passed strict national format validation, and six were rejected.
+- The dedolist postal adapter is ingested as a primary observation source so its validated postal codes participate in the canonical view.
+- The refreshed canonical view has $($canadaQualityMetrics[0]) codes, StateIso on $($canadaQualityMetrics[1]), local area codes on $($canadaQualityMetrics[2]), StatKeys on $($canadaQualityMetrics[3]), and population on $($canadaQualityMetrics[4]).
 - The user-provided official 2021 CBF archives were ingested directly: provinces/territories, census subdivisions, population centres, FSAs and dissemination areas.
 - Statistics Canada's page still protects automated direct downloads with Cloudflare, but the supplied official archives avoided scraping or token reuse and provided the intended machine-readable source.
+- The canonical view only exposes six-character Canadian postal codes matching the national letter-digit pattern ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Canada#Format)); malformed source observations remain available for audit.
 
 "@
     }
@@ -408,9 +454,62 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
 
 #### Denmark canonical locality and telephone normalization
 
-- Postal observations are restricted to four numeric characters; malformed concatenated/range-like Wikidata values are removed.
+- The canonical view only exposes four-digit Danish postal codes; malformed concatenated/range-like source values remain available for audit.
 - Copenhagen variants in canonical city output use the Danish local spelling, including district suffixes and municipality wording.
 - Historic 01-09 prefixes are retained in evidence but canonical area codes use the 1989-to-approximately-1999 mapping: 01 to 31, 02 to 42, 03 to 53, 04 to 74, 05 to 75, 06 to 86, 07 to 97, 08 to 98, 09 to 6.
+
+"@
+    }
+    if ($iso -eq "FR") {
+        $frCedexRows = Invoke-SqlScalar $database @"
+SELECT COUNT_BIG(*)
+FROM geo.vwPostalCode
+WHERE CountryIso = N'FR' AND City LIKE N'%CEDEX%';
+"@
+        $researchBlock += @"
+
+#### France CEDEX postal-code normalization
+
+- French postal codes remain five numeric digits; CEDEX is a recipient/post-office label and belongs with the city name ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_France#CEDEX)).
+- GeoNames ingestion now moves a trailing CEDEX label and optional numeric suffix into City, preserving the five-digit postcode and source-record lineage.
+- Canonical City and LeadingCity preserve a CEDEX city label instead of replacing it with a municipality match.
+- The refreshed French canonical view retains CEDEX on **$frCedexRows** rows.
+- The canonical view excludes non-five-digit French keys such as AIR, SP 07 and CITYSSIMO while retaining those raw source observations for audit.
+- Re-ingesting the French GeoNames archive produced **14,332** CEDEX city observations and reduced duplicate canonical postcode keys from 20,419 to 20,415 before format filtering.
+
+"@
+    }
+    if ($iso -eq "PT") {
+        $ptFormatMetrics = (Invoke-SqlScalar $database @"
+SELECT
+    (SELECT COUNT_BIG(*) FROM geo.vwPostalCode WHERE CountryIso = N'PT'),
+    COUNT_BIG(*),
+    COUNT(DISTINCT PostalCodeNormalized)
+FROM geo.PostalCodeObservation
+WHERE CountryIso = N'PT'
+  AND (LEN(PostalCodeNormalized) <> 7
+       OR PostalCodeNormalized NOT LIKE
+          N'[0-9][0-9][0-9][0-9][0-9][0-9][0-9]');
+"@).Split("|")
+        $researchBlock += @"
+
+#### Portugal postal-code format validation
+
+- The current Portuguese format is four digits, a hyphen and three digits; its normalized key is seven numeric digits ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Portugal)).
+- The canonical view exposes **$($ptFormatMetrics[0])** standard postal codes and excludes **$($ptFormatMetrics[2])** non-conforming keys, including obsolete four-digit forms and malformed or foreign codes.
+- The **$($ptFormatMetrics[1])** invalid source observations remain unchanged for provenance and audit.
+- Canonical City and LeadingCity preserve a non-empty source-provided Portuguese locality name instead of replacing it with a ranked English GeoNames label.
+
+"@
+    }
+    if ($postalFormatDocumentation.ContainsKey($iso)) {
+        $formatDocumentation = $postalFormatDocumentation[$iso]
+        $researchBlock += @"
+
+#### Current postal-code format validation
+
+- The retained normalized format is **$($formatDocumentation.Format)** ([format reference]($($formatDocumentation.Reference))).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 
 "@
     }
@@ -425,8 +524,8 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
     $snapshot = @"
 ## Current database snapshot
 
-- Canonical observations: **$observations**
-- Unique postcodes: **$postcodes**
+- Postal-code source observations: **$observations**
+- Unique observed postal-code keys: **$postcodes**
 - Separate detail-tier rows: **$details**
 - Wikipedia/Wikidata resolutions: **$($resolutions[0])**
 - Wikidata observations: **$wikidataObservations**
@@ -447,8 +546,8 @@ $((Get-ResearchLinks $country.Folder $iso | ForEach-Object { "- $_" }) -join "`n
     $record = @"
 ## Implementation record
 
-- Retrieval: Persisted from $sources; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include $sources.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with $observations observations and $postcodes unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.

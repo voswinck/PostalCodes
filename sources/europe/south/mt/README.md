@@ -67,8 +67,8 @@ full list is MaltaPost proprietary
 
 ## Current database snapshot
 
-- Canonical observations: **143**
-- Unique postcodes: **112**
+- Postal-code source observations: **143**
+- Unique observed postal-code keys: **112**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **70**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MT;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MT`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MT`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 143 observations and 112 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -141,7 +141,7 @@ The final column is a deterministic completeness indicator generated from the di
 | MT | MT-01 | ATD4000 | Mosta | 35.893500 | 14.416200 | 2562704 | 23482 |  | 🟢 |
 | MT | MT-05 | BBG | Birżebbuġa | 35.822200 | 14.522800 | 2563189 | 12915 | +356 | 🟢 |
 | MT | MT-05 | BBĠ | Birżebbuġa | 35.826667 | 14.527778 | 2563189 | 12915 |  | 🟢 |
-| MT | MT-05 | BBG9014 | Għajnsielem and Comino | 35.836417 | 14.528028 | MT_MT02622 | 3623 |  | 🟢 |
+| MT | MT-05 | BBG9014 | Għar Dalam | 35.836417 | 14.528028 |  |  |  | 🟡 |
 | MT | MT-04 | BKR | Birkirkara | 35.900000 | 14.466667 | 2563191 | 24356 |  | 🟢 |
 | MT | MT-06 | BML | Bormla | 35.880600 | 14.521700 | MT_MT01105 | 4700 | +356 | 🟢 |
 | MT | MT-06 | BML1370 | Cospicua | 35.882984 | 14.523530 | 2563181 | 6096 |  | 🟢 |

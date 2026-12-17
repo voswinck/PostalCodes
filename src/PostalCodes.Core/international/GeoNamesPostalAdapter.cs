@@ -158,6 +158,13 @@ public sealed class GeoNamesPostalAdapter : ISourceAdapter
 
         var countryIso = columns[0].Trim().ToUpperInvariant();
         var postalCode = columns[1].Trim();
+        var city = EmptyToNull(columns[2]);
+        if (IsFrenchPostalCountry(countryIso)
+            && TryMoveCedexToCity(postalCode, city, out var frenchPostalCode, out var frenchCity))
+        {
+            postalCode = frenchPostalCode;
+            city = frenchCity;
+        }
         var normalizedPostalCode = PostalCodeValidator.NormalizePostalCode(postalCode);
         var sourceKey = string.Join('|', columns[..9]);
         var sourceKeyHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sourceKey)));
@@ -168,7 +175,7 @@ public sealed class GeoNamesPostalAdapter : ISourceAdapter
             StateIso = EmptyToNull(columns[4]),
             PostalCode = postalCode,
             PostalCodeNormalized = normalizedPostalCode,
-            City = EmptyToNull(columns[2]),
+            City = city,
             Latitude = latitude,
             Longitude = longitude,
             Admin1Code = EmptyToNull(columns[4]),
@@ -183,6 +190,42 @@ public sealed class GeoNamesPostalAdapter : ISourceAdapter
             SourceUrl = sourceUrl.ToString(),
             RetrievedAtUtc = retrievedAtUtc
         };
+        return true;
+    }
+
+    private static bool IsFrenchPostalCountry(string countryIso) =>
+        countryIso is "FR" or "MC" or "GP" or "MQ" or "GF" or "RE" or "PM"
+            or "YT" or "BL" or "MF" or "WF" or "PF" or "NC";
+
+    private static bool TryMoveCedexToCity(
+        string sourcePostalCode,
+        string? city,
+        out string postalCode,
+        out string? normalizedCity)
+    {
+        postalCode = sourcePostalCode;
+        normalizedCity = city;
+        var cedexIndex = sourcePostalCode.IndexOf(
+            "CEDEX", StringComparison.OrdinalIgnoreCase);
+        if (cedexIndex < 0)
+            return false;
+
+        var baseCode = sourcePostalCode[..cedexIndex].Trim();
+        var cedexNumber = sourcePostalCode[(cedexIndex + "CEDEX".Length)..].Trim();
+        if (baseCode.Length != 5
+            || baseCode.Any(character => !char.IsAsciiDigit(character))
+            || cedexNumber.Any(character => !char.IsAsciiDigit(character)))
+        {
+            return false;
+        }
+
+        postalCode = baseCode;
+        var cedexLabel = cedexNumber.Length == 0
+            ? "CEDEX"
+            : $"CEDEX {cedexNumber}";
+        normalizedCity = string.IsNullOrWhiteSpace(city)
+            ? cedexLabel
+            : $"{city} {cedexLabel}";
         return true;
     }
 

@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **54**
-- Unique postcodes: **54**
+- Postal-code source observations: **54**
+- Unique observed postal-code keys: **54**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **54**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries TJ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TJ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries TJ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TJ;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TJ`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TJ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 54 observations and 54 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -142,7 +142,7 @@ The final column is a deterministic completeness indicator generated from the di
 | TJ | TJ-SU | 735 | Bŭston | 40.521667 | 69.330833 | 1514913 | 13043 |  | 🟢 |
 | TJ | TJ-RA | 735000 | Tursunzoda | 38.510833 | 68.230278 | 1282601 | 37000 |  | 🟢 |
 | TJ | TJ-RA | 735020 | Hisor District (Tajikistan) | 38.533333 | 68.550000 |  | 331400 |  | 🟡 |
-| TJ | TJ-RA | 735100 | Dushanbe | 38.416667 | 68.833333 | 1221874 | 679400 | +992 37 | 🟢 |
+| TJ | TJ-RA | 735100 | Rudaki District | 38.416667 | 68.833333 |  | 387200 | +992 37 | 🟢 |
 
 ## Country navigation
 

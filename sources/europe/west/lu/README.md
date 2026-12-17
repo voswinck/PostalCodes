@@ -67,10 +67,10 @@ Luxembourg open data portal, licence per dataset
 
 ## Current database snapshot
 
-- Canonical observations: **4860**
-- Unique postcodes: **4543**
+- Postal-code source observations: **4860**
+- Unique observed postal-code keys: **4543**
 - Separate detail-tier rows: **0**
-- Wikipedia/Wikidata resolutions: **0**
+- Wikipedia/Wikidata resolutions: **1**
 - Wikidata observations: **341**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **2317**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits (source records may prefix L; canonical output strips it)** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Luxembourg)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country LU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries LU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries LU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LU;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LU`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LU`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 4860 observations and 4543 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,15 +141,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | LU | LU-LU | 1111 | Luxembourg | 49.600730 | 6.115420 | 2960316 | 76684 | +352 25 | 🟢 |
-| LU |  | 1122 | Paul Wurth S.A. |  |  |  |  |  | 🔴 |
-| LU | LU-LU | 1141 | Cessange | 49.595370 | 6.108830 | 2960694 | 5111 | +352 25 | 🟢 |
-| LU | LU-LU | 1210 | Luxembourg | 49.618333 | 6.100833 | 2960316 | 76684 | +352 25 | 🟢 |
-| LU |  | 1235 | Q110497575 |  |  |  |  |  | 🔴 |
-| LU | LU-LU | 1240 | Dommeldange | 49.629410 | 6.171790 | 2960645 | 3012 |  | 🟢 |
-| LU | LU-LU | 1248 | Luxembourg | 49.598440 | 6.114040 | 2960316 | 76684 | +352 25 | 🟢 |
-| LU | LU-LU | 1264 | Limpertsberg | 49.632350 | 6.114450 | 2960330 | 11521 |  | 🟢 |
-| LU | LU-LU | 1274 | Luxembourg | 49.577110 | 6.136010 | 2960316 | 76684 | +352 25 | 🟢 |
-| LU | LU-LU | 1338 | Bonnevoie-Sud | 49.594080 | 6.141950 | 12035866 | 13372 | +352 25 | 🟢 |
+| LU | LU-LU | 1112 | Luxembourg | 49.597600 | 6.121200 | 2960316 | 76684 | +352 25 | 🟢 |
+| LU | LU-LU | 1113 | Luxembourg | 49.616200 | 6.174400 | 2960316 | 76684 | +352 25 | 🟢 |
+| LU | LU-LU | 1114 | Luxembourg | 49.615400 | 6.123800 | 2960316 | 76684 | +352 25 | 🟢 |
+| LU | LU-LU | 1115 | Kirchberg | 49.627500 | 6.155278 | 2960380 | 10725 | +352 25 | 🟢 |
+| LU | LU-LU | 1116 | Luxembourg | 49.605500 | 6.116100 | 2960316 | 76684 | +352 25 | 🟢 |
+| LU | LU-LU | 1117 | Luxembourg | 49.607500 | 6.118200 | 2960316 | 76684 | +352 25 | 🟢 |
+| LU | LU-LU | 1118 | Luxembourg | 49.611490 | 6.126870 | 2960316 | 76684 | +352 25 | 🟢 |
+| LU | LU-LU | 1119 | Luxembourg | 49.621500 | 6.161700 | 2960316 | 76684 | +352 25 | 🟢 |
+| LU | LU-LU | 1120 | Luxembourg | 49.593700 | 6.119400 | 2960316 | 76684 | +352 25 | 🟢 |
 
 ## Country navigation
 

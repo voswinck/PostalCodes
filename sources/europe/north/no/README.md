@@ -67,8 +67,8 @@ Posten free with terms, to confirm
 
 ## Current database snapshot
 
-- Canonical observations: **5614**
-- Unique postcodes: **5290**
+- Postal-code source observations: **5614**
+- Unique observed postal-code keys: **5290**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **482**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Norway)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country NO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NO;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries NO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NO;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries NO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_NO;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_NO`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_NO`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 5614 observations and 5290 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,7 +141,6 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | NO | NO-03 | 0001 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
-| NO | NO-03 | 00011299 | Oslo | 59.913333 | 10.738889 | 3143244 | 1082575 | +47 22 | 🟢 |
 | NO | NO-03 | 0010 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
 | NO | NO-03 | 0015 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
 | NO | NO-03 | 0018 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
@@ -145,6 +149,7 @@ The final column is a deterministic completeness indicator generated from the di
 | NO | NO-03 | 0026 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
 | NO | NO-03 | 0028 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
 | NO | NO-03 | 0030 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
+| NO | NO-03 | 0031 | Oslo | 59.912700 | 10.746100 | 3143244 | 1082575 | +47 22 | 🟢 |
 
 ## Country navigation
 

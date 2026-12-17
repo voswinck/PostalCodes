@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **49**
-- Unique postcodes: **49**
+- Postal-code source observations: **49**
+- Unique observed postal-code keys: **49**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **49**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries XK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_XK;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_XK`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_XK`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 49 observations and 49 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -138,9 +138,9 @@ The final column is a deterministic completeness indicator generated from the di
 | XK |  | 10000PRISHTINA | Pristina | 42.640879 | 21.142200 | 786714 | 550000 |  | 🟡 |
 | XK |  | 10000PRISHTINË | Pristina | 42.658052 | 21.159536 | 786714 | 550000 |  | 🟡 |
 | XK | RS-25 | 11000 | Podujeva Municipality | 42.900000 | 21.183333 |  | 88499 |  | 🟡 |
-| XK |  | 11050 | Podujeva | 42.854167 | 21.094444 | 786950 | 35000 |  | 🟡 |
+| XK |  | 11050 | Lupçi i Epërm | 42.854167 | 21.094444 |  |  |  | 🟠 |
 | XK |  | 12000 | Kosovo Polje | 42.638333 | 21.097500 | 789228 | 16154 |  | 🟡 |
-| XK |  | 13000 | Glogovac | 42.628330 | 20.893890 | 790701 | 58579 |  | 🟡 |
+| XK |  | 13000 | Drenas | 42.628330 | 20.893890 |  |  |  | 🟠 |
 | XK |  | 14000 | Lipljan | 42.521670 | 21.125830 | 788652 | 9047 |  | 🟡 |
 | XK |  | 15000 | Obiliq | 42.690000 | 21.077778 | 787534 | 11612 |  | 🟡 |
 | XK |  | 16000 | Novo Brdo | 42.600000 | 21.433333 | 787589 | 6720 |  | 🟡 |

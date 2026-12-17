@@ -67,8 +67,8 @@ the finder is a web service; ToS to review
 
 ## Current database snapshot
 
-- Canonical observations: **359**
-- Unique postcodes: **359**
+- Postal-code source observations: **359**
+- Unique observed postal-code keys: **359**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **359**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries IL --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IL;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries IL --connection "Server=.\SQLEXPRESS;Database=PostalCodes_IL;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IL`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_IL`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 359 observations and 359 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -133,14 +133,14 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| IL | IL-Z | 0025260 | Kinneret Moshava | 33.047369 | 35.175278 | 294461 | 686 |  | 🟢 |
-| IL | IL-D | 0084901 | Kemehin | 30.885983 | 34.422569 | 8184854 | 188 |  | 🟢 |
+| IL | IL-Z | 0025260 | King Solomon Villa | 33.047369 | 35.175278 |  |  |  | 🟡 |
+| IL | IL-D | 0084901 | Nitzana | 30.885983 | 34.422569 |  | 99 |  | 🟡 |
 | IL | IL-Z | 10300 | Hatzor HaGlilit | 32.979472 | 35.543475 |  | 9270 |  | 🟡 |
-| IL | IL-Z | 10606 | Beit H̱erut | 32.718333 | 35.394444 | 295457 | 916 |  | 🟢 |
+| IL | IL-Z | 10606 | Beit Keshet | 32.718333 | 35.394444 |  | 710 |  | 🟡 |
 | IL | IL-Z | 10905 | Reshafim | 32.481389 | 35.477222 | 293718 | 1089 |  | 🟢 |
 | IL | IL-Z | 11012 | Qiryat Shmona | 33.207500 | 35.569722 | 293825 | 24437 |  | 🟢 |
 | IL | IL-Z | 12155 | Misgav ‘Am | 33.247778 | 35.548333 | 294191 | 339 |  | 🟢 |
-| IL | IL-Z | 1216000 | Beit H̱erut | 32.554167 | 35.437500 | 295457 | 916 |  | 🟢 |
+| IL | IL-Z | 1216000 | Beit HaShita | 32.554167 | 35.437500 |  | 1263 |  | 🟡 |
 | IL | IL-Z | 12200 | Ayyelet HaShaẖar | 33.022797 | 35.577597 | 295587 | 1105 |  | 🟢 |
 | IL | IL-Z | 12432 | Ein Qiniyye | 33.236944 | 35.730833 |  | 2098 |  | 🟡 |
 

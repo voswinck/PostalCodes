@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **141**
-- Unique postcodes: **141**
+- Postal-code source observations: **141**
+- Unique observed postal-code keys: **141**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **141**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries EG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries EG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_EG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_EG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 141 observations and 141 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -132,16 +132,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| EG | EG-GZ | 11211 | Cairo | 30.067524 | 31.222389 | 360630 | 9606916 |  | 🟢 |
-| EG | EG-C | 11221 | Cairo | 30.065482 | 31.227640 | 360630 | 9606916 |  | 🟢 |
+| EG | EG-GZ | 11211 | Hilton Cairo Zamalek Residences | 30.067524 | 31.222389 |  |  |  | 🟡 |
+| EG | EG-C | 11221 | Conrad Cairo | 30.065482 | 31.227640 |  |  |  | 🟡 |
 | EG | EG-GZ | 11251 | Faculty of Arts Cairo University | 30.029430 | 31.208910 |  |  |  | 🟡 |
 | EG | EG-C | 11252 | Cairo | 30.073521 | 31.276054 | 360630 | 9606916 |  | 🟢 |
 | EG | EG-C | 11256 | Hadayek El Kobba | 30.096700 | 31.310300 |  | 341321 |  | 🟡 |
 | EG | EG-C | 11261 | Kafr El Olow | 29.818100 | 31.301800 |  | 74932 |  | 🟡 |
-| EG | EG-C | 11341 | Madīnat an Naşr | 30.095689 | 31.318571 | 353225 | 668413 |  | 🟢 |
+| EG | EG-C | 11341 | African Export-Import Bank | 30.095689 | 31.318571 |  |  |  | 🟡 |
 | EG | EG-C | 11421 | Ḩalwān | 29.847740 | 31.342750 | 355795 | 230000 |  | 🟢 |
-| EG | EG-C | 11431 | Cairo | 29.986181 | 31.229851 | 360630 | 9606916 |  | 🟢 |
-| EG | EG-GZ | 11432 | Cairo | 30.036364 | 31.204281 | 360630 | 9606916 |  | 🟢 |
+| EG | EG-C | 11431 | Hilton Cairo Nile Maadi | 29.986181 | 31.229851 |  |  |  | 🟡 |
+| EG | EG-GZ | 11432 | Faculty Of Physical Therapy, Cairo University | 30.036364 | 31.204281 |  |  |  | 🟡 |
 
 ## Country navigation
 

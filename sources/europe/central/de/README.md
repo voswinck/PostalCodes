@@ -67,8 +67,8 @@ OSM data is ODbL; GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **31554**
-- Unique postcodes: **10937**
+- Postal-code source observations: **31554**
+- Unique observed postal-code keys: **10937**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **8258**
@@ -97,6 +97,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Germany)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country DE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -112,12 +117,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-postal-codes-net --country DE --country-slug germany --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\postal-codes-net\DE`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-wikipedia-enclaves --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikipedia-enclaves`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from bnetza-onb,de-municipality-references,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include bnetza-onb,de-municipality-references,eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,plz-postleitzahlsuche,postal-codes-net,wikidata-postal,wikipedia-enclaves.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 31554 observations and 10937 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -141,16 +146,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| DE | DE-SN | 01053 | Moritzburg | 51.056200 | 13.732300 | 14627150 | 8171 | +49 351 | 🟢 |
+| DE | DE-SN | 01053 | Commerzbank AG | 51.056200 | 13.732300 |  |  | +49 351 | 🟡 |
 | DE | DE-SN | 01054 | Dresden | 51.028300 | 13.736590 | 2935022 | 564904 | +49 351 | 🟢 |
-| DE | DE-SN | 01055 | Dresden | 51.056900 | 13.728700 | 14612000 | 562764 | +49 351 | 🟢 |
-| DE | DE-SN | 01056 | Finnentrop | 51.035500 | 13.740400 | DE_05966012 | 16851 | +49 351 | 🟢 |
-| DE | DE-SN | 01057 | Radeburg | 51.045600 | 13.738700 | 14627220 | 7578 | +49 351 | 🟢 |
-| DE | DE-SN | 01058 | Dresden | 51.046600 | 13.726800 | 14612000 | 562764 | +49 351 | 🟢 |
-| DE | DE-SN | 01059 | Deutschneudorf | 51.082600 | 13.725800 | 14521140 | 814 | +49 351 | 🟢 |
-| DE | DE-SN | 01060 | Mitteleschenbach | 51.103700 | 13.770900 | DE_09571178 | 1672 | +49 351 | 🟢 |
-| DE | DE-SN | 01062 | Dresden | 51.029520 | 13.737640 | 2935022 | 564904 | +49 351 | 🟢 |
-| DE | DE-SN | 01063 | Deutsch Evern | 51.033400 | 13.707200 | DE_03355014 | 3782 | +49 351 | 🟢 |
+| DE | DE-SN | 01055 | Dresdner Druck-u.Verlagshaus GmbH &Co.KG Unternehmensbereich Zeitungen | 51.056900 | 13.728700 |  |  | +49 351 | 🟡 |
+| DE | DE-SN | 01056 | Finanzamt Dresden - Nord | 51.035500 | 13.740400 |  |  | +49 351 | 🟡 |
+| DE | DE-SN | 01057 | HUK-Coburg | 51.045600 | 13.738700 |  |  | +49 351 | 🟡 |
+| DE | DE-SN | 01058 | AOK Sachsen - Die Gesundheitskasse | 51.046600 | 13.726800 |  |  | +49 351 | 🟡 |
+| DE | DE-SN | 01059 | Deutsche Telekom AG, GSUS | 51.082600 | 13.725800 |  |  | +49 351 | 🟡 |
+| DE | DE-SN | 01060 | Mitteldeutscher Rundfunk Landesfunkhaus Sachsen | 51.103700 | 13.770900 |  |  | +49 351 | 🟡 |
+| DE | DE-SN | 01062 | Custody of the TU Dresden | 51.029520 | 13.737640 |  |  | +49 351 | 🟡 |
+| DE | DE-SN | 01063 | Deutsche Post AG HR Service Germany | 51.033400 | 13.707200 |  |  | +49 351 | 🟡 |
 
 ## Country navigation
 

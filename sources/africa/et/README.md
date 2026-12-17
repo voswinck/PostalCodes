@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **19**
-- Unique postcodes: **19**
+- Postal-code source observations: **19**
+- Unique observed postal-code keys: **19**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **19**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ET`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_ET`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 19 observations and 19 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,7 +137,7 @@ The final column is a deterministic completeness indicator generated from the di
 | ET | ET-AA | 1164 | Addis Ababa | 8.991062 | 38.792810 | 344979 | 3860000 | +251 115 | 🟢 |
 | ET | ET-AA | 1165 | Addis Ababa | 9.035833 | 38.752500 | 344979 | 3860000 | +251 115 | 🟢 |
 | ET |  | 138 | Wolaita Sodo University Teaching Referral Hospital Laboratory |  |  |  |  |  | 🔴 |
-| ET | ET-OR | 1888 | Nazrēt | 8.564474 | 39.292080 | 330186 | 456900 |  | 🟢 |
+| ET | ET-OR | 1888 | Adama Science and Technology University | 8.564474 | 39.292080 |  |  |  | 🟡 |
 | ET | ET-TI | 20 | Ādīgrat | 14.277778 | 39.461111 | 345149 | 121800 |  | 🟢 |
 | ET | ET-AA | 2165 | Federal Police Commission Referral Hospital Laboratory |  |  |  |  |  | 🟠 |
 | ET | ET-SO | 3200 | Harar | 9.311111 | 42.127778 |  | 157000 |  | 🟡 |

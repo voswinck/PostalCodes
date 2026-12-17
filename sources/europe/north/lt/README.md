@@ -67,8 +67,8 @@ Open data via `data.gov.lt`
 
 ## Current database snapshot
 
-- Canonical observations: **22125**
-- Unique postcodes: **2242**
+- Postal-code source observations: **22125**
+- Unique observed postal-code keys: **2242**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **255**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries LT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries LT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LT;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LT`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LT`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 22125 observations and 2242 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -138,7 +138,7 @@ The final column is a deterministic completeness indicator generated from the di
 | LT | LT-KL | 00001 | Palanga | 55.917500 | 21.068600 | 596238 | 18207 | +370 440 | 🟢 |
 | LT | LT-KL | 00009 | Palanga | 55.917500 | 21.068600 | 596238 | 18207 | +370 460 | 🟢 |
 | LT | LT-VL | 01001 | Vilnius | 54.687222 | 25.280000 |  | 619405 | +370 520 | 🟢 |
-| LT | LT-59 | 0100114191 | Vilniaus miesto savivaldybė |  |  | 13 | 586836 | +370 520 | 🟡 |
+| LT |  | 0100114191 | Vilnius City Municipality |  |  |  | 591632 | +370 520 | 🟠 |
 | LT | LT-VL | 01013 | Vilnius | 54.689200 | 25.279800 |  |  | +370 520 | 🟡 |
 | LT | LT-VL | 01025 | Vilnius | 54.689200 | 25.279800 |  |  | +370 520 | 🟡 |
 | LT | LT-VL | 01031 | Vilnius | 54.689200 | 25.279800 |  |  | +370 520 | 🟡 |

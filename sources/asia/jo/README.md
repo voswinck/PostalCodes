@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **18**
-- Unique postcodes: **18**
+- Postal-code source observations: **18**
+- Unique observed postal-code keys: **18**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **18**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries JO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JO;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries JO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JO;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_JO`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_JO`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 18 observations and 18 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,9 +136,9 @@ The final column is a deterministic completeness indicator generated from the di
 | JO | JO-AM | 1111017198 | Amman | 31.930983 | 35.926084 |  | 4007526 | +962 63 | 🟢 |
 | JO | JO-AM | 11180 | Amman | 31.954966 | 35.912912 | 250441 | 1275857 | +962 63 | 🟢 |
 | JO |  | 11181 | Abdul Hamid Sharaf School |  |  |  |  |  | 🔴 |
-| JO | JO-AM | 11183 | Amman | 31.945585 | 35.887124 | 250441 | 1275857 | +962 63 | 🟢 |
+| JO | JO-AM | 11183 | DoubleTree by Hilton Amman Hotel & Residences | 31.945585 | 35.887124 |  |  | +962 63 | 🟡 |
 | JO | JO-AM | 11185 | Wādī as Sīr | 31.954500 | 35.818310 | 246013 | 181212 |  | 🟢 |
-| JO | JO-AM | 11194 | Amman | 31.966760 | 35.899563 | 250441 | 1275857 | +962 63 | 🟢 |
+| JO | JO-AM | 11194 | Hilton Amman | 31.966760 | 35.899563 |  |  | +962 63 | 🟡 |
 | JO | JO-AM | 11810 | Wādī as Sīr | 31.954500 | 35.818310 | 246013 | 181212 |  | 🟢 |
 | JO | JO-AM | 11814 | Wādī as Sīr | 31.954500 | 35.818310 | 246013 | 181212 |  | 🟢 |
 | JO | JO-AM | 11831 | Dragon Ferti |  |  |  |  |  | 🟠 |

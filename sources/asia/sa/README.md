@@ -67,8 +67,8 @@ the national address is an API, licensed
 
 ## Current database snapshot
 
-- Canonical observations: **62**
-- Unique postcodes: **62**
+- Postal-code source observations: **62**
+- Unique observed postal-code keys: **62**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **62**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SA;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SA`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SA`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 62 observations and 62 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,13 +135,13 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | SA | SA-03 | 03 | Medina Province | 25.000000 | 39.500000 |  | 2132679 |  | 🟡 |
 | SA | SA-04 | 04 | Eastern Province | 22.500000 | 51.000000 |  | 4105780 |  | 🟡 |
-| SA | SA-05 | 05 | Buraydah | 26.361389 | 43.965833 | 107304 | 745353 |  | 🟢 |
+| SA | SA-05 | 05 | Al-Qassim | 26.361389 | 43.965833 |  | 1215858 |  | 🟡 |
 | SA | SA-01 | 11472 | Riyadh | 24.686355 | 46.683314 | 108410 | 4205961 |  | 🟢 |
 | SA | SA-01 | 1156412665 | Riyadh | 24.638333 | 46.715000 |  | 7009100 |  | 🟡 |
 | SA | SA-01 | 116 | Riyadh | 24.722778 | 46.772500 | 108410 | 4205961 |  | 🟢 |
 | SA |  | 11693 | Embassy of Mexico, Riyadh |  |  |  |  |  | 🔴 |
 | SA | SA-01 | 12213 | Hyatt Regency Riyadh Olaya | 24.698358 | 46.682396 |  |  |  | 🟡 |
-| SA | SA-01 | 12234 | Riyadh | 24.707290 | 46.708497 | 108410 | 4205961 |  | 🟢 |
+| SA | SA-01 | 12234 | Hyatt Place Riyadh Al Sulaimania | 24.707290 | 46.708497 |  |  |  | 🟡 |
 | SA | SA-01 | 12283 | Riyadh | 24.764665 | 46.657160 | 108410 | 4205961 |  | 🟢 |
 
 ## Country navigation

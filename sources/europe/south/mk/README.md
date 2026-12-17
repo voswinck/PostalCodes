@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **451**
-- Unique postcodes: **240**
+- Postal-code source observations: **451**
+- Unique observed postal-code keys: **240**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **231**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries MK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MK;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries MK --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MK;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MK`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_MK`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 451 observations and 240 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -138,12 +138,12 @@ The final column is a deterministic completeness indicator generated from the di
 | MK | MK-85 | 1000 | Skopje | 41.996111 | 21.431667 | 785842 | 474889 | +389 2 | 🟢 |
 | MK | MK-85 | 1000SKOPJE | Gorno Lisiče | 41.974444 | 21.489722 |  | 18223 |  | 🟡 |
 | MK | MK-803 | 1010 | Skopje | 42.061100 | 21.447800 | 785842 | 474889 | +389 2 | 🟢 |
-| MK |  | 1011 | Chucher-Sandevo | 42.110000 | 21.380000 | 791720 | 8646 |  | 🟡 |
-| MK | MK-808 | 1020 | Skopje | 42.001507 | 21.379525 | 785842 | 474889 | +389 2 | 🟢 |
+| MK |  | 1011 | Čučer-Sandevo Municipality | 42.110000 | 21.380000 |  | 9200 |  | 🟠 |
+| MK | MK-808 | 1020 | Dolno Nerezi | 42.001507 | 21.379525 |  | 12418 | +389 2 | 🟢 |
 | MK | MK-804 | 1040 | Skopje | 42.006534 | 21.503756 | 785842 | 474889 | +389 2 | 🟢 |
 | MK |  | 1041 | Ilinden | 41.990000 | 21.580000 | 833357 | 16406 |  | 🟡 |
 | MK | MK-807 | 1042 | Miladinovci | 41.978100 | 21.649400 | 787985 | 1315 |  | 🟢 |
-| MK |  | 1043 | ’Ržaničino | 41.938889 | 21.615000 | 786160 | 787 |  | 🟡 |
+| MK |  | 1043 | Petrovec Municipality | 41.938889 | 21.615000 |  | 9150 |  | 🟠 |
 | MK | MK-810 | 1044 | Katlanovo | 41.894400 | 21.683100 | 789545 | 811 |  | 🟢 |
 
 ## Country navigation

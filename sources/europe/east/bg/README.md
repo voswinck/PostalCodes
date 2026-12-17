@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **9646**
-- Unique postcodes: **4709**
+- Postal-code source observations: **9646**
+- Unique observed postal-code keys: **4709**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **3992**
 - Wikidata observations: **4342**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Bulgaria)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country BG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -106,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries BG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries BG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_BG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include eurostat-lau-2023,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 9646 observations and 4709 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,16 +140,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| BG | BG-02 | 090613 | Draka | 42.366083 | 27.019191 |  | 38 |  | 🟡 |
 | BG | BG-22 | 1000 | Stolichna Municipality | 42.686470 | 23.305610 |  | 1303813 |  | 🟡 |
-| BG | BG-22 | 10001999 | Sofia | 42.700000 | 23.333333 | 727011 | 1152556 | +359 2 | 🟢 |
-| BG | BG-22 | 1113 | Sofia | 42.670449 | 23.365081 | 727011 | 1152556 | +359 2 | 🟢 |
-| BG | BG-22 | 1137 | Panagyurishte | 42.591503 | 23.409339 | 728448 | 19389 | +359 357 | 🟢 |
+| BG | BG-22 | 1113 | East Plaza Hotel | 42.670449 | 23.365081 |  |  | +359 2 | 🟡 |
+| BG | BG-22 | 1137 | Pancharevo | 42.591503 | 23.409339 |  | 3304 | +359 357 | 🟢 |
 | BG |  | 1142 | embassy of Moldova in Bulgaria |  |  |  |  |  | 🔴 |
 | BG | BG-22 | 1151 | Lozen | 42.600000 | 23.483333 | 729543 | 6312 |  | 🟢 |
 | BG |  | 1164 | Big Data for Smart Society Institute (GATE) |  |  |  |  |  | 🔴 |
-| BG | BG-22 | 1165 | Dolna Banya | 42.533333 | 23.500000 | 732145 | 4990 | +359 7120 | 🟢 |
-| BG | BG-22 | 1186 | Negovan | 42.609743 | 23.410634 | 728836 | 1737 | +359 2 | 🟢 |
+| BG | BG-22 | 1165 | Dolni Pasarel | 42.533333 | 23.500000 |  | 1247 | +359 7120 | 🟢 |
+| BG | BG-22 | 1186 | German | 42.609743 | 23.410634 |  | 2922 | +359 2 | 🟢 |
+| BG | BG-22 | 1191 | Kokalyane | 42.583333 | 23.416667 |  | 2029 | +359 2 | 🟢 |
+| BG | BG-22 | 1211 | Zhiten | 42.816667 | 23.250000 |  | 696 | +359 721 | 🟢 |
 
 ## Country navigation
 

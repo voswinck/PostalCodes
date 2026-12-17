@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **158**
-- Unique postcodes: **158**
+- Postal-code source observations: **158**
+- Unique observed postal-code keys: **158**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **158**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries GE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries GE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GE;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 158 observations and 158 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,14 +135,14 @@ The final column is a deterministic completeness indicator generated from the di
 |---|---|---|---|---|---|---|---|---|---|
 | GE |  | 0100 | Georgian Post |  |  |  |  |  | 🔴 |
 | GE | GE-TB | 01000199 | Tbilisi | 41.722500 | 44.792500 | 611717 | 1331485 | +995 32 | 🟢 |
-| GE | GE-TB | 0102 | Tbilisi | 41.715015 | 44.799094 | 611717 | 1331485 | +995 32 | 🟢 |
+| GE | GE-TB | 0102 | Egnate Ninoshvili street | 41.715015 | 44.799094 |  |  | +995 32 | 🟡 |
 | GE | GE-TB | 0105 | Tbilisi | 41.688260 | 44.816260 | 611717 | 1331485 | +995 32 | 🟢 |
 | GE |  | 0114 | Georgian Amelioration |  |  |  |  |  | 🔴 |
 | GE | GE-TB | 0118 | Georgian Parliament Building | 41.696876 | 44.798383 |  |  |  | 🟡 |
 | GE | GE-TB | 0119 | Akaki Tsereteli Avenue | 41.736500 | 44.782200 |  |  |  | 🟡 |
 | GE | GE-TB | 0144 | Petre Shotadze Tbilisi Medical Academy | 41.687090 | 44.824905 |  |  |  | 🟡 |
-| GE | GE-TB | 0149 | Tbilisi | 41.684549 | 44.824685 | 611717 | 1331485 | +995 32 | 🟢 |
-| GE | GE-TB | 0160 | Nafetvrebi | 41.731472 | 44.757722 | 11353056 | 500 |  | 🟢 |
+| GE | GE-TB | 0149 | Hilton Garden Inn Tbilisi Riverview | 41.684549 | 44.824685 |  |  | +995 32 | 🟡 |
+| GE | GE-TB | 0160 | Embassy of Hungary, Tbilisi | 41.731472 | 44.757722 |  |  |  | 🟡 |
 
 ## Country navigation
 

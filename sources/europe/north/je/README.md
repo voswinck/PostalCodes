@@ -67,8 +67,8 @@ UK/Royal Mail terms may apply; verify Jersey Post terms before redistribution.
 
 ## Current database snapshot
 
-- Canonical observations: **34**
-- Unique postcodes: **31**
+- Postal-code source observations: **34**
+- Unique observed postal-code keys: **31**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **29**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries JE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries JE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_JE;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_JE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_JE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 34 observations and 31 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,15 +136,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | JE |  | JE1 | Saint Helier | 49.200000 | -2.133300 | 3042091 | 28000 | +44 | 🟡 |
-| JE |  | JE11BA | Saint Helier | 49.183625 | -2.105664 | 3042091 | 28000 |  | 🟡 |
+| JE |  | JE11BA | States Building | 49.183625 | -2.105664 |  |  |  | 🟠 |
 | JE | GB-JSY | JE2 | Saint Helier | 49.185833 | -2.110000 | 3042091 | 28000 |  | 🟢 |
 | JE | GB-JSY | JE23ND | Saint Helier | 49.181600 | -2.109800 | 3042091 | 28000 |  | 🟢 |
 | JE |  | JE23NF | Saint Helier | 49.182400 | -2.107200 | 3042091 | 28000 |  | 🟡 |
-| JE |  | JE23NW | Saint Helier | 49.175000 | -2.125000 | 3042091 | 28000 |  | 🟡 |
+| JE |  | JE23NW | Elizabeth Castle | 49.175000 | -2.125000 |  |  |  | 🟠 |
 | JE | GB-JSY | JE23SD | Saint Helier | 49.181941 | -2.113647 | 3042091 | 28000 |  | 🟢 |
 | JE |  | JE24LE | Saint Helier | 49.189433 | -2.094636 | 3042091 | 28000 |  | 🟡 |
-| JE |  | JE24TA | Saint John | 49.188800 | -2.105600 | 3042089 | 3051 |  | 🟡 |
-| JE |  | JE24WE | Saint Helier | 49.184600 | -2.107800 | 3042091 | 28000 |  | 🟡 |
+| JE |  | JE24TA | Saint Thomas' | 49.188800 | -2.105600 |  |  |  | 🟠 |
+| JE |  | JE24WE | King Street | 49.184600 | -2.107800 |  |  |  | 🟠 |
 
 ## Country navigation
 

@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **73**
-- Unique postcodes: **73**
+- Postal-code source observations: **73**
+- Unique observed postal-code keys: **73**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **73**
@@ -103,12 +103,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries TZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TZ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries TZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_TZ;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TZ`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_TZ`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 73 observations and 73 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -132,13 +132,13 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| TZ | TZ-02 | 1000019999 | Mwandege | -6.816111 | 39.280278 | 13132460 | 45000 | +255 22 | 🟢 |
+| TZ | TZ-02 | 1000019999 | Dar es Salaam | -6.816111 | 39.280278 |  | 4715000 | +255 22 | 🟢 |
 | TZ | TZ-02 | 15429 | Dar es Salaam | -6.875317 | 39.158887 | 160263 | 5383728 | +255 22 | 🟢 |
-| TZ | TZ-25 | 21418 | Pangani | -5.294900 | 39.061100 | 150793 | 8343 |  | 🟢 |
+| TZ | TZ-25 | 21418 | Kigombe | -5.294900 | 39.061100 |  |  |  | 🟡 |
 | TZ | TZ-25 | 21623 | Q119174924 | -4.797940 | 38.220910 |  |  |  | 🟡 |
-| TZ | TZ-01 | 23109 | Merelani | -3.516667 | 36.766667 | 6640202 | 50000 |  | 🟢 |
-| TZ | TZ-01 | 23223 | Arusha | -3.172400 | 36.647470 | 161325 | 617631 |  | 🟢 |
-| TZ | TZ-01 | 23416 | Monduli | -3.146160 | 36.405040 | 153247 | 5694 |  | 🟢 |
+| TZ | TZ-01 | 23109 | Themi | -3.516667 | 36.766667 |  | 9204 |  | 🟡 |
+| TZ | TZ-01 | 23223 | Oldonyowass | -3.172400 | 36.647470 |  | 11905 |  | 🟡 |
+| TZ | TZ-01 | 23416 | Mfereji | -3.146160 | 36.405040 |  | 8221 |  | 🟡 |
 | TZ | TZ-01 | 23509 | Kitumbeine | -2.733333 | 36.266667 |  | 10203 |  | 🟡 |
 | TZ | TZ-09 | 25412 | Q131821735 | -3.015866 | 37.067727 |  | 9739 |  | 🟡 |
 | TZ | TZ-09 | 25601 | Same District | -4.250000 | 37.916667 |  | 300303 |  | 🟡 |

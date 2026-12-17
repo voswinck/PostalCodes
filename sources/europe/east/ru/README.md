@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **43538**
-- Unique postcodes: **43538**
+- Postal-code source observations: **43538**
+- Unique observed postal-code keys: **43538**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Current postal-code format validation
+
+- The retained normalized format is **six numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Russia)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country RU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -105,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries RU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries RU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RU;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RU`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RU`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 43538 observations and 43538 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +139,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| RU | RU-MOW | 101000 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101194 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101300 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101700 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101701 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101702 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101703 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101704 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101731 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
-| RU | RU-MOW | 101732 | Moscow | 55.752200 | 37.615600 | 524901 | 10381222 | +7 495 | 🟢 |
+| RU | RU-MOW | 101000 | Москва | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101194 | Москва 194 | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101300 | Москва 300 | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101700 | Уфпс Г. Москвы | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101701 | Москва-Дти | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101702 | Москва-Дти | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101703 | Москва-Дти | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101704 | Москва-Дти | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101731 | Москва-Дти | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
+| RU | RU-MOW | 101732 | Москва-Дти | 55.752200 | 37.615600 |  |  | +7 495 | 🟡 |
 
 ## Country navigation
 

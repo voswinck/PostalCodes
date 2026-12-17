@@ -67,10 +67,10 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **12**
-- Unique postcodes: **12**
+- Postal-code source observations: **12**
+- Unique observed postal-code keys: **12**
 - Separate detail-tier rows: **0**
-- Wikipedia/Wikidata resolutions: **0**
+- Wikipedia/Wikidata resolutions: **2**
 - Wikidata observations: **12**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **5**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries LB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LB;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries LB --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LB;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LB`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_LB`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 12 observations and 12 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -136,13 +136,13 @@ The final column is a deterministic completeness indicator generated from the di
 | LB | LB-BA | 1107 | Beirut | 33.886944 | 35.513056 |  | 2421354 | +961 21 | 🟢 |
 | LB | LB-JL | 119424 | Dar Al-Kotob Al-Ilmiyah | 33.784596 | 35.488362 |  |  |  | 🟡 |
 | LB | LB-BI | 1801 | Zahlé | 33.843889 | 35.907222 | 266045 | 78145 |  | 🟢 |
-| LB | LB-JA | 2018 | Ghazieh | 33.417500 | 35.358333 | 280155 | 50000 |  | 🟢 |
-| LB | LB-AS | 32111 | Batroûn | 34.299444 | 35.809722 | 280328 | 10852 |  | 🟢 |
+| LB | LB-JA | 2018 | Ghassanieh | 33.417500 | 35.358333 |  |  |  | 🟡 |
+| LB | LB-AS | 32111 | Amioun | 34.299444 | 35.809722 |  | 10000 |  | 🟡 |
 | LB |  | 40227 | Embassy of Romania, Beirut |  |  |  |  |  | 🔴 |
-| LB | LB-JL | 4852 | Aajaltoûn | 33.946944 | 35.741111 | 280602 | 10000 | +961 21 | 🟢 |
-| LB | LB-JL | 55200 | Aley | 33.870434 | 35.537841 | 280425 | 130000 | +961 21 | 🟢 |
-| LB | LB-JA | 62286 | Tebnine | 33.166667 | 35.266667 | 7869857 | 5000 |  | 🟢 |
-| LB | LB-NA | 71374 | Ghazieh | 33.333889 | 35.396667 | 280155 | 50000 |  | 🟢 |
+| LB | LB-JL | 4852 | Kafarakab | 33.946944 | 35.741111 |  |  | +961 21 | 🟡 |
+| LB | LB-JL | 55200 | Al Hayek | 33.870434 | 35.537841 |  |  | +961 21 | 🟡 |
+| LB | LB-JA | 62286 | Zibqin | 33.166667 | 35.266667 |  |  |  | 🟡 |
+| LB | LB-NA | 71374 | Kossaybeh | 33.333889 | 35.396667 |  |  |  | 🟡 |
 
 ## Country navigation
 

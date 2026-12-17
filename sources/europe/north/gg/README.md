@@ -67,8 +67,8 @@ UK PAF format; GN GG
 
 ## Current database snapshot
 
-- Canonical observations: **36**
-- Unique postcodes: **29**
+- Postal-code source observations: **36**
+- Unique observed postal-code keys: **29**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **3**
 - Wikidata observations: **22**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries GG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries GG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GG;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GG`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GG`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 36 observations and 29 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -138,12 +138,12 @@ The final column is a deterministic completeness indicator generated from the di
 | GG |  | GY1 | Saint Peter Port | 49.450000 | -2.600000 | 3042287 | 16488 | +44 | 🟡 |
 | GG |  | GY10 | Sark | 49.710000 | -2.200000 | 6696201 | 600 | +44 | 🟡 |
 | GG |  | GY11AX | Saint Peter Port | 49.449100 | -2.532640 | 3042287 | 16488 |  | 🟡 |
-| GG |  | GY11DG | La Seigneurie | 49.451300 | -2.537700 | 6608633 | 170 |  | 🟡 |
+| GG |  | GY11DG | Hauteville House | 49.451300 | -2.537700 |  |  |  | 🟠 |
 | GG |  | GY11HB | Saint Peter Port | 49.454753 | -2.537382 | 3042287 | 16488 |  | 🟡 |
 | GG |  | GY11HL | Saint Peter Port | 49.453222 | -2.540611 | 3042287 | 16488 |  | 🟡 |
 | GG |  | GY11JQ | Saint Peter Port | 49.454836 | -2.544319 | 3042287 | 16488 |  | 🟡 |
 | GG |  | GY11UG | Saint Peter Port | 49.458967 | -2.540845 | 3042287 | 16488 |  | 🟡 |
-| GG |  | GY12NZ | Saint Peter Port | 49.457063 | -2.538634 | 3042287 | 16488 |  | 🟡 |
+| GG |  | GY12NZ | The Guernsey Tapestry | 49.457063 | -2.538634 |  |  |  | 🟠 |
 | GG |  | GY13RY | Saint Peter Port | 49.460000 | -2.551940 | 3042287 | 16488 |  | 🟡 |
 
 ## Country navigation

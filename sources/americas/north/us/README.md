@@ -67,8 +67,8 @@ Census data is public domain; USPS data is licensed
 
 ## Current database snapshot
 
-- Canonical observations: **75143**
-- Unique postcodes: **41499**
+- Postal-code source observations: **75143**
+- Unique observed postal-code keys: **41499**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -96,6 +96,11 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [NANPA NPA report](https://reports.nanpa.com/public/npa_report.csv) - public NANPA report
 - [WorldPop population grids](https://www.worldpop.org/) - dataset-specific terms
 - [geoBoundaries Americas](https://www.geoboundaries.org/) - open boundary dataset
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five or nine numeric digits (ZIP and ZIP+4)** ([format reference](https://pe.usps.com/text/pub28/welcome.htm)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -107,12 +112,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-us-area-code-geolocation --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;" --cache cache\us-area-codes`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries US --connection "Server=.\SQLEXPRESS;Database=PostalCodes_US;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_US`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_US`.
 
 ## Implementation record
 
-- Retrieval: Persisted from census-zcta,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,ravisorg-us-area-code-cities; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include census-zcta,geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,nanpa-npa,ravisorg-us-area-code-cities.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 75143 observations and 41499 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.

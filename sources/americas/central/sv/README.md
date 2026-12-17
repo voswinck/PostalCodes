@@ -67,8 +67,8 @@ unknown
 
 ## Current database snapshot
 
-- Canonical observations: **5**
-- Unique postcodes: **5**
+- Postal-code source observations: **5**
+- Unique observed postal-code keys: **5**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **5**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries SV --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SV;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries SV --connection "Server=.\SQLEXPRESS;Database=PostalCodes_SV;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SV`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_SV`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 5 observations and 5 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -137,7 +137,7 @@ The final column is a deterministic completeness indicator generated from the di
 | SV |  | 01129 | San Martín | 13.738589 | -89.055219 | 3583471 | 39361 |  | 🟡 |
 | SV |  | 01317 | Las Vueltas | 14.093681 | -88.889153 |  | 1609 |  | 🟠 |
 | SV |  | 06956SANSALVADORELSALVADORCA | Embassy of the Republic of China (Taiwan), San Salvador |  |  |  |  |  | 🔴 |
-| SV |  | 503 | San Martín |  |  | 3583471 | 39361 |  | 🟠 |
+| SV |  | 503 | San Bartolo, Ilopango. |  |  |  |  |  | 🔴 |
 
 ## Country navigation
 

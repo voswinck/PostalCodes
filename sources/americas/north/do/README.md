@@ -71,8 +71,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **564**
-- Unique postcodes: **226**
+- Postal-code source observations: **564**
+- Unique observed postal-code keys: **226**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **1**
 - Wikidata observations: **20**
@@ -110,12 +110,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries DO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DO;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries DO --connection "Server=.\SQLEXPRESS;Database=PostalCodes_DO;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DO`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_DO`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 564 observations and 226 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -140,14 +140,14 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | DO | DO-01 | 10100 | Santo Domingo | 18.462500 | -69.936111 |  | 2201941 |  | 🟡 |
-| DO | DO-29 | 10101 | Cenoví | 18.688100 | -69.990500 | 3509921 | 599 | +1 809 | 🟢 |
-| DO | DO-29 | 10102 | Mata Palacio | 18.450000 | -69.933300 | 3496597 | 249 | +1 809 | 🟢 |
-| DO | DO-29 | 10103 | Zona Colonial | 18.688100 | -69.990500 | 7290233 | 8477 | +1 809 | 🟢 |
-| DO | DO-23 | 10104 | Santo Domingo | 18.766700 | -69.466700 | 3492908 | 2201941 | +1 809 | 🟢 |
-| DO | DO-29 | 10105 | Ciudad Nueva | 18.688100 | -69.990500 | 3509578 | 18756 | +1 809 | 🟢 |
-| DO | DO-19 | 10106 | Los Botados | 19.433300 | -70.400000 | 3499230 | 4054 | +1 809 | 🟢 |
-| DO | DO-21 | 10107 | Esperalvillo | 18.472467 | -69.917067 | 3505861 | 5445 | +1 809 | 🟢 |
-| DO | DO-29 | 10108 | Esperalvillo | 18.463998 | -69.923767 | 3505861 | 5445 | +1 809 | 🟢 |
+| DO | DO-29 | 10101 | Centro de Los Heroes | 18.688100 | -69.990500 |  |  | +1 809 | 🟡 |
+| DO |  | 10102 | Mata Hambre | 18.450000 | -69.933300 |  |  | +1 809 | 🟠 |
+| DO | DO-29 | 10103 | Zona Universitaria | 18.688100 | -69.990500 |  |  | +1 809 | 🟡 |
+| DO | DO-23 | 10104 | San Geronimo | 18.766700 | -69.466700 |  |  | +1 809 | 🟡 |
+| DO | DO-29 | 10105 | Ciudad Universitaria | 18.688100 | -69.990500 |  |  | +1 809 | 🟡 |
+| DO | DO-19 | 10106 | Los Robles | 19.433300 | -70.400000 |  |  | +1 809 | 🟡 |
+| DO | DO-21 | 10107 | Santo Domingo | 18.472467 | -69.917067 |  |  | +1 809 | 🟡 |
+| DO | DO-29 | 10108 | Santo Domingo | 18.463998 | -69.923767 |  |  | +1 809 | 🟡 |
 | DO | DO-01 | 10109 | La Julia | 18.466700 | -69.933300 | 3502052 | 12575 | +1 809 | 🟢 |
 
 ## Country navigation

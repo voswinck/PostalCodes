@@ -67,8 +67,8 @@ GN CC BY
 
 ## Current database snapshot
 
-- Canonical observations: **15**
-- Unique postcodes: **8**
+- Postal-code source observations: **15**
+- Unique observed postal-code keys: **8**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **7**
 - Wikidata observations: **8**
@@ -106,12 +106,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries AD --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AD;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries AD --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AD;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_AD`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_AD`.
 
 ## Implementation record
 
-- Retrieval: Persisted from geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 15 observations and 8 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -135,7 +135,7 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| AD | AD-03 | 200AD | Pas de la Casa |  |  | 3039604 | 2996 |  | 🟡 |
+| AD | AD-03 | 200AD | Ràdio Valira |  |  |  |  |  | 🟠 |
 | AD | AD-02 | AD100 | Canillo | 42.566378 | 1.600940 | 3041204 | 3292 |  | 🟢 |
 | AD | AD-03 | AD200 | Encamp | 42.536111 | 1.582778 | 3040686 | 11223 |  | 🟢 |
 | AD | AD-05 | AD300 | Ordino | 42.555000 | 1.533056 | 3039678 | 3066 |  | 🟢 |

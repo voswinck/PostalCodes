@@ -67,8 +67,8 @@ see FR
 
 ## Current database snapshot
 
-- Canonical observations: **189**
-- Unique postcodes: **151**
+- Postal-code source observations: **189**
+- Unique observed postal-code keys: **151**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -104,12 +104,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries RE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries RE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_RE;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RE`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_RE`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include french-postal-code,geonames-global-baseline,geonames-places.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 189 observations and 151 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,15 +134,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | RE |  | 97400 | Saint-Denis | -20.895615 | 55.456336 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97401 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97402 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97403 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97404 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97405 CEDEX | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97406 CEDEX 9 | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97408 CEDEX 9 | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
-| RE |  | 97409 CEDEX 9 | Saint-Denis | -20.882300 | 55.450400 | 935264 | 154765 | +262 | 🟡 |
 | RE |  | 97410 | Saint-Pierre | -21.332729 | 55.482333 | 935214 | 84077 | +262 | 🟡 |
+| RE |  | 97411 | Saint-Paul | -20.987570 | 55.325970 | 935221 | 105240 | +262 | 🟡 |
+| RE |  | 97412 | Bras-Panon | -20.999303 | 55.679802 | 936048 | 13344 | +262 | 🟡 |
+| RE |  | 97413 | Cilaos | -21.139814 | 55.472992 | 935975 | 6225 | +262 | 🟡 |
+| RE |  | 97414 | Entre-Deux | -21.249168 | 55.470440 | 935915 | 7105 | +262 | 🟡 |
+| RE |  | 97416 | Saint-Leu | -21.158066 | 55.323059 | 935225 | 34893 | +262 | 🟡 |
+| RE |  | 97417 | Saint-Denis | -20.894511 | 55.409402 | 935264 | 154765 | +262 | 🟡 |
+| RE |  | 97418 | Le Tampon | -21.223406 | 55.550501 | 935582 | 81943 | +262 | 🟡 |
+| RE |  | 97419 | La Possession | -20.952037 | 55.339720 | 935691 | 35245 | +262 | 🟡 |
 
 ## Country navigation
 

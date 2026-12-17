@@ -67,8 +67,8 @@ see FR
 
 ## Current database snapshot
 
-- Canonical observations: **138**
-- Unique postcodes: **105**
+- Postal-code source observations: **138**
+- Unique observed postal-code keys: **105**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **0**
@@ -105,12 +105,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries GP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GP;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries GP --connection "Server=.\SQLEXPRESS;Database=PostalCodes_GP;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GP`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_GP`.
 
 ## Implementation record
 
-- Retrieval: Persisted from french-postal-code,geonames-global-baseline,geonames-places; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include french-postal-code,geonames-global-baseline,geonames-places.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 138 observations and 105 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -134,16 +134,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| GP |  | 97001 CEDEX | Les Abymes | 16.271000 | -61.504500 | 3578959 | 53514 | +590 | 🟡 |
-| GP |  | 97002 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
-| GP |  | 97003 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
-| GP |  | 97004 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
-| GP |  | 97005 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
-| GP |  | 97006 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
-| GP |  | 97007 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
-| GP |  | 97008 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
-| GP |  | 97009 CEDEX | Les Abymes | 16.271000 | -61.504500 | 3578959 | 53514 | +590 | 🟡 |
-| GP |  | 97010 CEDEX | Pointe-à-Pitre | 16.242200 | -61.534300 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97100 | Basse-Terre | 15.999025 | -61.729833 | 3579732 | 11472 | +590 | 🟡 |
+| GP |  | 97110 | Pointe-à-Pitre | 16.238511 | -61.535095 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97111 | Pointe-à-Pitre | 16.323764 | -61.461763 | 3578599 | 15181 | +590 | 🟡 |
+| GP |  | 97112 | Grand-Bourg | 15.888863 | -61.309237 | 3579250 | 5867 | +590 | 🟡 |
+| GP |  | 97113 | Gourbeyre | 15.992677 | -61.693268 | 3579267 | 8571 | +590 | 🟡 |
+| GP |  | 97114 | Trois-Rivières | 15.977933 | -61.645211 | 3578324 | 8812 | +590 | 🟡 |
+| GP |  | 97115 | Sainte-Rose | 16.309417 | -61.694137 | 3578447 | 20192 | +590 | 🟡 |
+| GP |  | 97116 | Pointe-Noire | 16.230990 | -61.786370 | 3578594 | 7749 | +590 | 🟡 |
+| GP |  | 97117 | Port-Louis | 16.419421 | -61.525275 | 3578575 | 5515 | +590 | 🟡 |
+| GP |  | 97118 | Saint-François | 16.255793 | -61.283210 | 3578441 | 12732 | +590 | 🟡 |
 
 ## Country navigation
 

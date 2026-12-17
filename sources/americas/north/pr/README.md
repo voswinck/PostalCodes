@@ -71,8 +71,8 @@ see US
 
 ## Current database snapshot
 
-- Canonical observations: **319**
-- Unique postcodes: **180**
+- Postal-code source observations: **319**
+- Unique observed postal-code keys: **180**
 - Separate detail-tier rows: **0**
 - Wikipedia/Wikidata resolutions: **0**
 - Wikidata observations: **10**
@@ -111,12 +111,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries PR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- rank-cities --countries PR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PR;Integrated Security=True;TrustServerCertificate=True;"`
 
-The commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PR`.
+Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_PR`.
 
 ## Implementation record
 
-- Retrieval: Persisted from census-zcta,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal; this run supersedes prior research-only status.
-- Parsing: The registered adapter validated and persisted the recorded observations without rejected rows.
+- Retrieval: Currently persisted sources include census-zcta,geonames-global-baseline,geonames-places,nanpa-npa,wikidata-postal.
+- Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 319 observations and 180 unique postcodes.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
@@ -147,7 +147,7 @@ The final column is a deterministic completeness indicator generated from the di
 | PR |  | 00605 | Aguadilla | 18.427400 | -67.154100 | 4562506 | 16073 | +1 787 | 🟡 |
 | PR |  | 00606 | Maricao | 18.158320 | -66.932928 | 4566178 | 1172 | +1 787 | 🟡 |
 | PR |  | 00610 | Añasco | 18.289616 | -67.117951 | 4562600 | 6136 | +1 787 | 🟡 |
-| PR |  | 00611 | Cayuco | 18.276316 | -66.807165 | 4563376 | 1284 | +1 787 | 🟡 |
+| PR |  | 00611 |  | 18.276316 | -66.807165 |  |  | +1 787 | 🔴 |
 | PR |  | 00612 | Arecibo | 18.416727 | -66.700090 | 4562635 | 87754 | +1 787 | 🟡 |
 | PR |  | 00613 | Arecibo | 18.472400 | -66.715700 | 4562635 | 87754 | +1 787 | 🟡 |
 

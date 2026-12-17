@@ -236,9 +236,64 @@ public sealed class SqlServerCountryDatabaseRouter
             AS
             WITH postalKeys AS
             (
-                SELECT CountryIso, PostalCodeNormalized
+                -- Normalize Luxembourg's optional source country prefix into its four-digit key.
+                SELECT CountryIso,
+                       CASE WHEN CountryIso = N'LU'
+                                 AND PostalCodeNormalized LIKE N'L[0-9][0-9][0-9][0-9]'
+                            THEN SUBSTRING(PostalCodeNormalized, 2, 4)
+                            ELSE PostalCodeNormalized
+                       END AS PostalCodeNormalized
                 FROM geo.PostalCodeObservation
-                GROUP BY CountryIso, PostalCodeNormalized
+                WHERE
+                    (CountryIso NOT IN
+                        (N'FR', N'MC', N'GP', N'MQ', N'GF', N'RE', N'PM',
+                         N'YT', N'BL', N'MF', N'WF', N'PF', N'NC')
+                     OR PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'CA' OR PostalCodeNormalized LIKE
+                       N'[ABCEGHJKLMNPRSTVXY][0-9][ABCEGHJKLMNPRSTVWXYZ][0-9][ABCEGHJKLMNPRSTVWXYZ][0-9]')
+                  AND (CountryIso <> N'LU' OR
+                       PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
+                       OR PostalCodeNormalized LIKE N'L[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso NOT IN (N'DK', N'NO') OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU')
+                       OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'PT' OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'JP' OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'SG' OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso NOT IN
+                       (N'RO', N'IN', N'RU', N'CO', N'BY', N'CN', N'KZ', N'PY')
+                       OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso NOT IN
+                       (N'KR', N'MX', N'PL', N'SE', N'ID', N'EE',
+                        N'IT', N'SK', N'TR', N'MY', N'FI', N'DZ')
+                       OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso NOT IN (N'UA', N'ES', N'DE')
+                       OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'BR' OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'US' OR
+                       PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9][0-9]'
+                       OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'AR' OR
+                       PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
+                       OR PostalCodeNormalized LIKE N'[A-Z][0-9][0-9][0-9][0-9]'
+                       OR PostalCodeNormalized LIKE
+                       N'[A-Z][0-9][0-9][0-9][0-9][A-Z][A-Z][A-Z]')
+                GROUP BY CountryIso,
+                         CASE WHEN CountryIso = N'LU'
+                                   AND PostalCodeNormalized LIKE N'L[0-9][0-9][0-9][0-9]'
+                              THEN SUBSTRING(PostalCodeNormalized, 2, 4)
+                              ELSE PostalCodeNormalized
+                         END
             ),
             observations AS
             (
@@ -253,7 +308,10 @@ public sealed class SqlServerCountryDatabaseRouter
                     INNER JOIN ingest.DataSource AS source
                         ON source.SourceId = alternative.SourceId
                     WHERE alternative.CountryIso = postalKey.CountryIso
-                      AND alternative.PostalCodeNormalized = postalKey.PostalCodeNormalized
+                      AND (alternative.PostalCodeNormalized = postalKey.PostalCodeNormalized
+                           OR (postalKey.CountryIso = N'LU'
+                               AND alternative.PostalCodeNormalized =
+                                   CONCAT(N'L', postalKey.PostalCodeNormalized)))
                       AND source.IsActive = 1
                     ORDER BY source.Priority,
                              alternative.CoordinateAddressCount DESC,
@@ -268,9 +326,24 @@ public sealed class SqlServerCountryDatabaseRouter
                 observation.ObservationId,
                 observation.KeyCountryIso AS CountryIso,
                 canonicalState.StateIso AS StateIso,
-                observation.PostalCode,
-                CAST(COALESCE(primaryCity.City, resolution.City, observation.City)
-                    AS nvarchar(200)) AS City,
+                CAST(CASE WHEN observation.KeyCountryIso = N'LU'
+                          THEN CASE WHEN LEFT(observation.PostalCodeNormalized, 1) = N'L'
+                                    THEN SUBSTRING(observation.PostalCodeNormalized, 2, 4)
+                                    ELSE observation.PostalCodeNormalized
+                               END
+                          ELSE observation.PostalCode
+                     END AS nvarchar(40)) AS PostalCode,
+                CAST(CASE
+                    WHEN observation.KeyCountryIso = N'PT'
+                     AND NULLIF(LTRIM(RTRIM(observation.City)), N'') IS NOT NULL
+                    THEN observation.City
+                    WHEN observation.KeyCountryIso IN
+                        (N'FR', N'MC', N'GP', N'MQ', N'GF', N'RE', N'PM',
+                         N'YT', N'BL', N'MF', N'WF', N'PF', N'NC')
+                     AND observation.City LIKE N'%CEDEX%'
+                    THEN observation.City
+                    ELSE COALESCE(primaryCity.City, resolution.City, observation.City)
+                END AS nvarchar(200)) AS City,
                 observation.SuburbOrAddress AS [Suburb/Address],
                 COALESCE(resolution.Latitude, observation.Latitude) AS Latitude,
                 COALESCE(resolution.Longitude, observation.Longitude) AS Longitude,
@@ -282,8 +355,17 @@ public sealed class SqlServerCountryDatabaseRouter
                 primaryCity.PopulationYear,
                 CAST(primaryCity.PopulationGeography AS nvarchar(200)) AS PopulationGeography,
                 observation.TimeZone,
-                CAST(COALESCE(primaryCity.City, resolution.City, observation.City)
-                    AS nvarchar(200)) AS LeadingCity,
+                CAST(CASE
+                    WHEN observation.KeyCountryIso = N'PT'
+                     AND NULLIF(LTRIM(RTRIM(observation.City)), N'') IS NOT NULL
+                    THEN observation.City
+                    WHEN observation.KeyCountryIso IN
+                        (N'FR', N'MC', N'GP', N'MQ', N'GF', N'RE', N'PM',
+                         N'YT', N'BL', N'MF', N'WF', N'PF', N'NC')
+                     AND observation.City LIKE N'%CEDEX%'
+                    THEN observation.City
+                    ELSE COALESCE(primaryCity.City, resolution.City, observation.City)
+                END AS nvarchar(200)) AS LeadingCity,
                 followUp.FollowUpCities,
                 COALESCE(area.CountryCallingCode, observation.CountryCallingCode)
                     AS CountryCallingCode,
@@ -351,6 +433,7 @@ public sealed class SqlServerCountryDatabaseRouter
                     ON rankedObservation.ObservationId = candidate.ObservationId
                 WHERE rankedObservation.CountryIso = observation.KeyCountryIso
                   AND rankedObservation.PostalCodeNormalized = observation.PostalCodeNormalized
+                  AND candidate.IsPrimary = 1
                 ORDER BY candidate.IsPrimary DESC,
                          candidate.CandidateRank, candidate.MatchScore DESC
             ) AS primaryCity
@@ -365,6 +448,7 @@ public sealed class SqlServerCountryDatabaseRouter
                 WHERE rankedObservation.CountryIso = observation.KeyCountryIso
                   AND rankedObservation.PostalCodeNormalized =
                       observation.PostalCodeNormalized
+                  AND stateCandidate.IsPrimary = 1
                   AND NULLIF(LTRIM(RTRIM(place.StateIso)), N'') IS NOT NULL
                 ORDER BY stateCandidate.CandidateRank,
                          stateCandidate.MatchScore DESC
