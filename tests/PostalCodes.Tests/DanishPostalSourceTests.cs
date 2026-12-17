@@ -23,4 +23,15 @@ public sealed class DanishPostalSourceTests
         rows[1].StateIso.Should().Be("DK-82");
         rows[1].Municipality.Should().Be("Aarhus");
     }
+
+    [Fact]
+    public void NormalizesCopenhagenToLocalDanishSpelling()
+    {
+        DanishLocalityNormalizer.NormalizeCity("Copenhagen")
+            .Should().Be("København");
+        DanishLocalityNormalizer.NormalizeCity("Copenhagen Municipality")
+            .Should().Be("Københavns Kommune");
+        DanishLocalityNormalizer.NormalizeCity("Aarhus")
+            .Should().Be("Aarhus");
+    }
 }

@@ -48,7 +48,8 @@ public static class DanishPostalParser
             var region = EmptyToNull(Get(values, columns, "Region"));
             yield return new DanishPostalRecord(
                 postalCode,
-                Get(values, columns, "Place Name"),
+                DanishLocalityNormalizer.NormalizeCity(
+                    Get(values, columns, "Place Name"))!,
                 region,
                 RegionIso(region),
                 EmptyToNull(Get(values, columns, "Municipality")),

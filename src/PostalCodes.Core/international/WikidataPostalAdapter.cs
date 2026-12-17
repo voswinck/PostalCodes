@@ -39,7 +39,9 @@ public sealed class WikidataPostalAdapter(HttpClient httpClient) : ISourceAdapte
                     CountryIso = country,
                     PostalCode = result.PostalCode,
                     PostalCodeNormalized = result.PostalCode,
-                    City = result.City,
+                    City = country == "DK"
+                        ? DanishLocalityNormalizer.NormalizeCity(result.City)
+                        : result.City,
                     StateIso = result.StateIso,
                     Latitude = result.Latitude,
                     Longitude = result.Longitude,

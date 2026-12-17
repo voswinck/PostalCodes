@@ -77,7 +77,8 @@ public sealed class StatCanBoundaryIngestionService(string connectionString)
             + "+datum=NAD83 +units=m +no_defs");
         var targetProjection = ProjectionInfo.FromProj4String(
             "+proj=longlat +datum=WGS84 +no_defs");
-        var result = new List<BoundaryRecord>();
+        var byKey = new Dictionary<string, (BoundaryRecord Record, Geometry Geometry)>(
+            StringComparer.Ordinal);
         using var reader = new ShapefileDataReader(
             shapePath, GeometryFactory.Default, Encoding.UTF8);
         var keyOrdinal = reader.GetOrdinal(layer.KeyField);
@@ -107,16 +108,24 @@ public sealed class StatCanBoundaryIngestionService(string connectionString)
             if (geometry.IsEmpty) continue;
             var stateIso = ProvinceIso(stateCode);
             var centroid = geometry.Centroid;
-            result.Add(new BoundaryRecord(
+            var record = new BoundaryRecord(
                 layer.Code,
                 key,
                 name,
                 stateIso,
                 geometry.AsText(),
                 Convert.ToDecimal(centroid.X),
-                Convert.ToDecimal(centroid.Y)));
+                Convert.ToDecimal(centroid.Y));
+            if (byKey.TryGetValue(key, out var existing))
+            {
+                continue;
+            }
+            else
+            {
+                byKey.Add(key, (record, geometry));
+            }
         }
-        return result;
+        return byKey.Values.Select(value => value.Record).ToList();
     }
 
     private async Task<long> PersistLayerAsync(
