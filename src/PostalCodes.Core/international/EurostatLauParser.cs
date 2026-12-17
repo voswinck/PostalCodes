@@ -33,7 +33,9 @@ public static class EurostatLauParser
             if (string.IsNullOrWhiteSpace(line)) continue;
             var values = ParseCsvLine(line);
             var countryIso = Get(values, columns, "CNTR_CODE");
-            var lauId = Get(values, columns, "LAU_ID");
+            var lauId = Get(values, columns, "GISCO_ID");
+            if (lauId.Length == 0)
+                lauId = Get(values, columns, "LAU_ID");
             var name = Get(values, columns, "LAU_NAME");
             if (countryIso.Length != 2 || lauId.Length == 0 || name.Length == 0)
                 continue;

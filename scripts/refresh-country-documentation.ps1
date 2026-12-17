@@ -33,6 +33,21 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             "geonames-places" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries $Iso --connection `"$databaseConnection`" --cache cache\geonames-places"
             }
+            "eurostat-lau-2023" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-eurostat-lau --countries $Iso --connection `"$databaseConnection`" --cache cache\eurostat-lau"
+            }
+            "dk-historic-area-prefixes" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-dk-historic-area-codes --connection `"$databaseConnection`""
+            }
+            "libphonenumber-geocoding" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country $Iso --connection `"$databaseConnection`" --cache cache\libphonenumber"
+            }
+            "geoboundaries-adm1" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country $Iso --connection `"$databaseConnection`" --cache cache\geoboundaries"
+            }
+            "ravisorg-us-area-code-cities" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-us-area-code-geolocation --connection `"$databaseConnection`" --cache cache\us-area-codes"
+            }
             "de-municipality-references" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-de-references --connection `"$databaseConnection`" --cache cache\de-municipality-references"
             }
@@ -68,6 +83,21 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             }
             default {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- run --source $sourceId --countries $Iso --connection `"$databaseConnection`" --cache cache\$sourceId"
+            }
+        }
+        foreach ($globalCommand in @(
+            "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country $Iso --connection `"$databaseConnection`" --cache cache\libphonenumber",
+            "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country $Iso --connection `"$databaseConnection`" --cache cache\geoboundaries"
+        )) {
+            if (-not $commands.Contains($globalCommand)) {
+                $commands.Add($globalCommand)
+            }
+        }
+        $inventoryRow = $inventory | Where-Object Iso -eq $Iso | Select-Object -First 1
+        if ($inventoryRow.Folder -like "europe/*") {
+            $lauCommand = "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-eurostat-lau --countries $Iso --connection `"$databaseConnection`" --cache cache\eurostat-lau"
+            if (-not $commands.Contains($lauCommand)) {
+                $commands.Add($lauCommand)
             }
         }
         if ($command -and -not $commands.Contains($command)) {
@@ -133,6 +163,12 @@ FROM
        OR EXISTS
        (
            SELECT 1
+           FROM geo.PostalCodeResolution r
+           WHERE r.SourceId = ingest.DataSource.SourceId
+       )
+       OR EXISTS
+       (
+           SELECT 1
            FROM telephony.AreaCodeDefinition d
            WHERE d.SourceId = ingest.DataSource.SourceId
        )
@@ -150,7 +186,7 @@ FROM
     $commandBlock = if ($commands.Count -gt 0) {
         "### Executed ingestion commands`n`n" +
         (($commands | ForEach-Object { "- ``$_``" }) -join "`n") +
-        "`n`nThese commands produced persisted rows or cross-reference records in ``PostalCodes_$iso``."
+        "`n`nThe commands were executed in this pass. Persisted source IDs are listed above; sources with no machine-readable result remain research attempts rather than invented data in ``PostalCodes_$iso``."
     } else {
         "### Executed ingestion commands`n`nNo machine-readable source command produced rows in this pass."
     }

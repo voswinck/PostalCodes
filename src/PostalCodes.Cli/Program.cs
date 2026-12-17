@@ -31,11 +31,15 @@ static async Task<int> RunAsync(string[] args)
             "ingest-ie-towns" => await IngestIrishTownsAsync(options),
             "ingest-ie-area-codes" => await IngestIrishAreaCodesAsync(options),
             "ingest-ie-wikipedia" => await IngestIrishWikipediaAsync(options),
+            "ingest-dk-historic-area-codes" => await IngestDanishHistoricAreaCodesAsync(options),
             "ingest-uk-area-codes" => await IngestUkAreaCodesAsync(options),
             "ingest-nanpa-area-codes" => await IngestNanpaAreaCodesAsync(options),
             "ingest-geonames-places" => await IngestGeoNamesPlacesAsync(options),
             "ingest-geonames-global" => await IngestGeoNamesGlobalAsync(options),
             "ingest-eurostat-lau" => await IngestEurostatLauAsync(options),
+            "ingest-libphone-geocoding" => await IngestLibPhoneGeocodingAsync(options),
+            "ingest-geoboundaries-state" => await IngestGeoBoundariesStateAsync(options),
+            "ingest-us-area-code-geolocation" => await IngestUsAreaCodeGeolocationAsync(options),
             "improve-global-quality" => await ImproveGlobalQualityAsync(options),
             "register-country-databases" => await RegisterCountryDatabasesAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
@@ -472,6 +476,17 @@ static async Task<int> IngestUkAreaCodesAsync(IReadOnlyDictionary<string, string
     return 0;
 }
 
+static async Task<int> IngestDanishHistoricAreaCodesAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    var service = new DanishHistoricAreaCodeService(GetConnectionString(options));
+    var result = await service.RunAsync(CancellationToken.None);
+    Console.WriteLine(
+        $"Historic definitions: {result.Definitions:N0}; "
+        + $"rough postcode assignments: {result.Assignments:N0}");
+    return 0;
+}
+
 static async Task<int> IngestNanpaAreaCodesAsync(IReadOnlyDictionary<string, string> options)
 {
     using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
@@ -568,6 +583,61 @@ static async Task<int> IngestEurostatLauAsync(
             $"{country.ToUpperInvariant()}: LAU read={result.Read:N0}; "
             + $"written={result.Written:N0}");
     }
+    return 0;
+}
+
+static async Task<int> IngestLibPhoneGeocodingAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    var country = RequireOption(options, "country").ToUpperInvariant();
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+libphonenumber geocoding reference)");
+    var service = new LibPhoneGeocodingIngestionService(
+        http, GetConnectionString(options));
+    var result = await service.RunAsync(
+        country,
+        GetOption(options, "cache", Path.Combine("cache", "libphonenumber")),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"{country}: calling code={result.CallingCode ?? "unavailable"}; "
+        + $"definitions={result.Definitions:N0}; assignments={result.Assignments:N0}");
+    return 0;
+}
+
+static async Task<int> IngestGeoBoundariesStateAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    var country = RequireOption(options, "country").ToUpperInvariant();
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+geoBoundaries ADM1 StateIso resolution)");
+    var service = new GeoBoundariesStateIngestionService(
+        http, GetConnectionString(options));
+    var result = await service.RunAsync(
+        country,
+        GetOption(options, "cache", Path.Combine("cache", "geoboundaries")),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"{country}: boundaries={result.Boundaries:N0}; "
+        + $"postcode StateIso resolutions={result.Resolutions:N0}");
+    return 0;
+}
+
+static async Task<int> IngestUsAreaCodeGeolocationAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+US area-code geolocation)");
+    var service = new UsAreaCodeGeolocationService(
+        http, GetConnectionString(options));
+    var result = await service.RunAsync(
+        GetOption(options, "cache", Path.Combine("cache", "us-area-codes")),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"Cities: {result.Cities:N0}; area-code definitions: {result.Definitions:N0}; "
+        + $"postcode assignments: {result.Assignments:N0}");
     return 0;
 }
 
@@ -922,6 +992,7 @@ static void PrintHelp()
                [--cache <directory>] [--force-download]
            ingest-uk-area-codes --licensed-sources-confirmed
                [--connection <connection-string>] [--cache <directory>] [--force-download]
+           ingest-dk-historic-area-codes [--connection <connection-string>]
            ingest-nanpa-area-codes [--connection <connection-string>]
                [--cache <directory>] [--force-download]
            ingest-geonames-places --countries US,DE [--connection <connection-string>]
@@ -932,6 +1003,15 @@ static void PrintHelp()
            ingest-eurostat-lau --countries DE,DK
                [--connection <country-database-connection-string>]
                [--cache <directory>] [--force-download]
+           ingest-libphone-geocoding --country DE
+               [--connection <country-database-connection-string>]
+               [--cache <directory>]
+           ingest-geoboundaries-state --country DE
+               [--connection <country-database-connection-string>]
+               [--cache <directory>]
+           ingest-us-area-code-geolocation
+               [--connection <country-database-connection-string>]
+               [--cache <directory>]
            improve-global-quality [--countries US,CA] [--google-max-calls 12000]
                [--skip-wikidata] [--connection <connection-string>]
            register-country-databases --countries US,CA
