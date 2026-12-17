@@ -14,7 +14,9 @@ public sealed class SqlServerCityRankingService
             + @"hospital|airport|station|church|monument|milestone|"
             + @"research|institute|institut|archive|archives|office|"
             + @"headquarters|factory|industrial|business|company|museum|"
-            + @"pakkecent\w*|postcent\w*|postkontor|distribution|depot)\b|^Q\d+$",
+            + @"pakkecent\w*|postcent\w*|postkontor|distribution|depot|"
+            + @"biblioteca|universidad|universit[aá]rio|instituto|instituci[oó]n|"
+            + @"federaci[oó]n|comisi[oó]n|organi[sz]ation|centre national)\b|^Q\d+$",
             RegexOptions.CultureInvariant);
     private static readonly MatchRankingOptions NearbyPlaceRanking = new()
     {
@@ -230,7 +232,8 @@ public sealed class SqlServerCityRankingService
                     possiblePlaces,
                     placesByCoordinateCell,
                     postalRecord.Latitude.Value,
-                    postalRecord.Longitude.Value);
+                    postalRecord.Longitude.Value,
+                    100);
             }
 
             var ranked = organizationLike
@@ -258,7 +261,8 @@ public sealed class SqlServerCityRankingService
                     possiblePlaces,
                     placesByCoordinateCell,
                     postalRecord.Latitude.Value,
-                    postalRecord.Longitude.Value);
+                    postalRecord.Longitude.Value,
+                    25);
                 ranked = GeographicMatcher.RankPlaces(
                     postalRecord,
                     possiblePlaces.Select(x => new PlaceMatchInput(
@@ -333,13 +337,20 @@ public sealed class SqlServerCityRankingService
         IReadOnlyDictionary<(int Latitude, int Longitude),
             StoredStatisticalPlace[]> placesByCoordinateCell,
         decimal latitude,
-        decimal longitude)
+        decimal longitude,
+        double maximumDistanceKilometers)
     {
         var latitudeCell = Math.Floor((double)latitude);
         var longitudeCell = Math.Floor((double)longitude);
         var nearby = new List<StoredStatisticalPlace>();
-        for (var latitudeOffset = -1; latitudeOffset <= 1; latitudeOffset++)
-        for (var longitudeOffset = -1; longitudeOffset <= 1; longitudeOffset++)
+        var coordinateOffset = (int)Math.Ceiling(
+            maximumDistanceKilometers / 80d);
+        for (var latitudeOffset = -coordinateOffset;
+             latitudeOffset <= coordinateOffset;
+             latitudeOffset++)
+        for (var longitudeOffset = -coordinateOffset;
+             longitudeOffset <= coordinateOffset;
+             longitudeOffset++)
         {
             if (placesByCoordinateCell.TryGetValue(
                     ((int)(latitudeCell + latitudeOffset),
@@ -357,7 +368,8 @@ public sealed class SqlServerCityRankingService
                     (double)place.Place.Latitude!.Value,
                     (double)place.Place.Longitude!.Value)
             })
-            .Where(candidate => candidate.Distance <= 25)
+            .Where(candidate =>
+                candidate.Distance <= maximumDistanceKilometers)
             .OrderBy(candidate => candidate.Distance)
             .Take(10)
             .Select(candidate => candidate.Place));
@@ -397,7 +409,7 @@ public sealed class SqlServerCityRankingService
                     Score = score
                 };
             })
-            .Where(candidate => candidate.Distance <= 25)
+            .Where(candidate => candidate.Distance <= 100)
             .OrderByDescending(candidate => candidate.Score)
             .ThenBy(candidate => candidate.Distance)
             .ThenByDescending(candidate => candidate.Place.Population)
