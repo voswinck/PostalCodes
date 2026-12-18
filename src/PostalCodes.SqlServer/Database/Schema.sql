@@ -1260,6 +1260,7 @@ SELECT
     END AS City,
     COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, doogal.Road,
         CASE WHEN city.MatchMethod = N'reviewed-entity-locality'
+                  AND COALESCE(city.SuppressSourceCityAsAddress, N'false') <> N'true'
                   AND observation.City <> city.City
              THEN observation.City END) AS [Suburb/Address],
     COALESCE(resolution.Latitude, postalCoordinates.Latitude, observation.Latitude) AS Latitude,
@@ -1348,6 +1349,7 @@ SELECT
          WHEN doogal.StatKey IS NOT NULL THEN snapshot.SourceUrl END AS StatKeySourceUrl,
     CASE WHEN royalMail.SuburbOrAddress IS NULL AND observation.SuburbOrAddress IS NULL AND doogal.Road IS NULL
               AND city.MatchMethod = N'reviewed-entity-locality'
+              AND COALESCE(city.SuppressSourceCityAsAddress, N'false') <> N'true'
               AND observation.City <> city.City THEN observation.SourceUrl
          WHEN royalMail.SuburbOrAddress IS NULL AND observation.SuburbOrAddress IS NULL
               AND doogal.Road IS NOT NULL THEN snapshot.SourceUrl END AS AddressSourceUrl,
@@ -1506,6 +1508,8 @@ OUTER APPLY
              THEN JSON_VALUE(candidate.Evidence, '$.SuppressState') END AS SuppressState,
         CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
              THEN JSON_VALUE(candidate.Evidence, '$.UseObservationPopulation') END AS UseObservationPopulation,
+        CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+             THEN JSON_VALUE(candidate.Evidence, '$.SuppressSourceCityAsAddress') END AS SuppressSourceCityAsAddress,
         place.Population,
         place.PopulationYear, place.PopulationGeography, place.Admin2Code, place.SourceUrl
     FROM geo.PostalCityCandidate AS candidate

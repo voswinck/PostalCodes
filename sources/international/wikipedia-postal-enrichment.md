@@ -100,6 +100,9 @@ to [reviewed-localities.json](reviewed-localities.json) and use
 observation and a matching existing statistical place, and rejects conflicting
 reviewed matches. It does not import unreviewed scan output or establish that a
 postcode or telephone prefix applies to every address in a locality.
+When the reviewed source city is only another spelling of the locality, set
+`suppressSourceCityAsAddress` to `true` to avoid presenting that spelling as
+an address. Existing explicit address fields are unaffected.
 
 ## Multilingual locality discovery
 

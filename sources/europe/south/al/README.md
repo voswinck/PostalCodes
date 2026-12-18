@@ -96,6 +96,21 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `1035`: [Post office Baldushk](http://www.wikidata.org/entity/Q139988154) -> [Tiranë](https://en.wikipedia.org/wiki/Tirana); eurostat-lau-2023 place key `AL224`.
+- `1037`: [Post office Bërzhitë](http://www.wikidata.org/entity/Q139988157) -> [Tiranë](https://en.wikipedia.org/wiki/Tirana); eurostat-lau-2023 place key `AL224`.
+- `1038`: [Pezë](https://en.wikipedia.org/wiki/Pez%C3%AB) -> [Tiranë](https://en.wikipedia.org/wiki/Tirana); eurostat-lau-2023 place key `AL224`.
+- `1043`: [Post office Shëngjergj](http://www.wikidata.org/entity/Q139988132) -> [Tiranë](https://en.wikipedia.org/wiki/Tirana); eurostat-lau-2023 place key `AL224`.
+
+#### Tiranë municipality and source localities
+
+- For `1035`, `1037`, `1038` and `1043`, respectively, [Baldushk](https://sq.wikipedia.org/wiki/Nj%C3%ABsia_administrative_Baldushk), [Bërzhitë](https://en.wikipedia.org/wiki/B%C3%ABrzhit%C3%AB), [Pezë](https://en.wikipedia.org/wiki/Pez%C3%AB) and [Shëngjergj](https://en.wikipedia.org/wiki/Sh%C3%ABngjergj) are administrative units of Tiranë municipality. Eurostat LAU `AL224` and its 2023 population of 557,422 describe the municipality, not those units or their postcodes. The postal associations remain to be confirmed by the postal authority.
+- The deployed local view does not yet expose these original localities in `Suburb/Address`; they remain in their source observations. The current repository view handles reviewed source names, but deployment requires a separately validated migration.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AL --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AL;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

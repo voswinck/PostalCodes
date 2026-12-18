@@ -69,7 +69,8 @@ internal static class ReviewedLocalityImporter
         string Country, string PostalCode, string SourceId, string SourceCity,
         string SourceUrl, string Locality, string StatisticalSourceId, string StatKey,
         string LocalityReference, string Evidence, string? StateIso, string? StateReference,
-        string? DisplayLocality, bool SuppressState, bool UseObservationPopulation)
+        string? DisplayLocality, bool SuppressState, bool UseObservationPopulation,
+        bool SuppressSourceCityAsAddress)
     {
         public void Validate()
         {

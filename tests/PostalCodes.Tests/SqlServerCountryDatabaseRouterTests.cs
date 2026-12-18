@@ -66,6 +66,19 @@ public sealed class SqlServerCountryDatabaseRouterTests
     }
 
     [Fact]
+    public void ReviewedAlternateNameCanBeExcludedFromAddressAndProvenance()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["BG"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain("JSON_VALUE(candidate.Evidence, '$.SuppressSourceCityAsAddress')");
+        sql.Split("COALESCE(primaryCity.SuppressSourceCityAsAddress, N'false') <> N'true'")
+            .Should().HaveCount(3);
+    }
+
+    [Fact]
     public void ReviewedLocalityCanSuppressStateAndRetainItsOwnPopulation()
     {
         var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(

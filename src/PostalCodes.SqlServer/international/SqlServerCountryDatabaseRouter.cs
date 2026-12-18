@@ -375,6 +375,7 @@ public sealed class SqlServerCountryDatabaseRouter
                 CAST(COALESCE(observation.SuburbOrAddress,
                     CASE WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
                                AND primaryCity.ObservationId = observation.ObservationId
+                               AND COALESCE(primaryCity.SuppressSourceCityAsAddress, N'false') <> N'true'
                                AND observation.City <> primaryCity.City
                          THEN observation.City END) AS nvarchar(500)) AS [Suburb/Address],
                 COALESCE(resolution.Latitude, observation.Latitude) AS Latitude,
@@ -438,6 +439,7 @@ public sealed class SqlServerCountryDatabaseRouter
                 CAST(CASE WHEN observation.SuburbOrAddress IS NULL
                                 AND primaryCity.MatchMethod = N'reviewed-entity-locality'
                                 AND primaryCity.ObservationId = observation.ObservationId
+                                AND COALESCE(primaryCity.SuppressSourceCityAsAddress, N'false') <> N'true'
                                 AND observation.City <> primaryCity.City
                           THEN observation.SourceUrl END AS nvarchar(2048)) AS AddressSourceUrl,
                 CAST(CASE WHEN primaryCity.UseObservationPopulation = N'true'
@@ -505,6 +507,8 @@ public sealed class SqlServerCountryDatabaseRouter
                          THEN JSON_VALUE(candidate.Evidence, '$.SuppressState') END AS SuppressState,
                     CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
                          THEN JSON_VALUE(candidate.Evidence, '$.UseObservationPopulation') END AS UseObservationPopulation,
+                    CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+                         THEN JSON_VALUE(candidate.Evidence, '$.SuppressSourceCityAsAddress') END AS SuppressSourceCityAsAddress,
                     place.PopulationYear, place.PopulationGeography,
                     place.RetrievedAtUtc,
                     CAST(NULL AS int) AS StatKeyYear,

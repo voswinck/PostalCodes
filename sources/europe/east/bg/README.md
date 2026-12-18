@@ -111,6 +111,7 @@ These are evidence-backed matches for the source observations, not claims that t
 #### Reviewed municipality and outstanding province conflict
 
 - For `6660`, the selected [Kardzhali Municipality](https://en.wikipedia.org/wiki/Kardzhali_Municipality) observation is linked to Eurostat LAU `KRZ16`: its population of 62,926 is a 2023 municipality figure, not a city or postcode population. The postcode also has separate village observations.
+- [Bulgarian Wikipedia](https://bg.wikipedia.org/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%BD%D0%B0_%D0%9A%D1%8A%D1%80%D0%B4%D0%B6%D0%B0%D0%BB%D0%B8) identifies the municipality as Кърджали. Its reviewed display uses that local spelling; the English transliteration is not an address.
 - The reviewed municipality state is `BG-09` (Kardzhali Province), but on 18 December 2026 the local database view returned `BG-26` (Haskovo) because it predated reviewed-state precedence. The existing geoBoundaries resolution does not record its selected observation, so its original coordinate cannot be audited. The postcode-to-locality associations and boundary evidence need further review; updating the deployed view requires a separately validated migration.
 ### Executed ingestion commands
 
