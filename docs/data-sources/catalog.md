@@ -49,6 +49,42 @@ Status:
 | PLZ-PostleitzahlSuche.de | Reference / implemented fallback | DE | exact-postcode Ort for city-only correction of remaining NULL-population records | HELP Media AG public lookup; not an open bulk redistribution licence | [plz-postleitzahlsuche.md](../../sources/europe/central/de/plz-postleitzahlsuche.md) |
 | Wikipedia enclave references | Ready / explicit verified aliases | Jungholz DE/87491, locality AT | municipality population/year, geographic identity and international telephone area code | Wikipedia CC BY-SA; preserve article attribution and separate telephone provenance | [wikipedia-enclaves.md](../../sources/europe/central/de/wikipedia-enclaves.md) |
 
+## Wikipedia and Wikidata
+
+[Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) supplies structured
+claims under CC0. The global `wikidata-postal` adapter reads its postal-code
+property, P281; an English Wikipedia URL on an observation is an entity link,
+not evidence that the article was parsed. Some country-specific adapters do
+read actual Wikipedia articles, but there is no general locality-infobox
+ingestion covering all countries.
+
+Wikipedia articles can add locally written names, postal information, telephone
+prefixes and administrative context, but their infoboxes may contain ranges,
+several values, templates, outdated information or a larger administrative
+area rather than the desired town. A locality-wide value does not establish
+which postcode serves a particular address, or which telephone prefix serves
+an entire postcode. Article content has different
+[reuse and attribution requirements](https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content)
+from Wikidata. Record the article language, title, revision and URL separately
+from the Wikidata item, and verify any third-party source and licence.
+
+A read-only reconnaissance inspected 193 local country databases and selected
+one existing English Wikipedia-linked observation in 139 of them. The 139
+articles were retrieved, but some represent districts or states rather than a
+municipality. This convenience sample is not a country-wide article scan,
+identity verification, or proof that any value is suitable for import; the
+other 54 databases had no candidate under that selection.
+
+Before any bulk article enrichment, match the entity, country, administrative
+geography and place type independently, preserve conflicting evidence for
+review, and do not replace trusted postal or statistics associations solely
+from a same-name page. The existing global-quality Wikipedia fallback searches
+by an English title and can attach the original postcode and introductory-text
+population without proving that identity; it is not a verified article-field
+rescan. A future importer should use the
+[MediaWiki API etiquette](https://www.mediawiki.org/wiki/API:Etiquette), cache
+revisions, and prefer bulk dumps for large-scale work.
+
 ## Country-specific gaps to address next
 
 | Country/region | Better target than generic GeoNames | Required review |

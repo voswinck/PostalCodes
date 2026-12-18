@@ -39,6 +39,68 @@ public sealed class IgnArgentinaStateIngestionServiceTests
         await crs.Should().ThrowAsync<InvalidDataException>();
     }
 
+    [Fact]
+    public void UpgradesRecognizedSchemaViewWithoutDroppingOtherExpressions()
+    {
+        const string oldView = """
+            CREATE VIEW geo.vwPostalCode AS
+            SELECT CASE WHEN observation.CountryIso = 'FR' THEN 1 END AS CustomValue
+            FROM observations AS observation
+            OUTER APPLY
+            (
+              SELECT candidate.StateIso
+              FROM geo.PostalCodeResolution AS candidate
+              WHERE candidate.CountryIso = observation.CountryIso
+                AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+                  AND NOT EXISTS (SELECT 1)
+            ) AS resolution
+            OUTER APPLY
+            (SELECT 1 AS City) AS city;
+            """;
+        var upgraded = IgnArgentinaStateIngestionService.UpgradeSchemaView(oldView);
+
+        upgraded.Should().StartWith("ALTER VIEW geo.vwPostalCode");
+        upgraded.Should().Contain("END AS CustomValue");
+        upgraded.Should().Contain("AS ignState");
+        upgraded.Should().Contain("candidate.SourceId <> N'ign-ar-provincia'");
+        upgraded.Should().Contain("= observation.ObservationId");
+
+        var unrecognized = () => IgnArgentinaStateIngestionService.UpgradeSchemaView("CREATE VIEW custom AS SELECT 1");
+        unrecognized.Should().Throw<InvalidDataException>();
+    }
+
+    [Fact]
+    public void UpgradesRecognizedGenericViewWithoutDiscardingCustomExpressions()
+    {
+        const string oldView = """
+            CREATE VIEW geo.vwPostalCode AS
+            SELECT 1 AS CustomValue
+            FROM observations AS observation
+            OUTER APPLY
+            (
+              SELECT candidate.StateIso
+              FROM geo.PostalCodeResolution AS candidate
+              WHERE candidate.CountryIso = observation.KeyCountryIso
+                AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+                  AND NOT EXISTS (SELECT 1)
+            ) AS resolution
+            OUTER APPLY
+            (
+              SELECT boundary.StateIso FROM geo.PostalCodeResolution AS boundary
+              WHERE boundary.CountryIso = observation.KeyCountryIso
+                AND boundary.SourceId = N'geoboundaries-adm1'
+              ORDER BY boundary.RetrievedAtUtc DESC
+            ) AS boundaryState;
+            """;
+        var upgraded = IgnArgentinaStateIngestionService.UpgradeGenericView(oldView);
+
+        upgraded.Should().StartWith("ALTER VIEW geo.vwPostalCode");
+        upgraded.Should().Contain("1 AS CustomValue");
+        upgraded.Should().Contain("candidate.SourceId <> N'ign-ar-provincia'");
+        upgraded.Should().Contain("boundary.SourceId = N'ign-ar-provincia'");
+        upgraded.Should().Contain("= observation.ObservationId");
+    }
+
     private static MemoryStream Province(string code, string crs = "urn:ogc:def:crs:EPSG::4326") =>
         new(Encoding.UTF8.GetBytes($$$"""
             {"type":"FeatureCollection","crs":{"properties":{"name":"{{{crs}}}"}},"features":[

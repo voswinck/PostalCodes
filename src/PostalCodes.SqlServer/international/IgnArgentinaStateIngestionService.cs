@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Utilities;
@@ -38,12 +39,14 @@ public sealed class IgnArgentinaStateIngestionService(HttpClient httpClient, str
                 || DateTimeOffset.UtcNow - File.GetLastWriteTimeUtc(path) >= TimeSpan.FromDays(30))
             {
                 var url = WfsUrl + "&CQL_FILTER=" + Uri.EscapeDataString($"in1='{code}'");
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                timeout.CancelAfter(TimeSpan.FromMinutes(5));
                 using var response = await httpClient.GetAsync(
-                    url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+                    url, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
                 response.EnsureSuccessStatusCode();
                 var temporary = path + ".partial";
                 await using (var output = File.Create(temporary))
-                    await response.Content.CopyToAsync(output, cancellationToken);
+                    await response.Content.CopyToAsync(output, timeout.Token);
                 downloaded = true;
             }
 
@@ -91,14 +94,113 @@ public sealed class IgnArgentinaStateIngestionService(HttpClient httpClient, str
             ?? throw new InvalidDataException("The country postal view is missing or inaccessible.");
         if (definition.Contains("AS boundaryState", StringComparison.Ordinal))
         {
-            await SqlServerCountryDatabaseRouter.RecreateGenericPostalViewAsync(
-                connection, "AR", cancellationToken);
+            if (definition.Contains("ign-ar-provincia", StringComparison.Ordinal))
+                return;
+            await using var upgrade = new SqlCommand(UpgradeGenericView(definition), connection)
+            {
+                CommandTimeout = 600
+            };
+            await upgrade.ExecuteNonQueryAsync(cancellationToken);
         }
         else if (!definition.Contains("AS ignState", StringComparison.Ordinal))
         {
-            throw new InvalidDataException(
-                "The postal view does not support IGN state resolutions; migrate its schema first.");
+            await using var upgrade = new SqlCommand(UpgradeSchemaView(definition), connection)
+            {
+                CommandTimeout = 600
+            };
+            await upgrade.ExecuteNonQueryAsync(cancellationToken);
         }
+    }
+
+    internal static string UpgradeSchemaView(string definition)
+    {
+        definition = definition.Replace("\r\n", "\n", StringComparison.Ordinal);
+        definition = ReplaceOnce(definition, "WHEN observation.CountryIso = 'FR' THEN",
+            """
+            WHEN observation.CountryIso = 'AR' THEN
+                COALESCE(ignState.StateIso, resolution.StateIso, postalState.StateIso, observation.StateIso)
+            WHEN observation.CountryIso = 'FR' THEN
+            """);
+        definition = ReplaceOnce(definition,
+            "AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized\n      AND NOT EXISTS",
+            """
+            AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+                  AND candidate.SourceId <> N'ign-ar-provincia'
+                  AND NOT EXISTS
+            """);
+        definition = ReplaceOnce(definition, ") AS resolution\nOUTER APPLY\n(",
+            """
+            ) AS resolution
+            OUTER APPLY
+            (
+                SELECT TOP (1) boundary.StateIso
+                FROM geo.PostalCodeResolution AS boundary
+                INNER JOIN ingest.DataSource AS boundarySource
+                    ON boundarySource.SourceId = boundary.SourceId AND boundarySource.IsActive = 1
+                WHERE observation.CountryIso = N'AR'
+                  AND boundary.CountryIso = observation.CountryIso
+                  AND boundary.PostalCodeNormalized = observation.PostalCodeNormalized
+                  AND boundary.SourceId = N'ign-ar-provincia'
+                  AND TRY_CONVERT(bigint, JSON_VALUE(boundary.Evidence, '$.observationId')) = observation.ObservationId
+                  AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.latitude')) = observation.Latitude
+                  AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.longitude')) = observation.Longitude
+                  AND NULLIF(LTRIM(RTRIM(boundary.StateIso)), N'') IS NOT NULL
+                ORDER BY boundary.RetrievedAtUtc DESC
+            ) AS ignState
+            OUTER APPLY
+            (
+            """);
+        return AlterView(definition);
+    }
+
+    internal static string UpgradeGenericView(string definition)
+    {
+        definition = definition.Replace("\r\n", "\n", StringComparison.Ordinal);
+        definition = ReplaceOnce(definition,
+            "AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized",
+            """
+            AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+                              AND candidate.SourceId <> N'ign-ar-provincia'
+            """);
+        definition = ReplaceOnce(definition,
+            "AND boundary.SourceId = N'geoboundaries-adm1'",
+            """
+            AND (boundary.SourceId = N'geoboundaries-adm1'
+                 OR (boundary.SourceId = N'ign-ar-provincia'
+                     AND observation.KeyCountryIso = N'AR'
+                     AND EXISTS (SELECT 1 FROM ingest.DataSource AS boundarySource
+                                 WHERE boundarySource.SourceId = boundary.SourceId
+                                   AND boundarySource.IsActive = 1)
+                     AND TRY_CONVERT(bigint, JSON_VALUE(boundary.Evidence, '$.observationId'))
+                         = observation.ObservationId
+                     AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.latitude'))
+                         = observation.Latitude
+                     AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.longitude'))
+                         = observation.Longitude))
+            """);
+        definition = ReplaceOnce(definition, "ORDER BY boundary.RetrievedAtUtc DESC",
+            """
+            ORDER BY CASE WHEN boundary.SourceId = N'ign-ar-provincia' THEN 0 ELSE 1 END,
+                     boundary.RetrievedAtUtc DESC
+            """);
+        return AlterView(definition);
+    }
+
+    private static string AlterView(string definition)
+    {
+        var header = new Regex(@"\A\s*CREATE\s+VIEW\s+geo\.vwPostalCode\b",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!header.IsMatch(definition))
+            throw new InvalidDataException("The schema-managed postal view has an unexpected definition.");
+        return header.Replace(definition, "ALTER VIEW geo.vwPostalCode", 1);
+    }
+
+    private static string ReplaceOnce(string value, string oldValue, string newValue)
+    {
+        var first = value.IndexOf(oldValue, StringComparison.Ordinal);
+        if (first < 0 || value.IndexOf(oldValue, first + oldValue.Length, StringComparison.Ordinal) >= 0)
+            throw new InvalidDataException("The schema-managed postal view has an unexpected definition.");
+        return value.Replace(oldValue, newValue, StringComparison.Ordinal);
     }
 
     internal static async Task<GeoBoundariesStateIngestionService.Boundary> ParseProvinceAsync(

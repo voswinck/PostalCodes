@@ -177,6 +177,9 @@ function Get-ExecutedCommands([string]$Iso, [string[]]$SourceIds) {
             "geoboundaries-adm1" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country $Iso --connection `"$databaseConnection`" --cache cache\geoboundaries"
             }
+            "ign-ar-provincia" {
+                "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-argentina-ign-state --connection `"$databaseConnection`" --cache cache\ign-argentina"
+            }
             "ravisorg-us-area-code-cities" {
                 "dotnet run -c Release --project src\PostalCodes.Cli -- ingest-us-area-code-geolocation --connection `"$databaseConnection`" --cache cache\us-area-codes"
             }
@@ -548,8 +551,10 @@ WHERE CountryIso = N'PT'
 
 - In [geoBoundaries ARG-ADM1-28365195](https://www.geoboundaries.org/api/current/gbOpen/ARG/ADM1/), the Buenos Aires Province and Entre Ríos polygon labels are swapped, and La Rioja is labelled ``La Roja``. The importer corrects only the identified features when their original labels and missing ISO codes match; other versions retain their own labels.
 - Province resolution uses both coordinates from the same highest-priority non-excluded observation. Reprocessing replaces stale derived geoBoundaries resolutions without deleting source observations.
+- The official IGN province import produced 5,923 state resolutions from 5,929 eligible postcode observations in the local snapshot; geoBoundaries resolutions and raw observations are retained. The canonical view applies IGN only while the matching observation and coordinates remain unchanged.
 - Boundary-based state assignments remain provisional: some conflict with the province indicated by a letter-prefixed postcode, including Buenos Aires Province localities assigned to the autonomous city. Do not treat either signal alone as definitive; compare an authoritative boundary and postal directory before changing those records.
-- Argentina's [Georef location API](https://apis.datos.gob.ar/georef/api/ubicacion?lat=-34.5202&lon=-58.5522) identifies the San Isidro example as Buenos Aires Province, and the [IGN GIS layers page](https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG) offers a province polygon WFS. Its full download timed out during this review; licence and ingestion still need verification.
+- Argentina's [Georef location API](https://apis.datos.gob.ar/georef/api/ubicacion?lat=-34.5202&lon=-58.5522) identifies the San Isidro example as Buenos Aires Province. The [IGN province WFS](https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG) offers official EPSG:4326 polygons; its [capabilities](https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.1.0&request=GetCapabilities) state that its published information may be freely reused under Law 27,275, without naming a separate licence.
+- ``B1603ALO`` and ``B1650KNA`` need coordinate review: the institutional addresses indicate Buenos Aires Province, but the recorded coordinates fall in the autonomous city. Do not override based on postcode letters alone.
 
 "@
     }
@@ -592,8 +597,8 @@ WHERE CountryIso = N'PT'
 - The digital-code test is deliberately broad: its shape does not verify the state letters, remaining positions, assignment, or an observation's locality. No NIPOST digital postcodes have been independently imported.
 - Wikidata institution postcode claims require independent verification; a plausible shape alone does not establish that a postcode is assigned to the institution.
 - Some canonical cities still identify establishments or streets rather than localities; their postcode-to-locality associations require review before correction.
-- Achievers University has conflicting Wikidata claims ``341102`` and ``341104`` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)); independent postcode evidence is needed.
-- The stored [Abubakar Tafawa Balewa University Laboratory](https://www.wikidata.org/wiki/Q109667349) observation says ``740211``, while Wikidata now claims ``740272`` and cites an address containing ``740101``; this discrepancy needs investigation.
+- Achievers University has conflicting Wikidata claims ``341102`` and ``341104`` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)). An [authored journal affiliation](https://www.ovid.com/jnls/dm/fulltext/10.1097/dm-2024-00016~harnessing-ai-in-nursing-care-strategies-to-improve-patient) gives ``341102`` for its nursing department; this does not establish that ``341104`` is invalid for another part of the university. The official contact page confirms Owo but gives no postcode.
+- The [Abubakar Tafawa Balewa University laboratory](https://www.wikidata.org/wiki/Q109667349) currently claims ``740272``, while its cited street address contains ``740101``. The original NCDC page returned HTTP 522; the exact facility postcode remains unverified. An earlier local observation contained ``740211``.
 
 "@
     }

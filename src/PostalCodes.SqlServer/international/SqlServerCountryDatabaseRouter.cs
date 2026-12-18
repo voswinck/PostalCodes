@@ -209,7 +209,7 @@ public sealed class SqlServerCountryDatabaseRouter
             }
         }
 
-        internal static async Task RecreateGenericPostalViewAsync(
+        private static async Task RecreateGenericPostalViewAsync(
             SqlConnection connection,
                 string countryIso,
             CancellationToken cancellationToken)

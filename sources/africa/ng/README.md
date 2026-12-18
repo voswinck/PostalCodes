@@ -109,6 +109,9 @@ Commands are reconstructed from persisted source IDs. Sources with no machine-re
 
 These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
 
+- `341102`: [Achievers University](https://en.wikipedia.org/wiki/Achievers_University) -> [Owo](https://achievers.edu.ng/contact-us/); GeoNames place key `2325314`.
+- `341104`: [Achievers University, Owo](http://www.wikidata.org/entity/Q129347521) -> [Owo](https://achievers.edu.ng/contact-us/); GeoNames place key `2325314`.
+- `740272`: [Abubakar Tafawa Balewa University Laboratory](http://www.wikidata.org/entity/Q109667349) -> [Bauchi](https://www.wikidata.org/wiki/Q109667349); GeoNames place key `2347470`.
 - `200005`: [University of Ibadan](https://en.wikipedia.org/wiki/University_of_Ibadan) -> [Ibadan](https://en.wikipedia.org/wiki/University_of_Ibadan); GeoNames place key `2339354`.
 - `200255`: [Lead City University](https://en.wikipedia.org/wiki/Lead_City_University) -> [Ibadan](https://en.wikipedia.org/wiki/Lead_City_University); GeoNames place key `2339354`.
 - `211271`: [Ajayi Crowther University](https://en.wikipedia.org/wiki/Ajayi_Crowther_University) -> [Oyo](https://www.wikidata.org/wiki/Q4699675); GeoNames place key `2325200`.
@@ -129,8 +132,8 @@ These are evidence-backed matches for the source observations, not claims that t
 - The digital-code test is deliberately broad: its shape does not verify the state letters, remaining positions, assignment, or an observation's locality. No NIPOST digital postcodes have been independently imported.
 - Wikidata institution postcode claims require independent verification; a plausible shape alone does not establish that a postcode is assigned to the institution.
 - Some canonical cities still identify establishments or streets rather than localities; their postcode-to-locality associations require review before correction.
-- Achievers University has conflicting Wikidata claims `341102` and `341104` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)); independent postcode evidence is needed.
-- The stored [Abubakar Tafawa Balewa University Laboratory](https://www.wikidata.org/wiki/Q109667349) observation says `740211`, while Wikidata now claims `740272` and cites an address containing `740101`; this discrepancy needs investigation.
+- Achievers University has conflicting Wikidata claims `341102` and `341104` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)). An [authored journal affiliation](https://www.ovid.com/jnls/dm/fulltext/10.1097/dm-2024-00016~harnessing-ai-in-nursing-care-strategies-to-improve-patient) gives `341102` for its nursing department; this does not establish that `341104` is invalid for another part of the university. The official contact page confirms Owo but gives no postcode.
+- The [Abubakar Tafawa Balewa University laboratory](https://www.wikidata.org/wiki/Q109667349) currently claims `740272`, while its cited street address contains `740101`. The original NCDC page returned HTTP 522; the exact facility postcode remains unverified. An earlier local observation contained `740211`.
 
 ## Implementation record
 

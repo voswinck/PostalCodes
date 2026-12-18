@@ -77,7 +77,7 @@ Full CPA data is licensed
 - Statistical/reference places: **1227**
 - Ranked leading-city candidates: **45065**
 - Legacy country-specific DB objects: **0**
-- Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
+- Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,ign-ar-provincia,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
 
 ### Recursive quality research
@@ -116,6 +116,8 @@ These are evidence-backed matches for the source observations, not claims that t
 - `C1425ASC`: [Museo del Libro y de la Lengua Horacio González](http://www.wikidata.org/entity/Q20639610) -> [Buenos Aires](https://www.wikidata.org/wiki/Q20639610); GeoNames place key `3435910`.
 - `C1431AQG`: [Museo Histórico Cornelio de Saavedra](http://www.wikidata.org/entity/Q9046839) -> [Buenos Aires](https://www.wikidata.org/wiki/Q9046839); GeoNames place key `3435910`.
 - `A4400EFB`: [Museo de Arte Contemporáneo de Salta](http://www.wikidata.org/entity/Q6033843) -> [Salta](https://www.wikidata.org/wiki/Q6033843); GeoNames place key `3838233`.
+- `B1642`: [Library Museum and Municipal Historical Archive of San Isidro Dr. Horacio Beccar Varela](http://www.wikidata.org/entity/Q84501523) -> [San Isidro](https://www.wikidata.org/wiki/Q84501523); GeoNames place key `3428992`.
+- `B1642DMD`: [Library Museum and Municipal Historical Archive of San Isidro Dr. Horacio Beccar Varela](http://www.wikidata.org/entity/Q84501523) -> [San Isidro](https://www.wikidata.org/wiki/Q84501523); GeoNames place key `3428992`.
 - `B1648DVN`: [museo en Tigre, Buenos Aires, Argentina](http://www.wikidata.org/entity/Q60829976) -> [Tigre](https://www.wikidata.org/wiki/Q60829976); GeoNames place key `3427761`.
 - `B1900AVK`: [Museo de Bellas Artes](http://www.wikidata.org/entity/Q18416994) -> [La Plata](https://www.wikidata.org/wiki/Q18416994); GeoNames place key `3432043`.
 - `B7600HJB`: [Museo Municipal de Ciencias Naturales Lorenzo Scaglia](http://www.wikidata.org/entity/Q84504617) -> [Mar del Plata](https://www.wikidata.org/wiki/Q84504617); GeoNames place key `3430863`.
@@ -134,12 +136,15 @@ These are evidence-backed matches for the source observations, not claims that t
 - In [geoBoundaries ARG-ADM1-28365195](https://www.geoboundaries.org/api/current/gbOpen/ARG/ADM1/), the Buenos Aires Province and Entre Ríos polygon labels are swapped, and La Rioja is labelled `La Roja`. The importer corrects only the identified features when their original labels and missing ISO codes match; other versions retain their own labels.
 - Province resolution uses both coordinates from the same highest-priority non-excluded observation. Reprocessing replaces stale derived geoBoundaries resolutions without deleting source observations.
 - The refreshed local snapshot contains 4,852 geoBoundaries postcode-state resolutions; this is not an authoritative postcode-to-province directory.
+- The official IGN province import produced 5,923 state resolutions from 5,929 eligible postcode observations in the local snapshot; geoBoundaries resolutions and raw observations are retained. The canonical view applies IGN only while the matching observation and coordinates remain unchanged.
 - Boundary-based state assignments remain provisional: some conflict with the province indicated by a letter-prefixed postcode, including Buenos Aires Province localities assigned to the autonomous city. Do not treat either signal alone as definitive; compare an authoritative boundary and postal directory before changing those records.
-- Argentina's [Georef location API](https://apis.datos.gob.ar/georef/api/ubicacion?lat=-34.5202&lon=-58.5522) identifies the San Isidro example as Buenos Aires Province, and the [IGN GIS layers page](https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG) offers a province polygon WFS. Its full download timed out during this review; licence and ingestion still need verification.
+- Argentina's [Georef location API](https://apis.datos.gob.ar/georef/api/ubicacion?lat=-34.5202&lon=-58.5522) identifies the San Isidro example as Buenos Aires Province. The [IGN province WFS](https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG) offers official EPSG:4326 polygons; its [capabilities](https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.1.0&request=GetCapabilities) state that its published information may be freely reused under Law 27,275, without naming a separate licence.
+- `B1603ALO` and `B1650KNA` need coordinate review: the institutional addresses indicate Buenos Aires Province, but the recorded coordinates fall in the autonomous city. Do not override based on postcode letters alone.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geoboundaries-state --country AR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geoboundaries`
+- `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-argentina-ign-state --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\ign-argentina`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-global --countries AR --connection "Server=.\SQLEXPRESS;Database=devdb;Integrated Security=True;TrustServerCertificate=True;"`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-geonames-places --countries AR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\geonames-places`
 - `dotnet run -c Release --project src\PostalCodes.Cli -- run --source wikidata-postal --countries AR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\wikidata-postal`
@@ -149,7 +154,7 @@ Commands are reconstructed from persisted source IDs. Sources with no machine-re
 
 ## Implementation record
 
-- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,ign-ar-provincia,libphonenumber-geocoding,wikidata-postal.
 - Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 25817 observations and 5941 unique postcodes.
