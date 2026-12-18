@@ -234,7 +234,18 @@ public sealed class SqlServerCountryDatabaseRouter
         private const string GenericPostalViewSql = """
             ALTER VIEW geo.vwPostalCode
             AS
-            WITH postalKeys AS
+            WITH validPostalObservations AS
+            (
+                SELECT observation.*
+                FROM geo.PostalCodeObservation AS observation
+                WHERE NOT EXISTS
+                (
+                    SELECT 1 FROM geo.PostalObservationExclusion AS exclusion
+                    WHERE exclusion.SourceId = observation.SourceId
+                      AND exclusion.SourceRecordKey = observation.SourceRecordKey
+                )
+            ),
+            postalKeys AS
             (
                 -- Normalize Luxembourg's optional source country prefix into its four-digit key.
                 SELECT CountryIso,
@@ -243,7 +254,7 @@ public sealed class SqlServerCountryDatabaseRouter
                             THEN SUBSTRING(PostalCodeNormalized, 2, 4)
                             ELSE PostalCodeNormalized
                        END AS PostalCodeNormalized
-                FROM geo.PostalCodeObservation
+                FROM validPostalObservations
                 WHERE
                     (CountryIso NOT IN
                         (N'FR', N'MC', N'GP', N'MQ', N'GF', N'RE', N'PM',
@@ -254,15 +265,20 @@ public sealed class SqlServerCountryDatabaseRouter
                   AND (CountryIso <> N'LU' OR
                        PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
                        OR PostalCodeNormalized LIKE N'L[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'MD' OR
+                       PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
+                       OR PostalCodeNormalized LIKE N'MD[0-9][0-9][0-9][0-9]')
                   AND (CountryIso <> N'NL' OR
                        PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
                        OR PostalCodeNormalized LIKE
                           N'[0-9][0-9][0-9][0-9][A-Z][A-Z]')
                   AND (CountryIso NOT IN (N'DK', N'NO') OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9]')
-                  AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU')
+                  AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU', N'ET', N'CV')
                        OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'MG' OR PostalCodeNormalized LIKE
+                       N'[0-9][0-9][0-9]')
                   AND (CountryIso <> N'PT' OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
                   AND (CountryIso <> N'JP' OR PostalCodeNormalized LIKE
@@ -275,9 +291,15 @@ public sealed class SqlServerCountryDatabaseRouter
                        N'[0-9][0-9][0-9][0-9][0-9][0-9]')
                   AND (CountryIso NOT IN
                        (N'KR', N'MX', N'PL', N'SE', N'ID', N'EE',
-                        N'IT', N'SK', N'TR', N'MY', N'FI', N'DZ')
+                        N'IT', N'SK', N'TR', N'MY', N'FI', N'DZ', N'BT')
                        OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'ID' OR PostalCodeNormalized LIKE
+                       N'[1-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'NG'
+                       OR PostalCodeNormalized LIKE N'[1-9][0-9][0-9][0-9][0-9][0-9]'
+                       OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+                          N'[A-Z][A-Z][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9]')
                   AND (CountryIso NOT IN (N'UA', N'ES', N'DE')
                        OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9][0-9]')
@@ -308,7 +330,7 @@ public sealed class SqlServerCountryDatabaseRouter
                 CROSS APPLY
                 (
                     SELECT TOP (1) alternative.ObservationId
-                    FROM geo.PostalCodeObservation AS alternative
+                    FROM validPostalObservations AS alternative
                     INNER JOIN ingest.DataSource AS source
                         ON source.SourceId = alternative.SourceId
                     WHERE alternative.CountryIso = postalKey.CountryIso
@@ -323,7 +345,7 @@ public sealed class SqlServerCountryDatabaseRouter
                              alternative.City,
                              alternative.ObservationId
                 ) AS winner
-                INNER JOIN geo.PostalCodeObservation AS observation
+                INNER JOIN validPostalObservations AS observation
                     ON observation.ObservationId = winner.ObservationId
             )
             SELECT
@@ -338,6 +360,8 @@ public sealed class SqlServerCountryDatabaseRouter
                           ELSE observation.PostalCode
                      END AS nvarchar(40)) AS PostalCode,
                 CAST(CASE
+                    WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
+                    THEN primaryCity.City
                     WHEN observation.KeyCountryIso = N'PT'
                      AND NULLIF(LTRIM(RTRIM(observation.City)), N'') IS NOT NULL
                     THEN observation.City
@@ -348,18 +372,34 @@ public sealed class SqlServerCountryDatabaseRouter
                     THEN observation.City
                     ELSE COALESCE(primaryCity.City, resolution.City, observation.City)
                 END AS nvarchar(200)) AS City,
-                observation.SuburbOrAddress AS [Suburb/Address],
+                CAST(COALESCE(observation.SuburbOrAddress,
+                    CASE WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
+                               AND primaryCity.ObservationId = observation.ObservationId
+                               AND observation.City <> primaryCity.City
+                         THEN observation.City END) AS nvarchar(500)) AS [Suburb/Address],
                 COALESCE(resolution.Latitude, observation.Latitude) AS Latitude,
                 COALESCE(resolution.Longitude, observation.Longitude) AS Longitude,
                 observation.Hasc,
                 observation.HascRegionName,
-                CAST(COALESCE(primaryCity.StatKey, observation.StatKey)
+                CAST(CASE WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
+                          THEN primaryCity.StatKey
+                          ELSE COALESCE(primaryCity.StatKey, observation.StatKey) END
                     AS nvarchar(100)) AS StatKey,
-                COALESCE(primaryCity.Population, observation.Population) AS Population,
-                primaryCity.PopulationYear,
-                CAST(primaryCity.PopulationGeography AS nvarchar(200)) AS PopulationGeography,
+                CASE WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
+                           AND primaryCity.UseObservationPopulation = N'true'
+                     THEN observation.Population
+                     WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
+                     THEN primaryCity.Population
+                     ELSE COALESCE(primaryCity.Population, observation.Population) END AS Population,
+                CASE WHEN primaryCity.UseObservationPopulation = N'true'
+                     THEN NULL ELSE primaryCity.PopulationYear END AS PopulationYear,
+                CAST(CASE WHEN primaryCity.UseObservationPopulation = N'true'
+                          THEN N'reviewed locality (source observation)'
+                          ELSE primaryCity.PopulationGeography END AS nvarchar(200)) AS PopulationGeography,
                 observation.TimeZone,
                 CAST(CASE
+                    WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
+                    THEN primaryCity.City
                     WHEN observation.KeyCountryIso = N'PT'
                      AND NULLIF(LTRIM(RTRIM(observation.City)), N'') IS NOT NULL
                     THEN observation.City
@@ -395,8 +435,13 @@ public sealed class SqlServerCountryDatabaseRouter
                 observation.RetrievedAtUtc,
                 CAST(primaryCity.StatKeyYear AS int) AS StatKeyYear,
                 CAST(primaryCity.StatKeySourceUrl AS nvarchar(2048)) AS StatKeySourceUrl,
-                CAST(NULL AS nvarchar(2048)) AS AddressSourceUrl,
-                CAST(primaryCity.PopulationSourceUrl AS nvarchar(2048))
+                CAST(CASE WHEN observation.SuburbOrAddress IS NULL
+                                AND primaryCity.MatchMethod = N'reviewed-entity-locality'
+                                AND primaryCity.ObservationId = observation.ObservationId
+                                AND observation.City <> primaryCity.City
+                          THEN observation.SourceUrl END AS nvarchar(2048)) AS AddressSourceUrl,
+                CAST(CASE WHEN primaryCity.UseObservationPopulation = N'true'
+                          THEN observation.SourceUrl ELSE primaryCity.PopulationSourceUrl END AS nvarchar(2048))
                     AS PopulationSourceUrl
             FROM observations AS observation
             OUTER APPLY
@@ -407,6 +452,18 @@ public sealed class SqlServerCountryDatabaseRouter
                 FROM geo.PostalCodeResolution AS candidate
                 WHERE candidate.CountryIso = observation.KeyCountryIso
                   AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+                  AND NOT EXISTS
+                  (
+                      SELECT 1
+                      FROM geo.PostalObservationExclusion AS exclusion
+                      INNER JOIN geo.PostalCodeObservation AS excludedObservation
+                          ON excludedObservation.SourceId = exclusion.SourceId
+                         AND excludedObservation.SourceRecordKey = exclusion.SourceRecordKey
+                      WHERE excludedObservation.CountryIso = candidate.CountryIso
+                        AND excludedObservation.PostalCodeNormalized = candidate.PostalCodeNormalized
+                        AND excludedObservation.SourceId = candidate.SourceId
+                        AND excludedObservation.SourceUrl = candidate.SourceUrl
+                  )
                 ORDER BY candidate.PrecisionScore DESC,
                          candidate.RetrievedAtUtc DESC, candidate.ResolutionId DESC
             ) AS resolution
@@ -424,7 +481,17 @@ public sealed class SqlServerCountryDatabaseRouter
             OUTER APPLY
             (
                 SELECT TOP (1)
-                    place.Name AS City, place.StateIso, place.StatKey, place.Population,
+                    COALESCE(CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+                                  THEN JSON_VALUE(candidate.Evidence, '$.DisplayLocality') END,
+                             place.Name) AS City,
+                    place.StateIso, place.StatKey, place.Population,
+                    candidate.MatchMethod, candidate.ObservationId,
+                    CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+                         THEN JSON_VALUE(candidate.Evidence, '$.StateIso') END AS ReviewedStateIso,
+                    CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+                         THEN JSON_VALUE(candidate.Evidence, '$.SuppressState') END AS SuppressState,
+                    CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+                         THEN JSON_VALUE(candidate.Evidence, '$.UseObservationPopulation') END AS UseObservationPopulation,
                     place.PopulationYear, place.PopulationGeography,
                     place.RetrievedAtUtc,
                     CAST(NULL AS int) AS StatKeyYear,
@@ -433,19 +500,24 @@ public sealed class SqlServerCountryDatabaseRouter
                 FROM geo.PostalCityCandidate AS candidate
                 INNER JOIN stats.StatisticalPlace AS place
                     ON place.StatisticalPlaceId = candidate.StatisticalPlaceId
-                INNER JOIN geo.PostalCodeObservation AS rankedObservation
+                INNER JOIN validPostalObservations AS rankedObservation
                     ON rankedObservation.ObservationId = candidate.ObservationId
                 WHERE rankedObservation.CountryIso = observation.KeyCountryIso
                   AND rankedObservation.PostalCodeNormalized = observation.PostalCodeNormalized
                   AND candidate.IsPrimary = 1
-                ORDER BY candidate.IsPrimary DESC,
+                  AND (candidate.MatchMethod <> N'reviewed-entity-locality'
+                       OR candidate.ObservationId = observation.ObservationId)
+                ORDER BY CASE WHEN candidate.ObservationId = observation.ObservationId
+                                    AND candidate.MatchMethod = N'reviewed-entity-locality'
+                              THEN 0 ELSE 1 END,
+                         candidate.IsPrimary DESC,
                          candidate.CandidateRank, candidate.MatchScore DESC
             ) AS primaryCity
             OUTER APPLY
             (
                 SELECT TOP (1) place.StateIso
                 FROM geo.PostalCityCandidate AS stateCandidate
-                INNER JOIN geo.PostalCodeObservation AS rankedObservation
+                INNER JOIN validPostalObservations AS rankedObservation
                     ON rankedObservation.ObservationId = stateCandidate.ObservationId
                 INNER JOIN stats.StatisticalPlace AS place
                     ON place.StatisticalPlaceId = stateCandidate.StatisticalPlaceId
@@ -460,7 +532,7 @@ public sealed class SqlServerCountryDatabaseRouter
             OUTER APPLY
             (
                 SELECT TOP (1) alternative.StateIso
-                FROM geo.PostalCodeObservation AS alternative
+                FROM validPostalObservations AS alternative
                 INNER JOIN ingest.DataSource AS source
                     ON source.SourceId = alternative.SourceId
                 WHERE alternative.CountryIso = observation.KeyCountryIso
@@ -514,6 +586,9 @@ public sealed class SqlServerCountryDatabaseRouter
             OUTER APPLY
             (
                 SELECT CASE
+                    WHEN primaryCity.SuppressState = N'true' THEN NULL
+                    WHEN primaryCity.ReviewedStateIso IS NOT NULL
+                    THEN primaryCity.ReviewedStateIso
                     WHEN observation.KeyCountryIso = N'DE'
                      AND COALESCE(
                          boundaryState.StateIso, derivedState.StateIso, resolution.StateIso, primaryCity.StateIso,
@@ -553,7 +628,7 @@ public sealed class SqlServerCountryDatabaseRouter
                 FROM telephony.PostalAreaCodeAssignment AS assignment
                 INNER JOIN telephony.AreaCodeDefinition AS definition
                     ON definition.AreaCodeDefinitionId = assignment.AreaCodeDefinitionId
-                INNER JOIN geo.PostalCodeObservation AS assignedObservation
+                INNER JOIN validPostalObservations AS assignedObservation
                     ON assignedObservation.ObservationId = assignment.ObservationId
                 WHERE assignedObservation.CountryIso = observation.KeyCountryIso
                   AND assignedObservation.PostalCodeNormalized =
@@ -611,9 +686,13 @@ public sealed class SqlServerCountryDatabaseRouter
                     + "resolution.City, observation.City)",
                     StringComparison.Ordinal)
                 .Replace(
-                    "observation.SuburbOrAddress AS [Suburb/Address]",
-                    "COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, "
-                    + "doogal.Road) AS [Suburb/Address]",
+                    "COALESCE(observation.SuburbOrAddress,",
+                    "COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, doogal.Road,",
+                    StringComparison.Ordinal)
+                .Replace(
+                    "WHEN observation.SuburbOrAddress IS NULL",
+                    "WHEN royalMail.SuburbOrAddress IS NULL AND doogal.Road IS NULL "
+                    + "AND observation.SuburbOrAddress IS NULL",
                     StringComparison.Ordinal)
                 .Replace(
                     "COALESCE(primaryCity.StatKey, observation.StatKey)",

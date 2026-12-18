@@ -65,6 +65,10 @@ GN CC BY
 
 `Barid Al-Maghrib code postal liste`
 
+## Unresolved locality review
+
+- `03759`: [Iberostar Waves Club Palmeraie Marrakech](https://www.wikidata.org/wiki/Q111409099) is described as being in Marrakech, but its recorded street address mentions the rural commune of Ouidane. The municipality and matching population require verification; the hotel remains a source observation, not a confirmed city.
+
 ## Current database snapshot
 
 - Postal-code source observations: **1428**

@@ -106,6 +106,14 @@ dotnet run --project src\PostalCodes.Cli -- ingest-eurostat-lau `
 # Re-rank after official statistical places have been imported
 dotnet run --project src\PostalCodes.Cli -- rank-cities --countries DE,US
 
+# Register views, then import reviewed evidence after source and place ingestion
+dotnet run --project src\PostalCodes.Cli -- register-country-databases `
+  --countries AZ,BT,CV,EG,ET,KE,MA,MD,MG
+dotnet run --project src\PostalCodes.Cli -- import-reviewed-localities `
+  --file sources\international\reviewed-localities.json
+dotnet run --project src\PostalCodes.Cli -- import-reviewed-exclusions `
+  --file sources\international\reviewed-observation-exclusions.json
+
 # France: official La Poste + INSEE COG/population references and ranking
 dotnet run --project src\PostalCodes.Cli -- run `
   --source french-postal-code --countries FR

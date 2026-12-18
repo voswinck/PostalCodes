@@ -95,6 +95,19 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `201`: [Allamanda Hotel](http://www.wikidata.org/entity/Q115968608) -> [Antsiranana](https://www.wikidata.org/wiki/Q115968608); GeoNames place key `1069129`.
+- `00101`: [Hotel Du Louvre](http://www.wikidata.org/entity/Q115968285) -> [Antananarivo](https://www.wikidata.org/wiki/Q115968285); GeoNames place key `1070940`.
+- `105`: [Les Hautes Terres Hotel](http://www.wikidata.org/entity/Q115967834) -> [Antananarivo](https://www.wikidata.org/wiki/Q115967834); GeoNames place key `1070940`.
+
+#### Current postal-code format validation
+
+- The retained normalized format is **three numeric digits** ([format reference](https://en.wikipedia.org/wiki/List_of_postal_codes)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country MG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -132,16 +145,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| MG |  | 00101 | Hotel Du Louvre | -18.910000 | 47.525000 |  |  | +261 2022 | 🟠 |
-| MG |  | 00105 | Relais des Plateaux | -18.833910 | 47.462850 |  |  | +261 2022 | 🟠 |
-| MG |  | 00601 | Les Dunes D Ifaty | -23.150003 | 43.616699 |  |  |  | 🟠 |
 | MG |  | 101 | Antananarivo | -18.910000 | 47.525000 | 1070940 | 1349501 | +261 2022 | 🟡 |
 | MG |  | 103 | Ambohimangakely | -18.900602 | 47.599692 |  |  |  | 🟠 |
 | MG |  | 104 | Ambatondrakalavao | -19.433300 | 47.500000 |  | 13138 |  | 🟠 |
-| MG |  | 105 | Les Hautes Terres Hotel | -18.914000 | 47.527000 |  |  | +261 2022 | 🟠 |
+| MG |  | 105 | Antananarivo | -18.914000 | 47.527000 | 1070940 | 1349501 | +261 2022 | 🟡 |
 | MG |  | 108 | Miantso | -18.716889 | 47.132308 |  |  |  | 🟠 |
 | MG |  | 109 | Ambatomiady | -19.683300 | 47.416700 |  | 25062 | +261 2047 | 🟡 |
 | MG |  | 110 | Alakamisy, Antsirabe II | -20.200000 | 47.316700 |  |  |  | 🟠 |
+| MG |  | 113 | Ambohimanambola, Betafo | -19.800000 | 46.616700 |  | 21339 |  | 🟠 |
+| MG |  | 116 | Mantasoa | -19.008333 | 47.838333 | 1060527 | 10000 |  | 🟡 |
+| MG |  | 201 | Antsiranana | -12.267900 | 49.290600 | 1069129 | 136959 | +261 2082 | 🟡 |
 
 ## Country navigation
 

@@ -75,7 +75,7 @@ unknown
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **42**
 - Statistical/reference places: **264**
-- Ranked leading-city candidates: **615**
+- Ranked leading-city candidates: **617**
 - Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
@@ -95,6 +95,20 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `11252`: [El-Demerdash hospital](http://www.wikidata.org/entity/Q16124984) -> [Cairo](https://www.wikidata.org/wiki/Q16124984); GeoNames place key `360630`.
+- `11736`: [Heliopolis Towers Hotel](http://www.wikidata.org/entity/Q105554563) -> [Cairo](https://www.wikidata.org/wiki/Q105554563); GeoNames place key `360630`.
+- `12541`: [El Saidia Secondary school](http://www.wikidata.org/entity/Q12241644) -> [Giza](https://www.wikidata.org/wiki/Q12241644); GeoNames place key `360995`.
+- `11251`: [Faculty of Arts Cairo University](https://en.wikipedia.org/wiki/Faculty_of_Arts_Cairo_University) -> [Giza](https://en.wikipedia.org/wiki/Cairo_University); GeoNames place key `360995`.
+- `11211`: [Hilton Cairo Zamalek Residences](http://www.wikidata.org/entity/Q140757294) -> [Cairo](https://www.wikidata.org/wiki/Q140757294); GeoNames place key `360630`.
+- `11432`: [Faculty Of Physical Therapy, Cairo University](http://www.wikidata.org/entity/Q109298049) -> [Giza](https://www.wikidata.org/wiki/Q109298049); GeoNames place key `360995`.
+- `11221`: [Conrad Cairo](http://www.wikidata.org/entity/Q62068054) -> [Cairo](https://www.wikidata.org/wiki/Q62068054); GeoNames place key `360630`.
+- `11341`: [African Export-Import Bank](https://en.wikipedia.org/wiki/African_Export%E2%80%93Import_Bank) -> [Cairo](https://en.wikipedia.org/wiki/African_Export%E2%80%93Import_Bank); GeoNames place key `360630`.
+- `11431`: [Hilton Cairo Nile Maadi](http://www.wikidata.org/entity/Q140770529) -> [Cairo](https://www.wikidata.org/wiki/Q140770529); GeoNames place key `360630`.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country EG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -132,16 +146,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| EG | EG-GZ | 11211 | Hilton Cairo Zamalek Residences | 30.067524 | 31.222389 |  |  |  | 🟡 |
-| EG | EG-C | 11221 | Conrad Cairo | 30.065482 | 31.227640 |  |  |  | 🟡 |
-| EG | EG-GZ | 11251 | Faculty of Arts Cairo University | 30.029430 | 31.208910 |  |  |  | 🟡 |
+| EG | EG-C | 11211 | Cairo | 30.067524 | 31.222389 | 360630 | 9606916 |  | 🟢 |
+| EG | EG-C | 11221 | Cairo | 30.065482 | 31.227640 | 360630 | 9606916 |  | 🟢 |
+| EG | EG-GZ | 11251 | Giza | 30.029430 | 31.208910 | 360995 | 4367343 |  | 🟢 |
 | EG | EG-C | 11252 | Cairo | 30.073521 | 31.276054 | 360630 | 9606916 |  | 🟢 |
 | EG | EG-C | 11256 | Hadayek El Kobba | 30.096700 | 31.310300 |  | 341321 |  | 🟡 |
 | EG | EG-C | 11261 | Kafr El Olow | 29.818100 | 31.301800 |  | 74932 |  | 🟡 |
-| EG | EG-C | 11341 | African Export-Import Bank | 30.095689 | 31.318571 |  |  |  | 🟡 |
+| EG | EG-C | 11341 | Cairo | 30.095689 | 31.318571 | 360630 | 9606916 |  | 🟢 |
 | EG | EG-C | 11421 | Ḩalwān | 29.847740 | 31.342750 | 355795 | 230000 |  | 🟢 |
-| EG | EG-C | 11431 | Hilton Cairo Nile Maadi | 29.986181 | 31.229851 |  |  |  | 🟡 |
-| EG | EG-GZ | 11432 | Faculty Of Physical Therapy, Cairo University | 30.036364 | 31.204281 |  |  |  | 🟡 |
+| EG | EG-C | 11431 | Cairo | 29.986181 | 31.229851 | 360630 | 9606916 |  | 🟢 |
+| EG | EG-GZ | 11432 | Giza | 30.036364 | 31.204281 | 360995 | 4367343 |  | 🟢 |
 
 ## Country navigation
 

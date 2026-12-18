@@ -75,7 +75,7 @@ GN CC BY
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **254**
 - Statistical/reference places: **232**
-- Ranked leading-city candidates: **1266**
+- Ranked leading-city candidates: **1271**
 - Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
@@ -96,6 +96,27 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `MD2012`: [Embassy of the United Kingdom, Chișinău](http://www.wikidata.org/entity/Q5369947) -> [Chișinău](https://www.gov.uk/world/organisations/british-embassy-chisinau); GeoNames place key `618426`.
+- `MD2028`: [Austrian School Moldova](http://www.wikidata.org/entity/Q138303481) -> [Chișinău](https://www.scoala-austriaca-moldova.com/kontakt); GeoNames place key `618426`.
+- `2001`: [Embassy of the Czech Republic, Chișinău](http://www.wikidata.org/entity/Q5369924) -> [Chișinău](https://www.wikidata.org/wiki/Q5369924); GeoNames place key `618426`.
+- `2004`: [Embassy of Hungary, Chișinău](https://en.wikipedia.org/wiki/Embassy_of_Hungary,_Chi%C8%99in%C4%83u) -> [Chișinău](https://en.wikipedia.org/wiki/List_of_diplomatic_missions_in_Moldova); GeoNames place key `618426`.
+- `2009`: [Embassy of Austria, Chișinău](http://www.wikidata.org/entity/Q5369555) -> [Chișinău](https://www.wikidata.org/wiki/Q5369555); GeoNames place key `618426`.
+- `2012`: [Embassy of Germany, Chișinău](https://en.wikipedia.org/wiki/Embassy_of_Germany,_Chi%C8%99in%C4%83u) -> [Chișinău](https://en.wikipedia.org/wiki/List_of_diplomatic_missions_in_Moldova); GeoNames place key `618426`.
+- `2062`: ["Nicolae Iorga" Lyceum](http://www.wikidata.org/entity/Q115329273) -> [Chișinău](https://www.wikidata.org/wiki/Q115329273); GeoNames place key `618426`.
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits, optionally prefixed by MD** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Moldova)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Outstanding normalization
+
+- Prefixed and unprefixed forms of the same four-digit postcode can still appear as separate canonical keys.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country MD --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MD;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -135,16 +156,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| MD |  | 2001 | Embassy of the Czech Republic, Chișinău |  |  |  |  |  | 🔴 |
-| MD | MD-CU | 2004 | Embassy of Hungary, Chișinău | 47.030000 | 28.830278 |  |  | +373 22 | 🟡 |
-| MD |  | 2009 | Embassy of Austria, Chișinău |  |  |  |  |  | 🔴 |
-| MD |  | 2012 | Embassy of Germany, Chișinău |  |  |  |  |  | 🔴 |
-| MD |  | 2062 | "Nicolae Iorga" Lyceum |  |  |  |  |  | 🔴 |
+| MD | MD-CU | 2001 | Chișinău |  |  | 618426 | 635994 |  | 🟡 |
+| MD | MD-CU | 2004 | Chișinău | 47.030000 | 28.830278 | 618426 | 635994 | +373 22 | 🟢 |
+| MD | MD-CU | 2009 | Chișinău |  |  | 618426 | 635994 |  | 🟡 |
+| MD | MD-CU | 2012 | Chișinău |  |  | 618426 | 635994 |  | 🟡 |
+| MD | MD-CU | 2062 | Chișinău |  |  | 618426 | 635994 |  | 🟡 |
 | MD | MD-CU | 2085 | Cruzești | 47.081100 | 28.972100 |  | 1709 |  | 🟡 |
 | MD | MD-CU | 2092 | Tohatin | 47.050000 | 28.933333 |  | 4045 |  | 🟡 |
 | MD | MD-CU | 2093 | Grătiești | 47.098056 | 28.823889 |  | 7299 |  | 🟡 |
-| MD | MD-ED | 246 | Edineț District | 48.166667 | 27.250000 |  | 50429 | +373 246 | 🟢 |
-| MD |  | 277012 | Embassy of Romania, Chișinău |  |  |  |  |  | 🔴 |
+| MD | MD-SO | 3018 | Dărcăuți | 48.226400 | 27.982200 |  | 941 |  | 🟡 |
+| MD | MD-SO | 3023 | Holoșnița | 48.250000 | 28.183333 |  | 788 |  | 🟡 |
 
 ## Country navigation
 

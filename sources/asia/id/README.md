@@ -99,8 +99,31 @@ The following resources were checked as the per-country discovery ceiling (maxim
 
 #### Current postal-code format validation
 
-- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Indonesia)).
+- The retained normalized format is **five numeric digits beginning with 1-9** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Indonesia)).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `10120`: [Amaris Hotel Juanda - Jakarta](http://www.wikidata.org/entity/Q115795487) -> [Jakarta](https://www.wikidata.org/wiki/Q115795487); GeoNames place key `1642911`.
+- `10140`: [RedDoorz Plus @ Cideng Barat](http://www.wikidata.org/entity/Q111138877) -> [Jakarta](https://www.wikidata.org/wiki/Q111138877); GeoNames place key `1642911`.
+- `10150`: [Nite & Day Jakarta Roxy](http://www.wikidata.org/entity/Q111138561) -> [Jakarta](https://www.wikidata.org/wiki/Q111138561); GeoNames place key `1642911`.
+- `10160`: [CAN’S Gallery](http://www.wikidata.org/entity/Q109745117) -> [Jakarta](https://www.wikidata.org/wiki/Q109745117); GeoNames place key `1642911`.
+- `10220`: [Ayana Midplaza Jakarta Hotel](http://www.wikidata.org/entity/Q111138527) -> [Jakarta](https://www.ayana.com/jakarta/ayana-midplaza-jakarta/); GeoNames place key `1642911`.
+- `10230`: [All Seasons Jakarta Thamrin](http://www.wikidata.org/entity/Q111138803) -> [Jakarta](https://all.accor.com/hotel/8307/index.en.shtml); GeoNames place key `1642911`.
+- `10240`: [Ana Hotel Jakarta Thamrin](http://www.wikidata.org/entity/Q111138782) -> [Jakarta](https://www.wikidata.org/wiki/Q111138782); GeoNames place key `1642911`.
+
+#### Reviewed observation exclusions
+
+These source observations are retained for audit but excluded from the canonical view.
+
+- `10110`: The hotel has competing Wikidata postcode claims 10110 and 12780, and its Pancoran address conflicts with the GeoNames Gambir observation for 10110; this hotel observation is excluded pending verification, not the postcode. [Evidence](https://www.wikidata.org/wiki/Q111138662).
+
+#### Statistical geography
+
+- The reviewed Jakarta GeoNames population describes Jakarta as a whole, not the smaller Central Jakarta administrative city or a postcode area.
+- `10210` still exposes a securities company as City; its specific postcode-to-locality association needs independent verification.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country ID --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ID;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -139,16 +162,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| ID | ID-JT | 00000 | OYO 3934 Hotel Istana Syariah | -6.888743 | 109.662379 |  |  |  | 🟡 |
-| ID | ID-JI | 00126 | OYO 90935 Rumah Kost Metroliving | -7.275836 | 112.699710 |  |  | +62 31 | 🟡 |
-| ID | ID-BA | 08771 | Wait Garden Cottage | -8.693814 | 115.488446 |  |  |  | 🟡 |
 | ID | ID-JK | 10020 | Jakarta | -6.210172 | 106.821218 | 1642911 | 8540121 |  | 🟢 |
-| ID | ID-JK | 10110 | Amaris Hotel Pancoran Jakarta | -6.246403 | 106.843134 |  |  |  | 🟡 |
-| ID | ID-JK | 10120 | Amaris Hotel Juanda - Jakarta | -6.167000 | 106.829000 |  |  |  | 🟡 |
+| ID | ID-JK | 10110 | Gambir | -6.177800 | 106.826900 |  |  | +62 | 🟡 |
+| ID | ID-JK | 10120 | Jakarta | -6.167000 | 106.829000 | 1642911 | 8540121 |  | 🟢 |
 | ID | ID-JK | 10130 | Harmoni | -6.162692 | 106.819920 |  |  |  | 🟡 |
-| ID | ID-JK | 10140 | RedDoorz Plus @ Cideng Barat | -6.164747 | 106.810164 |  |  |  | 🟡 |
-| ID | ID-JK | 10150 | Nite & Day Jakarta Roxy | -6.167303 | 106.808433 |  |  |  | 🟡 |
-| ID | ID-JK | 10160 | CAN’S Gallery | -6.175345 | 106.817157 |  |  |  | 🟡 |
+| ID | ID-JK | 10140 | Jakarta | -6.164747 | 106.810164 | 1642911 | 8540121 |  | 🟢 |
+| ID | ID-JK | 10150 | Jakarta | -6.167303 | 106.808433 | 1642911 | 8540121 |  | 🟢 |
+| ID | ID-JK | 10160 | Jakarta | -6.175345 | 106.817157 | 1642911 | 8540121 |  | 🟢 |
+| ID | ID-JK | 10210 | BRI Danareksa Sekuritas |  |  |  |  |  | 🟠 |
+| ID | ID-JK | 10220 | Jakarta | -6.208900 | 106.819730 | 1642911 | 8540121 |  | 🟢 |
+| ID | ID-JK | 10230 | Jakarta | -6.201414 | 106.822153 | 1642911 | 8540121 |  | 🟢 |
 
 ## Country navigation
 

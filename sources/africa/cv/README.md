@@ -95,6 +95,17 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `4111`: [Hilton Cabo Verde Sal Resort](http://www.wikidata.org/entity/Q49573628) -> [Santa Maria](https://en.wikipedia.org/wiki/Santa_Maria,_Cape_Verde); GeoNames place key `3374218`.
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/List_of_postal_codes)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country CV --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CV;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -132,16 +143,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| CV | CV-PA | 11001199 | Paul | 17.120000 | -25.025000 |  | 6997 |  | 🟡 |
 | CV | CV-RG | 1110 | Ribeira Grande | 17.182744 | -25.065494 |  | 2950 |  | 🟡 |
 | CV | CV-RG | 1120 | Ponta do Sol | 17.201756 | -25.091453 |  | 4738 |  | 🟡 |
 | CV | CV-PN | 1310 | Porto Novo | 17.020833 | -25.066667 |  |  |  | 🟡 |
-| CV | CV-SV | 163 | Ribeira de Julião | 16.864114 | -24.986038 | 13645924 | 2261 |  | 🟢 |
 | CV | CV-SV | 2110 | Mindelo | 16.891353 | -24.987983 |  | 70468 |  | 🟡 |
 | CV | CV-TS | 3121 | Tarrafal de São Nicolau | 16.566667 | -24.355556 |  |  |  | 🟡 |
-| CV | CV-SL | 4111 | Hilton Cabo Verde Sal Resort | 16.595099 | -22.916969 |  |  |  | 🟡 |
+| CV | CV-SL | 4111 | Santa Maria | 16.595099 | -22.916969 | 3374218 | 8400 |  | 🟢 |
 | CV | CV-BV | 5110 | Boa Vista | 16.103333 | -22.803611 |  | 12000 |  | 🟡 |
 | CV | CV-BV | 5111 | Rabil | 16.129292 | -22.886622 | 3374301 | 1401 |  | 🟢 |
+| CV | CV-BV | 5129 | Fundo das Figueiras | 16.150000 | -22.733333 |  | 241 |  | 🟡 |
+| CV | CV-TA | 7100 | Tarrafal | 15.278656 | -23.751644 |  | 30000 |  | 🟡 |
 
 ## Country navigation
 

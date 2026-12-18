@@ -75,7 +75,7 @@ unknown
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **2**
 - Statistical/reference places: **36**
-- Ranked leading-city candidates: **5**
+- Ranked leading-city candidates: **8**
 - Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
@@ -96,6 +96,19 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `11002`: [Hotel Osel](http://www.wikidata.org/entity/Q115478476) -> [Thimphu](https://www.wikidata.org/wiki/Q115478476); GeoNames place key `1252416`.
+- `11001`: [Ariya Hotel](http://www.wikidata.org/entity/Q115478475) -> [Thimphu](https://www.wikidata.org/wiki/Q115478475); GeoNames place key `1252416`.
+- `12008`: [Olathang Hotel](http://www.wikidata.org/entity/Q115478466) -> [Paro](https://www.wikidata.org/wiki/Q115478466); GeoNames place key `1252490`.
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Bhutan)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country BT --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BT;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -134,15 +147,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | BT | BT-15 | 00975 | Dorji Elements | 27.478400 | 89.638900 |  |  |  | 🟡 |
-| BT | BT-15 | 0194 | Thimphu | 27.470900 | 89.639600 | 1252416 | 98676 | +975 2 | 🟢 |
-| BT | BT-15 | 11001 | Ariya Hotel | 27.448900 | 89.659100 |  |  |  | 🟡 |
-| BT | BT-15 | 11002 | Hotel Osel | 27.475200 | 89.636000 |  |  |  | 🟡 |
+| BT | BT-15 | 11001 | Thimphu | 27.448900 | 89.659100 | 1252416 | 98676 |  | 🟢 |
+| BT | BT-15 | 11002 | Thimphu | 27.475200 | 89.636000 | 1252416 | 98676 |  | 🟢 |
 | BT | BT-11 | 12001 | The Village Lodge | 27.444413 | 89.384970 |  |  |  | 🟡 |
 | BT | BT-11 | 12002 | Le Meridien Paro, Riverfront | 27.384896 | 89.447057 |  |  |  | 🟡 |
-| BT | BT-11 | 12008 | Olathang Hotel | 27.428900 | 89.400039 |  |  |  | 🟡 |
+| BT | BT-11 | 12008 | Paro | 27.428900 | 89.400039 | 1252490 | 11448 |  | 🟢 |
 | BT | BT-23 | 13001 | Amankora Punakha | 27.623941 | 89.835203 |  |  |  | 🟡 |
 | BT | BT-12 | 21006 | Gedu | 26.930000 | 89.500000 |  |  |  | 🟡 |
 | BT | BT-33 | 32002 | Amankora | 27.556573 | 90.746866 |  |  |  | 🟡 |
+| BT | BT-TY | 46002 | Khamdang Gewog | 27.483333 | 91.566667 |  |  |  | 🟡 |
 
 ## Country navigation
 

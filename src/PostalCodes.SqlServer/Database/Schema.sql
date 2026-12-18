@@ -113,6 +113,19 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'geo.PostalObservationExclusion', N'U') IS NULL
+BEGIN
+    CREATE TABLE geo.PostalObservationExclusion
+    (
+        SourceId nvarchar(80) NOT NULL,
+        SourceRecordKey char(64) NOT NULL,
+        Reason nvarchar(500) NOT NULL,
+        EvidenceSourceUrl nvarchar(2048) NOT NULL,
+        CONSTRAINT PK_PostalObservationExclusion PRIMARY KEY (SourceId, SourceRecordKey)
+    );
+END;
+GO
+
 IF OBJECT_ID(N'geo.PostalCodeResolution', N'U') IS NULL
 BEGIN
     CREATE TABLE geo.PostalCodeResolution
@@ -1044,7 +1057,18 @@ GO
 
 ALTER VIEW geo.vwPostalCode
 AS
-WITH postalKeys AS
+WITH validPostalObservations AS
+(
+    SELECT observation.*
+    FROM geo.PostalCodeObservation AS observation
+    WHERE NOT EXISTS
+    (
+        SELECT 1 FROM geo.PostalObservationExclusion AS exclusion
+        WHERE exclusion.SourceId = observation.SourceId
+          AND exclusion.SourceRecordKey = observation.SourceRecordKey
+    )
+),
+postalKeys AS
 (
     -- Normalize Luxembourg's optional source country prefix into its four-digit key.
     SELECT CountryIso,
@@ -1053,7 +1077,7 @@ WITH postalKeys AS
              THEN SUBSTRING(PostalCodeNormalized, 2, 4)
              ELSE PostalCodeNormalized
         END AS PostalCodeNormalized
-    FROM geo.PostalCodeObservation
+    FROM validPostalObservations
     WHERE
         (CountryIso NOT IN
             (N'FR', N'MC', N'GP', N'MQ', N'GF', N'RE', N'PM',
@@ -1064,15 +1088,20 @@ WITH postalKeys AS
       AND (CountryIso <> N'LU' OR
            PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
            OR PostalCodeNormalized LIKE N'L[0-9][0-9][0-9][0-9]')
+      AND (CountryIso <> N'MD' OR
+           PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
+           OR PostalCodeNormalized LIKE N'MD[0-9][0-9][0-9][0-9]')
       AND (CountryIso <> N'NL' OR
            PostalCodeNormalized LIKE N'[0-9][0-9][0-9][0-9]'
            OR PostalCodeNormalized LIKE
               N'[0-9][0-9][0-9][0-9][A-Z][A-Z]')
      AND (CountryIso NOT IN (N'DK', N'NO') OR PostalCodeNormalized LIKE
            N'[0-9][0-9][0-9][0-9]')
-     AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU')
+     AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU', N'ET', N'CV')
           OR PostalCodeNormalized LIKE
           N'[0-9][0-9][0-9][0-9]')
+     AND (CountryIso <> N'MG' OR PostalCodeNormalized LIKE
+          N'[0-9][0-9][0-9]')
      AND (CountryIso <> N'PT' OR PostalCodeNormalized LIKE
           N'[0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
      AND (CountryIso <> N'JP' OR PostalCodeNormalized LIKE
@@ -1085,9 +1114,15 @@ WITH postalKeys AS
           N'[0-9][0-9][0-9][0-9][0-9][0-9]')
      AND (CountryIso NOT IN
           (N'KR', N'MX', N'PL', N'SE', N'ID', N'EE',
-           N'IT', N'SK', N'TR', N'MY', N'FI', N'DZ')
+           N'IT', N'SK', N'TR', N'MY', N'FI', N'DZ', N'BT')
           OR PostalCodeNormalized LIKE
           N'[0-9][0-9][0-9][0-9][0-9]')
+     AND (CountryIso <> N'ID' OR PostalCodeNormalized LIKE
+          N'[1-9][0-9][0-9][0-9][0-9]')
+     AND (CountryIso <> N'NG'
+          OR PostalCodeNormalized LIKE N'[1-9][0-9][0-9][0-9][0-9][0-9]'
+          OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+             N'[A-Z][A-Z][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9]')
      AND (CountryIso NOT IN (N'UA', N'ES', N'DE')
           OR PostalCodeNormalized LIKE
           N'[0-9][0-9][0-9][0-9][0-9]')
@@ -1142,7 +1177,7 @@ observations AS
     CROSS APPLY
     (
         SELECT TOP (1) alternative.ObservationId
-        FROM geo.PostalCodeObservation AS alternative
+        FROM validPostalObservations AS alternative
         INNER JOIN ingest.DataSource AS source ON source.SourceId = alternative.SourceId
         OUTER APPLY
         (
@@ -1164,13 +1199,15 @@ observations AS
                  alternative.City ASC,
                  alternative.ObservationId ASC
     ) AS winner
-    INNER JOIN geo.PostalCodeObservation AS observation
+    INNER JOIN validPostalObservations AS observation
         ON observation.ObservationId = winner.ObservationId
 )
 SELECT
     observation.ObservationId,
     observation.CountryIso,
-    CASE WHEN observation.CountryIso = 'FR' THEN
+    CASE WHEN city.SuppressState = N'true' THEN NULL
+        WHEN city.ReviewedStateIso IS NOT NULL THEN city.ReviewedStateIso
+        WHEN observation.CountryIso = 'FR' THEN
         CAST(CASE
             WHEN LEFT(observation.PostalCodeNormalized, 2) = N'20'
                  AND COALESCE(city.Admin2Code, observation.Admin2Code) IN (N'2A', N'2B')
@@ -1207,6 +1244,7 @@ SELECT
               ELSE observation.PostalCode
          END AS nvarchar(40)) AS PostalCode,
     CASE
+        WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.City
         WHEN observation.CountryIso = N'PT'
          AND NULLIF(LTRIM(RTRIM(observation.City)), N'') IS NOT NULL
         THEN observation.City
@@ -1218,15 +1256,23 @@ SELECT
         ELSE COALESCE(enclave.City, postalNet.City, plz.City, royalMail.City, doogalCity.City,
             city.City, resolution.City, postalCity.City, observation.City, gb.PostcodeAreaLabel)
     END AS City,
-    COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, doogal.Road) AS [Suburb/Address],
+    COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, doogal.Road,
+        CASE WHEN city.MatchMethod = N'reviewed-entity-locality'
+                  AND observation.City <> city.City
+             THEN observation.City END) AS [Suburb/Address],
     COALESCE(resolution.Latitude, postalCoordinates.Latitude, observation.Latitude) AS Latitude,
     COALESCE(resolution.Longitude, postalCoordinates.Longitude, observation.Longitude) AS Longitude,
     observation.Hasc,
     observation.HascRegionName,
-    COALESCE(ukStat.StatKey, doogal.StatKey, city.StatKey, observation.StatKey, gb.AuthorityGss) AS StatKey,
-    COALESCE(enclave.Population, city.Population, observation.Population, gb.WikipediaPopulation,
-        postalNet.Residents, postalNet.DistrictPopulation, doogal.Population) AS Population,
-    CASE WHEN enclave.Population IS NOT NULL THEN enclave.PopulationYear
+    CASE WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.StatKey
+         ELSE COALESCE(ukStat.StatKey, doogal.StatKey, city.StatKey, observation.StatKey, gb.AuthorityGss) END AS StatKey,
+    CASE WHEN city.UseObservationPopulation = N'true' THEN observation.Population
+         WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.Population
+         ELSE COALESCE(enclave.Population, city.Population, observation.Population, gb.WikipediaPopulation,
+             postalNet.Residents, postalNet.DistrictPopulation, doogal.Population) END AS Population,
+    CASE WHEN city.UseObservationPopulation = N'true' THEN NULL
+         WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.PopulationYear
+         WHEN enclave.Population IS NOT NULL THEN enclave.PopulationYear
          WHEN city.Population IS NULL AND observation.Population IS NULL
               AND gb.WikipediaPopulation IS NULL
               AND COALESCE(postalNet.Residents, postalNet.DistrictPopulation) IS NOT NULL
@@ -1238,7 +1284,9 @@ SELECT
          WHEN city.Population IS NULL AND observation.Population IS NULL
          THEN COALESCE(city.PopulationYear, gb.PopulationYear)
          ELSE city.PopulationYear END AS PopulationYear,
-    CASE WHEN enclave.Population IS NOT NULL THEN enclave.PopulationGeography
+    CASE WHEN city.UseObservationPopulation = N'true' THEN N'reviewed locality (source observation)'
+         WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.PopulationGeography
+         WHEN enclave.Population IS NOT NULL THEN enclave.PopulationGeography
          WHEN city.Population IS NULL AND observation.Population IS NULL
               AND gb.WikipediaPopulation IS NULL
               AND COALESCE(postalNet.Residents, postalNet.DistrictPopulation) IS NOT NULL
@@ -1252,6 +1300,7 @@ SELECT
          ELSE city.PopulationGeography END AS PopulationGeography,
     observation.TimeZone,
     CASE
+        WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.City
         WHEN observation.CountryIso = N'PT'
          AND NULLIF(LTRIM(RTRIM(observation.City)), N'') IS NOT NULL
         THEN observation.City
@@ -1288,14 +1337,21 @@ SELECT
     observation.SourceId,
     COALESCE(enclave.SourceUrl, postalNet.SourceUrl, plz.SourceUrl, royalMail.SourceUrl, doogalCity.SourceUrl, observation.SourceUrl) AS SourceUrl,
     COALESCE(enclave.RetrievedAtUtc, postalNet.RetrievedAtUtc, plz.RetrievedAtUtc, royalMail.RetrievedAtUtc, doogalCity.RetrievedAtUtc, observation.RetrievedAtUtc) AS RetrievedAtUtc,
-    CASE WHEN doogal.StatKey IS NOT NULL
+    CASE WHEN city.MatchMethod = N'reviewed-entity-locality' THEN NULL
+         WHEN doogal.StatKey IS NOT NULL
               AND (ukStat.StatKey IS NULL OR doogal.StatKey <> ukStat.StatKey)
          THEN doogal.StatKeyYear END AS StatKeyYear,
-    CASE WHEN ukStat.StatKey IS NOT NULL THEN ukStat.SourceUrl
+    CASE WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.SourceUrl
+         WHEN ukStat.StatKey IS NOT NULL THEN ukStat.SourceUrl
          WHEN doogal.StatKey IS NOT NULL THEN snapshot.SourceUrl END AS StatKeySourceUrl,
-    CASE WHEN royalMail.SuburbOrAddress IS NULL AND observation.SuburbOrAddress IS NULL
+    CASE WHEN royalMail.SuburbOrAddress IS NULL AND observation.SuburbOrAddress IS NULL AND doogal.Road IS NULL
+              AND city.MatchMethod = N'reviewed-entity-locality'
+              AND observation.City <> city.City THEN observation.SourceUrl
+         WHEN royalMail.SuburbOrAddress IS NULL AND observation.SuburbOrAddress IS NULL
               AND doogal.Road IS NOT NULL THEN snapshot.SourceUrl END AS AddressSourceUrl,
-    CASE WHEN enclave.Population IS NULL AND city.Population IS NULL AND observation.Population IS NULL
+    CASE WHEN city.UseObservationPopulation = N'true' THEN observation.SourceUrl
+         WHEN city.MatchMethod = N'reviewed-entity-locality' THEN city.SourceUrl
+         WHEN enclave.Population IS NULL AND city.Population IS NULL AND observation.Population IS NULL
               AND gb.WikipediaPopulation IS NULL AND postalNet.Residents IS NULL
               AND postalNet.DistrictPopulation IS NULL AND doogal.Population IS NOT NULL
          THEN snapshot.SourceUrl END AS PopulationSourceUrl
@@ -1307,6 +1363,18 @@ OUTER APPLY
     FROM geo.PostalCodeResolution AS candidate
     WHERE candidate.CountryIso = observation.CountryIso
       AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+      AND NOT EXISTS
+      (
+          SELECT 1
+          FROM geo.PostalObservationExclusion AS exclusion
+          INNER JOIN geo.PostalCodeObservation AS excludedObservation
+              ON excludedObservation.SourceId = exclusion.SourceId
+             AND excludedObservation.SourceRecordKey = exclusion.SourceRecordKey
+          WHERE excludedObservation.CountryIso = candidate.CountryIso
+            AND excludedObservation.PostalCodeNormalized = candidate.PostalCodeNormalized
+            AND excludedObservation.SourceId = candidate.SourceId
+            AND excludedObservation.SourceUrl = candidate.SourceUrl
+      )
     ORDER BY candidate.PrecisionScore DESC,
              CASE candidate.Confidence
                  WHEN 'high' THEN 3 WHEN 'medium' THEN 2 WHEN 'low' THEN 1 ELSE 0
@@ -1317,7 +1385,7 @@ OUTER APPLY
 OUTER APPLY
 (
     SELECT TOP (1) alternative.City
-    FROM geo.PostalCodeObservation AS alternative
+    FROM validPostalObservations AS alternative
     INNER JOIN ingest.DataSource AS source ON source.SourceId = alternative.SourceId
     WHERE alternative.CountryIso = observation.CountryIso
       AND alternative.PostalCodeNormalized = observation.PostalCodeNormalized
@@ -1328,7 +1396,7 @@ OUTER APPLY
 OUTER APPLY
 (
     SELECT TOP (1) alternative.StateIso
-    FROM geo.PostalCodeObservation AS alternative
+    FROM validPostalObservations AS alternative
     INNER JOIN ingest.DataSource AS source ON source.SourceId = alternative.SourceId
     WHERE alternative.CountryIso = observation.CountryIso
       AND alternative.PostalCodeNormalized = observation.PostalCodeNormalized
@@ -1339,7 +1407,7 @@ OUTER APPLY
 OUTER APPLY
 (
     SELECT TOP (1) alternative.Latitude, alternative.Longitude, alternative.CoordinateSource
-    FROM geo.PostalCodeObservation AS alternative
+    FROM validPostalObservations AS alternative
     INNER JOIN ingest.DataSource AS source ON source.SourceId = alternative.SourceId
     WHERE alternative.CountryIso = observation.CountryIso
       AND alternative.PostalCodeNormalized = observation.PostalCodeNormalized
@@ -1364,7 +1432,7 @@ LEFT JOIN geo.DoogalPostcodeSnapshot AS snapshot
 OUTER APPLY
 (
     SELECT TOP (1) reference.StatKey, reference.SourceUrl
-    FROM geo.PostalCodeObservation AS reference
+    FROM validPostalObservations AS reference
     WHERE reference.CountryIso = observation.CountryIso
       AND reference.PostalCodeNormalized = observation.PostalCodeNormalized
       AND reference.SourceId IN (N'doogal-postcodes', N'onspd-uk')
@@ -1408,17 +1476,28 @@ OUTER APPLY
 OUTER APPLY
 (
     SELECT
-        TOP (1) place.[Name] AS City,
+        TOP (1) COALESCE(CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+                              THEN JSON_VALUE(candidate.Evidence, '$.DisplayLocality') END,
+                         place.[Name]) AS City,
         CASE WHEN place.StatisticalSystem = N'wikipedia-ie-town' THEN NULL ELSE place.StatKey END AS StatKey,
+        candidate.MatchMethod,
+        CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+             THEN JSON_VALUE(candidate.Evidence, '$.StateIso') END AS ReviewedStateIso,
+        CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+             THEN JSON_VALUE(candidate.Evidence, '$.SuppressState') END AS SuppressState,
+        CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+             THEN JSON_VALUE(candidate.Evidence, '$.UseObservationPopulation') END AS UseObservationPopulation,
         place.Population,
-        place.PopulationYear, place.PopulationGeography, place.Admin2Code
+        place.PopulationYear, place.PopulationGeography, place.Admin2Code, place.SourceUrl
     FROM geo.PostalCityCandidate AS candidate
     INNER JOIN stats.StatisticalPlace AS place
         ON place.StatisticalPlaceId = candidate.StatisticalPlaceId
     WHERE candidate.ObservationId = observation.ObservationId
       AND candidate.IsPrimary = 1
       AND observation.IsLicensedGb = 0
-    ORDER BY candidate.IsPrimary DESC, candidate.CandidateRank ASC
+    ORDER BY CASE WHEN candidate.MatchMethod = N'reviewed-entity-locality'
+                  THEN 0 ELSE 1 END,
+             candidate.IsPrimary DESC, candidate.CandidateRank ASC
 ) AS city
 OUTER APPLY
 (

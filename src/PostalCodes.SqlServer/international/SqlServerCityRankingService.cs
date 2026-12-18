@@ -64,11 +64,13 @@ public sealed class SqlServerCityRankingService
                Admin3Name, CoordinateAccuracy, CoordinateSource, CoordinateAddressCount
         FROM geo.PostalCodeObservation
         WHERE CountryIso = @CountryIso
-          AND NOT (CountryIso = N'IE' AND EXISTS (
+          AND NOT EXISTS (
               SELECT 1 FROM geo.PostalCityCandidate AS candidate
               WHERE candidate.ObservationId = geo.PostalCodeObservation.ObservationId
-                AND candidate.MatchMethod = N'wikipedia-ie-explicit-town-reference'
-          ));
+                AND (candidate.MatchMethod = N'reviewed-entity-locality'
+                     OR (CountryIso = N'IE'
+                         AND candidate.MatchMethod = N'wikipedia-ie-explicit-town-reference'))
+          );
         """;
 
     private readonly string _connectionString;
@@ -558,8 +560,14 @@ public sealed class SqlServerCityRankingService
                 INNER JOIN geo.PostalCodeObservation AS observation
                     ON observation.ObservationId = candidate.ObservationId
                 WHERE observation.CountryIso = @CountryIso
-                  AND NOT (observation.CountryIso = N'IE'
-                      AND candidate.MatchMethod = N'wikipedia-ie-explicit-town-reference');
+                  AND NOT EXISTS
+                  (
+                      SELECT 1 FROM geo.PostalCityCandidate AS reviewed
+                      WHERE reviewed.ObservationId = observation.ObservationId
+                        AND (reviewed.MatchMethod = N'reviewed-entity-locality'
+                             OR (observation.CountryIso = N'IE'
+                                 AND reviewed.MatchMethod = N'wikipedia-ie-explicit-town-reference'))
+                  );
                 """,
                 connection,
                 (SqlTransaction)transaction) { CommandTimeout = 0 })

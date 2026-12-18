@@ -44,6 +44,8 @@ static async Task<int> RunAsync(string[] args)
             "ingest-statcan-boundaries" => await IngestStatCanBoundariesAsync(options),
             "improve-global-quality" => await ImproveGlobalQualityAsync(options),
             "register-country-databases" => await RegisterCountryDatabasesAsync(options),
+            "import-reviewed-localities" => await ImportReviewedLocalitiesAsync(options),
+            "import-reviewed-exclusions" => await ImportReviewedExclusionsAsync(options),
             "ingest-gb-wikipedia" => await IngestGbWikipediaAsync(options),
             "ingest-gb-local-geonames" => await IngestGbLocalGeoNamesAsync(options),
             "ingest-postal-codes-net" => await IngestPostalCodesNetAsync(options),
@@ -729,6 +731,22 @@ static async Task<int> RegisterCountryDatabasesAsync(
     return 0;
 }
 
+static async Task<int> ImportReviewedLocalitiesAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    await ReviewedLocalityImporter.ImportAsync(
+        GetConnectionString(options), RequireOption(options, "file"), CancellationToken.None);
+    return 0;
+}
+
+static async Task<int> ImportReviewedExclusionsAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    await ReviewedObservationExclusionImporter.ImportAsync(
+        GetConnectionString(options), RequireOption(options, "file"), CancellationToken.None);
+    return 0;
+}
+
 static async Task<int> IngestGbLocalGeoNamesAsync(IReadOnlyDictionary<string, string> options)
 {
     await new LocalGbGeoNamesIngestionService(GetConnectionString(options)).RunAsync(
@@ -1059,6 +1077,10 @@ static void PrintHelp()
            improve-global-quality [--countries US,CA] [--google-max-calls 12000]
                [--skip-wikidata] [--connection <connection-string>]
            register-country-databases --countries US,CA
+               [--connection <control-database-connection-string>]
+           import-reviewed-localities --file <reviewed-localities.json>
+               [--connection <control-database-connection-string>]
+           import-reviewed-exclusions --file <reviewed-observation-exclusions.json>
                [--connection <control-database-connection-string>]
            ingest-gb-wikipedia [--connection <connection-string>]
                [--cache <directory>] [--reuse-cache <existing-Wikipedia-cache>]

@@ -60,12 +60,14 @@ public sealed class GeoBoundariesStateIngestionService(
             index.Insert(boundary.Geometry.EnvelopeInternal, boundary);
         index.Build();
 
-        var resolutions = await ResolveAsync(
+        var (resolutions, coordinateCount) = await ResolveAsync(
             countryIso, index, cancellationToken);
-        if (resolutions.Count > 0)
-            await PublishAsync(
-                countryIso, sourcePage ?? apiUrl, license ?? "geoBoundaries terms",
-                resolutions, cancellationToken);
+        if (coordinateCount > 0 && resolutions.Count == 0)
+            throw new InvalidDataException(
+                $"No {countryIso} observation coordinates matched the boundary dataset.");
+        await PublishAsync(
+            countryIso, sourcePage ?? apiUrl, license ?? "geoBoundaries terms",
+            resolutions, cancellationToken);
         return (boundaries.Count, resolutions.Count);
     }
 
@@ -89,8 +91,10 @@ public sealed class GeoBoundariesStateIngestionService(
             var shapeName = properties.TryGetProperty("shapeName", out var name)
                 ? name.GetString()
                 : null;
-            var stateIso = Iso3166SubdivisionResolver.Default.Resolve(
-                countryIso, shapeIso ?? "", shapeName);
+            var shapeId = properties.TryGetProperty("shapeID", out var id)
+                ? id.GetString()
+                : null;
+            var stateIso = ResolveBoundaryState(countryIso, shapeIso, shapeName, shapeId);
             if (string.IsNullOrWhiteSpace(stateIso))
                 continue;
             var geometry = BuildGeometry(
@@ -101,6 +105,25 @@ public sealed class GeoBoundariesStateIngestionService(
                 result.Add(new Boundary(stateIso, geometry));
         }
         return result;
+    }
+
+    internal static string? ResolveBoundaryState(
+        string countryIso, string? shapeIso, string? shapeName, string? shapeId)
+    {
+        // geoBoundaries ARG-ADM1-28365195 swaps two labels and misspells La Rioja.
+        if (countryIso == "AR" && string.IsNullOrWhiteSpace(shapeIso))
+        {
+            var corrected = (shapeId, shapeName) switch
+            {
+                ("28365195B65402306678747", "Entre Rios") => "AR-B",
+                ("28365195B2662660213544", "Buenos Aires") => "AR-E",
+                ("28365195B72583408220290", "La Roja") => "AR-F",
+                _ => null
+            };
+            if (corrected is not null) return corrected;
+        }
+
+        return Iso3166SubdivisionResolver.Default.Resolve(countryIso, shapeIso, shapeName);
     }
 
     private static Geometry? BuildGeometry(
@@ -141,7 +164,7 @@ public sealed class GeoBoundariesStateIngestionService(
                 point[1].GetDouble()))
             .ToArray();
 
-    private async Task<List<StateResolution>> ResolveAsync(
+    private async Task<(List<StateResolution> Resolutions, int CoordinateCount)> ResolveAsync(
         string countryIso,
         STRtree<Boundary> index,
         CancellationToken cancellationToken)
@@ -150,25 +173,40 @@ public sealed class GeoBoundariesStateIngestionService(
         await connection.OpenAsync(cancellationToken);
         await using var command = new SqlCommand(
             """
-            SELECT PostalCodeNormalized, Latitude, Longitude
-            FROM
+            WITH ranked AS
             (
-                SELECT PostalCodeNormalized,
-                       MAX(Latitude) Latitude,
-                       MAX(Longitude) Longitude
-                FROM geo.PostalCodeObservation
-                WHERE CountryIso = @CountryIso
-                  AND Latitude IS NOT NULL
-                  AND Longitude IS NOT NULL
-                GROUP BY PostalCodeNormalized
-            ) point;
+                SELECT observation.PostalCodeNormalized,
+                       observation.Latitude, observation.Longitude,
+                       ROW_NUMBER() OVER
+                       (
+                           PARTITION BY observation.CountryIso, observation.PostalCodeNormalized
+                           ORDER BY source.Priority, observation.CoordinateAddressCount DESC,
+                                    observation.RetrievedAtUtc DESC, observation.City,
+                                    observation.ObservationId
+                       ) AS rowNumber
+                FROM geo.PostalCodeObservation AS observation
+                INNER JOIN ingest.DataSource AS source
+                    ON source.SourceId = observation.SourceId AND source.IsActive = 1
+                WHERE observation.CountryIso = @CountryIso
+                  AND NOT EXISTS
+                  (
+                      SELECT 1 FROM geo.PostalObservationExclusion AS exclusion
+                      WHERE exclusion.SourceId = observation.SourceId
+                        AND exclusion.SourceRecordKey = observation.SourceRecordKey
+                  )
+            )
+            SELECT PostalCodeNormalized, Latitude, Longitude
+            FROM ranked
+            WHERE rowNumber = 1 AND Latitude IS NOT NULL AND Longitude IS NOT NULL;
             """,
             connection);
         command.Parameters.Add("@CountryIso", SqlDbType.Char, 2).Value = countryIso;
         var result = new List<StateResolution>();
+        var coordinateCount = 0;
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken))
         {
+            coordinateCount++;
             var point = GeometryFactory.Default.CreatePoint(new Coordinate(
                 (double)reader.GetDecimal(2),
                 (double)reader.GetDecimal(1)));
@@ -179,7 +217,7 @@ public sealed class GeoBoundariesStateIngestionService(
                 result.Add(new StateResolution(
                     reader.GetString(0), match.StateIso));
         }
-        return result;
+        return (result, coordinateCount);
     }
 
     private async Task PublishAsync(
@@ -291,7 +329,11 @@ public sealed class GeoBoundariesStateIngestionService(
             (@CountryIso, source.PostalCodeNormalized, NULL, source.StateIso,
              NULL, NULL, N'geoboundaries-adm1', N'high', 80,
              N'{"method":"geoBoundaries point-in-polygon"}',
-             @SourceUrl, SYSUTCDATETIME());
+             @SourceUrl, SYSUTCDATETIME())
+        WHEN NOT MATCHED BY SOURCE
+             AND target.CountryIso = @CountryIso
+             AND target.SourceId = N'geoboundaries-adm1'
+        THEN DELETE;
         COMMIT TRANSACTION;
         """;
 

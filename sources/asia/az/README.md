@@ -96,6 +96,15 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `1001`: [Nizami Street](https://en.wikipedia.org/wiki/Nizami_Street) -> [Bakı](https://en.wikipedia.org/wiki/Nizami_Street); GeoNames place key `587084`.
+- `1004`: [Embassy of Hungary in Baku](http://www.wikidata.org/entity/Q67796350) -> [Bakı](https://www.wikidata.org/wiki/Q67796350); GeoNames place key `587084`.
+- `1005`: [Embassy of Belgium, Baku](http://www.wikidata.org/entity/Q104525019) -> [Bakı](https://www.wikidata.org/wiki/Q104525019); GeoNames place key `587084`.
+- `1007`: [Hilton Garden Inn Baku](http://www.wikidata.org/entity/Q131299896) -> [Bakı](https://www.wikidata.org/wiki/Q131299896); GeoNames place key `587084`.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AZ --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AZ;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -140,10 +149,10 @@ The final column is a deterministic completeness indicator generated from the di
 | AZ |  | 0400 | Aghjabadi | 40.052778 | 47.461389 | 587384 | 41200 |  | 🟡 |
 | AZ |  | 0800 | Balakan District | 41.716700 | 46.400000 |  | 97600 |  | 🟠 |
 | AZ |  | 0900 | Barda District | 40.366667 | 47.116667 |  | 153100 | +994 2020 | 🟡 |
-| AZ | AZ-BA | 1001 | Nizami Street | 40.372944 | 49.840395 |  |  |  | 🟡 |
-| AZ | AZ-BA | 1004 | Embassy of Hungary in Baku | 40.367083 | 49.835639 |  |  |  | 🟡 |
-| AZ |  | 1005 | Embassy of Belgium, Baku |  |  |  |  |  | 🔴 |
-| AZ |  | 1007 | Hilton Garden Inn Baku | 40.388450 | 49.840787 |  |  | +994 12 | 🟠 |
+| AZ | AZ-BA | 1001 | Bakı | 40.372944 | 49.840395 | 587084 | 2351300 |  | 🟢 |
+| AZ | AZ-BA | 1004 | Bakı | 40.367083 | 49.835639 | 587084 | 2351300 |  | 🟢 |
+| AZ | AZ-BA | 1005 | Bakı |  |  | 587084 | 2351300 |  | 🟡 |
+| AZ | AZ-BA | 1007 | Bakı | 40.388450 | 49.840787 | 587084 | 2351300 | +994 12 | 🟢 |
 
 ## Country navigation
 

@@ -13,6 +13,8 @@ public static class PostalCodeValidator
             && IsValidCanadianPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidDutchPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidLuxembourgPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidMoldovanPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidNigerianPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidFixedNumericPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidUsPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidArgentinePostalCode(record.CountryIso, record.PostalCodeNormalized)
@@ -65,20 +67,22 @@ public static class PostalCodeValidator
     {
         var expectedLength = countryIso switch
         {
-            "DK" or "NO" or "BG" or "ZA" or "CH" or "AU" or "HU" => 4,
+            "DK" or "NO" or "BG" or "ZA" or "CH" or "AU" or "HU" or "ET" or "CV" => 4,
             "PT" => 7,
             "RO" or "IN" or "RU" or "CO" or "BY" or "CN" or "KZ" or "PY" => 6,
             "SG" => 6,
             "JP" => 7,
             "KR" or "MX" or "PL" or "SE" or "ID" or "EE"
                 or "UA" or "ES" or "DE" or "IT" or "SK" or "TR" or "MY"
-                or "FI" or "DZ" => 5,
+                or "FI" or "DZ" or "BT" => 5,
+            "MG" => 3,
             "BR" => 8,
             _ => 0
         };
         return expectedLength == 0
             || (normalizedPostalCode.Length == expectedLength
-                && IsAsciiDigits(normalizedPostalCode));
+                && IsAsciiDigits(normalizedPostalCode)
+                && (countryIso != "ID" || normalizedPostalCode[0] != '0'));
     }
 
     private static bool IsValidLuxembourgPostalCode(
@@ -89,6 +93,14 @@ public static class PostalCodeValidator
             && normalizedPostalCode[0] == 'L'
             && IsAsciiDigits(normalizedPostalCode[1..]));
 
+    private static bool IsValidMoldovanPostalCode(
+        string countryIso, string normalizedPostalCode) =>
+        countryIso != "MD"
+        || (normalizedPostalCode.Length == 4 && IsAsciiDigits(normalizedPostalCode))
+        || (normalizedPostalCode.Length == 6
+            && normalizedPostalCode.StartsWith("MD", StringComparison.Ordinal)
+            && IsAsciiDigits(normalizedPostalCode[2..]));
+
     private static bool IsValidDutchPostalCode(
         string countryIso, string normalizedPostalCode) =>
         countryIso != "NL"
@@ -96,6 +108,17 @@ public static class PostalCodeValidator
         || (normalizedPostalCode.Length == 6
             && IsAsciiDigits(normalizedPostalCode[..4])
             && normalizedPostalCode[4..].All(char.IsAsciiLetter));
+
+    private static bool IsValidNigerianPostalCode(
+        string countryIso, string normalizedPostalCode) =>
+        countryIso != "NG"
+        || (normalizedPostalCode.Length == 6
+            && normalizedPostalCode[0] is >= '1' and <= '9'
+            && IsAsciiDigits(normalizedPostalCode))
+        || (normalizedPostalCode.Length == 11
+            && normalizedPostalCode[..2].All(char.IsAsciiLetterUpper)
+            && normalizedPostalCode[2..].All(character =>
+                char.IsAsciiLetterUpper(character) || char.IsAsciiDigit(character)));
 
     private static bool IsValidUsPostalCode(
         string countryIso, string normalizedPostalCode) =>

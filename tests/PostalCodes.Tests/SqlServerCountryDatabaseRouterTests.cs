@@ -1,5 +1,6 @@
 using FluentAssertions;
 using PostalCodes.SqlServer;
+using System.Reflection;
 
 namespace PostalCodes.Tests;
 
@@ -21,5 +22,73 @@ public sealed class SqlServerCountryDatabaseRouterTests
     {
         var action = () => SqlServerCountryDatabaseRouter.DatabaseNameForCountry(iso);
         action.Should().Throw<ArgumentException>();
+    }
+
+    [Fact]
+    public void GbViewKeepsRoyalMailAndDoogalAddressesAheadOfReviewedInstitution()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["GB"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain(
+            "COALESCE(royalMail.SuburbOrAddress, observation.SuburbOrAddress, doogal.Road,");
+        sql.Should().Contain(
+            "WHEN royalMail.SuburbOrAddress IS NULL AND doogal.Road IS NULL AND observation.SuburbOrAddress IS NULL");
+    }
+
+    [Fact]
+    public void CountryViewUsesOnlyNonExcludedObservations()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["ET"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain("FROM geo.PostalObservationExclusion AS exclusion");
+        sql.Should().Contain("exclusion.SourceRecordKey = observation.SourceRecordKey");
+        sql.Should().Contain("FROM validPostalObservations AS alternative");
+        sql.Should().Contain("INNER JOIN validPostalObservations AS rankedObservation");
+        sql.Should().Contain("excludedObservation.SourceUrl = candidate.SourceUrl");
+        sql.Should().Contain("excludedObservation.PostalCodeNormalized = candidate.PostalCodeNormalized");
+    }
+
+    [Fact]
+    public void ReviewedLocalityDoesNotDuplicateCityAsAddress()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["ET"]).Should().BeOfType<string>().Subject;
+
+        sql.Split("AND observation.City <> primaryCity.City").Should().HaveCount(3);
+    }
+
+    [Fact]
+    public void ReviewedLocalityCanSuppressStateAndRetainItsOwnPopulation()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["ET"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain("WHEN primaryCity.SuppressState = N'true' THEN NULL");
+        sql.Should().Contain("AND primaryCity.UseObservationPopulation = N'true'");
+        sql.Should().Contain("THEN observation.Population");
+        sql.Should().Contain("THEN observation.SourceUrl ELSE primaryCity.PopulationSourceUrl");
+    }
+
+    [Fact]
+    public void CountryViewFiltersNigeriaPostalShapesWithBinaryLetterRanges()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["NG"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain("CountryIso <> N'NG'");
+        sql.Should().Contain("PostalCodeNormalized LIKE N'[1-9][0-9][0-9][0-9][0-9][0-9]'");
+        sql.Should().Contain("PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE");
     }
 }

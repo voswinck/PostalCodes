@@ -75,7 +75,7 @@ GN CC BY
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **93**
 - Statistical/reference places: **335**
-- Ranked leading-city candidates: **4270**
+- Ranked leading-city candidates: **4273**
 - Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
@@ -95,6 +95,18 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `00621`: [Trademark Hotel](http://www.wikidata.org/entity/Q135652184) -> [Nairobi](https://www.trademark-hotel.com/contact/); GeoNames place key `184745`.
+- `80302`: [Mpeketoni secondary school](http://www.wikidata.org/entity/Q136644439) -> [Mpeketoni](https://www.wikidata.org/wiki/Q136644439); GeoNames place key `10340477`.
+- `00200`: [Institute of Advanced Technology](http://www.wikidata.org/entity/Q141783208) -> [Nairobi](https://www.wikidata.org/wiki/Q141783208); GeoNames place key `184745`.
+
+#### Outstanding postal evidence
+
+- For `80302`, the school observation is in Mpeketoni, Lamu County, while a GeoNames postal observation names Taveta. The postcode-to-place association needs independent verification.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country KE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_KE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -136,7 +148,7 @@ The final column is a deterministic completeness indicator generated from the di
 | KE | KE-30 | 00100 | Nairobi | -1.286389 | 36.817222 | 184745 | 4397073 | +254 2 | 🟢 |
 | KE | KE-30 | 00101 | Pumwani | -1.261500 | 36.790300 | 181501 | 29616 | +254 2 | 🟢 |
 | KE | KE-30 | 00102 | Nairobi | -1.261500 | 36.790300 | 184745 | 4397073 | +254 2 | 🟢 |
-| KE | KE-30 | 00200 | Institute of Advanced Technology | -1.282340 | 36.815740 |  |  | +254 2 | 🟡 |
+| KE | KE-30 | 00200 | Nairobi | -1.282340 | 36.815740 | 184745 | 4397073 | +254 2 | 🟢 |
 | KE | KE-10 | 00202 | Nairobi | -1.595000 | 36.650600 | 184745 | 4397073 | +254 | 🟢 |
 | KE | KE-22 | 00204 | Athi River | -1.456300 | 36.978300 | 200787 | 81302 | +254 | 🟢 |
 | KE | KE-10 | 00205 | Magadi | -1.901200 | 36.287000 | 188408 | 14529 | +254 | 🟢 |

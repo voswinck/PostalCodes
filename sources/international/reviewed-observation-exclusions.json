@@ -1,0 +1,38 @@
+[
+  {
+    "country": "CA",
+    "postalCode": "B3J1G9",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Lord Nelson Hotel",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Lord_Nelson_Hotel_(Halifax,_Nova_Scotia)",
+    "reason": "The hotel's official current address uses B3J 2L2, conflicting with this Wikidata postcode claim; this observation is excluded pending verification, not the postcode itself.",
+    "evidenceSourceUrl": "https://lordnelsonhotel.ca/contact/"
+  },
+  {
+    "country": "CA",
+    "postalCode": "E1W0E1",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Albert Hotel",
+    "sourceUrl": "http://www.wikidata.org/entity/Q2967826",
+    "reason": "The Wikidata entity conflates the Canadian hotel with the Belgian Château Charle-Albert, including Belgian coordinates; this observation is excluded pending correction, not the postcode itself.",
+    "evidenceSourceUrl": "https://fr.wikipedia.org/wiki/Ch%C3%A2teau_Charle-Albert"
+  },
+  {
+    "country": "ID",
+    "postalCode": "10110",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Amaris Hotel Pancoran Jakarta",
+    "sourceUrl": "http://www.wikidata.org/entity/Q111138662",
+    "reason": "The hotel has competing Wikidata postcode claims 10110 and 12780, and its Pancoran address conflicts with the GeoNames Gambir observation for 10110; this hotel observation is excluded pending verification, not the postcode.",
+    "evidenceSourceUrl": "https://www.wikidata.org/wiki/Q111138662"
+  },
+  {
+    "country": "ET",
+    "postalCode": "1888",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Adama Science and Technology University",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Adama_Science_and_Technology_University",
+    "reason": "The university identifies 1888 as its PO box, not a postal code.",
+    "evidenceSourceUrl": "https://portal.astu.edu.et/pages/contact"
+  }
+]

@@ -10,6 +10,8 @@ $inventoryPath = Join-Path $root "sources\international\country-inventory.csv"
 $statusPath = Join-Path $root "sources\international\implementation-status.csv"
 $inventory = Import-Csv -LiteralPath $inventoryPath
 $orderedInventory = $inventory | Sort-Object Iso
+$reviewedLocalities = Get-Content -LiteralPath (Join-Path $root "sources\international\reviewed-localities.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+$reviewedExclusions = Get-Content -LiteralPath (Join-Path $root "sources\international\reviewed-observation-exclusions.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $qualityGreen = [char]::ConvertFromUtf32(0x1F7E2)
 $qualityYellow = [char]::ConvertFromUtf32(0x1F7E1)
 $qualityOrange = [char]::ConvertFromUtf32(0x1F7E0)
@@ -27,7 +29,8 @@ $postalFormatDocumentation = @{
     PL = @{ Format = "five numeric digits (written NN-NNN)"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Poland" }
     SE = @{ Format = "five numeric digits (written NNN NN)"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Sweden" }
     BR = @{ Format = "eight numeric digits (written NNNNN-NNN)"; Reference = "https://en.wikipedia.org/wiki/C%C3%B3digo_de_Endere%C3%A7amento_Postal" }
-    ID = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Indonesia" }
+    ID = @{ Format = "five numeric digits beginning with 1-9"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Indonesia" }
+    NG = @{ Format = "legacy six numeric digits beginning with 1-9, or 11 alphanumeric characters beginning with two state letters"; Reference = "https://postcode.gov.ng/" }
     ES = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Spain" }
     DE = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Germany" }
     NO = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Norway" }
@@ -44,6 +47,11 @@ $postalFormatDocumentation = @{
     TR = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Turkey" }
     AU = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postcodes_in_Australia" }
     HU = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Hungary" }
+    ET = @{ Format = "four numeric digits; the listed system is trial use for Addis Ababa, and shape alone does not distinguish PO boxes"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
+    CV = @{ Format = "four numeric digits"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
+    BT = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Bhutan" }
+    MG = @{ Format = "three numeric digits"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
+    MD = @{ Format = "four numeric digits, optionally prefixed by MD"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Moldova" }
     PY = @{ Format = "six numeric digits (introduced in 2018)"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
     KZ = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Kazakhstan" }
     MY = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Malaysia" }
@@ -503,6 +511,25 @@ WHERE CountryIso = N'PT'
 
 "@
     }
+    $countryReviews = @($reviewedLocalities | Where-Object { $_.country -eq $iso })
+    if ($countryReviews.Count -gt 0) {
+        $researchBlock += "`n#### Reviewed institution and locality matches`n`n"
+        $researchBlock += "These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.`n`n"
+        foreach ($review in $countryReviews) {
+            $localityName = if ($review.displayLocality) { $review.displayLocality } else { $review.locality }
+            $researchBlock += "- ``$($review.postalCode)``: [$($review.sourceCity)]($($review.sourceUrl)) -> [$localityName]($($review.localityReference)); GeoNames place key ``$($review.statKey)``.`n"
+        }
+        $researchBlock += "`n"
+    }
+    $countryExclusions = @($reviewedExclusions | Where-Object { $_.country -eq $iso })
+    if ($countryExclusions.Count -gt 0) {
+        $researchBlock += "`n#### Reviewed observation exclusions`n`n"
+        $researchBlock += "These source observations are retained for audit but excluded from the canonical view.`n`n"
+        foreach ($exclusion in $countryExclusions) {
+            $researchBlock += "- ``$($exclusion.postalCode)``: $($exclusion.reason) [Evidence]($($exclusion.evidenceSourceUrl)).`n"
+        }
+        $researchBlock += "`n"
+    }
     if ($postalFormatDocumentation.ContainsKey($iso)) {
         $formatDocumentation = $postalFormatDocumentation[$iso]
         $researchBlock += @"
@@ -511,6 +538,71 @@ WHERE CountryIso = N'PT'
 
 - The retained normalized format is **$($formatDocumentation.Format)** ([format reference]($($formatDocumentation.Reference))).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+"@
+    }
+    if ($iso -eq "AR") {
+        $researchBlock += @"
+
+#### Boundary source correction
+
+- In [geoBoundaries ARG-ADM1-28365195](https://www.geoboundaries.org/api/current/gbOpen/ARG/ADM1/), the Buenos Aires Province and Entre Ríos polygon labels are swapped, and La Rioja is labelled ``La Roja``. The importer corrects only the identified features when their original labels and missing ISO codes match; other versions retain their own labels.
+- Province resolution uses both coordinates from the same highest-priority non-excluded observation. Reprocessing replaces stale derived geoBoundaries resolutions without deleting source observations.
+- Boundary-based state assignments remain provisional: some conflict with the province indicated by a letter-prefixed postcode, including Buenos Aires Province localities assigned to the autonomous city. Do not treat either signal alone as definitive; compare an authoritative boundary and postal directory before changing those records.
+- Argentina's [Georef location API](https://apis.datos.gob.ar/georef/api/ubicacion?lat=-34.5202&lon=-58.5522) identifies the San Isidro example as Buenos Aires Province, and the [IGN GIS layers page](https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG) offers a province polygon WFS. Its full download timed out during this review; licence and ingestion still need verification.
+
+"@
+    }
+    if ($iso -eq "ET") {
+        $researchBlock += @"
+
+#### Outstanding locality and postal evidence
+
+- The Harar locality and ``ET-HA`` region are reviewed, but ``3200`` still needs independent verification as a postal code rather than a PO box.
+- The accreditation listings call ``2165`` and ``4787`` postal addresses, not explicitly postal codes. Their laboratory localities are reviewed, but the code claims remain unverified.
+- [Wolaita Sodo](https://en.wikipedia.org/wiki/Sodo) (``4620``) is in South Ethiopia, not Oromia. Its state is left empty pending a current ISO code, and its postal-code claim remains unverified. The retained source population of 512,498 is described as exceeded in 2024, not a precise current count.
+
+"@
+    }
+    if ($iso -eq "KE") {
+        $researchBlock += @"
+
+#### Outstanding postal evidence
+
+- For ``80302``, the school observation is in Mpeketoni, Lamu County, while a GeoNames postal observation names Taveta. The postcode-to-place association needs independent verification.
+
+"@
+    }
+    if ($iso -eq "ID") {
+        $researchBlock += @"
+
+#### Statistical geography
+
+- The reviewed Jakarta GeoNames population describes Jakarta as a whole, not the smaller Central Jakarta administrative city or a postcode area.
+- ``10210`` still exposes a securities company as City; its specific postcode-to-locality association needs independent verification.
+
+"@
+    }
+    if ($iso -eq "NG") {
+        $researchBlock += @"
+
+#### Postal-code evidence limitations
+
+- The six-digit system is retained for historical observations even though Nigeria launched its 11-character digital system on 1 October 2026 ([NIPOST](https://postcode.gov.ng/); [six-digit system](https://en.wikipedia.org/wiki/Postal_codes_in_Nigeria)).
+- The digital-code test is deliberately broad: its shape does not verify the state letters, remaining positions, assignment, or an observation's locality. No NIPOST digital postcodes have been independently imported.
+- Wikidata institution postcode claims require independent verification; a plausible shape alone does not establish that a postcode is assigned to the institution.
+- Some canonical cities still identify establishments or streets rather than localities; their postcode-to-locality associations require review before correction.
+- Achievers University has conflicting Wikidata claims ``341102`` and ``341104`` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)); independent postcode evidence is needed.
+- The stored [Abubakar Tafawa Balewa University Laboratory](https://www.wikidata.org/wiki/Q109667349) observation says ``740211``, while Wikidata now claims ``740272`` and cites an address containing ``740101``; this discrepancy needs investigation.
+
+"@
+    }
+    if ($iso -eq "MD") {
+        $researchBlock += @"
+
+#### Outstanding normalization
+
+- Prefixed and unprefixed forms of the same four-digit postcode can still appear as separate canonical keys.
 
 "@
     }

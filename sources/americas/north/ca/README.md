@@ -109,10 +109,29 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - The area-code CSV and JSON each contain 675 rows. CSV was selected because the JSON file contains mojibake in Quebec/Cote names.
 - The dedolist postal file yielded 35,131 de-duplicated six-character candidates; 35,125 passed strict national format validation, and six were rejected.
 - The dedolist postal adapter is ingested as a primary observation source so its validated postal codes participate in the canonical view.
-- The refreshed canonical view has 39635 codes, StateIso on 39635, local area codes on 31975, StatKeys on 27595, and population on 2007.
+- The refreshed canonical view has 39633 codes, StateIso on 39633, local area codes on 31974, StatKeys on 27601, and population on 2013.
 - The user-provided official 2021 CBF archives were ingested directly: provinces/territories, census subdivisions, population centres, FSAs and dissemination areas.
 - Statistics Canada's page still protects automated direct downloads with Cloudflare, but the supplied official archives avoided scraping or token reuse and provided the intended machine-readable source.
 - The canonical view only exposes six-character Canadian postal codes matching the national letter-digit pattern ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Canada#Format)); malformed source observations remain available for audit.
+
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `B2G2W5`: [Angus L. Macdonald Library](http://www.wikidata.org/entity/Q123196191) -> [Antigonish](https://www.wikidata.org/wiki/Q123196191); GeoNames place key `5886182`.
+- `B2N1X5`: [Little White Schoolhouse Museum](http://www.wikidata.org/entity/Q136913354) -> [Truro](https://novascotia.com/listing/little-white-schoolhouse-museum/); GeoNames place key `6169587`.
+- `B3J2T9`: [Natural Sciences Library](http://www.wikidata.org/entity/Q136881698) -> [Halifax](https://www.wikidata.org/wiki/Q136881698); GeoNames place key `6324729`.
+- `B4P2R6`: [Acadia University Performing Arts](http://www.wikidata.org/entity/Q129448446) -> [Wolfville](https://www.wikidata.org/wiki/Q129448446); GeoNames place key `6183858`.
+- `E2A1B5`: [Bathurst Public Library](http://www.wikidata.org/entity/Q140393012) -> [Bathurst](https://www.wikidata.org/wiki/Q140393012); GeoNames place key `6696259`.
+- `E3N2J6`: [Campbellton Centennial Library](http://www.wikidata.org/entity/Q140394084) -> [Campbellton](https://www.wikidata.org/wiki/Q140394084); GeoNames place key `6696258`.
+
+#### Reviewed observation exclusions
+
+These source observations are retained for audit but excluded from the canonical view.
+
+- `B3J1G9`: The hotel's official current address uses B3J 2L2, conflicting with this Wikidata postcode claim; this observation is excluded pending verification, not the postcode itself. [Evidence](https://lordnelsonhotel.ca/contact/).
+- `E1W0E1`: The Wikidata entity conflates the Canadian hotel with the Belgian Château Charle-Albert, including Belgian coordinates; this observation is excluded pending correction, not the postcode itself. [Evidence](https://fr.wikipedia.org/wiki/Ch%C3%A2teau_Charle-Albert).
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country CA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_CA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

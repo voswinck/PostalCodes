@@ -97,10 +97,45 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [WorldPop population grids](https://www.worldpop.org/) - dataset-specific terms
 - [geoBoundaries Americas](https://www.geoboundaries.org/) - open boundary dataset
 
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `C1022AAB`: [Salón Imperio del Hotel Savoy](http://www.wikidata.org/entity/Q56826729) -> [Buenos Aires](https://www.wikidata.org/wiki/Q56826729); GeoNames place key `3435910`.
+- `C1129AAA`: [Bar del Alvear Palace Hotel](http://www.wikidata.org/entity/Q56826349) -> [Buenos Aires](https://www.wikidata.org/wiki/Q56826349); GeoNames place key `3435910`.
+- `C1426BMC`: [Embassy of Germany, Buenos Aires](http://www.wikidata.org/entity/Q58270639) -> [Buenos Aires](https://www.wikidata.org/wiki/Q58270639); GeoNames place key `3435910`.
+- `C1042`: [Museo Beatle](http://www.wikidata.org/entity/Q30084628) -> [Buenos Aires](https://www.wikidata.org/wiki/Q30084628); GeoNames place key `3435910`.
+- `C1042AAP`: [Museo Beatle](http://www.wikidata.org/entity/Q30084628) -> [Buenos Aires](https://www.wikidata.org/wiki/Q30084628); GeoNames place key `3435910`.
+- `C1058AAJ`: [Museo de Informática de la República Argentina](http://www.wikidata.org/entity/Q16609930) -> [Buenos Aires](https://www.wikidata.org/wiki/Q16609930); GeoNames place key `3435910`.
+- `C1065`: [Buenos Aires Museo](http://www.wikidata.org/entity/Q2835568) -> [Buenos Aires](https://www.wikidata.org/wiki/Q2835568); GeoNames place key `3435910`.
+- `C1065AAA`: [Buenos Aires Museo](http://www.wikidata.org/entity/Q2835568) -> [Buenos Aires](https://www.wikidata.org/wiki/Q2835568); GeoNames place key `3435910`.
+- `C1104AJN`: [Iser Museo](http://www.wikidata.org/entity/Q84515711) -> [Buenos Aires](https://www.wikidata.org/wiki/Q84515711); GeoNames place key `3435910`.
+- `C1147AAO`: [Museo de Arte Contemporáneo Buenos Aires](https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_of_Buenos_Aires) -> [Buenos Aires](https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_of_Buenos_Aires); GeoNames place key `3435910`.
+- `C1215ACM`: [Museo Carlos Gardel, Buenos Aires](http://www.wikidata.org/entity/Q21480852) -> [Buenos Aires](https://www.wikidata.org/wiki/Q21480852); GeoNames place key `3435910`.
+- `C1405ALD`: [Museo de Esculturas Luis Perlotti](http://www.wikidata.org/entity/Q21573457) -> [Buenos Aires](https://www.wikidata.org/wiki/Q21573457); GeoNames place key `3435910`.
+- `C1425ASC`: [Museo del Libro y de la Lengua Horacio González](http://www.wikidata.org/entity/Q20639610) -> [Buenos Aires](https://www.wikidata.org/wiki/Q20639610); GeoNames place key `3435910`.
+- `C1431AQG`: [Museo Histórico Cornelio de Saavedra](http://www.wikidata.org/entity/Q9046839) -> [Buenos Aires](https://www.wikidata.org/wiki/Q9046839); GeoNames place key `3435910`.
+- `A4400EFB`: [Museo de Arte Contemporáneo de Salta](http://www.wikidata.org/entity/Q6033843) -> [Salta](https://www.wikidata.org/wiki/Q6033843); GeoNames place key `3838233`.
+- `B1648DVN`: [museo en Tigre, Buenos Aires, Argentina](http://www.wikidata.org/entity/Q60829976) -> [Tigre](https://www.wikidata.org/wiki/Q60829976); GeoNames place key `3427761`.
+- `B1900AVK`: [Museo de Bellas Artes](http://www.wikidata.org/entity/Q18416994) -> [La Plata](https://www.wikidata.org/wiki/Q18416994); GeoNames place key `3432043`.
+- `B7600HJB`: [Museo Municipal de Ciencias Naturales Lorenzo Scaglia](http://www.wikidata.org/entity/Q84504617) -> [Mar del Plata](https://www.wikidata.org/wiki/Q84504617); GeoNames place key `3430863`.
+- `B7635`: [Museo de Ciencias Naturales Gesué Pedro Noseda](http://www.wikidata.org/entity/Q84504862) -> [Lobería](https://www.wikidata.org/wiki/Q84504862); GeoNames place key `3431321`.
+- `B7635BWC`: [Museo de Ciencias Naturales Gesué Pedro Noseda](http://www.wikidata.org/entity/Q84504862) -> [Lobería](https://www.wikidata.org/wiki/Q84504862); GeoNames place key `3431321`.
+- `B8000`: [Museo de Arte Contemporáneo de Bahía Blanca](http://www.wikidata.org/entity/Q18221293) -> [Bahía Blanca](https://www.wikidata.org/wiki/Q18221293); GeoNames place key `3865086`.
+- `B8000HQJ`: [Museo de Arte Contemporáneo de Bahía Blanca](http://www.wikidata.org/entity/Q18221293) -> [Bahía Blanca](https://www.wikidata.org/wiki/Q18221293); GeoNames place key `3865086`.
+
 #### Current postal-code format validation
 
 - The retained normalized format is **NNNN, ANNNN, or ANNNNAAA; the four-digit base remains in use** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Argentina)).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Boundary source correction
+
+- In [geoBoundaries ARG-ADM1-28365195](https://www.geoboundaries.org/api/current/gbOpen/ARG/ADM1/), the Buenos Aires Province and Entre Ríos polygon labels are swapped, and La Rioja is labelled `La Roja`. The importer corrects only the identified features when their original labels and missing ISO codes match; other versions retain their own labels.
+- Province resolution uses both coordinates from the same highest-priority non-excluded observation. Reprocessing replaces stale derived geoBoundaries resolutions without deleting source observations.
+- The refreshed local snapshot contains 4,852 geoBoundaries postcode-state resolutions; this is not an authoritative postcode-to-province directory.
+- Boundary-based state assignments remain provisional: some conflict with the province indicated by a letter-prefixed postcode, including Buenos Aires Province localities assigned to the autonomous city. Do not treat either signal alone as definitive; compare an authoritative boundary and postal directory before changing those records.
+- Argentina's [Georef location API](https://apis.datos.gob.ar/georef/api/ubicacion?lat=-34.5202&lon=-58.5522) identifies the San Isidro example as Buenos Aires Province, and the [IGN GIS layers page](https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG) offers a province polygon WFS. Its full download timed out during this review; licence and ingestion still need verification.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AR --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AR;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

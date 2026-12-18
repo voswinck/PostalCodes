@@ -75,7 +75,7 @@ unknown
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **3**
 - Statistical/reference places: **252**
-- Ranked leading-city candidates: **28**
+- Ranked leading-city candidates: **31**
 - Legacy country-specific DB objects: **0**
 - Persisted sources: geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal
 - Persistence status: persisted
@@ -95,6 +95,33 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `4620`: [Wolaita Sodo](https://en.wikipedia.org/wiki/Sodo) -> [Wolaita Sodo](https://en.wikipedia.org/wiki/Sodo); GeoNames place key `7910079`.
+- `2165`: [Federal Police Commission Referral Hospital Laboratory](http://www.wikidata.org/entity/Q140987769) -> [Addis Ababa](https://eas-eth.org/federal-police-commission-referral-hospital-laboratory/); GeoNames place key `344979`.
+- `4787`: [Hema Advanced Diagnostic Laboratory](http://www.wikidata.org/entity/Q141000227) -> [Addis Ababa](https://eas-eth.org/hema-advanced-diagnostic-laboratory/); GeoNames place key `344979`.
+- `3200`: [Harar](https://en.wikipedia.org/wiki/Harar) -> [Harar](https://en.wikipedia.org/wiki/Harar); GeoNames place key `335035`.
+- `1888`: [Adama Science and Technology University](https://en.wikipedia.org/wiki/Adama_Science_and_Technology_University) -> [Nazrēt](https://en.wikipedia.org/wiki/Adama); GeoNames place key `330186`.
+
+#### Reviewed observation exclusions
+
+These source observations are retained for audit but excluded from the canonical view.
+
+- `1888`: The university identifies 1888 as its PO box, not a postal code. [Evidence](https://portal.astu.edu.et/pages/contact).
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four numeric digits; the listed system is trial use for Addis Ababa, and shape alone does not distinguish PO boxes** ([format reference](https://en.wikipedia.org/wiki/List_of_postal_codes)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Outstanding locality and postal evidence
+
+- The Harar locality and `ET-HA` region are reviewed, but `3200` still needs independent verification as a postal code rather than a PO box.
+- The accreditation listings call `2165` and `4787` postal addresses, not explicitly postal codes. Their laboratory localities are reviewed, but the code claims remain unverified.
+- [Wolaita Sodo](https://en.wikipedia.org/wiki/Sodo) (`4620`) is in South Ethiopia, not Oromia. Its state is left empty pending a current ISO code, and its postal-code claim remains unverified. The retained source population of 512,498 is described as exceeded in 2024, not a precise current count.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country ET --connection "Server=.\SQLEXPRESS;Database=PostalCodes_ET;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -132,16 +159,14 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| ET |  | 050 | Shegaw Motta General Hospital Laboratory |  |  |  |  |  | 🔴 |
-| ET |  | 061 | Bishoftu Hospital Laboratory |  |  |  |  |  | 🔴 |
 | ET | ET-AA | 1164 | Addis Ababa | 8.991062 | 38.792810 | 344979 | 3860000 | +251 115 | 🟢 |
 | ET | ET-AA | 1165 | Addis Ababa | 9.035833 | 38.752500 | 344979 | 3860000 | +251 115 | 🟢 |
-| ET |  | 138 | Wolaita Sodo University Teaching Referral Hospital Laboratory |  |  |  |  |  | 🔴 |
-| ET | ET-OR | 1888 | Adama Science and Technology University | 8.564474 | 39.292080 |  |  |  | 🟡 |
-| ET | ET-TI | 20 | Ādīgrat | 14.277778 | 39.461111 | 345149 | 121800 |  | 🟢 |
-| ET | ET-AA | 2165 | Federal Police Commission Referral Hospital Laboratory |  |  |  |  |  | 🟠 |
-| ET | ET-SO | 3200 | Harar | 9.311111 | 42.127778 |  | 157000 |  | 🟡 |
-| ET |  | 37DEBREMARKOS | Debre Markos Comprehensive Specialized Hospital Laboratory |  |  |  |  |  | 🔴 |
+| ET | ET-AA | 2165 | Addis Ababa |  |  | 344979 | 3860000 |  | 🟡 |
+| ET | ET-HA | 3200 | Harar | 9.311111 | 42.127778 | 335035 | 157000 |  | 🟢 |
+| ET |  | 4620 | Wolaita Sodo | 6.860000 | 37.760000 | 7910079 | 512498 |  | 🟡 |
+| ET | ET-AA | 4787 | Addis Ababa | 9.021896 | 38.837754 | 344979 | 3860000 |  | 🟢 |
+| ET | ET-AM | 6000 | Bahir Dar | 11.585000 | 37.390000 |  | 243300 |  | 🟡 |
+| ET | ET-AM | 6200 | Gonder | 12.600000 | 37.466667 | 336014 | 466000 |  | 🟢 |
 
 ## Country navigation
 

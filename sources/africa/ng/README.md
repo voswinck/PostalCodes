@@ -105,6 +105,33 @@ The following resources were checked as the per-country discovery ceiling (maxim
 
 Commands are reconstructed from persisted source IDs. Sources with no machine-readable result remain research attempts rather than invented data in `PostalCodes_NG`.
 
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `200005`: [University of Ibadan](https://en.wikipedia.org/wiki/University_of_Ibadan) -> [Ibadan](https://en.wikipedia.org/wiki/University_of_Ibadan); GeoNames place key `2339354`.
+- `200255`: [Lead City University](https://en.wikipedia.org/wiki/Lead_City_University) -> [Ibadan](https://en.wikipedia.org/wiki/Lead_City_University); GeoNames place key `2339354`.
+- `211271`: [Ajayi Crowther University](https://en.wikipedia.org/wiki/Ajayi_Crowther_University) -> [Oyo](https://www.wikidata.org/wiki/Q4699675); GeoNames place key `2325200`.
+- `200212`: [Premier Hotel](https://en.wikipedia.org/wiki/Premier_Hotel) -> [Ibadan](https://en.wikipedia.org/wiki/Premier_Hotel); GeoNames place key `2339354`.
+- `200261`: [First Technical University](http://www.wikidata.org/entity/Q90821503) -> [Ibadan](https://www.wikidata.org/wiki/Q90821503); GeoNames place key `2339354`.
+- `340252`: [Federal University of Technology Akure](https://en.wikipedia.org/wiki/Federal_University_of_Technology_Akure) -> [Akure](https://en.wikipedia.org/wiki/Federal_University_of_Technology_Akure); GeoNames place key `2350841`.
+- `700271`: [Bayero University Guest house](http://www.wikidata.org/entity/Q118724754) -> [Kano](https://www.wikidata.org/wiki/Q118724754); GeoNames place key `2335204`.
+
+#### Current postal-code format validation
+
+- The retained normalized formats are **legacy six numeric digits beginning with 1-9, or 11 alphanumeric characters beginning with two state letters** ([NIPOST](https://postcode.gov.ng/); [six-digit system](https://en.wikipedia.org/wiki/Postal_codes_in_Nigeria)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+- After filtering, 1,209 canonical keys remain from 1,609 raw observations; format compliance alone is not proof of assignment.
+
+#### Postal-code evidence limitations
+
+- The six-digit system is retained for historical observations even though Nigeria launched its 11-character digital system on 1 October 2026.
+- The digital-code test is deliberately broad: its shape does not verify the state letters, remaining positions, assignment, or an observation's locality. No NIPOST digital postcodes have been independently imported.
+- Wikidata institution postcode claims require independent verification; a plausible shape alone does not establish that a postcode is assigned to the institution.
+- Some canonical cities still identify establishments or streets rather than localities; their postcode-to-locality associations require review before correction.
+- Achievers University has conflicting Wikidata claims `341102` and `341104` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)); independent postcode evidence is needed.
+- The stored [Abubakar Tafawa Balewa University Laboratory](https://www.wikidata.org/wiki/Q109667349) observation says `740211`, while Wikidata now claims `740272` and cites an address containing `740101`; this discrepancy needs investigation.
+
 ## Implementation record
 
 - Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-places,libphonenumber-geocoding,wikidata-postal.
@@ -132,16 +159,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| NG | NG-ZA | 000234 | Mareri foundation | 12.177587 | 6.662765 |  |  |  | 🟡 |
-| NG | NG-SO | 000333 | Kara, Wood Market Sokoto | 13.062759 | 5.227416 |  |  |  | 🟡 |
-| NG | NG-JI | 002 | Chakwama | 12.079020 | 9.623024 | 12129605 | 200000 |  | 🟢 |
-| NG | NG-KD | 008241 | Cart & Carry Supermarket | 10.500324 | 7.444505 |  |  | +234 2062 | 🟡 |
-| NG | NG-AB | 01021110018 | Eziukwu Primary Health Centre | 5.100900 | 7.373350 |  |  |  | 🟡 |
-| NG | NG-AB | 01021220030 | Aba | 5.107727 | 7.362122 | 2353151 | 1160000 | +234 2082 | 🟢 |
-| NG | NG-AD | 02010101 | Shebore Primary School |  |  |  |  |  | 🟠 |
-| NG | NG-AD | 02031110069 | Buwangal Primary Health Clinic | 9.200000 | 12.430000 |  |  |  | 🟡 |
-| NG | NG-AD | 02111110047 | Wuro-Ladde Primary Health Care Center | 9.891630 | 13.204240 |  |  |  | 🟡 |
-| NG | NG-AD | 02131110001 | Bazza Town Primary Health Care Center | 10.571130 | 13.326390 |  |  |  | 🟡 |
+| NG | NG-ED | 100000 | Omi Rooftop Benin | 6.293915 | 5.613735 |  |  |  | 🟡 |
+| NG | NG-LA | 100001 | Lagos Mainland | 6.505900 | 3.378100 |  | 317980 |  | 🟡 |
+| NG | NG-LA | 100011 | Ebute Ikorodu | 6.623217 | 3.573794 | 2344082 | 535619 |  | 🟢 |
+| NG | NG-LA | 100213 | Shomolu | 6.532254 | 3.391711 | 2323090 | 154390 | +234 201 | 🟢 |
+| NG | NG-OG | 100214 | Bato Chemical Laboratories Limited | 6.648201 | 3.401275 |  |  |  | 🟡 |
+| NG | NG-LA | 100218 | Lagos | 6.513742 | 3.383820 | 2332459 | 15388000 | +234 201 | 🟢 |
+| NG | NG-LA | 100225 | Abibuoko Street |  |  |  |  |  | 🟠 |
+| NG | NG-LA | 100231 | Shomolu | 6.539200 | 3.384200 |  | 402992 |  | 🟡 |
+| NG | NG-LA | 100232 | Narrative Landscape Press | 6.553409 | 3.367811 |  |  |  | 🟡 |
+| NG | NG-LA | 100234 | Shomolu | 6.552560 | 3.387100 | 2323090 | 154390 | +234 201 | 🟢 |
 
 ## Country navigation
 
