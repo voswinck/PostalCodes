@@ -96,6 +96,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Kandahar-area postal evidence
+
+- The Wikidata observation for `8301` describes [a specific place](https://www.wikidata.org/wiki/Q125404505), not a city. Its [Pashto Wikipedia article](https://ps.wikipedia.org/w/index.php?oldid=316670) places it between Kandahar and Baba Sahib in Arghandab district. The article's location infobox draws on Wikidata, so it is not independent confirmation of that claim.
+- The [Kandahar article](https://en.wikipedia.org/w/index.php?oldid=1391790510) lists `38XX`, which differs from `8301`; this alone does not establish the correct code for the specific place. Verify the postal association and locality against an authoritative directory before changing it. The displayed GeoNames population of 523,300 is an undated estimate for Kandahar, not the postcode or the specific place.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AF;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

@@ -11,7 +11,7 @@ namespace PostalCodes.SqlServer;
 /// <summary>Discovers multilingual Wikipedia evidence for existing locality candidates.</summary>
 public sealed class WikipediaLocalityDiscoveryScanner(HttpClient httpClient, string connectionString)
 {
-    private const int DiscoveryVersion = 4;
+    private const int DiscoveryVersion = 5;
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private readonly WikipediaArticleReviewScanner articles = new(httpClient, connectionString);
 
@@ -220,7 +220,15 @@ public sealed class WikipediaLocalityDiscoveryScanner(HttpClient httpClient, str
         {
             if (new RegionInfo(culture.Name).TwoLetterISORegionName == country
                 && Regex.IsMatch(culture.TwoLetterISOLanguageName, @"\A[a-z]{2,3}\z"))
-                languages.Add(culture.TwoLetterISOLanguageName);
+            {
+                var language = culture.TwoLetterISOLanguageName switch
+                {
+                    "nb" => "no",
+                    "fil" => "tl",
+                    var value => value
+                };
+                languages.Add(language);
+            }
         }
         return languages.OrderBy(language => language, StringComparer.Ordinal).ToArray();
     }

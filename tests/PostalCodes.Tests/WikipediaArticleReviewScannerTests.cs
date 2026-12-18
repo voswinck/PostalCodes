@@ -133,6 +133,13 @@ public class WikipediaArticleReviewScannerTests
     }
 
     [Fact]
+    public void MapsNorwegianBokmalLocaleToTheWikipediaSiteCode()
+    {
+        WikipediaLocalityDiscoveryScanner.LanguagesForCountry("NO")
+            .Should().Contain("no").And.Contain("nn");
+    }
+
+    [Fact]
     public async Task IsolatesMissingEntitiesWithoutLosingValidOnes()
     {
         using var http = new HttpClient(new StubHandler(request =>
