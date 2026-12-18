@@ -96,6 +96,26 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat/GISCO LAU 2023](https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2023_4326.csv) - Eurostat reuse
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
+
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `AD400`: [La Massana](https://en.wikipedia.org/wiki/La_Massana) -> [la Massana](https://ca.wikipedia.org/wiki/La_Massana); GeoNames place key `3040132`.
+- `AD400`: [La Massana](https://download.geonames.org/export/zip/AD.zip) -> [la Massana](https://ca.wikipedia.org/wiki/La_Massana); GeoNames place key `3040132`.
+
+#### Current postal-code format validation
+
+- The retained normalized format is **AD followed by three ASCII digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Andorra)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### La Massana parish and malformed source key
+
+- For `AD400`, GeoNames identifies La Massana as `AD-04`; [OpenStreetMap's reverse lookup](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=42.544167&lon=1.516389&zoom=10&addressdetails=1) confirms the recorded Wikipedia coordinate is in the same parish. The earlier geoBoundaries result `AD-05` conflicts with those sources and the [ISO parish mapping](https://en.wikipedia.org/wiki/ISO_3166-2:AD). The GeoNames population is an undated populated-place estimate, not the parish or postal-area population.
+- The [Catalan Ràdio Valira article](https://ca.wikipedia.org/w/index.php?oldid=37877270) identifies an institution, not a town. Its source observation contains reversed key `200AD`; the view excludes that malformed key without asserting an automatic correction to `AD200` and retains the observation.
+- [Andorra's numbering plan](https://en.wikipedia.org/wiki/Telephone_numbers_in_Andorra) describes a country code of `+376` and non-geographic number ranges, not parish-specific area codes; an empty area-code assignment should not be filled from the fixed-line leading digits.
+- On 18 December 2026 the view deployment compared all eight prior rows and column metadata: only `AD400` state changed and `200AD` was excluded, leaving seven canonical rows.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AD --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AD;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -135,11 +155,10 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| AD | AD-03 | 200AD | Ràdio Valira |  |  |  |  |  | 🟠 |
 | AD | AD-02 | AD100 | Canillo | 42.566378 | 1.600940 | 3041204 | 3292 |  | 🟢 |
 | AD | AD-03 | AD200 | Encamp | 42.536111 | 1.582778 | 3040686 | 11223 |  | 🟢 |
 | AD | AD-05 | AD300 | Ordino | 42.555000 | 1.533056 | 3039678 | 3066 |  | 🟢 |
-| AD | AD-05 | AD400 | la Massana | 42.544167 | 1.516389 | 3040132 | 7211 |  | 🟢 |
+| AD | AD-04 | AD400 | la Massana | 42.544167 | 1.516389 | 3040132 | 7211 |  | 🟢 |
 | AD | AD-07 | AD500 | Andorra la Vella | 42.507222 | 1.522222 | 3041563 | 20430 |  | 🟢 |
 | AD | AD-06 | AD600 | Sant Julià de Lòria | 42.470000 | 1.490000 | 3039163 | 8022 |  | 🟢 |
 | AD | AD-08 | AD700 | les Escaldes | 42.508889 | 1.540833 | 3040051 | 15853 |  | 🟢 |

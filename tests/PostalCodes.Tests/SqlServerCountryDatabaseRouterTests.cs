@@ -79,6 +79,70 @@ public sealed class SqlServerCountryDatabaseRouterTests
     }
 
     [Fact]
+    public void LuxembourgViewKeepsItsNullablePostalCodeContract()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["LU"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain("CAST(CASE WHEN observation.KeyCountryIso = N'LU'");
+        sql.Should().Contain("END AS nvarchar(40)) AS PostalCode,");
+        sql.Should().NotContain("observation.PostalCode) AS PostalCode,");
+    }
+
+    [Fact]
+    public void AlbaniaAndArmeniaViewsRequireFourAsciiDigits()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["AL"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain(
+            "CountryIso NOT IN (N'AL', N'AM') OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE");
+    }
+
+    [Fact]
+    public void MoroccoViewRequiresFiveAsciiDigits()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["MA"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain(
+            "CountryIso <> N'MA' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE");
+        sql.Should().Contain("N'[0-9][0-9][0-9][0-9][0-9]'");
+    }
+
+    [Fact]
+    public void AndorraViewRequiresCountryPrefixAndThreeAsciiDigits()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["AD"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain(
+            "CountryIso <> N'AD' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE");
+        sql.Should().Contain("N'AD[0-9][0-9][0-9]'");
+    }
+
+    [Fact]
+    public void EcuadorViewRequiresSixAsciiDigits()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["EC"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().Contain(
+            "CountryIso <> N'EC' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE");
+        sql.Should().Contain("N'[0-9][0-9][0-9][0-9][0-9][0-9]'");
+    }
+
+    [Fact]
     public void ReviewedLocalityCanSuppressStateAndRetainItsOwnPopulation()
     {
         var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(

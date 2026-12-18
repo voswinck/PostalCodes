@@ -1097,6 +1097,14 @@ postalKeys AS
               N'[0-9][0-9][0-9][0-9][A-Z][A-Z]')
      AND (CountryIso NOT IN (N'DK', N'NO') OR PostalCodeNormalized LIKE
            N'[0-9][0-9][0-9][0-9]')
+     AND (CountryIso NOT IN (N'AL', N'AM') OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+           N'[0-9][0-9][0-9][0-9]')
+     AND (CountryIso <> N'MA' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+           N'[0-9][0-9][0-9][0-9][0-9]')
+     AND (CountryIso <> N'AD' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+           N'AD[0-9][0-9][0-9]')
+     AND (CountryIso <> N'EC' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+           N'[0-9][0-9][0-9][0-9][0-9][0-9]')
      AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU', N'ET', N'CV')
           OR PostalCodeNormalized LIKE
           N'[0-9][0-9][0-9][0-9]')

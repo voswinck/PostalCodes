@@ -124,6 +124,60 @@ public sealed class GeoBoundariesStateIngestionService(
             if (corrected is not null) return corrected;
         }
 
+        // ECU-ADM1-780006 assigns Chimborazo's code to the Cotopaxi feature.
+        if (countryIso == "EC"
+            && shapeId == "780006B34708550650195"
+            && shapeIso == "EC-H"
+            && shapeName == "Cotopaxi")
+            return "EC-X";
+
+        // EST-ADM1-21999144 uses historic county codes instead of current ISO codes.
+        if (countryIso == "EE")
+        {
+            var corrected = (shapeId, shapeIso, shapeName) switch
+            {
+                ("21999144B47767551937161", "EE-44", "Ida-Viru maakond") => "EE-45",
+                ("21999144B65964655866417", "EE-49", "Jõgeva maakond") => "EE-50",
+                ("21999144B6110370050072", "EE-51", "Järva maakond") => "EE-52",
+                ("21999144B44966158001622", "EE-57", "Lääne maakond") => "EE-56",
+                ("21999144B8345617572164", "EE-59", "Lääne-Viru maakond") => "EE-60",
+                ("21999144B96472367616426", "EE-65", "Põlva maakond") => "EE-64",
+                ("21999144B29728943841955", "EE-67", "Pärnu maakond") => "EE-68",
+                ("21999144B63985624838258", "EE-70", "Rapla maakond") => "EE-71",
+                ("21999144B18638129154840", "EE-78", "Tartu maakond") => "EE-79",
+                ("21999144B24079073744872", "EE-82", "Valga maakond") => "EE-81",
+                ("21999144B65356680713058", "EE-86", "Võru maakond") => "EE-87",
+                _ => null
+            };
+            if (corrected is not null) return corrected;
+        }
+
+        // POL-ADM1-17162690 uses historic letter codes instead of current ISO codes.
+        if (countryIso == "PL")
+        {
+            var corrected = (shapeId, shapeIso, shapeName) switch
+            {
+                ("17162690B9130125042960", "PL-DS", "Lower Silesian Voivodeship") => "PL-02",
+                ("17162690B37876665907262", "PL-KP", "Kuyavian-Pomeranian Voivodeship") => "PL-04",
+                ("17162690B69262761487853", "PL-LU", "Lublin Voivodeship") => "PL-06",
+                ("17162690B87710404837799", "PL-LB", "Lubusz Voivodeship") => "PL-08",
+                ("17162690B86810837764805", "PL-LD", "Łódź Voivodeship") => "PL-10",
+                ("17162690B67655395900928", "PL-MA", "Lesser Poland Voivodeship") => "PL-12",
+                ("17162690B84565288021286", "PL-MZ", "Masovian Voivodeship") => "PL-14",
+                ("17162690B67719337891950", "PL-OP", "Opole Voivodeship") => "PL-16",
+                ("17162690B44985096553766", "PL-PK", "Subcarpathian Voivodeship") => "PL-18",
+                ("17162690B23777949290372", "PL-PD", "Podlaskie Voivodeship") => "PL-20",
+                ("17162690B77437931625010", "PL-PM", "Pomeranian Voivodeship") => "PL-22",
+                ("17162690B16879770934003", "PL-SL", "Silesian Voivodeship") => "PL-24",
+                ("17162690B20834640531728", "PL-SK", "Świętokrzyskie Voivodeship") => "PL-26",
+                ("17162690B18723007704312", "PL-WN", "Warmian-Masurian Voivodeship") => "PL-28",
+                ("17162690B71775569625336", "PL-WP", "Greater Poland Voivodeship") => "PL-30",
+                ("17162690B34878575347312", "PL-ZP", "West Pomeranian Voivodeship") => "PL-32",
+                _ => null
+            };
+            if (corrected is not null) return corrected;
+        }
+
         return Iso3166SubdivisionResolver.Default.Resolve(countryIso, shapeIso, shapeName);
     }
 

@@ -111,7 +111,7 @@ These are evidence-backed matches for the source observations, not claims that t
 #### Direndall locality and municipality
 
 - For `8198`, the GeoNames observation names Direndall; [OpenStreetMap](https://www.openstreetmap.org/node/1375332088) places the hamlet in Kehlen municipality. The former Dondelange place match was a different locality. Eurostat LAU `0105` and its 2023 population of 6,391 describe the municipality, not the hamlet or postcode.
-- On 18 December 2026 the local database view did not yet expose Direndall in `Suburb/Address` for this reviewed match. The source observation retains the name; deploying the current view requires a separately validated migration.
+- On 18 December 2026 the local country view was updated to expose Direndall in `Suburb/Address`. A transactional comparison checked all 4,334 rows and view column metadata; only this address and its source URL changed.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country LU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

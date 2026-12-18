@@ -17,6 +17,10 @@ $qualityYellow = [char]::ConvertFromUtf32(0x1F7E1)
 $qualityOrange = [char]::ConvertFromUtf32(0x1F7E0)
 $qualityRed = [char]::ConvertFromUtf32(0x1F534)
 $postalFormatDocumentation = @{
+    AD = @{ Format = "AD followed by three ASCII digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Andorra" }
+    AL = @{ Format = "four ASCII digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Albania" }
+    AM = @{ Format = "four ASCII digits (six-digit codes were replaced in 2006)"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Armenia" }
+    MA = @{ Format = "five ASCII digits"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
     US = @{ Format = "five or nine numeric digits (ZIP and ZIP+4)"; Reference = "https://pe.usps.com/text/pub28/welcome.htm" }
     JP = @{ Format = "seven numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Japan" }
     RU = @{ Format = "six numeric digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Russia" }
@@ -59,6 +63,7 @@ $postalFormatDocumentation = @{
     NL = @{ Format = "four numeric digits for area-level records or four digits plus two letters for a full postcode"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_the_Netherlands" }
     AR = @{ Format = "NNNN, ANNNN, or ANNNNAAA; the four-digit base remains in use"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Argentina" }
     EE = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
+    EC = @{ Format = "six ASCII digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Ecuador" }
 }
 
 function Invoke-SqlJson([string]$Database, [string]$Query) {
@@ -545,6 +550,30 @@ WHERE CountryIso = N'PT'
 
 "@
     }
+    if ($iso -eq "EC") {
+        $researchBlock += @"
+
+#### Cotopaxi boundary review
+
+- The reviewed [geoBoundaries ADM1 dataset](https://www.geoboundaries.org/api/current/gbOpen/ECU/ADM1/) labels its Cotopaxi feature ``780006B34708550650195`` as ``EC-H``, but [ISO 3166-2:EC](https://en.wikipedia.org/wiki/ISO_3166-2:EC) identifies Cotopaxi as ``EC-X`` and Chimborazo as ``EC-H``. The importer corrects only the reviewed feature ID, name and provider code.
+- The cached geometry SHA-256 is ``D54569C905A41FA51F5777FE4B13A9EEB58B38B5404065F9E3D71F3CE574185E``. Of 96 local ``EC-H`` boundary resolutions, the currently selected observations put 48 exclusively in the Cotopaxi polygon and 48 exclusively in Chimborazo. This tests the source polygons, not independent boundary accuracy or postal assignment.
+- [reviewed-cotopaxi-state.sql](reviewed-cotopaxi-state.sql) corrects the 48 reviewed source resolutions, guarding the source run, selected observation IDs and coordinates; four corrected keys are malformed administrative identifiers excluded by the postcode view. In a full-row comparison, only the state changed on 44 of 1,236 remaining canonical rows. Original provider codes and source observations are retained. Run ``sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_EC -E -C -b -i sources\americas\south\ec\reviewed-cotopaxi-state.sql`` from the repository root.
+- The format change excluded 125 malformed canonical keys, many of them administrative identifiers, without deleting their observations. Six digits alone do not prove assignment. Other invalid state codes and city/locality semantics remain to be reviewed.
+
+"@
+    }
+    if ($iso -eq "AD") {
+        $researchBlock += @"
+
+#### La Massana parish and malformed source key
+
+- For ``AD400``, GeoNames identifies La Massana as ``AD-04``; [OpenStreetMap's reverse lookup](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=42.544167&lon=1.516389&zoom=10&addressdetails=1) confirms the recorded Wikipedia coordinate is in the same parish. The earlier geoBoundaries result ``AD-05`` conflicts with those sources and the [ISO parish mapping](https://en.wikipedia.org/wiki/ISO_3166-2:AD). The GeoNames population is an undated populated-place estimate, not the parish or postal-area population.
+- The [Catalan Ràdio Valira article](https://ca.wikipedia.org/w/index.php?oldid=37877270) identifies an institution, not a town. Its source observation contains reversed key ``200AD``; the view excludes that malformed key without asserting an automatic correction to ``AD200`` and retains the observation.
+- [Andorra's numbering plan](https://en.wikipedia.org/wiki/Telephone_numbers_in_Andorra) describes a country code of ``+376`` and non-geographic number ranges, not parish-specific area codes; an empty area-code assignment should not be filled from the fixed-line leading digits.
+- On 18 December 2026 the view deployment compared all eight prior rows and column metadata: only ``AD400`` state changed and ``200AD`` was excluded, leaving seven canonical rows.
+
+"@
+    }
     if ($iso -eq "AF") {
         $researchBlock += @"
 
@@ -552,6 +581,12 @@ WHERE CountryIso = N'PT'
 
 - The Wikidata observation for ``8301`` describes [a specific place](https://www.wikidata.org/wiki/Q125404505), not a city. Its [Pashto Wikipedia article](https://ps.wikipedia.org/w/index.php?oldid=316670) places it between Kandahar and Baba Sahib in Arghandab district. The article's location infobox draws on Wikidata, so it is not independent confirmation of that claim.
 - The [Kandahar article](https://en.wikipedia.org/w/index.php?oldid=1391790510) lists ``38XX``, which differs from ``8301``; this alone does not establish the correct code for the specific place. Verify the postal association and locality against an authoritative directory before changing it. The displayed GeoNames population of 523,300 is an undated estimate for Kandahar, not the postcode or the specific place.
+
+#### Badakhshan boundary crosswalk
+
+- The reviewed geoBoundaries Badakhshan shape ``12653393B46637216309148`` uses ``AF-BDN``, which is not the [ISO 3166-2 code for Badakhshan](https://en.wikipedia.org/wiki/ISO_3166-2:AF); the ISO code is ``AF-BDS``. [reviewed-badakhshan-state.sql](reviewed-badakhshan-state.sql) corrects the five existing, coordinate-guarded resolutions while retaining the source observations and recording the provider code in the resolution evidence. The reviewed simplified boundary file SHA-256 is ``BCFFB6A439A1CE21AF573C9110E0F17C70D9026D6498D459A3897A3DBA68C5E7``.
+- OpenStreetMap reverse lookups independently identify the five recorded coordinates as Badakhshan. For ``3471``, however, the source names Jurm District while its coordinate is in Yamgan according to OpenStreetMap; district and postcode association require further verification.
+- Run ``sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_AF -E -C -b -i sources\asia\af\reviewed-badakhshan-state.sql`` from the repository root. The current boundary importer resolves an invalid provider code against the subdivision name rather than accepting it as ISO.
 
 "@
     }
@@ -561,7 +596,68 @@ WHERE CountryIso = N'PT'
 #### Tiranë municipality and source localities
 
 - For ``1035``, ``1037``, ``1038`` and ``1043``, respectively, [Baldushk](https://sq.wikipedia.org/wiki/Nj%C3%ABsia_administrative_Baldushk), [Bërzhitë](https://en.wikipedia.org/wiki/B%C3%ABrzhit%C3%AB), [Pezë](https://en.wikipedia.org/wiki/Pez%C3%AB) and [Shëngjergj](https://en.wikipedia.org/wiki/Sh%C3%ABngjergj) are administrative units of Tiranë municipality. Eurostat LAU ``AL224`` and its 2023 population of 557,422 describe the municipality, not those units or their postcodes. The postal associations remain to be confirmed by the postal authority.
-- The deployed local view does not yet expose these original localities in ``Suburb/Address``; they remain in their source observations. The current repository view handles reviewed source names, but deployment requires a separately validated migration.
+- On 18 December 2026 the local country view was updated to expose the reviewed source names in ``Suburb/Address``. A transactional comparison checked all 554 rows and view column metadata; only these four address fields and their source URLs changed.
+- A subsequent transactional format update excluded 26 non-conforming keys, leaving 528 canonical rows; the 26 corresponding source observations were retained.
+
+"@
+    }
+    if ($iso -eq "AM") {
+        $researchBlock += @"
+
+#### Yerevan library and postal format
+
+- For ``0003``, the GeoNames observation names Yerevan. [OpenStreetMap's reverse lookup](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=40.1278&lon=44.4453&zoom=10&addressdetails=1) places its approximate coordinate in Yerevan, ``AM-ER``, rather than the earlier ``AM-AR`` boundary result. The coordinate is not an address point and the postal association remains to be confirmed by the postal authority.
+- For ``0063``, the [Armenian Wikipedia library article](https://hy.wikipedia.org/w/index.php?oldid=10843117) gives an address in Yerevan's Avan district; the GeoNames postal observation also names Yerevan. The canonical city is ``Երևան`` and the source library is retained in ``Suburb/Address``. The undated GeoNames estimate of 1,144,700 describes the city, not the library or postcode.
+- On 18 December 2026 the view update was checked against all 838 prior rows and its column metadata. A subsequent format update excluded 36 non-conforming keys, leaving 802 canonical rows and retaining the 36 corresponding source observations.
+
+"@
+    }
+    if ($iso -eq "AS") {
+        $researchBlock += @"
+
+#### Pago Pago village population
+
+- The [U.S. Census Bureau's 2020 village table](https://www2.census.gov/programs-surveys/decennial/2020/data/island-areas/american-samoa/population-and-housing-unit-counts/american-samoa-phc-table02.csv) counts 3,000 residents of Pago Pago village. This is not the population of ZIP ``96799``, which covers more than the village. [Wikipedia](https://en.wikipedia.org/wiki/Pago_Pago) identifies the former 11,500 figure as a 2011 Greater Pago Pago estimate.
+- [reviewed-census-2020.sql](reviewed-census-2020.sql) imports this one census figure with the CSV's SHA-256 as its source version. Statistical key ``5881576`` is the reviewed GeoNames place crosswalk, not a census-issued code; the original GeoNames estimate remains intact.
+- Run ``sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_AS -E -C -b -i sources\oceania\as\reviewed-census-2020.sql`` from the repository root before importing the reviewed locality association.
+
+"@
+    }
+    if ($iso -eq "EE") {
+        $researchBlock += @"
+
+#### County code crosswalk
+
+- The reviewed [geoBoundaries Estonia ADM1 dataset](https://www.geoboundaries.org/api/current/gbOpen/EST/ADM1/) ``EST-ADM1-21999144`` uses eleven former county codes. [ISO 3166-2:EE](https://en.wikipedia.org/wiki/ISO_3166-2:EE) records their replacement in 2020. The importer maps only the reviewed feature IDs, original codes and names.
+- [reviewed-boundary-state.sql](reviewed-boundary-state.sql) corrects the precisely identified local 17 December 2026 boundary run and retains its former codes as resolution evidence. The reviewed simplified geometry SHA-256 is ``3BF43DE1D0694AE3E58682135489F732924F71572EC84D0A0D2D27CA9F0D45D3``; the code crosswalk does not revalidate the underlying point-in-polygon association.
+- The local transaction compared all 5,380 canonical rows and changed only the county code on 3,640 rows; 3,652 boundary-source resolutions were crosswalked. Valid municipality codes and other fields were unchanged.
+- Run ``sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_EE -E -C -b -i sources\europe\north\ee\reviewed-boundary-state.sql`` from the repository root; the script rejects a different source run or row count.
+
+"@
+    }
+    if ($iso -eq "PL") {
+        $researchBlock += @"
+
+#### Voivodeship code crosswalk
+
+- The reviewed [geoBoundaries Poland ADM1 dataset](https://www.geoboundaries.org/api/current/gbOpen/POL/ADM1/) ``POL-ADM1-17162690`` uses former alphabetic subdivision codes. [ISO 3166-2:PL](https://en.wikipedia.org/wiki/ISO_3166-2:PL) records their replacement by numeric codes in 2018. The importer maps only the reviewed feature IDs, original codes and names; an unrecognized feature is not assigned one of these corrections solely by its old code.
+- [reviewed-boundary-state.sql](reviewed-boundary-state.sql) corrects the precisely identified local 17 December 2026 boundary run. It preserves the former code in each resolution's evidence; it does not revalidate the underlying point-in-polygon association. The reviewed simplified geometry SHA-256 is ``149668B6553741DECFCC347F50904E621A8593E268704FEC0BDD8F35012091C7``.
+- The local transaction compared all 20,409 canonical rows and changed only the state code on 20,370 rows. The other fields were unchanged; 20,838 boundary-source resolutions were crosswalked, including resolutions not selected by the view.
+- Run ``sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_PL -E -C -b -i sources\europe\central\pl\reviewed-boundary-state.sql`` from the repository root; the script rejects a different source run or row count.
+
+"@
+    }
+    if ($iso -eq "MA") {
+        $researchBlock += @"
+
+#### Marrakech-area hotel and census locality
+
+- For ``03759``, the [Wikidata hotel record](https://www.wikidata.org/wiki/Q111409099) names Marrakech but gives a rural Ouidane address. [OpenStreetMap's reverse lookup](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=31.66394&lon=-7.89963&zoom=10&addressdetails=1) places its recorded coordinates in Al Ouidane, within Marrakech prefecture and ``MA-07``. City is Al Ouidane and the hotel is retained as the address; the postcode association still requires postal-authority confirmation.
+- [HCP's 2024 census spreadsheet](https://www.hcp.ma/file/242341/) identifies the rural commune with geographic code ``73510201`` and population 37,450. This is the commune population, not the hotel's or postcode's. The separately inspected [French Wikipedia commune article, revision 226160708](https://fr.wikipedia.org/w/index.php?title=Al_Ouidane&oldid=226160708), cites 28,194 for 2014 and lists ``41103`` for the commune; it does not establish the hotel's postcode.
+- The reviewed HCP statistical place is reproducible with [reviewed-hcp-2024.sql](reviewed-hcp-2024.sql); its source version records the spreadsheet SHA-256. It imports one reviewed commune, not the full spreadsheet.
+- Run ``sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_MA -E -C -b -i sources\africa\ma\reviewed-hcp-2024.sql`` from the repository root before importing the reviewed locality association.
+- For ``10170``, the unlinked [Wikidata embassy item](https://www.wikidata.org/w/index.php?title=Q107644806&oldid=2461485048) gives a Rabat address and cites the embassy website, which was inaccessible during review. [OpenStreetMap](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=33.9809&lon=-6.84492&zoom=10&addressdetails=1) places the recorded headquarters coordinate in Rabat, ``MA-04``. The GeoNames population is an undated city estimate; the postcode association requires postal-authority confirmation.
+- On 18 December 2026 a transactional update to the local view excluded five non-five-digit canonical keys, retaining all five source observations. This format check does not establish that a five-digit code is assigned or current.
 
 "@
     }
@@ -596,7 +692,7 @@ WHERE CountryIso = N'PT'
 #### Direndall locality and municipality
 
 - For ``8198``, the GeoNames observation names Direndall; [OpenStreetMap](https://www.openstreetmap.org/node/1375332088) places the hamlet in Kehlen municipality. The former Dondelange place match was a different locality. Eurostat LAU ``0105`` and its 2023 population of 6,391 describe the municipality, not the hamlet or postcode.
-- On 18 December 2026 the local database view did not yet expose Direndall in ``Suburb/Address`` for this reviewed match. The source observation retains the name; deploying the current view requires a separately validated migration.
+- On 18 December 2026 the local country view was updated to expose Direndall in ``Suburb/Address``. A transactional comparison checked all 4,334 rows and view column metadata; only this address and its source URL changed.
 
 "@
     }
@@ -616,7 +712,7 @@ WHERE CountryIso = N'PT'
 
 - For ``6660``, the selected [Kardzhali Municipality](https://en.wikipedia.org/wiki/Kardzhali_Municipality) observation is linked to Eurostat LAU ``KRZ16``: its population of 62,926 is a 2023 municipality figure, not a city or postcode population. The postcode also has separate village observations.
 - [Bulgarian Wikipedia](https://bg.wikipedia.org/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%BD%D0%B0_%D0%9A%D1%8A%D1%80%D0%B4%D0%B6%D0%B0%D0%BB%D0%B8) identifies the municipality as Кърджали. Its reviewed display uses that local spelling; the English transliteration is not an address.
-- The reviewed municipality state is ``BG-09`` (Kardzhali Province), but on 18 December 2026 the local database view returned ``BG-26`` (Haskovo) because it predated reviewed-state precedence. The existing geoBoundaries resolution does not record its selected observation, so its original coordinate cannot be audited. The postcode-to-locality associations and boundary evidence need further review; updating the deployed view requires a separately validated migration.
+- The reviewed municipality state is ``BG-09`` (Kardzhali Province); the local view previously returned ``BG-26`` (Haskovo). On 18 December 2026 it was updated after a transactional comparison of all 4,696 rows and view column metadata; only the reviewed state changed. The existing geoBoundaries resolution does not record its selected observation, so its original coordinate cannot be audited. Postcode-to-locality associations and boundary evidence still need review.
 
 "@
     }
@@ -700,7 +796,7 @@ WHERE CountryIso = N'PT'
 - Retrieval: Currently persisted sources include $sources.
 - Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with $observations observations and $postcodes unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with $observations observations and $postcodes unique observed keys, including any keys excluded from the canonical view.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 "@
@@ -795,7 +891,7 @@ The final column is a deterministic completeness indicator generated from the di
         Confidence = $country.Confidence
         Status = if ($observations -gt 0) { "tested-implemented" } else { "blocked" }
         TestedSource = $sources
-        LiveTest = "$(Get-Date -Format yyyy-MM-dd) persisted baseline: $observations observations, $postcodes unique postcodes; detail=$details, Wikidata observations=$wikidataObservations, Wikipedia/Wikidata resolutions=$($resolutions[0]), Google=$($resolutions[1]), statistical places=$statisticalPlaces, ranked candidates=$cityCandidates, area-code assignments=$areaCodes."
+        LiveTest = "$(Get-Date -Format yyyy-MM-dd) persisted baseline: $observations observations, $postcodes unique observed keys; detail=$details, Wikidata observations=$wikidataObservations, Wikipedia/Wikidata resolutions=$($resolutions[0]), Google=$($resolutions[1]), statistical places=$statisticalPlaces, ranked candidates=$cityCandidates, area-code assignments=$areaCodes."
     }
 }
 

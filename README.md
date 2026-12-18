@@ -193,11 +193,11 @@ The canonical view contains `CountryIso`, `StateIso`, `PostalCode`, `City`,
 and `AreaCode`, plus source provenance. Country-specific legacy tables are
 retained only in the databases that require them.
 
-Query a result:
+Query a country directly:
 
 ```sql
 SELECT TOP (100) *
-FROM geo.vwPostalCode
+FROM [PostalCodes_LI].geo.vwPostalCode
 WHERE CountryIso = 'LI'
 ORDER BY PostalCode, City;
 ```
@@ -207,6 +207,12 @@ before selecting the winning source observation. Keep the country projection
 from those keys: projecting it only from the winner can make SQL Server rank
 all countries before applying the filter. Existing country/postcode and
 candidate-ranking indexes support this lookup.
+
+On the local 193-country setup, some `vwGlobalPostalCode` lookups exhaust SQL
+Server's query-planning resources. Query the appropriate country database
+directly when that happens. Adding country predicates to every union branch
+can improve planning, but is not deployed: it would silently hide any
+out-of-country rows subsequently inserted into a country database.
 
 ## Ingestion from a manifest
 

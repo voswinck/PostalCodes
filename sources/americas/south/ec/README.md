@@ -96,6 +96,19 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [NANPA NPA report](https://reports.nanpa.com/public/npa_report.csv) - public NANPA report
 - [WorldPop population grids](https://www.worldpop.org/) - dataset-specific terms
 - [geoBoundaries Americas](https://www.geoboundaries.org/) - open boundary dataset
+
+#### Current postal-code format validation
+
+- The retained normalized format is **six ASCII digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Ecuador)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Cotopaxi boundary review
+
+- The reviewed [geoBoundaries ADM1 dataset](https://www.geoboundaries.org/api/current/gbOpen/ECU/ADM1/) labels its Cotopaxi feature `780006B34708550650195` as `EC-H`, but [ISO 3166-2:EC](https://en.wikipedia.org/wiki/ISO_3166-2:EC) identifies Cotopaxi as `EC-X` and Chimborazo as `EC-H`. The importer corrects only the reviewed feature ID, name and provider code.
+- The cached geometry SHA-256 is `D54569C905A41FA51F5777FE4B13A9EEB58B38B5404065F9E3D71F3CE574185E`. Of 96 local `EC-H` boundary resolutions, the currently selected observations put 48 exclusively in the Cotopaxi polygon and 48 exclusively in Chimborazo. This tests the source polygons, not independent boundary accuracy or postal assignment.
+- [reviewed-cotopaxi-state.sql](reviewed-cotopaxi-state.sql) corrects the 48 reviewed source resolutions, guarding the source run, selected observation IDs and coordinates; four corrected keys are malformed administrative identifiers excluded by the postcode view. In a full-row comparison, only the state changed on 44 of 1,236 remaining canonical rows. Original provider codes and source observations are retained. Run `sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_EC -E -C -b -i sources\americas\south\ec\reviewed-cotopaxi-state.sql` from the repository root.
+- The format change excluded 125 malformed canonical keys, many of them administrative identifiers, without deleting their observations. Six digits alone do not prove assignment. Other invalid state codes and city/locality semantics remain to be reviewed.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country EC --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EC;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -112,7 +125,7 @@ Commands are reconstructed from persisted source IDs. Sources with no machine-re
 - Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
 - Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
-- Live sample test: Completed against the local SQL Server country database with 1373 observations and 1361 unique postcodes.
+- Live sample test: Completed against the local SQL Server country database with 1373 observations and 1361 unique observed keys, including any keys excluded from the canonical view.
 - Quality note: Canonical winners remain field-level and provenance-backed; detail-tier records are excluded from the global postcode summary.
 
 This entry reflects a verified local ingestion run. Publisher terms and update cadence remain part of source maintenance.

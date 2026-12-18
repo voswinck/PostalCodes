@@ -96,6 +96,25 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `0003`: [Yerevan](https://download.geonames.org/export/zip/AM.zip) -> [Երևան](https://hy.wikipedia.org/wiki/%D4%B5%D6%80%D6%87%D5%A1%D5%B6); GeoNames place key `616052`.
+- `0063`: [Avan Library №1](http://www.wikidata.org/entity/Q115020021) -> [Երևան](https://hy.wikipedia.org/wiki/%D4%B5%D6%80%D6%87%D5%A1%D5%B6); GeoNames place key `616052`.
+
+#### Current postal-code format validation
+
+- The retained normalized format is **four ASCII digits (six-digit codes were replaced in 2006)** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Armenia)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Yerevan library and postal format
+
+- For `0003`, the GeoNames observation names Yerevan. [OpenStreetMap's reverse lookup](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=40.1278&lon=44.4453&zoom=10&addressdetails=1) places its approximate coordinate in Yerevan, `AM-ER`, rather than the earlier `AM-AR` boundary result. The coordinate is not an address point and the postal association remains to be confirmed by the postal authority.
+- For `0063`, the [Armenian Wikipedia library article](https://hy.wikipedia.org/w/index.php?oldid=10843117) gives an address in Yerevan's Avan district; the GeoNames postal observation also names Yerevan. The canonical city is `Երևան` and the source library is retained in `Suburb/Address`. The undated GeoNames estimate of 1,144,700 describes the city, not the library or postcode.
+- On 18 December 2026 the view update was checked against all 838 prior rows and its column metadata. A subsequent format update excluded 36 non-conforming keys, leaving 802 canonical rows and retaining the 36 corresponding source observations.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -135,15 +154,15 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | AM | AM-ER | 0001 | Yerevan | 40.183368 | 44.519670 | 616052 | 1144700 | +374 11 | 🟢 |
-| AM | AM-ER | 00010099 | Yerevan | 40.181389 | 44.514444 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0002 | Yerevan |  |  | 616052 | 1144700 | +374 11 | 🟡 |
-| AM | AM-AR | 0003 | Yerevan | 40.127800 | 44.445300 | 616052 | 1144700 | +374 11 | 🟢 |
+| AM | AM-ER | 0003 | Երևան | 40.127800 | 44.445300 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0004 | Yerevan | 40.166800 | 44.447400 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0005 | Yerevan | 40.159824 | 44.512206 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0006 | Yerevan | 40.151400 | 44.486900 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0008 | Yerevan | 40.154900 | 44.512500 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0009 | Yerevan | 40.188611 | 44.522222 | 616052 | 1144700 | +374 11 | 🟢 |
 | AM | AM-ER | 0010 | Yerevan |  |  | 616052 | 1144700 | +374 11 | 🟡 |
+| AM | AM-ER | 0011 | Yerevan | 40.191900 | 44.538200 | 616052 | 1144700 | +374 11 | 🟢 |
 
 ## Country navigation
 

@@ -106,10 +106,16 @@ These are evidence-backed matches for the source observations, not claims that t
 - `1038`: [Pezë](https://en.wikipedia.org/wiki/Pez%C3%AB) -> [Tiranë](https://en.wikipedia.org/wiki/Tirana); eurostat-lau-2023 place key `AL224`.
 - `1043`: [Post office Shëngjergj](http://www.wikidata.org/entity/Q139988132) -> [Tiranë](https://en.wikipedia.org/wiki/Tirana); eurostat-lau-2023 place key `AL224`.
 
+#### Current postal-code format validation
+
+- The retained normalized format is **four ASCII digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Albania)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
 #### Tiranë municipality and source localities
 
 - For `1035`, `1037`, `1038` and `1043`, respectively, [Baldushk](https://sq.wikipedia.org/wiki/Nj%C3%ABsia_administrative_Baldushk), [Bërzhitë](https://en.wikipedia.org/wiki/B%C3%ABrzhit%C3%AB), [Pezë](https://en.wikipedia.org/wiki/Pez%C3%AB) and [Shëngjergj](https://en.wikipedia.org/wiki/Sh%C3%ABngjergj) are administrative units of Tiranë municipality. Eurostat LAU `AL224` and its 2023 population of 557,422 describe the municipality, not those units or their postcodes. The postal associations remain to be confirmed by the postal authority.
-- The deployed local view does not yet expose these original localities in `Suburb/Address`; they remain in their source observations. The current repository view handles reviewed source names, but deployment requires a separately validated migration.
+- On 18 December 2026 the local country view was updated to expose the reviewed source names in `Suburb/Address`. A transactional comparison checked all 554 rows and view column metadata; only these four address fields and their source URLs changed.
+- A subsequent transactional format update excluded 26 non-conforming keys, leaving 528 canonical rows; the 26 corresponding source observations were retained.
 
 ### Executed ingestion commands
 
@@ -151,8 +157,6 @@ The final column is a deterministic completeness indicator generated from the di
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
 | AL | AL-11 | 1001 | Tirana | 41.351686 | 19.860733 | 3183875 | 418495 | +355 42 | 🟢 |
-| AL | AL-11 | 10011028 | Tirana | 41.328333 | 19.818056 | 3183875 | 418495 | +355 42 | 🟢 |
-| AL |  | 1001TIRANA | Scouts of Albania |  |  |  |  |  | 🔴 |
 | AL | AL-11 | 1002 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
 | AL | AL-11 | 1003 | Tirana | 41.301437 | 19.846586 | 3183875 | 418495 | +355 42 | 🟢 |
 | AL | AL-11 | 1004 | Tirana | 41.328270 | 19.837897 | 3183875 | 418495 | +355 42 | 🟢 |
@@ -160,6 +164,8 @@ The final column is a deterministic completeness indicator generated from the di
 | AL | AL-11 | 1006 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
 | AL | AL-11 | 1007 | Tirana | 41.344376 | 19.836775 | 3183875 | 418495 | +355 42 | 🟢 |
 | AL | AL-11 | 1008 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1009 | Tirana | 41.324700 | 19.797400 | 3183875 | 418495 | +355 42 | 🟢 |
+| AL | AL-11 | 1010 | Tirana | 41.320300 | 19.826000 | 3183875 | 418495 | +355 42 | 🟢 |
 
 ## Country navigation
 

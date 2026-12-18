@@ -101,6 +101,14 @@ The following resources were checked as the per-country discovery ceiling (maxim
 
 - The retained normalized format is **five numeric digits (written NN-NNN)** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Poland)).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Voivodeship code crosswalk
+
+- The reviewed [geoBoundaries Poland ADM1 dataset](https://www.geoboundaries.org/api/current/gbOpen/POL/ADM1/) `POL-ADM1-17162690` uses former alphabetic subdivision codes. [ISO 3166-2:PL](https://en.wikipedia.org/wiki/ISO_3166-2:PL) records their replacement by numeric codes in 2018. The importer maps only the reviewed feature IDs, original codes and names; an unrecognized feature is not assigned one of these corrections solely by its old code.
+- [reviewed-boundary-state.sql](reviewed-boundary-state.sql) corrects the precisely identified local 17 December 2026 boundary run. It preserves the former code in each resolution's evidence; it does not revalidate the underlying point-in-polygon association. The reviewed simplified geometry SHA-256 is `149668B6553741DECFCC347F50904E621A8593E268704FEC0BDD8F35012091C7`.
+- The local transaction compared all 20,409 canonical rows and changed only the state code on 20,370 rows. The other fields were unchanged; 20,838 boundary-source resolutions were crosswalked, including resolutions not selected by the view.
+- Run `sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_PL -E -C -b -i sources\europe\central\pl\reviewed-boundary-state.sql` from the repository root; the script rejects a different source run or row count.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country PL --connection "Server=.\SQLEXPRESS;Database=PostalCodes_PL;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -140,16 +148,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| PL | PL-MZ | 00001 | Warsaw | 52.235396 | 21.010634 | 756135 | 1702139 | +48 22 | 🟢 |
-| PL | PL-MZ | 00-002 | Warszawa | 52.235800 | 21.010100 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-003 | Warszawa | 52.235900 | 21.010500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-004 | Warszawa | 52.235800 | 21.008700 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-005 | Warszawa | 52.236300 | 21.008500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-006 | Warszawa | 52.236200 | 21.009300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-007 | Warszawa | 52.234800 | 21.011300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-008 | Warszawa | 52.234400 | 21.009500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-009 | Warszawa | 52.234600 | 21.010700 | PL_1007141286501 | 1861975 | +48 | 🟢 |
-| PL | PL-MZ | 00-010 | Warszawa | 52.234000 | 21.010300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00001 | Warsaw | 52.235396 | 21.010634 | 756135 | 1702139 | +48 22 | 🟢 |
+| PL | PL-14 | 00-002 | Warszawa | 52.235800 | 21.010100 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-003 | Warszawa | 52.235900 | 21.010500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-004 | Warszawa | 52.235800 | 21.008700 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-005 | Warszawa | 52.236300 | 21.008500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-006 | Warszawa | 52.236200 | 21.009300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-007 | Warszawa | 52.234800 | 21.011300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-008 | Warszawa | 52.234400 | 21.009500 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-009 | Warszawa | 52.234600 | 21.010700 | PL_1007141286501 | 1861975 | +48 | 🟢 |
+| PL | PL-14 | 00-010 | Warszawa | 52.234000 | 21.010300 | PL_1007141286501 | 1861975 | +48 | 🟢 |
 
 ## Country navigation
 

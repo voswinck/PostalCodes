@@ -102,6 +102,12 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - The Wikidata observation for `8301` describes [a specific place](https://www.wikidata.org/wiki/Q125404505), not a city. Its [Pashto Wikipedia article](https://ps.wikipedia.org/w/index.php?oldid=316670) places it between Kandahar and Baba Sahib in Arghandab district. The article's location infobox draws on Wikidata, so it is not independent confirmation of that claim.
 - The [Kandahar article](https://en.wikipedia.org/w/index.php?oldid=1391790510) lists `38XX`, which differs from `8301`; this alone does not establish the correct code for the specific place. Verify the postal association and locality against an authoritative directory before changing it. The displayed GeoNames population of 523,300 is an undated estimate for Kandahar, not the postcode or the specific place.
 
+#### Badakhshan boundary crosswalk
+
+- The reviewed geoBoundaries Badakhshan shape `12653393B46637216309148` uses `AF-BDN`, which is not the [ISO 3166-2 code for Badakhshan](https://en.wikipedia.org/wiki/ISO_3166-2:AF); the ISO code is `AF-BDS`. [reviewed-badakhshan-state.sql](reviewed-badakhshan-state.sql) corrects the five existing, coordinate-guarded resolutions while retaining the source observations and recording the provider code in the resolution evidence. The reviewed simplified boundary file SHA-256 is `BCFFB6A439A1CE21AF573C9110E0F17C70D9026D6498D459A3897A3DBA68C5E7`.
+- OpenStreetMap reverse lookups independently identify the five recorded coordinates as Badakhshan. For `3471`, however, the source names Jurm District while its coordinate is in Yamgan according to OpenStreetMap; district and postcode association require further verification.
+- Run `sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_AF -E -C -b -i sources\asia\af\reviewed-badakhshan-state.sql` from the repository root. The current boundary importer resolves an invalid provider code against the subdivision name rather than accepting it as ISO.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AF --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AF;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -139,11 +145,11 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| AF | AF-BDN | 3456 | Darayim District | 36.872500 | 70.468611 |  |  |  | 🟡 |
-| AF | AF-BDN | 3459 | Ambaran | 37.752200 | 70.387500 |  |  |  | 🟡 |
-| AF | AF-BDN | 3462 | Khash | 36.940278 | 70.725556 |  |  |  | 🟡 |
-| AF | AF-BDN | 3471 | Jurm | 36.561150 | 70.807470 |  |  |  | 🟡 |
-| AF | AF-BDN | 3473 | Ishkashim District | 36.706389 | 71.573056 |  |  |  | 🟡 |
+| AF | AF-BDS | 3456 | Darayim District | 36.872500 | 70.468611 |  |  |  | 🟡 |
+| AF | AF-BDS | 3459 | Ambaran | 37.752200 | 70.387500 |  |  |  | 🟡 |
+| AF | AF-BDS | 3462 | Khash | 36.940278 | 70.725556 |  |  |  | 🟡 |
+| AF | AF-BDS | 3471 | Jurm | 36.561150 | 70.807470 |  |  |  | 🟡 |
+| AF | AF-BDS | 3473 | Ishkashim District | 36.706389 | 71.573056 |  |  |  | 🟡 |
 | AF |  | 8301 | Kandahār | 31.642100 | 65.683300 | 1138336 | 523300 | +93 30 | 🟡 |
 
 ## Country navigation

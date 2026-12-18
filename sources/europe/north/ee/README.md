@@ -101,6 +101,14 @@ The following resources were checked as the per-country discovery ceiling (maxim
 
 - The retained normalized format is **five numeric digits** ([format reference](https://en.wikipedia.org/wiki/List_of_postal_codes)).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### County code crosswalk
+
+- The reviewed [geoBoundaries Estonia ADM1 dataset](https://www.geoboundaries.org/api/current/gbOpen/EST/ADM1/) `EST-ADM1-21999144` uses eleven former county codes. [ISO 3166-2:EE](https://en.wikipedia.org/wiki/ISO_3166-2:EE) records their replacement in 2020. The importer maps only the reviewed feature IDs, original codes and names.
+- [reviewed-boundary-state.sql](reviewed-boundary-state.sql) corrects the precisely identified local 17 December 2026 boundary run and retains its former codes as resolution evidence. The reviewed simplified geometry SHA-256 is `3BF43DE1D0694AE3E58682135489F732924F71572EC84D0A0D2D27CA9F0D45D3`; the code crosswalk does not revalidate the underlying point-in-polygon association.
+- The local transaction compared all 5,380 canonical rows and changed only the county code on 3,640 rows; 3,652 boundary-source resolutions were crosswalked. Valid municipality codes and other fields were unchanged.
+- Run `sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_EE -E -C -b -i sources\europe\north\ee\reviewed-boundary-state.sql` from the repository root; the script rejects a different source run or row count.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country EE --connection "Server=.\SQLEXPRESS;Database=PostalCodes_EE;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

@@ -65,9 +65,17 @@ GN CC BY
 
 `Barid Al-Maghrib code postal liste`
 
-## Unresolved locality review
+## Marrakech-area hotel locality
 
-- `03759`: [Iberostar Waves Club Palmeraie Marrakech](https://www.wikidata.org/wiki/Q111409099) is described as being in Marrakech, but its recorded street address mentions the rural commune of Ouidane. The municipality and matching population require verification; the hotel remains a source observation, not a confirmed city.
+- `03759`: [Iberostar Waves Club Palmeraie Marrakech](https://www.wikidata.org/wiki/Q111409099) gives a rural Ouidane address. [OpenStreetMap](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=31.66394&lon=-7.89963&zoom=10&addressdetails=1) places the recorded coordinates in Al Ouidane, within Marrakech prefecture and `MA-07`. City is Al Ouidane and the hotel remains in the address field. The postcode association still requires postal-authority confirmation.
+- [HCP's 2024 census spreadsheet](https://www.hcp.ma/file/242341/) identifies the rural commune with geographic code `73510201` and population 37,450. This is the commune population, not the hotel's or postcode's. The [French Wikipedia commune article, revision 226160708](https://fr.wikipedia.org/w/index.php?title=Al_Ouidane&oldid=226160708), cites 28,194 for 2014 and lists `41103` for the commune; it does not establish the hotel's postcode.
+- [reviewed-hcp-2024.sql](reviewed-hcp-2024.sql) reproducibly imports the one reviewed HCP commune; its source version records the spreadsheet SHA-256.
+
+```powershell
+sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_MA -E -C -b -i sources\africa\ma\reviewed-hcp-2024.sql
+```
+
+Import the reviewed locality association afterwards with `import-reviewed-localities`.
 
 ## Current database snapshot
 
@@ -78,10 +86,10 @@ GN CC BY
 - Wikidata observations: **103**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **648**
-- Statistical/reference places: **406**
-- Ranked leading-city candidates: **11039**
+- Statistical/reference places: **407**
+- Ranked leading-city candidates: **11040**
 - Legacy country-specific DB objects: **0**
-- Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal
+- Persisted sources: geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,ma-hcp-2024-reviewed,wikidata-postal
 - Persistence status: persisted
 
 ### Recursive quality research
@@ -99,6 +107,23 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+- [HCP 2024 census](https://www.hcp.ma/file/242341/) - one reviewed commune statistic; dataset reuse terms require separate verification
+
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `03759`: [Iberostar Waves Club Palmeraie Marrakech](http://www.wikidata.org/entity/Q111409099) -> [Al Ouidane](https://fr.wikipedia.org/w/index.php?title=Al_Ouidane&oldid=226160708); ma-hcp-2024-reviewed place key `73510201`.
+- `10170`: [Embassy of Japan in Morocco](http://www.wikidata.org/entity/Q107644806) -> [Rabat](https://www.wikidata.org/w/index.php?title=Q107644806&oldid=2461485048); GeoNames place key `2538475`.
+
+The Wikidata item gives a Rabat address and cites the embassy website, which was inaccessible during review. [OpenStreetMap](https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=33.9809&lon=-6.84492&zoom=10&addressdetails=1) places its recorded headquarters coordinate in Rabat, `MA-04`. The GeoNames population is an undated city estimate; the postcode association requires postal-authority confirmation.
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five ASCII digits** ([format reference](https://en.wikipedia.org/wiki/List_of_postal_codes)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+- On 18 December 2026 a transactional update excluded five non-five-digit canonical keys, retaining all five source observations. This format check does not establish that a five-digit code is assigned or current.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country MA --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MA;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -112,7 +137,7 @@ Commands are reconstructed from persisted source IDs. Sources with no machine-re
 
 ## Implementation record
 
-- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,wikidata-postal.
+- Retrieval: Currently persisted sources include geoboundaries-adm1,geonames-global-baseline,geonames-places,libphonenumber-geocoding,ma-hcp-2024-reviewed,wikidata-postal.
 - Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1428 observations and 1375 unique postcodes.
@@ -137,16 +162,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| MA | MA-07 | 03759 | Iberostar Waves Club Palmeraie Marrakech | 31.663940 | -7.899630 |  |  |  | 🟡 |
+| MA | MA-07 | 03759 | Al Ouidane | 31.663940 | -7.899630 | 73510201 | 37450 |  | 🟢 |
 | MA |  | 10000 | International Micro Services |  |  |  |  |  | 🔴 |
-| MA | MA-04 | 1000010220 | Rabat | 34.021111 | -6.841389 |  | 515619 | +212 5372 | 🟢 |
 | MA | MA-04 | 10010 | Rabat | 34.015049 | -6.832720 | 2538475 | 1655753 | +212 5372 | 🟢 |
-| MA |  | 10170 | Embassy of Japan in Morocco |  |  |  |  |  | 🔴 |
+| MA | MA-04 | 10170 | Rabat |  |  | 2538475 | 1655753 |  | 🟡 |
 | MA | MA-04 | 11000 | Salé | 34.045556 | -6.817778 |  | 945101 | +212 5378 | 🟢 |
 | MA | MA-04 | 11022 | Bouknadel | 34.118500 | -6.738900 | 2535530 | 27577 | +212 5378 | 🟢 |
 | MA | MA-04 | 11023 | Salé Al Jadida | 34.118500 | -6.738900 | 10920963 | 200000 | +212 5378 | 🟢 |
 | MA | MA-04 | 11052 | Bouknadel | 34.118500 | -6.738900 | 2535530 | 27577 | +212 | 🟢 |
 | MA |  | 11103 | Policy Center for the New South |  |  |  |  |  | 🔴 |
+| MA | MA-04 | 12000 | Temara | 33.923367 | -6.907647 |  | 297098 |  | 🟡 |
 
 ## Country navigation
 

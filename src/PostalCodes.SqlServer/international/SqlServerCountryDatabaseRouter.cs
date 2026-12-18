@@ -274,6 +274,14 @@ public sealed class SqlServerCountryDatabaseRouter
                           N'[0-9][0-9][0-9][0-9][A-Z][A-Z]')
                   AND (CountryIso NOT IN (N'DK', N'NO') OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso NOT IN (N'AL', N'AM') OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+                       N'[0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'MA' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9]')
+                  AND (CountryIso <> N'AD' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+                       N'AD[0-9][0-9][0-9]')
+                  AND (CountryIso <> N'EC' OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE
+                       N'[0-9][0-9][0-9][0-9][0-9][0-9]')
                   AND (CountryIso NOT IN (N'BG', N'ZA', N'CH', N'AU', N'HU', N'ET', N'CV')
                        OR PostalCodeNormalized LIKE
                        N'[0-9][0-9][0-9][0-9]')
@@ -351,14 +359,14 @@ public sealed class SqlServerCountryDatabaseRouter
             SELECT
                 observation.ObservationId,
                 observation.KeyCountryIso AS CountryIso,
-                canonicalState.StateIso AS StateIso,
-                CAST(CASE WHEN observation.KeyCountryIso = N'LU'
+                CAST(canonicalState.StateIso AS nvarchar(23)) AS StateIso,
+                ISNULL(CAST(CASE WHEN observation.KeyCountryIso = N'LU'
                           THEN CASE WHEN LEFT(observation.PostalCodeNormalized, 1) = N'L'
                                     THEN SUBSTRING(observation.PostalCodeNormalized, 2, 4)
                                     ELSE observation.PostalCodeNormalized
                                END
                           ELSE observation.PostalCode
-                     END AS nvarchar(40)) AS PostalCode,
+                     END AS nvarchar(40)), observation.PostalCode) AS PostalCode,
                 CAST(CASE
                     WHEN primaryCity.MatchMethod = N'reviewed-entity-locality'
                     THEN primaryCity.City
@@ -659,6 +667,18 @@ public sealed class SqlServerCountryDatabaseRouter
 
     private static string PostalViewSql(string countryIso)
     {
+            if (countryIso == "LU")
+            {
+                return GenericPostalViewSql
+                    .Replace(
+                        "ISNULL(CAST(CASE WHEN observation.KeyCountryIso = N'LU'",
+                        "CAST(CASE WHEN observation.KeyCountryIso = N'LU'",
+                        StringComparison.Ordinal)
+                    .Replace(
+                        "END AS nvarchar(40)), observation.PostalCode) AS PostalCode,",
+                        "END AS nvarchar(40)) AS PostalCode,",
+                        StringComparison.Ordinal);
+            }
             if (countryIso == "DK")
             {
                 return GenericPostalViewSql.Replace(

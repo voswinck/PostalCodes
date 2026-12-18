@@ -74,10 +74,10 @@ see US
 - Wikidata observations: **0**
 - Google exact-postcode resolutions: **0**
 - Telephone-area assignments: **1**
-- Statistical/reference places: **51**
-- Ranked leading-city candidates: **1**
+- Statistical/reference places: **52**
+- Ranked leading-city candidates: **2**
 - Legacy country-specific DB objects: **0**
-- Persisted sources: geonames-global-baseline,geonames-places,nanpa-npa
+- Persisted sources: as-us-census-2020-reviewed,geonames-global-baseline,geonames-places,nanpa-npa
 - Persistence status: persisted
 
 ### Recursive quality research
@@ -95,6 +95,19 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [DataHub postal collections](https://datahub.io/collections/postal-codes-datasets) - concrete artifact terms required
 - [GADM 4.1 fallback](https://gadm.org/download_country.html) - non-commercial restriction retained
 - [Humanitarian Data Exchange admin boundaries](https://data.humdata.org/dataset/cod-ab) - dataset-specific licence
+
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `96799`: [Pago Pago](https://download.geonames.org/export/zip/AS.zip) -> [Pago Pago](https://en.wikipedia.org/wiki/Pago_Pago); as-us-census-2020-reviewed place key `5881576`.
+
+#### Pago Pago village population
+
+- The [U.S. Census Bureau's 2020 village table](https://www2.census.gov/programs-surveys/decennial/2020/data/island-areas/american-samoa/population-and-housing-unit-counts/american-samoa-phc-table02.csv) counts 3,000 residents of Pago Pago village. This is not the population of ZIP `96799`, which covers more than the village. [Wikipedia](https://en.wikipedia.org/wiki/Pago_Pago) identifies the former 11,500 figure as a 2011 Greater Pago Pago estimate.
+- [reviewed-census-2020.sql](reviewed-census-2020.sql) imports this one census figure with the CSV's SHA-256 as its source version. Statistical key `5881576` is the reviewed GeoNames place crosswalk, not a census-issued code; the original GeoNames estimate remains intact.
+- Run `sqlcmd -S ".\SQLEXPRESS" -d PostalCodes_AS -E -C -b -i sources\oceania\as\reviewed-census-2020.sql` from the repository root before importing the reviewed locality association.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country AS --connection "Server=.\SQLEXPRESS;Database=PostalCodes_AS;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -108,7 +121,7 @@ Commands are reconstructed from persisted source IDs. Sources with no machine-re
 
 ## Implementation record
 
-- Retrieval: Currently persisted sources include geonames-global-baseline,geonames-places,nanpa-npa.
+- Retrieval: Currently persisted sources include as-us-census-2020-reviewed,geonames-global-baseline,geonames-places,nanpa-npa.
 - Parsing: Source-specific validation persists accepted records and rejects malformed rows where applicable.
 - Test fixture: Global schema, source-catalogue and encoding tests remain authoritative; country source tests cover dedicated adapters.
 - Live sample test: Completed against the local SQL Server country database with 1 observations and 1 unique postcodes.
@@ -133,7 +146,7 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| AS |  | 96799 | Pago Pago | -14.279444 | -170.700556 | 5881576 | 11500 | +1 684 | 🟡 |
+| AS |  | 96799 | Pago Pago | -14.279444 | -170.700556 | 5881576 | 3000 | +1 684 | 🟡 |
 
 ## Country navigation
 
