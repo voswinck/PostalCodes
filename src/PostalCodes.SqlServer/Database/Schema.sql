@@ -1207,6 +1207,8 @@ SELECT
     observation.CountryIso,
     CASE WHEN city.SuppressState = N'true' THEN NULL
         WHEN city.ReviewedStateIso IS NOT NULL THEN city.ReviewedStateIso
+        WHEN observation.CountryIso = 'AR' THEN
+            COALESCE(ignState.StateIso, resolution.StateIso, postalState.StateIso, observation.StateIso)
         WHEN observation.CountryIso = 'FR' THEN
         CAST(CASE
             WHEN LEFT(observation.PostalCodeNormalized, 2) = N'20'
@@ -1363,6 +1365,7 @@ OUTER APPLY
     FROM geo.PostalCodeResolution AS candidate
     WHERE candidate.CountryIso = observation.CountryIso
       AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+      AND candidate.SourceId <> N'ign-ar-provincia'
       AND NOT EXISTS
       (
           SELECT 1
@@ -1382,6 +1385,22 @@ OUTER APPLY
              candidate.RetrievedAtUtc DESC,
              candidate.ResolutionId DESC
 ) AS resolution
+OUTER APPLY
+(
+    SELECT TOP (1) boundary.StateIso
+    FROM geo.PostalCodeResolution AS boundary
+    INNER JOIN ingest.DataSource AS boundarySource
+        ON boundarySource.SourceId = boundary.SourceId AND boundarySource.IsActive = 1
+    WHERE observation.CountryIso = N'AR'
+      AND boundary.CountryIso = observation.CountryIso
+      AND boundary.PostalCodeNormalized = observation.PostalCodeNormalized
+      AND boundary.SourceId = N'ign-ar-provincia'
+      AND TRY_CONVERT(bigint, JSON_VALUE(boundary.Evidence, '$.observationId')) = observation.ObservationId
+      AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.latitude')) = observation.Latitude
+      AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.longitude')) = observation.Longitude
+      AND NULLIF(LTRIM(RTRIM(boundary.StateIso)), N'') IS NOT NULL
+    ORDER BY boundary.RetrievedAtUtc DESC
+) AS ignState
 OUTER APPLY
 (
     SELECT TOP (1) alternative.City

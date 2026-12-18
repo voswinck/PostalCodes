@@ -39,6 +39,7 @@ static async Task<int> RunAsync(string[] args)
             "ingest-eurostat-lau" => await IngestEurostatLauAsync(options),
             "ingest-libphone-geocoding" => await IngestLibPhoneGeocodingAsync(options),
             "ingest-geoboundaries-state" => await IngestGeoBoundariesStateAsync(options),
+            "ingest-argentina-ign-state" => await IngestArgentinaIgnStateAsync(options),
             "ingest-us-area-code-geolocation" => await IngestUsAreaCodeGeolocationAsync(options),
             "ingest-ca-area-code-geolocation" => await IngestCanadianAreaCodesAsync(options),
             "ingest-statcan-boundaries" => await IngestStatCanBoundariesAsync(options),
@@ -631,6 +632,21 @@ static async Task<int> IngestGeoBoundariesStateAsync(
     return 0;
 }
 
+static async Task<int> IngestArgentinaIgnStateAsync(
+    IReadOnlyDictionary<string, string> options)
+{
+    using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesIngest/1.0 (+IGN Argentina province StateIso resolution)");
+    var service = new IgnArgentinaStateIngestionService(http, GetConnectionString(options));
+    var result = await service.RunAsync(
+        GetOption(options, "cache", Path.Combine("cache", "ign-argentina")),
+        CancellationToken.None);
+    Console.WriteLine(
+        $"AR: boundaries={result.Boundaries:N0}; postcode StateIso resolutions={result.Resolutions:N0}");
+    return 0;
+}
+
 static async Task<int> IngestUsAreaCodeGeolocationAsync(
     IReadOnlyDictionary<string, string> options)
 {
@@ -1064,6 +1080,9 @@ static void PrintHelp()
                [--cache <directory>]
            ingest-geoboundaries-state --country DE
                [--connection <country-database-connection-string>]
+               [--cache <directory>]
+           ingest-argentina-ign-state
+               [--connection <Argentina-database-connection-string>]
                [--cache <directory>]
            ingest-us-area-code-geolocation
                [--connection <country-database-connection-string>]

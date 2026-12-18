@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.Data.SqlClient;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Utilities;
+using NetTopologySuite.Geometries.Prepared;
 using NetTopologySuite.Index.Strtree;
 using PostalCodes.Core;
 
@@ -126,7 +127,7 @@ public sealed class GeoBoundariesStateIngestionService(
         return Iso3166SubdivisionResolver.Default.Resolve(countryIso, shapeIso, shapeName);
     }
 
-    private static Geometry? BuildGeometry(
+    internal static Geometry? BuildGeometry(
         JsonElement geometry,
         GeometryFactory factory)
     {
@@ -164,10 +165,11 @@ public sealed class GeoBoundariesStateIngestionService(
                 point[1].GetDouble()))
             .ToArray();
 
-    private async Task<(List<StateResolution> Resolutions, int CoordinateCount)> ResolveAsync(
+    internal async Task<(List<StateResolution> Resolutions, int CoordinateCount)> ResolveAsync(
         string countryIso,
         STRtree<Boundary> index,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool requireUnambiguous = false)
     {
         await using var connection = new SqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
@@ -175,7 +177,7 @@ public sealed class GeoBoundariesStateIngestionService(
             """
             WITH ranked AS
             (
-                SELECT observation.PostalCodeNormalized,
+                SELECT observation.ObservationId, observation.PostalCodeNormalized,
                        observation.Latitude, observation.Longitude,
                        ROW_NUMBER() OVER
                        (
@@ -195,7 +197,7 @@ public sealed class GeoBoundariesStateIngestionService(
                         AND exclusion.SourceRecordKey = observation.SourceRecordKey
                   )
             )
-            SELECT PostalCodeNormalized, Latitude, Longitude
+            SELECT PostalCodeNormalized, Latitude, Longitude, ObservationId
             FROM ranked
             WHERE rowNumber = 1 AND Latitude IS NOT NULL AND Longitude IS NOT NULL;
             """,
@@ -210,12 +212,17 @@ public sealed class GeoBoundariesStateIngestionService(
             var point = GeometryFactory.Default.CreatePoint(new Coordinate(
                 (double)reader.GetDecimal(2),
                 (double)reader.GetDecimal(1)));
-            var match = index.Query(point.EnvelopeInternal)
-                .FirstOrDefault(boundary =>
-                    boundary.Geometry.Covers(point));
-            if (match is not null)
-                result.Add(new StateResolution(
-                    reader.GetString(0), match.StateIso));
+            var matches = index.Query(point.EnvelopeInternal)
+                .Where(boundary => requireUnambiguous
+                    ? boundary.Prepared.Covers(point)
+                    : boundary.Geometry.Covers(point))
+                .Select(boundary => boundary.StateIso)
+                .Distinct()
+                .Take(requireUnambiguous ? 2 : 1)
+                .ToArray();
+            if (matches.Length == 1)
+                result.Add(new StateResolution(reader.GetString(0), matches[0],
+                    reader.GetInt64(3), reader.GetDecimal(1), reader.GetDecimal(2)));
         }
         return (result, coordinateCount);
     }
@@ -227,8 +234,6 @@ public sealed class GeoBoundariesStateIngestionService(
         IReadOnlyCollection<StateResolution> resolutions,
         CancellationToken cancellationToken)
     {
-        await using var repository = new SqlServerIngestionRepository(connectionString);
-        await repository.InitializeAsync(cancellationToken);
         var source = new SourceManifest
         {
             Id = SourceId,
@@ -243,6 +248,19 @@ public sealed class GeoBoundariesStateIngestionService(
             Priority = 60,
             Countries = [countryIso]
         };
+        await PublishAsync(countryIso, source, resolutions, cancellationToken);
+    }
+
+    internal async Task PublishAsync(
+        string countryIso,
+        SourceManifest source,
+        IReadOnlyCollection<StateResolution> resolutions,
+        CancellationToken cancellationToken,
+        bool initialize = true)
+    {
+        await using var repository = new SqlServerIngestionRepository(connectionString);
+        if (initialize)
+            await repository.InitializeAsync(cancellationToken);
         var run = await repository.StartRunAsync(
             source, new IngestRequest([countryIso]), cancellationToken);
         try
@@ -254,7 +272,9 @@ public sealed class GeoBoundariesStateIngestionService(
                 CommandTimeout = 900
             };
             command.Parameters.Add("@CountryIso", SqlDbType.Char, 2).Value = countryIso;
-            command.Parameters.Add("@SourceUrl", SqlDbType.NVarChar, 2048).Value = sourceUrl;
+            command.Parameters.Add("@SourceUrl", SqlDbType.NVarChar, 2048).Value =
+                source.Url ?? throw new InvalidDataException("Boundary source URL is required.");
+            command.Parameters.Add("@SourceId", SqlDbType.NVarChar, 80).Value = source.Id;
             command.Parameters.Add("@Payload", SqlDbType.NVarChar, -1).Value =
                 JsonSerializer.Serialize(resolutions);
             await command.ExecuteNonQueryAsync(cancellationToken);
@@ -264,7 +284,7 @@ public sealed class GeoBoundariesStateIngestionService(
         catch
         {
             await repository.FailRunAsync(
-                run, "geoBoundaries publication failed",
+                run, $"{source.Id} publication failed",
                 CancellationToken.None);
             throw;
         }
@@ -297,7 +317,8 @@ public sealed class GeoBoundariesStateIngestionService(
             && DateTimeOffset.UtcNow - File.GetLastWriteTimeUtc(path)
                 < TimeSpan.FromDays(30))
             return path;
-        using var response = await httpClient.GetAsync(url, cancellationToken);
+        using var response = await httpClient.GetAsync(
+            url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         response.EnsureSuccessStatusCode();
         var temporary = path + ".partial";
         await using (var output = File.Create(temporary))
@@ -310,35 +331,51 @@ public sealed class GeoBoundariesStateIngestionService(
         SET XACT_ABORT ON;
         SET NOCOUNT ON;
         SELECT * INTO #States FROM OPENJSON(@Payload) WITH
-            (PostalCodeNormalized nvarchar(40), StateIso nvarchar(20));
+            (PostalCodeNormalized nvarchar(40), StateIso nvarchar(20),
+             ObservationId bigint, Latitude decimal(9,6), Longitude decimal(9,6));
         BEGIN TRANSACTION;
         MERGE geo.PostalCodeResolution AS target
         USING #States AS source
         ON target.CountryIso = @CountryIso
            AND target.PostalCodeNormalized = source.PostalCodeNormalized
-           AND target.SourceId = N'geoboundaries-adm1'
+           AND target.SourceId = @SourceId
         WHEN MATCHED THEN UPDATE SET
             StateIso = source.StateIso, Confidence = N'high',
             PrecisionScore = 80,
-            Evidence = N'{"method":"geoBoundaries point-in-polygon"}',
+            Evidence = CASE WHEN @SourceId = N'ign-ar-provincia' THEN
+                (SELECT N'IGN province point-in-polygon' AS method,
+                        source.ObservationId AS observationId, source.Latitude AS latitude,
+                        source.Longitude AS longitude FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
+                ELSE N'{"method":"geoBoundaries point-in-polygon"}' END,
             SourceUrl = @SourceUrl, RetrievedAtUtc = SYSUTCDATETIME()
         WHEN NOT MATCHED THEN INSERT
             (CountryIso, PostalCodeNormalized, City, StateIso, Latitude, Longitude,
              SourceId, Confidence, PrecisionScore, Evidence, SourceUrl, RetrievedAtUtc)
         VALUES
             (@CountryIso, source.PostalCodeNormalized, NULL, source.StateIso,
-             NULL, NULL, N'geoboundaries-adm1', N'high', 80,
-             N'{"method":"geoBoundaries point-in-polygon"}',
+             NULL, NULL, @SourceId, N'high', 80,
+             CASE WHEN @SourceId = N'ign-ar-provincia' THEN
+                (SELECT N'IGN province point-in-polygon' AS method,
+                        source.ObservationId AS observationId, source.Latitude AS latitude,
+                        source.Longitude AS longitude FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
+                ELSE N'{"method":"geoBoundaries point-in-polygon"}' END,
              @SourceUrl, SYSUTCDATETIME())
         WHEN NOT MATCHED BY SOURCE
              AND target.CountryIso = @CountryIso
-             AND target.SourceId = N'geoboundaries-adm1'
+             AND target.SourceId = @SourceId
         THEN DELETE;
         COMMIT TRANSACTION;
         """;
 
-    private sealed record Boundary(string StateIso, Geometry Geometry);
-    private sealed record StateResolution(
+    internal sealed record Boundary(string StateIso, Geometry Geometry)
+    {
+        private IPreparedGeometry? prepared;
+        public IPreparedGeometry Prepared => prepared ??= PreparedGeometryFactory.Prepare(Geometry);
+    }
+    internal sealed record StateResolution(
         string PostalCodeNormalized,
-        string StateIso);
+        string StateIso,
+        long ObservationId,
+        decimal Latitude,
+        decimal Longitude);
 }

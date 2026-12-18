@@ -209,7 +209,7 @@ public sealed class SqlServerCountryDatabaseRouter
             }
         }
 
-        private static async Task RecreateGenericPostalViewAsync(
+        internal static async Task RecreateGenericPostalViewAsync(
             SqlConnection connection,
                 string countryIso,
             CancellationToken cancellationToken)
@@ -452,6 +452,7 @@ public sealed class SqlServerCountryDatabaseRouter
                 FROM geo.PostalCodeResolution AS candidate
                 WHERE candidate.CountryIso = observation.KeyCountryIso
                   AND candidate.PostalCodeNormalized = observation.PostalCodeNormalized
+                  AND candidate.SourceId <> N'ign-ar-provincia'
                   AND NOT EXISTS
                   (
                       SELECT 1
@@ -474,9 +475,21 @@ public sealed class SqlServerCountryDatabaseRouter
                 WHERE boundary.CountryIso = observation.KeyCountryIso
                   AND boundary.PostalCodeNormalized =
                       observation.PostalCodeNormalized
-                  AND boundary.SourceId = N'geoboundaries-adm1'
+                  AND (boundary.SourceId = N'geoboundaries-adm1'
+                       OR (boundary.SourceId = N'ign-ar-provincia'
+                           AND observation.KeyCountryIso = N'AR'
+                           AND EXISTS (SELECT 1 FROM ingest.DataSource AS boundarySource
+                                       WHERE boundarySource.SourceId = boundary.SourceId
+                                         AND boundarySource.IsActive = 1)
+                           AND TRY_CONVERT(bigint, JSON_VALUE(boundary.Evidence, '$.observationId'))
+                               = observation.ObservationId
+                           AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.latitude'))
+                               = observation.Latitude
+                           AND TRY_CONVERT(decimal(9,6), JSON_VALUE(boundary.Evidence, '$.longitude'))
+                               = observation.Longitude))
                   AND NULLIF(LTRIM(RTRIM(boundary.StateIso)), N'') IS NOT NULL
-                ORDER BY boundary.RetrievedAtUtc DESC
+                ORDER BY CASE WHEN boundary.SourceId = N'ign-ar-provincia' THEN 0 ELSE 1 END,
+                         boundary.RetrievedAtUtc DESC
             ) AS boundaryState
             OUTER APPLY
             (
