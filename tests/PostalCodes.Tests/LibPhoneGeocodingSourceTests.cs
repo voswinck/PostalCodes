@@ -1,6 +1,7 @@
 using System.Text;
 using FluentAssertions;
 using PostalCodes.Core;
+using PostalCodes.SqlServer;
 
 namespace PostalCodes.Tests;
 
@@ -24,5 +25,46 @@ public sealed class LibPhoneGeocodingSourceTests
         rows.Should().HaveCount(2);
         rows[0].AreaCode.Should().Be("201");
         rows[0].PlaceName.Should().Be("Essen");
+    }
+
+    [Fact]
+    public void DoesNotAssignAnUnselectedNearbyLocalitysPrefix()
+    {
+        var places = new Dictionary<string, LibPhoneAreaRecord[]>
+        {
+            ["THANLYIN"] = [new("9556483", "Thanlyin", "56483")]
+        };
+        (string Name, bool Primary, bool Source, int Rank)[] candidates =
+        [
+            ("Thaketa Township", false, true, 9999),
+            ("Thaketa Township", true, false, 1),
+            ("Thanlyin", false, false, 2)
+        ];
+
+        LibPhoneGeocodingIngestionService.FindMatchingPlace(candidates, places)
+            .Should().BeNull();
+    }
+
+    [Fact]
+    public void UsesPrimaryLocalityOrExactSourceName()
+    {
+        var places = new Dictionary<string, LibPhoneAreaRecord[]>
+        {
+            ["YANGON"] = [new("9511", "Yangon", "11")],
+            ["MONYWA"] = [new("9571470", "Monywa", "71470")]
+        };
+        (string Name, bool Primary, bool Source, int Rank)[] candidates =
+        [
+            ("Monywa", false, true, 9999),
+            ("Yangon", true, false, 1)
+        ];
+
+        LibPhoneGeocodingIngestionService.FindMatchingPlace(candidates, places)!
+            .Value.Name.Should().Be("Yangon");
+        LibPhoneGeocodingIngestionService.FindMatchingPlace([candidates[0]], places)!
+            .Value.Name.Should().Be("Monywa");
+        LibPhoneGeocodingIngestionService.FindMatchingPlace(
+            [candidates[0], ("Thaketa Township", true, false, 1)], places)
+            .Should().BeNull();
     }
 }

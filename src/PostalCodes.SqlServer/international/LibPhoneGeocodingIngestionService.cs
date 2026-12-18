@@ -98,7 +98,7 @@ public sealed class LibPhoneGeocodingIngestionService(
             """,
             connection);
         command.Parameters.Add("@CountryIso", SqlDbType.Char, 2).Value = countryIso;
-        var names = new Dictionary<long, List<(string Name, bool Primary, int Rank)>>();
+        var names = new Dictionary<long, List<(string Name, bool Primary, bool Source, int Rank)>>();
         await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
         {
             while (await reader.ReadAsync(cancellationToken))
@@ -109,12 +109,13 @@ public sealed class LibPhoneGeocodingIngestionService(
                     values = [];
                     names.Add(id, values);
                     if (!reader.IsDBNull(1))
-                        values.Add((reader.GetString(1), false, 9999));
+                        values.Add((reader.GetString(1), false, true, 9999));
                 }
                 if (!reader.IsDBNull(2))
                     values.Add((
                         reader.GetString(2),
                         reader.GetBoolean(3),
+                        false,
                         reader.GetInt32(4)));
             }
         }
@@ -122,25 +123,34 @@ public sealed class LibPhoneGeocodingIngestionService(
         var result = new List<PhoneAssignment>();
         foreach (var (observationId, values) in names)
         {
-            var match = values
-                .Select(value =>
-                {
-                    var normalized = GeographicMatcher.NormalizePlaceName(value.Name);
-                    return (Value: value, Record: byPlace.TryGetValue(
-                        normalized, out var records)
-                            ? records.OrderBy(record => record.AreaCode.Length).First()
-                            : null);
-                })
-                .Where(candidate => candidate.Record is not null)
-                .OrderByDescending(candidate => candidate.Value.Primary)
-                .ThenBy(candidate => candidate.Value.Rank)
-                .FirstOrDefault();
-            if (match.Record is not null)
+            var match = FindMatchingPlace(values, byPlace);
+            if (match is not null)
                 result.Add(new PhoneAssignment(
-                    observationId, match.Record.AreaCode, callingCode,
+                    observationId, match.Value.Record.AreaCode, callingCode,
                     match.Value.Name));
         }
         return result;
+    }
+
+    internal static (string Name, LibPhoneAreaRecord Record)? FindMatchingPlace(
+        IReadOnlyCollection<(string Name, bool Primary, bool Source, int Rank)> values,
+        IReadOnlyDictionary<string, LibPhoneAreaRecord[]> byPlace)
+    {
+        var hasPrimary = values.Any(value => value.Primary);
+        var match = values
+            .Where(value => hasPrimary ? value.Primary : value.Source)
+            .Select(value =>
+            {
+                var normalized = GeographicMatcher.NormalizePlaceName(value.Name);
+                return (Value: value, Record: byPlace.TryGetValue(normalized, out var records)
+                    ? records.OrderBy(record => record.AreaCode.Length).First()
+                    : null);
+            })
+            .Where(candidate => candidate.Record is not null)
+            .OrderByDescending(candidate => candidate.Value.Primary)
+            .ThenBy(candidate => candidate.Value.Rank)
+            .FirstOrDefault();
+        return match.Record is null ? null : (match.Value.Name, match.Record);
     }
 
     private async Task PublishAsync(
@@ -259,8 +269,8 @@ public sealed class LibPhoneGeocodingIngestionService(
              CandidateRank, IsPrimary, Evidence)
         SELECT assignment.ObservationId, definition.AreaCodeDefinitionId,
                N'libphonenumber-name-match', N'low', 25, 1, 0,
-               CONCAT(N'{"matchedPlace":',
-                      STRING_ESCAPE(assignment.PlaceName, 'json'), N'}')
+               CONCAT(N'{"matchedPlace":"',
+                      STRING_ESCAPE(assignment.PlaceName, 'json'), N'"}')
         FROM #Assignments assignment
         INNER JOIN telephony.AreaCodeDefinition definition
           ON definition.SourceId = N'libphonenumber-geocoding'

@@ -311,6 +311,12 @@ static async Task<int> IngestDetailAsync(IReadOnlyDictionary<string, string> opt
     var source = SourceManifestLoader.Load(manifestPath);
     if (source.Adapter is "codepoint-open" or DoogalPostcodeAdapter.Name or OnspdAdapter.Name)
         source.Settings["archive"] = RequireOption(options, "archive");
+    if (source.Adapter == MyanmarOsmDetailAdapter.Name
+        && options.TryGetValue("archive", out var osmArchive))
+    {
+        source.Settings["archive"] = osmArchive;
+        source.Settings["retrieved-at"] = RequireOption(options, "retrieved-at");
+    }
     var countries = GetOption(options, "countries", string.Join(',', source.Countries))
         .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
     var request = new IngestRequest(
@@ -339,6 +345,7 @@ static async Task<int> IngestDetailAsync(IReadOnlyDictionary<string, string> opt
         new TercetPostalAdapter(http),
         new BosniaWikipediaPostalAdapter(http),
         new OsPostcodeAdapter(osHttp),
+        new MyanmarOsmDetailAdapter(http),
         new CodePointOpenAdapter(),
         new DoogalPostcodeAdapter(),
         new OnspdAdapter()
@@ -1094,6 +1101,7 @@ static void PrintHelp()
            run-detail (--source <id> | --manifest <path>) [--countries US,DE]
                [--connection <country-database-connection-string>]
                [--cache <directory>] [--force-download] [--archive <local-source-zip>]
+               [--retrieved-at <round-trip-timestamp-for-archived-myanmar-osm-json>]
            ingest-fr-references [--connection <connection-string>]
                [--cache <directory>] [--force-download]
            ingest-fr-area-codes [--connection <connection-string>]

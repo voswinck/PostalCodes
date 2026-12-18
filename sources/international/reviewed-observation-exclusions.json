@@ -37,6 +37,60 @@
   },
   {
     "country": "MM",
+    "postalCode": "001111",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Asia Plaza Hotel",
+    "sourceUrl": "http://www.wikidata.org/entity/Q115969344",
+    "reason": "The stored coordinates coincide with a different hotel's recorded coordinates, while OpenStreetMap maps an Asia Plaza Hotel roughly one kilometre away and reports 11182 for its containing area. The hotel's correct coordinates and 001111 postcode claim require independent confirmation; neither postcode is invalidated.",
+    "evidenceSourceUrl": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Asia%20Plaza%20Hotel%20Yangon&limit=5&addressdetails=1"
+  },
+  {
+    "country": "MM",
+    "postalCode": "11031",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Holly Hotel Myanmar",
+    "sourceUrl": "http://www.wikidata.org/entity/Q115969323",
+    "reason": "The stored coordinates coincide with the recorded coordinates of a different Yangon hotel. OpenStreetMap identifies a hotel named Hotel Holly with the same postcode about 16 km away. The identity and correct coordinates need independent confirmation before this observation is used; this exclusion does not invalidate the postcode.",
+    "evidenceSourceUrl": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Holly%20Hotel%20Yangon&limit=5&addressdetails=1"
+  },
+  {
+    "country": "MM",
+    "postalCode": "11221",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Hotel Dingar",
+    "sourceUrl": "http://www.wikidata.org/entity/Q115969347",
+    "reason": "The stored coordinates exactly duplicate Hotel Hazel's coordinates in Mandalay, while Wikipedia lists 11221 for Mingala Taungnyunt Township in Yangon. The hotel's location and postcode need independent confirmation. This excludes only the hotel observation, not the postcode.",
+    "evidenceSourceUrl": "https://en.wikipedia.org/w/index.php?title=Mingala_Taungnyunt_Township&oldid=1376771029"
+  },
+  {
+    "country": "MM",
+    "postalCode": "11101",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Hotel Hazel",
+    "sourceUrl": "http://www.wikidata.org/entity/Q115969364",
+    "reason": "The stored coordinates coincide with another Mandalay hotel's recorded coordinates. OpenStreetMap maps Hotel Hazel several kilometres away and reports 05014 for the containing area; Wikipedia lists 11101 for Kyimyindaing Township in Yangon. The correct hotel location and postcode need independent confirmation, and neither postcode is invalidated.",
+    "evidenceSourceUrl": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Hotel%20Hazel%20Mandalay&limit=5&addressdetails=1"
+  },
+  {
+    "country": "MM",
+    "postalCode": "11111",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Bayview - The Beach Resort",
+    "sourceUrl": "http://www.wikidata.org/entity/Q111402838",
+    "reason": "The hotel is recorded in Rakhine State, while Wikipedia lists 11111 for Sanchaung Township in Yangon. The 2022 hotel-directory postcode claim conflicts with that locality evidence and needs independent confirmation; this does not invalidate the postcode.",
+    "evidenceSourceUrl": "https://en.wikipedia.org/wiki/Sanchaung_Township"
+  },
+  {
+    "country": "MM",
+    "postalCode": "11401",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Belmond Governor's Residence",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Belmond_Governor%27s_Residence",
+    "reason": "The hotel's official address is 35 Taw Win Road in Dagon Township. OpenStreetMap locates that hotel several kilometres from the Wikipedia coordinate and reports 11191, conflicting with the 11401 directory claim. Exclude this observation pending verification; neither postcode is invalidated.",
+    "evidenceSourceUrl": "https://governorsresidence.com/contact-us/"
+  },
+  {
+    "country": "MM",
     "postalCode": "07171",
     "sourceId": "wikidata-postal",
     "sourceCity": "Q13080230",

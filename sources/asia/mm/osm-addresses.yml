@@ -1,0 +1,12 @@
+id: myanmar-osm-addresses
+name: Myanmar OpenStreetMap postcode-tagged objects (review detail only)
+adapter: myanmar-osm-detail
+provider: OpenStreetMap contributors
+url: https://overpass.openstreetmap.fr/api/interpreter
+documentation: https://www.openstreetmap.org/copyright
+license: Open Database License 1.0; attribution and share-alike obligations apply
+attribution: OpenStreetMap contributors
+priority: 100
+enabled: true
+countries:
+  - MM

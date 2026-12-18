@@ -158,5 +158,19 @@ internal static class ReviewedLocalityImporter
                  CandidateRank, IsPrimary, Evidence)
             VALUES (@observationId, @placeId, N'reviewed-entity-locality', N'high',
                     100, 1, 1, @Evidence);
+
+        ;WITH ordered AS
+        (
+            SELECT PostalCityCandidateId,
+                   CONVERT(int, ROW_NUMBER() OVER
+                       (ORDER BY CASE WHEN StatisticalPlaceId = @placeId THEN 0 ELSE 1 END,
+                                 CandidateRank, PostalCityCandidateId)) AS NewRank
+            FROM geo.PostalCityCandidate
+            WHERE ObservationId = @observationId
+        )
+        UPDATE candidate SET CandidateRank = ordered.NewRank
+        FROM geo.PostalCityCandidate AS candidate
+        JOIN ordered ON ordered.PostalCityCandidateId = candidate.PostalCityCandidateId
+        WHERE candidate.CandidateRank <> ordered.NewRank;
         """;
 }
