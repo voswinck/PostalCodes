@@ -570,6 +570,25 @@ WHERE CountryIso = N'PT'
 
 "@
     }
+    if ($iso -eq "LU") {
+        $researchBlock += @"
+
+#### Direndall locality and municipality
+
+- For ``8198``, the GeoNames observation names Direndall; [OpenStreetMap](https://www.openstreetmap.org/node/1375332088) places the hamlet in Kehlen municipality. The former Dondelange place match was a different locality. Eurostat LAU ``0105`` and its 2023 population of 6,391 describe the municipality, not the hamlet or postcode.
+- On 18 December 2026 the local database view did not yet expose Direndall in ``Suburb/Address`` for this reviewed match. The source observation retains the name; deploying the current view requires a separately validated migration.
+
+"@
+    }
+    if ($iso -eq "CV") {
+        $researchBlock += @"
+
+#### João Teves locality and municipality
+
+- For ``7425``, [João Teves](https://pt.wikipedia.org/wiki/Jo%C3%A3o_Teves) is the seat of São Lourenço dos Órgãos, ``CV-SO`` ([ISO codes](https://en.wikipedia.org/wiki/ISO_3166-2:CV)); the earlier boundary result used zero instead of the letter O. The GeoNames populated-place estimate of 627 has no stated year and is not a postcode population. The postal assignment should still be independently confirmed.
+
+"@
+    }
     if ($iso -eq "BG") {
         $researchBlock += @"
 

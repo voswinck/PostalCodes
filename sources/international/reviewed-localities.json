@@ -504,6 +504,20 @@
     "evidence": "Wikidata places the library in Campbellton, New Brunswick, and records the postcode."
   },
   {
+    "country": "LU",
+    "postalCode": "L8198",
+    "sourceId": "geonames-global-baseline",
+    "sourceCity": "Direndall",
+    "sourceUrl": "https://download.geonames.org/export/zip/LU.zip",
+    "locality": "Kehlen",
+    "statisticalSourceId": "eurostat-lau-2023",
+    "statKey": "0105",
+    "localityReference": "https://www.openstreetmap.org/node/1375332088",
+    "evidence": "The GeoNames postal observation names Direndall; OpenStreetMap places the 8198 hamlet in Kehlen municipality. The prior Dondelange populated-place candidate describes another village. Eurostat LAU 0105 is the municipality, not a population count for Direndall.",
+    "stateIso": "LU-CA",
+    "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:LU"
+  },
+  {
     "country": "CV",
     "postalCode": "4111",
     "sourceId": "wikidata-postal",
@@ -1147,6 +1161,20 @@
     "evidence": "The Wikidata item links GeoNames 2336589, and the article places Jalingo in Taraba State. The uncited Wikidata population equals the postcode and conflicts with published estimates; use the GeoNames place estimate rather than that observation population. The postcode itself is not independently verified.",
     "stateIso": "NG-TA",
     "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:NG"
+  },
+  {
+    "country": "CV",
+    "postalCode": "7425",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "João Teves",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Teves",
+    "locality": "João Teves",
+    "statisticalSourceId": "geonames-places",
+    "statKey": "8441167",
+    "localityReference": "https://www.wikidata.org/wiki/Q3077671",
+    "evidence": "The Wikidata item links GeoNames 8441167. The Portuguese and English articles identify João Teves as the seat of São Lourenço dos Órgãos; the prior boundary result CV-S0 uses zero instead of the ISO letter O. Use the GeoNames populated-place estimate, whose year is unspecified.",
+    "stateIso": "CV-SO",
+    "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:CV"
   },
   {
     "country": "BG",

@@ -45,6 +45,7 @@ static async Task<int> RunAsync(string[] args)
             "ingest-statcan-boundaries" => await IngestStatCanBoundariesAsync(options),
             "improve-global-quality" => await ImproveGlobalQualityAsync(options),
             "scan-wikipedia-articles" => await ScanWikipediaArticlesAsync(options),
+            "discover-wikipedia-localities" => await DiscoverWikipediaLocalitiesAsync(options),
             "register-country-databases" => await RegisterCountryDatabasesAsync(options),
             "import-reviewed-localities" => await ImportReviewedLocalitiesAsync(options),
             "import-reviewed-exclusions" => await ImportReviewedExclusionsAsync(options),
@@ -92,6 +93,25 @@ static async Task<int> ScanWikipediaArticlesAsync(IReadOnlyDictionary<string, st
     http.DefaultRequestHeaders.UserAgent.ParseAdd(
         "PostalCodesArticleReview/1.0 (+https://github.com/voswinck/PostalCodes/issues)");
     var scanner = new WikipediaArticleReviewScanner(http, GetConnectionString(options));
+    await scanner.ScanAsync(RequireOption(options, "output"), countries, CancellationToken.None);
+    return 0;
+}
+
+static async Task<int> DiscoverWikipediaLocalitiesAsync(IReadOnlyDictionary<string, string> options)
+{
+    var countries = GetOption(options, "countries", "")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Select(country => country.ToUpperInvariant()).Distinct().ToArray();
+    if (countries.Any(country => country.Length != 2 || !country.All(char.IsAsciiLetterUpper)))
+        throw new ArgumentException("--countries must contain two-letter country codes.");
+    using var handler = new HttpClientHandler
+    {
+        AutomaticDecompression = System.Net.DecompressionMethods.GZip | System.Net.DecompressionMethods.Deflate
+    };
+    using var http = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(2) };
+    http.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "PostalCodesArticleReview/1.0 (+https://github.com/voswinck/PostalCodes/issues)");
+    var scanner = new WikipediaLocalityDiscoveryScanner(http, GetConnectionString(options));
     await scanner.ScanAsync(RequireOption(options, "output"), countries, CancellationToken.None);
     return 0;
 }
@@ -1060,6 +1080,8 @@ static void PrintHelp()
          Commands:
            migrate [--connection <connection-string>]
            scan-wikipedia-articles --output <directory> [--countries AR,NG]
+               [--connection <connection-string>]
+           discover-wikipedia-localities --output <directory> [--countries FR,JP]
                [--connection <connection-string>]
            list-sources [--sources <directory>]
            probe-source (--source <id> | --manifest <path>) [--countries US,DE]

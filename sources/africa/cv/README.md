@@ -100,11 +100,16 @@ The following resources were checked as the per-country discovery ceiling (maxim
 These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
 
 - `4111`: [Hilton Cabo Verde Sal Resort](http://www.wikidata.org/entity/Q49573628) -> [Santa Maria](https://en.wikipedia.org/wiki/Santa_Maria,_Cape_Verde); GeoNames place key `3374218`.
+- `7425`: [João Teves](https://en.wikipedia.org/wiki/Jo%C3%A3o_Teves) -> [João Teves](https://www.wikidata.org/wiki/Q3077671); GeoNames place key `8441167`.
 
 #### Current postal-code format validation
 
 - The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/List_of_postal_codes)).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### João Teves locality and municipality
+
+- For `7425`, [João Teves](https://pt.wikipedia.org/wiki/Jo%C3%A3o_Teves) is the seat of São Lourenço dos Órgãos, `CV-SO` ([ISO codes](https://en.wikipedia.org/wiki/ISO_3166-2:CV)); the earlier boundary result used zero instead of the letter O. The GeoNames populated-place estimate of 627 has no stated year and is not a postcode population. The postal assignment should still be independently confirmed.
 
 ### Executed ingestion commands
 

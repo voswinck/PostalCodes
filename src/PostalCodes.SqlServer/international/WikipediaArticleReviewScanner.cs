@@ -261,26 +261,30 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
     }
 
     internal async Task<Dictionary<string, Article>> FetchPagesAsync(
-        string[] urls, CancellationToken cancellationToken)
+        string[] urls, CancellationToken cancellationToken) =>
+        await FetchPagesAsync(urls, "en", cancellationToken);
+
+    internal async Task<Dictionary<string, Article>> FetchPagesAsync(
+        string[] urls, string language, CancellationToken cancellationToken)
     {
         var titles = urls.ToDictionary(url => url, url =>
         {
-            if (!TryArticleTitle(url, out var title))
+            if (!TryArticleTitle(url, language, out var title))
                 throw new InvalidDataException("Invalid Wikipedia article URL.");
             return title;
         }, StringComparer.Ordinal);
-        var query = "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2"
+        var query = $"https://{language}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2"
             + "&redirects=1&prop=revisions%7Ccoordinates%7Cpageprops"
             + "&rvprop=ids%7Ccontent&rvslots=main&maxlag=5&titles="
             + Uri.EscapeDataString(string.Join('|', titles.Values));
         if (query.Length > 4000 && urls.Length > 1)
-            return await FetchSplitAsync(urls, cancellationToken);
+            return await FetchSplitAsync(urls, language, cancellationToken);
         using var document = await GetApiResponseAsync(query, cancellationToken);
         if (document.RootElement.TryGetProperty("continue", out _))
         {
             if (urls.Length == 1)
                 throw new InvalidDataException("Wikipedia returned a partial response for one article.");
-            return await FetchSplitAsync(urls, cancellationToken);
+            return await FetchSplitAsync(urls, language, cancellationToken);
         }
         var root = document.RootElement.GetProperty("query");
         var aliases = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -341,16 +345,17 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
         return result;
     }
 
-    private async Task<Dictionary<string, Article>> FetchSplitAsync(string[] urls, CancellationToken cancellationToken)
+    private async Task<Dictionary<string, Article>> FetchSplitAsync(
+        string[] urls, string language, CancellationToken cancellationToken)
     {
         var split = urls.Length / 2;
-        var first = await FetchPagesAsync(urls[..split], cancellationToken);
-        foreach (var (url, article) in await FetchPagesAsync(urls[split..], cancellationToken))
+        var first = await FetchPagesAsync(urls[..split], language, cancellationToken);
+        foreach (var (url, article) in await FetchPagesAsync(urls[split..], language, cancellationToken))
             first.Add(url, article);
         return first;
     }
 
-    private async Task<JsonDocument> GetApiResponseAsync(string query, CancellationToken cancellationToken)
+    internal async Task<JsonDocument> GetApiResponseAsync(string query, CancellationToken cancellationToken)
     {
         for (var attempt = 0; attempt < 5; attempt++)
         {
@@ -395,18 +400,22 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
                 var message = error.GetProperty("info").GetString();
                 document.Dispose();
                 if (code is not ("maxlag" or "ratelimited") || attempt == 4)
-                    throw new InvalidOperationException($"Wikipedia API error {code}: {message}");
+                    throw new WikipediaApiException(code, message);
                 await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2, attempt + 1)), cancellationToken);
             }
         }
         throw new InvalidOperationException("Wikipedia API retries exhausted.");
     }
 
-    internal static bool TryArticleTitle(string url, out string title)
+    internal static bool TryArticleTitle(string url, out string title) =>
+        TryArticleTitle(url, "en", out title);
+
+    internal static bool TryArticleTitle(string url, string language, out string title)
     {
         title = "";
-        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)
-            || uri.Scheme != Uri.UriSchemeHttps || uri.Host != "en.wikipedia.org"
+        if (!Regex.IsMatch(language, @"\A[a-z][a-z0-9-]{0,19}\z", RegexOptions.CultureInvariant)
+            || !Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            || uri.Scheme != Uri.UriSchemeHttps || uri.Host != $"{language}.wikipedia.org"
             || !uri.IsDefaultPort || uri.UserInfo.Length != 0
             || !uri.AbsolutePath.StartsWith("/wiki/", StringComparison.Ordinal)
             || uri.Query.Length != 0 || uri.Fragment.Length != 0)
@@ -426,8 +435,22 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
         decimal? Latitude, decimal? Longitude, string Status, Dictionary<string, string> Fields);
 }
 
+internal sealed class WikipediaApiException(string? code, string? message)
+    : InvalidOperationException($"Wikipedia API error {code}: {message}")
+{
+    internal string? Code { get; } = code;
+}
+
 internal static class WikipediaInfoboxFields
 {
+    private static readonly Dictionary<string, string> Aliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["code_postal"] = "postal_code",
+        ["plz"] = "postal_code",
+        ["vorwahl"] = "area_code",
+        ["código_postal"] = "postal_code"
+    };
+
     private static readonly HashSet<string> Fields = new(StringComparer.OrdinalIgnoreCase)
     {
         "name", "official_name", "native_name", "settlement_type", "subdivision_name",
@@ -479,6 +502,8 @@ internal static class WikipediaInfoboxFields
         if (equals < 0) return;
         var key = segment[..equals].Trim().Replace(' ', '_');
         var value = segment[(equals + 1)..].Trim();
+        if (Aliases.TryGetValue(key, out var canonical))
+            key = canonical;
         if (!Fields.Contains(key))
             return;
         key = key.ToLowerInvariant();

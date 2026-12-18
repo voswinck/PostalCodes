@@ -97,10 +97,21 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
 
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `L8198`: [Direndall](https://download.geonames.org/export/zip/LU.zip) -> [Kehlen](https://www.openstreetmap.org/node/1375332088); eurostat-lau-2023 place key `0105`.
+
 #### Current postal-code format validation
 
 - The retained normalized format is **four numeric digits (source records may prefix L; canonical output strips it)** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Luxembourg)).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Direndall locality and municipality
+
+- For `8198`, the GeoNames observation names Direndall; [OpenStreetMap](https://www.openstreetmap.org/node/1375332088) places the hamlet in Kehlen municipality. The former Dondelange place match was a different locality. Eurostat LAU `0105` and its 2023 population of 6,391 describe the municipality, not the hamlet or postcode.
+- On 18 December 2026 the local database view did not yet expose Direndall in `Suburb/Address` for this reviewed match. The source observation retains the name; deploying the current view requires a separately validated migration.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country LU --connection "Server=.\SQLEXPRESS;Database=PostalCodes_LU;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

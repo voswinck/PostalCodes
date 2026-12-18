@@ -101,6 +101,45 @@ observation and a matching existing statistical place, and rejects conflicting
 reviewed matches. It does not import unreviewed scan output or establish that a
 postcode or telephone prefix applies to every address in a locality.
 
+## Multilingual locality discovery
+
+```powershell
+dotnet run --project src\PostalCodes.Cli -- discover-wikipedia-localities `
+  --output cache\wikipedia-discovery-20261218 `
+  --connection "Server=.\SQLEXPRESS;Database=master;Integrated Security=True;TrustServerCertificate=True;"
+```
+
+Omit `--countries` for all country databases or specify a subset, for example
+`--countries CV,FR`. The discovery pass examines existing Wikipedia and Wikidata
+observation URLs and primary statistical candidates linked to GeoNames IDs
+(`P1566`) or French INSEE municipality IDs (`P374`). It uses batched Wikidata
+identifier queries and sitelinks to discover article editions, then retrieves
+article revisions serially. English and the computer's country-specific locale
+languages are used as *discovery hints*, not an authoritative list of official
+languages; other editions, unsupported statistical sources and localities
+without these identifiers are not covered. Infobox extraction recognizes only
+a small set of simple English, French, German and Spanish field names; empty
+fields do not establish that an article lacks information.
+
+Each country directory contains a manifest and independently resumable,
+input-hashed JSONL batches. Only batches listed in a manifest with
+`complete: true` belong to its completed run. Mappings can be absent or
+ambiguous: Wikidata identifiers, article names and existing primary candidate
+matches are *not* identity, postcode or locality proofs. Each record retains
+its input observations, original article when available, Wikidata entity and
+revision, linked article revisions and raw field candidates. It also retains
+observation and statistical-place population context, entity-ID agreement,
+name agreement and distances as review signals, not proof. The identifier
+query and entity revision are separate requests and are not an atomic snapshot.
+Review country, entity type, locality and statistical geography against
+independent sources before applying any change. Output remains review-only.
+
+For example, the Portuguese [João Teves article](https://pt.wikipedia.org/wiki/Jo%C3%A3o_Teves)
+identifies São Lourenço dos Órgãos as its municipality. The English article and
+Wikidata entity link the same place to GeoNames `8441167`; this supports a
+reviewed locality and `CV-SO` state correction, not an independent confirmation
+of postal code `7425` or of an undated population estimate.
+
 ## Scores
 
 | Source | Precision score |

@@ -1,6 +1,7 @@
 using FluentAssertions;
 using PostalCodes.SqlServer;
 using System.Net;
+using System.Text.Json;
 
 namespace PostalCodes.Tests;
 
@@ -43,6 +44,138 @@ public class WikipediaArticleReviewScannerTests
             .Should().NotContainKey("postal_code");
         WikipediaInfoboxFields.Extract("{{Infobox settlement | postal_code=12345")
             .Should().BeEmpty();
+    }
+
+    [Fact]
+    public void ReadsSimpleLocalLanguageFieldsAndRejectsConflictingAliases()
+    {
+        WikipediaInfoboxFields.Extract("{{Infobox commune | code postal = 75001 | vorwahl = 30}}")
+            .Should().Contain("postal_code", "75001").And.Contain("area_code", "30");
+        WikipediaInfoboxFields.Extract("{{Infobox Ort | plz = 12345 | postal_code = 54321}}")
+            .Should().NotContainKey("postal_code");
+    }
+
+    [Fact]
+    public async Task FetchesLocalLanguageArticlesOnlyFromTheRequestedEdition()
+    {
+        Uri? requested = null;
+        using var http = new HttpClient(new StubHandler(request =>
+        {
+            requested = request.RequestUri;
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""
+                    {"query":{"pages":[{"pageid":1,"title":"Paris","revisions":[
+                    {"revid":11,"slots":{"main":{"content":"{{Infobox commune|code postal=75001}}"}}}]}]}}
+                    """)
+            };
+        }));
+        var scanner = new WikipediaArticleReviewScanner(http, "Server=unused");
+        var pages = await scanner.FetchPagesAsync(
+            ["https://fr.wikipedia.org/wiki/Paris"], "fr", CancellationToken.None);
+        requested!.Host.Should().Be("fr.wikipedia.org");
+        pages.Values.Single().Fields.Should().Contain("postal_code", "75001");
+        Func<Task> wrongHost = async () => await scanner.FetchPagesAsync(
+            ["https://en.wikipedia.org/wiki/Paris"], "fr", CancellationToken.None);
+        await wrongHost.Should().ThrowAsync<InvalidDataException>();
+    }
+
+    [Theory]
+    [InlineData("http://www.wikidata.org/entity/Q123", true)]
+    [InlineData("https://www.wikidata.org/entity/Q123", true)]
+    [InlineData("https://www.wikidata.org.evil.example/entity/Q123", false)]
+    [InlineData("https://www.wikidata.org:8443/entity/Q123", false)]
+    [InlineData("https://www.wikidata.org/entity/Q123?x=1", false)]
+    [InlineData("https://www.wikidata.org/entity/Q0", false)]
+    public void AcceptsOnlyExactWikidataEntityUrls(string url, bool accepted)
+    {
+        WikipediaLocalityDiscoveryScanner.TryEntityId(url, out _).Should().Be(accepted);
+    }
+
+    [Theory]
+    [InlineData("https://fr.wikipedia.org/wiki/Paris", true, "fr")]
+    [InlineData("https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC", true, "ja")]
+    [InlineData("https://fr.wikipedia.org.evil.example/wiki/Paris", false, "")]
+    [InlineData("https://fr.wikipedia.org:8443/wiki/Paris", false, "")]
+    [InlineData("https://fr.wikipedia.org/wiki/Paris?oldid=1", false, "")]
+    public void IdentifiesOnlyExactWikipediaArticleUrls(string url, bool accepted, string language)
+    {
+        WikipediaLocalityDiscoveryScanner.TryWikipediaUrl(url, out var actual).Should().Be(accepted);
+        actual.Should().Be(language);
+    }
+
+    [Theory]
+    [InlineData("P374", "2A004", true)]
+    [InlineData("P374", "75056", true)]
+    [InlineData("P374", "75056\"", false)]
+    [InlineData("P1566", "8441167", true)]
+    [InlineData("P1566", "1\" } ?item ?p ?o", false)]
+    [InlineData("P1566", "0", false)]
+    [InlineData("P31", "8441167", false)]
+    public void RestrictsIdentifierQueriesToSupportedValidKeys(string kind, string value, bool valid)
+    {
+        WikipediaLocalityDiscoveryScanner.IsIdentifier(kind, value).Should().Be(valid);
+    }
+
+    [Fact]
+    public void KeepsOnlyRequestedArticleEditionsWithWikidataRevision()
+    {
+        using var document = JsonDocument.Parse("""
+            {"entities":{"Q42":{"lastrevid":123,"sitelinks":{
+              "enwiki":{"title":"Douglas Adams"},"frwiki":{"title":"Douglas Adams"},
+              "frwikivoyage":{"title":"Douglas Adams"},"dewiki":{"title":"Douglas Adams"}}}}}
+            """);
+        var result = WikipediaLocalityDiscoveryScanner.ParseEntities(
+            document.RootElement, ["Q42"], ["en", "fr"]);
+        result["Q42"].Revision.Should().Be(123);
+        result["Q42"].Links.Select(link => link.Language).Should().Equal("en", "fr");
+        result["Q42"].Links[1].Url.Should().Be("https://fr.wikipedia.org/wiki/Douglas_Adams");
+    }
+
+    [Fact]
+    public async Task IsolatesMissingEntitiesWithoutLosingValidOnes()
+    {
+        using var http = new HttpClient(new StubHandler(request =>
+        {
+            var query = Uri.UnescapeDataString(request.RequestUri!.Query);
+            var json = query.Contains("Q999")
+                ? """{"error":{"code":"no-such-entity","info":"Missing item"}}"""
+                : """{"entities":{"Q42":{"lastrevid":123,"sitelinks":{"frwiki":{"title":"Paris"}}}}}""";
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json) };
+        }));
+        var scanner = new WikipediaLocalityDiscoveryScanner(http, "Server=unused");
+        var entities = await scanner.FetchEntitiesAsync(["Q42", "Q999"], ["fr"], CancellationToken.None);
+        entities["Q42"].Status.Should().Be("retrieved");
+        entities["Q999"].Status.Should().Be("missing-or-invalid");
+    }
+
+    [Fact]
+    public void DiscoveryBatchRequiresItsCompleteMatchingInput()
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllLines(path,
+            [
+                """{"type":"batch","hash":"abc","identifiers":1}""",
+                """{"type":"candidate"}""",
+                """{"type":"complete","hash":"abc","identifiers":1}"""
+            ]);
+            WikipediaLocalityDiscoveryScanner.ValidateBatch(path, "abc");
+            Action mismatch = () => WikipediaLocalityDiscoveryScanner.ValidateBatch(path, "other");
+            mismatch.Should().Throw<InvalidDataException>();
+            File.WriteAllLines(path,
+            [
+                """{"type":"batch","hash":"abc","identifiers":1}""",
+                """{"type":"complete","hash":"abc","identifiers":1}"""
+            ]);
+            Action incomplete = () => WikipediaLocalityDiscoveryScanner.ValidateBatch(path, "abc");
+            incomplete.Should().Throw<InvalidDataException>();
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Fact]
