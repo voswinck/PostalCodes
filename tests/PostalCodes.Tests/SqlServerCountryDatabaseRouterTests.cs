@@ -143,6 +143,18 @@ public sealed class SqlServerCountryDatabaseRouterTests
     }
 
     [Fact]
+    public void MyanmarViewAcceptsFiveOrSixAsciiDigits()
+    {
+        var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(
+            "PostalViewSql", BindingFlags.NonPublic | BindingFlags.Static);
+        method.Should().NotBeNull();
+        var sql = method!.Invoke(null, ["MM"]).Should().BeOfType<string>().Subject;
+
+        sql.Should().MatchRegex(
+            @"CountryIso <> N'MM'\s+OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE N'\[0-9\]\[0-9\]\[0-9\]\[0-9\]\[0-9\]'\s+OR PostalCodeNormalized COLLATE Latin1_General_100_BIN2 LIKE N'\[0-9\]\[0-9\]\[0-9\]\[0-9\]\[0-9\]\[0-9\]'");
+    }
+
+    [Fact]
     public void ReviewedLocalityCanSuppressStateAndRetainItsOwnPopulation()
     {
         var method = typeof(SqlServerCountryDatabaseRouter).GetMethod(

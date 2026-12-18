@@ -64,6 +64,7 @@ $postalFormatDocumentation = @{
     AR = @{ Format = "NNNN, ANNNN, or ANNNNAAA; the four-digit base remains in use"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Argentina" }
     EE = @{ Format = "five numeric digits"; Reference = "https://en.wikipedia.org/wiki/List_of_postal_codes" }
     EC = @{ Format = "six ASCII digits"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Ecuador" }
+    MM = @{ Format = "five or six ASCII digits pending confirmation of the 2026 transition"; Reference = "https://en.wikipedia.org/wiki/Postal_codes_in_Myanmar" }
 }
 
 function Invoke-SqlJson([string]$Database, [string]$Query) {
@@ -547,6 +548,20 @@ WHERE CountryIso = N'PT'
 
 - The retained normalized format is **$($formatDocumentation.Format)** ([format reference]($($formatDocumentation.Reference))).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+"@
+    }
+    if ($iso -eq "MM") {
+        $researchBlock += @"
+
+#### Myanmar postal directory and unresolved quality
+
+- [Myanmar Net's directory](https://myanmars.info/postal-code.html) links 15 regional pages and claims a 2026 six-digit update; its [Mandalay table](https://myanmars.info/postal-code/mandalay.html) distinguishes township from quarter or village tract. Its footer states all rights reserved; bulk reuse permission and an authoritative source for the claimed change remain unverified. It has not been bulk imported.
+- [Wikipedia](https://en.wikipedia.org/wiki/Postal_codes_in_Myanmar) describes a five-digit system and may be outdated. Preserve both claims for review; a shape match or a hotel-directory claim does not establish a current postcode.
+- [Aungmyethazan Township](https://en.wikipedia.org/wiki/Aungmyethazan_Township) is part of the city of Mandalay. Its coordinates describe the township, not each quarter; do not copy them as precise postcode coordinates.
+- Ten reviewed hotel observations now use their respective localities and retain the hotel as address detail. Three Nay Pyi Taw observations use ``MM-18`` rather than ``MM-04`` based on their recorded coordinates and OpenStreetMap administrative boundaries. The linked GeoNames populations are undated populated-place estimates, not postcode populations. Underlying hotel-directory postcode claims remain unverified.
+- Four reviewed source observations are excluded while retained for audit: a hotel in Mae Sot, Thailand; a Wikipedia postcode range incorrectly joined into one key; a country abbreviation treated as a postcode; and ``07171``, whose [An Taw village](https://www.wikidata.org/wiki/Q13080230) observation was incorrectly matched to Pyay. The village is in Thandwe Township; its postcode and an appropriate village-level statistical match need independent verification. GeoNames' Thandwe population of 133,484 matches the [2014 township population](https://en.wikipedia.org/wiki/Thandwe_Township), not necessarily the town or village. The provisional five-or-six-digit filter excluded two additional malformed keys. The remaining records require further review; completeness indicators below are not validation or evidence of currency.
+- The stored GeoNames Yangon and Kalaw statistical records have incorrect state codes; the reviewed associations explicitly use ``MM-06`` and ``MM-17`` respectively. Do not generalize those fixes to unreviewed records.
 
 "@
     }

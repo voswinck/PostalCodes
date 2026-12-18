@@ -16,6 +16,7 @@ public static class PostalCodeValidator
             && IsValidMoldovanPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidNigerianPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidFixedNumericPostalCode(record.CountryIso, record.PostalCodeNormalized)
+            && IsValidMyanmarPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidAndorranPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidUsPostalCode(record.CountryIso, record.PostalCodeNormalized)
             && IsValidArgentinePostalCode(record.CountryIso, record.PostalCodeNormalized)
@@ -120,6 +121,12 @@ public static class PostalCodeValidator
             && normalizedPostalCode[..2].All(char.IsAsciiLetterUpper)
             && normalizedPostalCode[2..].All(character =>
                 char.IsAsciiLetterUpper(character) || char.IsAsciiDigit(character)));
+
+    private static bool IsValidMyanmarPostalCode(
+        string countryIso, string normalizedPostalCode) =>
+        countryIso != "MM"
+        || (normalizedPostalCode.Length is 5 or 6
+            && IsAsciiDigits(normalizedPostalCode));
 
     private static bool IsValidAndorranPostalCode(
         string countryIso, string normalizedPostalCode) =>

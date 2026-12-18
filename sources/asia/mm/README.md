@@ -50,6 +50,7 @@ Population is not mandatory for normal postcode fields. Use it only when the sam
 |  LIBPHONENUMBER | [libphonenumber](https://github.com/google/libphonenumber/tree/master/resources/geocoding) | metadata | prefix to place | Apache 2.0 | M  |
 |  ITU-E164 | [ITU national numbering plans](https://www.itu.int/oth/T0202.aspx) | PDF/HTML | numbering plan | ITU terms | M  |
 |  OSM | [OpenStreetMap](https://download.geofabrik.de/asia.html) | PBF | addr:postcode; place; boundaries | ODbL | L  |
+|  MYANMAR-NET | [Myanmar Net postal directory](https://myanmars.info/postal-code.html) | HTML | township; quarter/village tract; postcode | all rights reserved; bulk reuse unverified | unverified |
 
 Candidates are cross-references, not blanket legal approval. Lookup sites, rate-limited APIs and restricted national address databases are recorded but not scraped in bulk.
 
@@ -96,6 +97,21 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [ITU numbering plans](https://www.itu.int/oth/T0202.aspx) - ITU reference terms
 - [Countries/states/cities database](https://github.com/dr5hn/countries-states-cities-database) - ODbL
 - [CLDR subdivisions](https://www.unicode.org/Public/cldr/) - Unicode licence
+
+#### Current postal-code format validation
+
+- The retained normalized format is **five or six ASCII digits pending confirmation of the 2026 transition** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Myanmar)).
+- The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Myanmar postal directory and unresolved quality
+
+- [Myanmar Net's directory](https://myanmars.info/postal-code.html) links 15 regional pages and claims a 2026 six-digit update; its [Mandalay table](https://myanmars.info/postal-code/mandalay.html) distinguishes township from quarter or village tract. Its footer states all rights reserved; bulk reuse permission and an authoritative source for the claimed change remain unverified. It has not been bulk imported.
+- [Wikipedia](https://en.wikipedia.org/wiki/Postal_codes_in_Myanmar) describes a five-digit system and may be outdated. Preserve both claims for review; a shape match or a hotel-directory claim does not establish a current postcode.
+- [Aungmyethazan Township](https://en.wikipedia.org/wiki/Aungmyethazan_Township) is part of the city of Mandalay. Its coordinates describe the township, not each quarter; do not copy them as precise postcode coordinates.
+- Ten reviewed hotel observations now use their respective localities and retain the hotel as address detail. Three Nay Pyi Taw observations use `MM-18` rather than `MM-04` based on their recorded coordinates and OpenStreetMap administrative boundaries. The linked GeoNames populations are undated populated-place estimates, not postcode populations. Underlying hotel-directory postcode claims remain unverified.
+- Four reviewed source observations are excluded while retained for audit: a hotel in Mae Sot, Thailand; a Wikipedia postcode range incorrectly joined into one key; a country abbreviation treated as a postcode; and `07171`, whose [An Taw village](https://www.wikidata.org/wiki/Q13080230) observation was incorrectly matched to Pyay. The village is in Thandwe Township; its postcode and an appropriate village-level statistical match need independent verification. GeoNames' Thandwe population of 133,484 matches the [2014 township population](https://en.wikipedia.org/wiki/Thandwe_Township), not necessarily the town or village. The provisional five-or-six-digit filter excluded two additional malformed keys. The remaining records require further review; completeness indicators below are not validation or evidence of currency.
+- The stored GeoNames Yangon and Kalaw statistical records have incorrect state codes; the reviewed associations explicitly use `MM-06` and `MM-17` respectively. Do not generalize those fixes to unreviewed records.
+
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country MM --connection "Server=.\SQLEXPRESS;Database=PostalCodes_MM;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`
@@ -133,16 +149,16 @@ The final column is a deterministic completeness indicator generated from the di
 
 | CountryIso | StateIso | PostalCode | City | Latitude | Longitude | StatKey | Population | Prefix | &#x2713; |
 |---|---|---|---|---|---|---|---|---|---|
-| MM | MM-06 | 001111 | Asia Plaza Hotel | 16.781122 | 96.151829 |  |  | +95 11 | 🟡 |
-| MM | MM-04 | 00952 | The Hotel by the Red Canal | 21.987440 | 96.111770 |  |  | +95 2422 | 🟡 |
-| MM | MM-01 | 02309 | King & Queen Hotel | 22.109606 | 95.138381 |  |  | +95 71470 | 🟡 |
-| MM | MM-04 | 0500005999 | Mandalay | 21.974730 | 96.083590 | 1311874 | 1208099 | +95 2422 | 🟢 |
-| MM | MM-04 | 05011 | Amazing Mandalay Hotel | 21.979700 | 96.086800 |  |  | +95 256 | 🟡 |
+| MM | MM-06 | 001111 | Yangon | 16.781122 | 96.151829 | 1298824 | 4477638 | +95 11 | 🟢 |
+| MM | MM-04 | 00952 | Mandalay | 21.987440 | 96.111770 | 1311874 | 1208099 | +95 2422 | 🟢 |
+| MM | MM-01 | 02309 | Monywa | 22.109606 | 95.138381 | 1308522 | 182011 | +95 71470 | 🟢 |
+| MM | MM-04 | 05011 | Mandalay | 21.979700 | 96.086800 | 1311874 | 1208099 | +95 256 | 🟢 |
 | MM | MM-04 | 05021 | Mandalay | 21.981499 | 96.105860 | 1311874 | 1208099 | +95 2422 | 🟢 |
-| MM | MM-04 | 05041 | Pullman Mandalay Mingalar | 21.944022 | 96.093301 |  |  | +95 2422 | 🟡 |
+| MM | MM-04 | 05041 | Mandalay | 21.944022 | 96.093301 | 1311874 | 1208099 | +95 2422 | 🟢 |
 | MM | MM-04 | 05081 | Tat-oo Dhamma Yeikthar |  |  |  |  |  | 🟠 |
 | MM | MM-16 | 07162 | Maei | 19.341360 | 94.138488 |  |  |  | 🟡 |
-| MM | MM-16 | 07171 | Pyay | 18.466680 | 94.375150 | 1299154 | 135308 |  | 🟢 |
+| MM | MM-16 | 07172 | Hilton Ngapali Resort & Spa | 18.449649 | 94.309387 |  |  |  | 🟡 |
+| MM | MM-16 | 07182 | Kyeintali | 18.006111 | 94.490000 |  |  |  | 🟡 |
 
 ## Country navigation
 

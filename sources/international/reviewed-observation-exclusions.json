@@ -34,5 +34,41 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Adama_Science_and_Technology_University",
     "reason": "The university identifies 1888 as its PO box, not a postal code.",
     "evidenceSourceUrl": "https://portal.astu.edu.et/pages/contact"
+  },
+  {
+    "country": "MM",
+    "postalCode": "07171",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Q13080230",
+    "sourceUrl": "http://www.wikidata.org/entity/Q13080230",
+    "reason": "The item represents An Taw village in Thandwe Township, not Pyay, which was incorrectly selected as the nearest populated place. The village's postcode and an appropriate village-level statistical match need independent verification. Exclude only this observation pending review; do not assign Thandwe Township's population to the village or town.",
+    "evidenceSourceUrl": "https://my.wikipedia.org/wiki/%E1%80%A1%E1%80%B6%E1%80%90%E1%80%B1%E1%80%AC%E1%80%BA%E1%80%9B%E1%80%BD%E1%80%AC%E1%81%8A_%E1%80%A1%E1%80%B6%E1%80%90%E1%80%B1%E1%80%AC%E1%80%BA"
+  },
+  {
+    "country": "MM",
+    "postalCode": "63110",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Centra by Centara Hotel Mae Sot",
+    "sourceUrl": "http://www.wikidata.org/entity/Q111996566",
+    "reason": "The hotel is in Mae Sot, Thailand; the Wikidata item contains conflicting Thailand and Myanmar country claims. Exclude this observation from Myanmar, not the code from Thailand.",
+    "evidenceSourceUrl": "https://www.wikidata.org/wiki/Q111996566"
+  },
+  {
+    "country": "MM",
+    "postalCode": "1129111293",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Thanlyin",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Thanlyin",
+    "reason": "The Wikipedia infobox lists 11291-11293 as a range; normalization joined its endpoints into a single invalid key. The individual codes and their current status have not been independently verified.",
+    "evidenceSourceUrl": "https://en.wikipedia.org/wiki/Thanlyin"
+  },
+  {
+    "country": "MM",
+    "postalCode": "MM",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Mandalay City Hotel",
+    "sourceUrl": "http://www.wikidata.org/entity/Q111402831",
+    "reason": "The observed value is the Myanmar country abbreviation, not a five-digit postcode or a six-digit directory code. The underlying hotel observation is retained.",
+    "evidenceSourceUrl": "https://en.wikipedia.org/wiki/Postal_codes_in_Myanmar"
   }
 ]
