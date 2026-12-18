@@ -56,7 +56,8 @@ claims under CC0. The global `wikidata-postal` adapter reads its postal-code
 property, P281; an English Wikipedia URL on an observation is an entity link,
 not evidence that the article was parsed. Some country-specific adapters do
 read actual Wikipedia articles, but there is no general locality-infobox
-ingestion covering all countries.
+ingestion covering all countries. A review-only scan of existing article links
+is available; see [Wikipedia postal enrichment](../../sources/international/wikipedia-postal-enrichment.md).
 
 Wikipedia articles can add locally written names, postal information, telephone
 prefixes and administrative context, but their infoboxes may contain ranges,

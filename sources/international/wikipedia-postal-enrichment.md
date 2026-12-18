@@ -12,9 +12,12 @@ place verification:
 5. Wikipedia place-page confirmation for an existing high-confidence place
    candidate.
 
-Only an exact postcode claim can create a confirmed Wikipedia/Wikidata postal
-resolution. A Wikipedia page title alone is lower-confidence evidence and
-cannot replace an official observation.
+This is the intended priority, not a guarantee of the legacy global-quality
+workflow. Its Wikipedia fallback can associate the original raw postcode with
+a same-title page without independently proving the article identity or an
+exact postal claim; it may extract population from introductory text without a
+verified geography or reference year. Do not treat those records as verified
+article-field matches or rerun that fallback as a safe global article scan.
 
 ## Retrieval layers
 
@@ -27,14 +30,56 @@ cannot replace an official observation.
    - `P625` coordinates;
    - `P1082` population;
    - an English Wikipedia sitelink.
-3. **MediaWiki API fallback**: `en.wikipedia.org/w/api.php` retrieves page
-   extracts, coordinates and population prose for place confirmation.
-4. Cached or already-persisted Wikimedia evidence is reused before a new
-   request.
+3. **Legacy MediaWiki fallback**: `en.wikipedia.org/w/api.php` retrieves page
+   extracts and coordinates. A name match alone does not confirm the place,
+   postcode or population geography.
 
-The fallback does not scrape every Wikipedia page or bypass rate limits.
-Requests carry a descriptive User-Agent, are deduplicated by place, delayed
-between calls and stopped by a country timeout.
+The fallback is not the review-only scanner described below and does not
+systematically read article infobox postal and telephone fields.
+
+## Review-only article scan
+
+```powershell
+dotnet run --project src\PostalCodes.Cli -- scan-wikipedia-articles `
+  --output cache\wikipedia-review-20261218 `
+  --connection "Server=.\SQLEXPRESS;Database=master;Integrated Security=True;TrustServerCertificate=True;"
+```
+
+Omit `--countries` to examine all available `PostalCodes_XX` databases, or
+specify a comma-separated subset such as `--countries CV,NG`. This reads
+existing HTTPS English Wikipedia article links in postal observations only;
+it does not discover unlinked articles, search other language editions, or
+scan every locality. Observation URLs pointing directly to Wikidata are not
+Wikipedia article links. Country databases with no eligible links still receive
+an empty completed file.
+
+The scanner groups links by country and fetches articles serially in batches,
+with a one-second minimum delay, a descriptive user agent, compression, `maxlag`
+and bounded retries. Each `<country>.jsonl` has a scan header, article records
+and a completion record. A country file is published only after the country
+finishes; completed files are retained and validated on rerun, so use a new
+output directory for a fresh scan. A failed country is reported and retried on
+the next run; other countries continue.
+
+Each article record includes its title, page and revision IDs, revision URL,
+Wikidata item when present, coordinates and simple infobox field values. It
+also records source observation identifiers and existing postal, state,
+statistical and telephone values. Normalized-name agreement and distance are
+review signals, **not identity or country verification**: a municipality,
+district, island or business can have a matching name and nearby coordinates.
+Lists, ranges, historical codes, template-derived values and different
+administrative levels need contextual review. Complex infobox values are
+omitted rather than interpreted; no absent value is evidence that the article
+does not contain it.
+
+The output is review-only and is not imported into the canonical database.
+Verify place type, country, subdivision, source provenance and the relationship
+between a locality, a postcode and a numbering area independently before
+publishing any change. Never replace a reviewed locality or attach another
+place's population to fill a gap. Wikipedia article content has different
+[attribution and reuse terms](https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content)
+from Wikidata's CC0 structured data; the output records article and revision
+links for attribution and auditing.
 
 ## Scores
 
