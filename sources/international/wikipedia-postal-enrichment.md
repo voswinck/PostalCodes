@@ -81,6 +81,20 @@ place's population to fill a gap. Wikipedia article content has different
 from Wikidata's CC0 structured data; the output records article and revision
 links for attribution and auditing.
 
+For example, the [Ijebu-Ode article](https://en.wikipedia.org/wiki/Ijebu_Ode)
+places `120101` in an `area_code` infobox field, while the
+[Nigerian numbering-plan article](https://en.wikipedia.org/wiki/Telephone_numbers_in_Nigeria)
+lists `02037` for Ijebu-Ode and describes the 2023 fixed-line prefix change.
+This illustrates why an infobox field name and a numeric-looking value are not
+enough to publish a telephone assignment.
+
+For a separately researched locality correction, add an evidence-backed entry
+to [reviewed-localities.json](reviewed-localities.json) and use
+`import-reviewed-localities`. That importer requires an unambiguous original
+observation and a matching existing statistical place, and rejects conflicting
+reviewed matches. It does not import unreviewed scan output or establish that a
+postcode or telephone prefix applies to every address in a locality.
+
 ## Scores
 
 | Source | Precision score |

@@ -40,6 +40,8 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
             database => database.EndsWith("_" + country, StringComparison.OrdinalIgnoreCase))).ToArray();
         if (missing.Length != 0)
             throw new InvalidOperationException("Country databases not found: " + string.Join(", ", missing));
+        if (databases.Count == 0)
+            throw new InvalidOperationException("No online country databases were found.");
 
         var failures = new List<string>();
         foreach (var database in databases)
@@ -48,94 +50,94 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
             var iso = database[^2..];
             try
             {
-            var destination = Path.Combine(outputDirectory, iso + ".jsonl");
-            if (File.Exists(destination))
-            {
-                ValidateCompletedFile(destination, iso);
-                Console.WriteLine($"{iso}: existing completed file retained: {destination}");
-                continue;
-            }
-            builder.InitialCatalog = database;
-            var (candidates, rejectedUrls) = await ReadCandidatesAsync(builder.ConnectionString, iso, cancellationToken);
-            var temporary = Path.Combine(outputDirectory, $".{iso}.{Guid.NewGuid():N}.partial");
-            try
-            {
-                await using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.Read))
-                await using (var writer = new StreamWriter(file, new UTF8Encoding(false)))
+                var destination = Path.Combine(outputDirectory, iso + ".jsonl");
+                if (File.Exists(destination))
                 {
-                    await writer.WriteLineAsync(JsonSerializer.Serialize(new
-                    {
-                        type = "scan",
-                        country = iso,
-                        startedAtUtc = DateTimeOffset.UtcNow,
-                        candidateArticles = candidates.Count,
-                        rejectedUrlObservations = rejectedUrls,
-                        scope = "existing English Wikipedia article links in postal observations",
-                        attribution = "Wikipedia contributors; https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content",
-                        reviewOnly = true
-                    }, JsonOptions));
-                    var completed = 0;
-                    foreach (var batch in candidates.Chunk(50))
-                    {
-                        var pages = await FetchPagesAsync(batch.Select(pair => pair.Key).ToArray(), cancellationToken);
-                        foreach (var candidate in batch)
-                        {
-                            var page = pages[candidate.Key];
-                            await writer.WriteLineAsync(JsonSerializer.Serialize(new
-                            {
-                                type = "article",
-                                country = iso,
-                                sourceUrl = candidate.Key,
-                                page.Title,
-                                page.PageId,
-                                page.RevisionId,
-                                revisionUrl = page.RevisionId is { } revisionId
-                                    ? $"https://en.wikipedia.org/w/index.php?oldid={revisionId}" : null,
-                                page.WikidataItem,
-                                page.Latitude,
-                                page.Longitude,
-                                page.Status,
-                                page.Fields,
-                                observations = candidate.Value.Select(observation => new
-                                {
-                                    observation.ObservationId,
-                                    observation.SourceId,
-                                    observation.PostalCode,
-                                    observation.City,
-                                    observation.StateIso,
-                                    observation.Latitude,
-                                    observation.Longitude,
-                                    observation.StatKey,
-                                    observation.Population,
-                                    observation.AreaCode,
-                                    nameAgreement = NameAgreement(observation.City, page.Title, page.Fields),
-                                    distanceKm = DistanceKm(observation.Latitude, observation.Longitude,
-                                        page.Latitude, page.Longitude)
-                                }),
-                                reviewOnly = true
-                            }, JsonOptions));
-                        }
-                        completed += batch.Length;
-                        if (completed % 500 == 0 || completed == candidates.Count)
-                            Console.WriteLine($"{iso}: {completed:N0}/{candidates.Count:N0} article links");
-                    }
-                    await writer.WriteLineAsync(JsonSerializer.Serialize(new
-                    {
-                        type = "complete",
-                        country = iso,
-                        completedAtUtc = DateTimeOffset.UtcNow,
-                        articles = candidates.Count
-                    }, JsonOptions));
+                    ValidateCompletedFile(destination, iso);
+                    Console.WriteLine($"{iso}: existing completed file retained: {destination}");
+                    continue;
                 }
-                File.Move(temporary, destination);
-                Console.WriteLine($"{iso}: saved {candidates.Count:N0} article links to {destination}; "
-                    + $"rejected URL observations: {rejectedUrls:N0}");
-            }
-            finally
-            {
-                if (File.Exists(temporary))
-                    File.Delete(temporary);
-            }
+                builder.InitialCatalog = database;
+                var (candidates, rejectedUrls) = await ReadCandidatesAsync(builder.ConnectionString, iso, cancellationToken);
+                var temporary = Path.Combine(outputDirectory, $".{iso}.{Guid.NewGuid():N}.partial");
+                try
+                {
+                    await using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.Read))
+                    await using (var writer = new StreamWriter(file, new UTF8Encoding(false)))
+                    {
+                        await writer.WriteLineAsync(JsonSerializer.Serialize(new
+                        {
+                            type = "scan",
+                            country = iso,
+                            startedAtUtc = DateTimeOffset.UtcNow,
+                            candidateArticles = candidates.Count,
+                            rejectedUrlObservations = rejectedUrls,
+                            scope = "existing English Wikipedia article links in postal observations",
+                            attribution = "Wikipedia contributors; https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content",
+                            reviewOnly = true
+                        }, JsonOptions));
+                        var completed = 0;
+                        foreach (var batch in candidates.Chunk(50))
+                        {
+                            var pages = await FetchPagesAsync(batch.Select(pair => pair.Key).ToArray(), cancellationToken);
+                            foreach (var candidate in batch)
+                            {
+                                var page = pages[candidate.Key];
+                                await writer.WriteLineAsync(JsonSerializer.Serialize(new
+                                {
+                                    type = "article",
+                                    country = iso,
+                                    sourceUrl = candidate.Key,
+                                    page.Title,
+                                    page.PageId,
+                                    page.RevisionId,
+                                    revisionUrl = page.RevisionId is { } revisionId
+                                        ? $"https://en.wikipedia.org/w/index.php?oldid={revisionId}" : null,
+                                    page.WikidataItem,
+                                    page.Latitude,
+                                    page.Longitude,
+                                    page.Status,
+                                    page.Fields,
+                                    observations = candidate.Value.Select(observation => new
+                                    {
+                                        observation.ObservationId,
+                                        observation.SourceId,
+                                        observation.PostalCode,
+                                        observation.City,
+                                        observation.StateIso,
+                                        observation.Latitude,
+                                        observation.Longitude,
+                                        observation.StatKey,
+                                        observation.Population,
+                                        observation.AreaCode,
+                                        nameAgreement = NameAgreement(observation.City, page.Title, page.Fields),
+                                        distanceKm = DistanceKm(observation.Latitude, observation.Longitude,
+                                            page.Latitude, page.Longitude)
+                                    }),
+                                    reviewOnly = true
+                                }, JsonOptions));
+                            }
+                            completed += batch.Length;
+                            if (completed % 500 == 0 || completed == candidates.Count)
+                                Console.WriteLine($"{iso}: {completed:N0}/{candidates.Count:N0} article links");
+                        }
+                        await writer.WriteLineAsync(JsonSerializer.Serialize(new
+                        {
+                            type = "complete",
+                            country = iso,
+                            completedAtUtc = DateTimeOffset.UtcNow,
+                            articles = candidates.Count
+                        }, JsonOptions));
+                    }
+                    File.Move(temporary, destination);
+                    Console.WriteLine($"{iso}: saved {candidates.Count:N0} article links to {destination}; "
+                        + $"rejected URL observations: {rejectedUrls:N0}");
+                }
+                finally
+                {
+                    if (File.Exists(temporary))
+                        File.Delete(temporary);
+                }
             }
             catch (Exception exception) when (exception is HttpRequestException or SqlException
                 or IOException or JsonException or InvalidOperationException
@@ -194,7 +196,8 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
                    Latitude, Longitude, StatKey, Population, AreaCode
             FROM geo.PostalCodeObservation
             WHERE CountryIso = @iso AND SourceUrl LIKE N'https://en.wikipedia.org/wiki/%';
-            """, connection) { CommandTimeout = 300 };
+            """, connection)
+        { CommandTimeout = 300 };
         command.Parameters.Add("@iso", SqlDbType.Char, 2).Value = iso;
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken))
@@ -225,6 +228,8 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
         if (string.IsNullOrWhiteSpace(city))
             return "no-observation-name";
         var normalized = NormalizeName(city);
+        if (normalized.Length == 0)
+            return "no-observation-name";
         var names = new List<string> { Regex.Replace(title, @"\s*\([^()]*\)\s*$", "") };
         foreach (var key in new[] { "name", "official_name", "native_name" })
             if (fields.TryGetValue(key, out var name))
@@ -254,7 +259,7 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
         return Math.Round(6371.0088 * 2 * Math.Asin(Math.Sqrt(Math.Clamp(a, 0, 1))), 2);
     }
 
-    private async Task<Dictionary<string, Article>> FetchPagesAsync(
+    internal async Task<Dictionary<string, Article>> FetchPagesAsync(
         string[] urls, CancellationToken cancellationToken)
     {
         var titles = urls.ToDictionary(url => url, url =>
@@ -267,7 +272,15 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
             + "&redirects=1&prop=revisions%7Ccoordinates%7Cpageprops"
             + "&rvprop=ids%7Ccontent&rvslots=main&maxlag=5&titles="
             + Uri.EscapeDataString(string.Join('|', titles.Values));
+        if (query.Length > 4000 && urls.Length > 1)
+            return await FetchSplitAsync(urls, cancellationToken);
         using var document = await GetApiResponseAsync(query, cancellationToken);
+        if (document.RootElement.TryGetProperty("continue", out _))
+        {
+            if (urls.Length == 1)
+                throw new InvalidDataException("Wikipedia returned a partial response for one article.");
+            return await FetchSplitAsync(urls, cancellationToken);
+        }
         var root = document.RootElement.GetProperty("query");
         var aliases = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var property in new[] { "normalized", "converted", "redirects" })
@@ -283,8 +296,12 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
                 pages[title] = new Article(title, null, null, null, null, null, "missing-or-invalid", []);
                 continue;
             }
-            var revision = page.GetProperty("revisions")[0];
-            var content = revision.GetProperty("slots").GetProperty("main").GetProperty("content").GetString() ?? "";
+            if (page.TryGetProperty("ns", out var pageNamespace) && pageNamespace.GetInt32() != 0)
+            {
+                pages[title] = new Article(title, page.GetProperty("pageid").GetInt64(), null,
+                    null, null, null, "non-article-namespace", []);
+                continue;
+            }
             string? wikidata = null;
             if (page.TryGetProperty("pageprops", out var props)
                 && props.TryGetProperty("wikibase_item", out var item))
@@ -295,6 +312,17 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
                 latitude = coordinates[0].GetProperty("lat").GetDecimal();
                 longitude = coordinates[0].GetProperty("lon").GetDecimal();
             }
+            if (!page.TryGetProperty("revisions", out var revisions) || revisions.GetArrayLength() == 0
+                || !revisions[0].TryGetProperty("slots", out var slots)
+                || !slots.TryGetProperty("main", out var main)
+                || !main.TryGetProperty("content", out var contentElement))
+            {
+                pages[title] = new Article(title, page.GetProperty("pageid").GetInt64(), null,
+                    wikidata, latitude, longitude, "revision-unavailable", []);
+                continue;
+            }
+            var revision = revisions[0];
+            var content = contentElement.GetString() ?? "";
             pages[title] = new Article(title, page.GetProperty("pageid").GetInt64(),
                 revision.GetProperty("revid").GetInt64(), wikidata, latitude, longitude,
                 "retrieved-unverified", WikipediaInfoboxFields.Extract(content));
@@ -310,6 +338,15 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
                 ? page : new Article(title, null, null, null, null, null, "unmapped-api-response", []);
         }
         return result;
+    }
+
+    private async Task<Dictionary<string, Article>> FetchSplitAsync(string[] urls, CancellationToken cancellationToken)
+    {
+        var split = urls.Length / 2;
+        var first = await FetchPagesAsync(urls[..split], cancellationToken);
+        foreach (var (url, article) in await FetchPagesAsync(urls[split..], cancellationToken))
+            first.Add(url, article);
+        return first;
     }
 
     private async Task<JsonDocument> GetApiResponseAsync(string query, CancellationToken cancellationToken)
@@ -335,30 +372,30 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
             }
             using (response)
             {
-            if (response.StatusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable
-                or HttpStatusCode.BadGateway or HttpStatusCode.GatewayTimeout)
-            {
-                if (attempt == 4)
-                    response.EnsureSuccessStatusCode();
-                var retryAfter = response.Headers.RetryAfter;
-                var delay = retryAfter?.Delta
-                    ?? (retryAfter?.Date is { } date ? date - DateTimeOffset.UtcNow : (TimeSpan?)null)
-                    ?? TimeSpan.FromSeconds(Math.Pow(2, attempt + 1));
-                if (delay < TimeSpan.Zero) delay = TimeSpan.Zero;
-                await Task.Delay(delay, cancellationToken);
-                continue;
-            }
-            response.EnsureSuccessStatusCode();
-            var document = await JsonDocument.ParseAsync(
-                await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
-            if (!document.RootElement.TryGetProperty("error", out var error))
-                return document;
-            var code = error.GetProperty("code").GetString();
-            var message = error.GetProperty("info").GetString();
-            document.Dispose();
-            if (code is not ("maxlag" or "ratelimited") || attempt == 4)
-                throw new InvalidOperationException($"Wikipedia API error {code}: {message}");
-            await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2, attempt + 1)), cancellationToken);
+                if (response.StatusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable
+                    or HttpStatusCode.BadGateway or HttpStatusCode.GatewayTimeout)
+                {
+                    if (attempt == 4)
+                        response.EnsureSuccessStatusCode();
+                    var retryAfter = response.Headers.RetryAfter;
+                    var delay = retryAfter?.Delta
+                        ?? (retryAfter?.Date is { } date ? date - DateTimeOffset.UtcNow : (TimeSpan?)null)
+                        ?? TimeSpan.FromSeconds(Math.Pow(2, attempt + 1));
+                    if (delay < TimeSpan.Zero) delay = TimeSpan.Zero;
+                    await Task.Delay(delay, cancellationToken);
+                    continue;
+                }
+                response.EnsureSuccessStatusCode();
+                var document = await JsonDocument.ParseAsync(
+                    await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
+                if (!document.RootElement.TryGetProperty("error", out var error))
+                    return document;
+                var code = error.GetProperty("code").GetString();
+                var message = error.GetProperty("info").GetString();
+                document.Dispose();
+                if (code is not ("maxlag" or "ratelimited") || attempt == 4)
+                    throw new InvalidOperationException($"Wikipedia API error {code}: {message}");
+                await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2, attempt + 1)), cancellationToken);
             }
         }
         throw new InvalidOperationException("Wikipedia API retries exhausted.");
@@ -369,6 +406,7 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
         title = "";
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)
             || uri.Scheme != Uri.UriSchemeHttps || uri.Host != "en.wikipedia.org"
+            || !uri.IsDefaultPort || uri.UserInfo.Length != 0
             || !uri.AbsolutePath.StartsWith("/wiki/", StringComparison.Ordinal)
             || uri.Query.Length != 0 || uri.Fragment.Length != 0)
             return false;
@@ -383,7 +421,7 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
 
     private sealed record Observation(long ObservationId, string SourceId, string PostalCode, string? City,
         string? StateIso, decimal? Latitude, decimal? Longitude, string? StatKey, long? Population, string? AreaCode);
-    private sealed record Article(string Title, long? PageId, long? RevisionId, string? WikidataItem,
+    internal sealed record Article(string Title, long? PageId, long? RevisionId, string? WikidataItem,
         decimal? Latitude, decimal? Longitude, string Status, Dictionary<string, string> Fields);
 }
 
@@ -440,16 +478,17 @@ internal static class WikipediaInfoboxFields
         if (equals < 0) return;
         var key = segment[..equals].Trim().Replace(' ', '_');
         var value = segment[(equals + 1)..].Trim();
-        if (!Fields.Contains(key) || value.Length is 0 or > 120
-            || !Regex.IsMatch(value, @"\A[\p{L}\p{M}\p{Nd} .,+()/\-]+\z", RegexOptions.CultureInvariant))
+        if (!Fields.Contains(key))
             return;
         key = key.ToLowerInvariant();
-        if (duplicates.Contains(key))
-            return;
-        if (!result.TryAdd(key, value))
+        if (!duplicates.Add(key))
         {
             result.Remove(key);
-            duplicates.Add(key);
+            return;
         }
+        if (value.Length is 0 or > 120
+            || !Regex.IsMatch(value, @"\A[\p{L}\p{M}\p{Nd} .,+()/\-]+\z", RegexOptions.CultureInvariant))
+            return;
+        result.Add(key, value);
     }
 }

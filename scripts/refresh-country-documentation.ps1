@@ -520,7 +520,8 @@ WHERE CountryIso = N'PT'
         $researchBlock += "These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.`n`n"
         foreach ($review in $countryReviews) {
             $localityName = if ($review.displayLocality) { $review.displayLocality } else { $review.locality }
-            $researchBlock += "- ``$($review.postalCode)``: [$($review.sourceCity)]($($review.sourceUrl)) -> [$localityName]($($review.localityReference)); GeoNames place key ``$($review.statKey)``.`n"
+            $placeSource = if ($review.statisticalSourceId -eq "geonames-places") { "GeoNames" } else { $review.statisticalSourceId }
+            $researchBlock += "- ``$($review.postalCode)``: [$($review.sourceCity)]($($review.sourceUrl)) -> [$localityName]($($review.localityReference)); $placeSource place key ``$($review.statKey)``.`n"
         }
         $researchBlock += "`n"
     }
@@ -569,6 +570,16 @@ WHERE CountryIso = N'PT'
 
 "@
     }
+    if ($iso -eq "BG") {
+        $researchBlock += @"
+
+#### Reviewed municipality and outstanding province conflict
+
+- For ``6660``, the selected [Kardzhali Municipality](https://en.wikipedia.org/wiki/Kardzhali_Municipality) observation is linked to Eurostat LAU ``KRZ16``: its population of 62,926 is a 2023 municipality figure, not a city or postcode population. The postcode also has separate village observations.
+- The reviewed municipality state is ``BG-09`` (Kardzhali Province), but on 18 December 2026 the local database view returned ``BG-26`` (Haskovo) because it predated reviewed-state precedence. The existing geoBoundaries resolution does not record its selected observation, so its original coordinate cannot be audited. The postcode-to-locality associations and boundary evidence need further review; updating the deployed view requires a separately validated migration.
+
+"@
+    }
     if ($iso -eq "KE") {
         $researchBlock += @"
 
@@ -599,6 +610,8 @@ WHERE CountryIso = N'PT'
 - Some canonical cities still identify establishments or streets rather than localities; their postcode-to-locality associations require review before correction.
 - Achievers University has conflicting Wikidata claims ``341102`` and ``341104`` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)). An [authored journal affiliation](https://www.ovid.com/jnls/dm/fulltext/10.1097/dm-2024-00016~harnessing-ai-in-nursing-care-strategies-to-improve-patient) gives ``341102`` for its nursing department; this does not establish that ``341104`` is invalid for another part of the university. The official contact page confirms Owo but gives no postcode.
 - The [Abubakar Tafawa Balewa University laboratory](https://www.wikidata.org/wiki/Q109667349) currently claims ``740272``, while its cited street address contains ``740101``. The original NCDC page returned HTTP 522; the exact facility postcode remains unverified. An earlier local observation contained ``740211``.
+- The reviewed Ijebu Ode (``120101``) and Uyo (``520221``) matches use GeoNames populated-place keys and estimates (360,000 and 436,606 respectively, with no stated year). Ijebu Ode's Wikidata population has no stated date and refers to an LGA item; Uyo's cites a [local-government-area source](https://www.citypopulation.de/en/nigeria/admin/akwa_ibom/NGA003031__uyo/). These matches do not independently verify the postcodes.
+- For Jalingo (``660213``), Wikidata's uncited 2016 population equals the postcode. The canonical result instead uses the linked GeoNames populated-place estimate of 117,757, whose year is unspecified; it is not asserted to be current. The [local-government-area census and projections](https://www.citypopulation.de/en/nigeria/admin/taraba/NGA035007__jalingo/) refer to a different geography.
 
 "@
     }

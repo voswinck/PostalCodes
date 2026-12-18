@@ -97,10 +97,21 @@ The following resources were checked as the per-country discovery ceiling (maxim
 - [Eurostat TERCET postcode crosswalk](https://gisco-services.ec.europa.eu/tercet/flat-files) - Eurostat/GISCO reuse
 - [NUTS classification](https://ec.europa.eu/eurostat/web/nuts) - Eurostat reuse
 
+#### Reviewed institution and locality matches
+
+These are evidence-backed matches for the source observations, not claims that the whole postcode belongs to an institution. Population refers to the linked locality, not the postcode area.
+
+- `6660`: [Kardzhali](https://en.wikipedia.org/wiki/Kardzhali_Municipality) -> [Kardzhali](https://www.wikidata.org/wiki/Q2452987); eurostat-lau-2023 place key `KRZ16`.
+
 #### Current postal-code format validation
 
 - The retained normalized format is **four numeric digits** ([format reference](https://en.wikipedia.org/wiki/Postal_codes_in_Bulgaria)).
 - The canonical view excludes non-conforming keys, while source observations remain available for provenance and audit.
+
+#### Reviewed municipality and outstanding province conflict
+
+- For `6660`, the selected [Kardzhali Municipality](https://en.wikipedia.org/wiki/Kardzhali_Municipality) observation is linked to Eurostat LAU `KRZ16`: its population of 62,926 is a 2023 municipality figure, not a city or postcode population. The postcode also has separate village observations.
+- The reviewed municipality state is `BG-09` (Kardzhali Province), but on 18 December 2026 the local database view returned `BG-26` (Haskovo) because it predated reviewed-state precedence. The existing geoBoundaries resolution does not record its selected observation, so its original coordinate cannot be audited. The postcode-to-locality associations and boundary evidence need further review; updating the deployed view requires a separately validated migration.
 ### Executed ingestion commands
 
 - `dotnet run -c Release --project src\PostalCodes.Cli -- ingest-libphone-geocoding --country BG --connection "Server=.\SQLEXPRESS;Database=PostalCodes_BG;Integrated Security=True;TrustServerCertificate=True;" --cache cache\libphonenumber`

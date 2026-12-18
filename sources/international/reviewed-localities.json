@@ -1105,5 +1105,62 @@
     "evidence": "The guest house is part of Bayero University on its old Kano campus; its Wikidata postcode claim has not been independently verified.",
     "stateIso": "NG-KN",
     "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:NG"
+  },
+  {
+    "country": "NG",
+    "postalCode": "120101",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Ijebu Ode",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Ijebu_Ode",
+    "locality": "Ijebu Ode",
+    "statisticalSourceId": "geonames-places",
+    "statKey": "2338400",
+    "localityReference": "https://www.wikidata.org/wiki/Q1023726",
+    "evidence": "The Wikidata item links GeoNames 2338400 and the article places Ijebu Ode in Ogun State; coordinates agree. Its population claim has no date and is attributed to another Wikipedia edition, while the item describes a local government area; use the GeoNames populated-place estimate for the selected place. This reviews the locality, not the postcode assignment.",
+    "stateIso": "NG-OG",
+    "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:NG"
+  },
+  {
+    "country": "NG",
+    "postalCode": "520221",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Uyo",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Uyo",
+    "locality": "Uyo",
+    "statisticalSourceId": "geonames-places",
+    "statKey": "2319480",
+    "localityReference": "https://www.wikidata.org/wiki/Q1999000",
+    "evidence": "The Wikidata item links GeoNames 2319480 and the article places Uyo in Akwa Ibom State; coordinates agree. Its population claim cites a local-government-area source, so use the GeoNames populated-place estimate for the selected place. This reviews the locality, not the postcode assignment.",
+    "stateIso": "NG-AK",
+    "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:NG"
+  },
+  {
+    "country": "NG",
+    "postalCode": "660213",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Jalingo",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Jalingo",
+    "locality": "Jalingo",
+    "statisticalSourceId": "geonames-places",
+    "statKey": "2336589",
+    "localityReference": "https://www.wikidata.org/wiki/Q1023720",
+    "evidence": "The Wikidata item links GeoNames 2336589, and the article places Jalingo in Taraba State. The uncited Wikidata population equals the postcode and conflicts with published estimates; use the GeoNames place estimate rather than that observation population. The postcode itself is not independently verified.",
+    "stateIso": "NG-TA",
+    "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:NG"
+  },
+  {
+    "country": "BG",
+    "postalCode": "6660",
+    "sourceId": "wikidata-postal",
+    "sourceCity": "Kardzhali",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Kardzhali_Municipality",
+    "locality": "Кърджали",
+    "displayLocality": "Kardzhali",
+    "statisticalSourceId": "eurostat-lau-2023",
+    "statKey": "KRZ16",
+    "localityReference": "https://www.wikidata.org/wiki/Q2452987",
+    "evidence": "The Wikidata municipality entity has LAU code KRZ16 and identifies Kardzhali Province. The selected observation represents the municipality, so its population must use municipality-level statistics rather than the city estimate. The postcode-to-village associations remain separate.",
+    "stateIso": "BG-09",
+    "stateReference": "https://en.wikipedia.org/wiki/ISO_3166-2:BG"
   }
 ]

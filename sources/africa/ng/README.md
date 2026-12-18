@@ -119,6 +119,9 @@ These are evidence-backed matches for the source observations, not claims that t
 - `200261`: [First Technical University](http://www.wikidata.org/entity/Q90821503) -> [Ibadan](https://www.wikidata.org/wiki/Q90821503); GeoNames place key `2339354`.
 - `340252`: [Federal University of Technology Akure](https://en.wikipedia.org/wiki/Federal_University_of_Technology_Akure) -> [Akure](https://en.wikipedia.org/wiki/Federal_University_of_Technology_Akure); GeoNames place key `2350841`.
 - `700271`: [Bayero University Guest house](http://www.wikidata.org/entity/Q118724754) -> [Kano](https://www.wikidata.org/wiki/Q118724754); GeoNames place key `2335204`.
+- `120101`: [Ijebu Ode](https://en.wikipedia.org/wiki/Ijebu_Ode) -> [Ijebu Ode](https://www.wikidata.org/wiki/Q1023726); GeoNames place key `2338400`.
+- `520221`: [Uyo](https://en.wikipedia.org/wiki/Uyo) -> [Uyo](https://www.wikidata.org/wiki/Q1999000); GeoNames place key `2319480`.
+- `660213`: [Jalingo](https://en.wikipedia.org/wiki/Jalingo) -> [Jalingo](https://www.wikidata.org/wiki/Q1023720); GeoNames place key `2336589`.
 
 #### Current postal-code format validation
 
@@ -134,6 +137,8 @@ These are evidence-backed matches for the source observations, not claims that t
 - Some canonical cities still identify establishments or streets rather than localities; their postcode-to-locality associations require review before correction.
 - Achievers University has conflicting Wikidata claims `341102` and `341104` ([first](https://www.wikidata.org/wiki/Q4673678), [second](https://www.wikidata.org/wiki/Q129347521)). An [authored journal affiliation](https://www.ovid.com/jnls/dm/fulltext/10.1097/dm-2024-00016~harnessing-ai-in-nursing-care-strategies-to-improve-patient) gives `341102` for its nursing department; this does not establish that `341104` is invalid for another part of the university. The official contact page confirms Owo but gives no postcode.
 - The [Abubakar Tafawa Balewa University laboratory](https://www.wikidata.org/wiki/Q109667349) currently claims `740272`, while its cited street address contains `740101`. The original NCDC page returned HTTP 522; the exact facility postcode remains unverified. An earlier local observation contained `740211`.
+- The reviewed Ijebu Ode (`120101`) and Uyo (`520221`) matches use GeoNames populated-place keys and estimates (360,000 and 436,606 respectively, with no stated year). Ijebu Ode's Wikidata population has no stated date and refers to an LGA item; Uyo's cites a [local-government-area source](https://www.citypopulation.de/en/nigeria/admin/akwa_ibom/NGA003031__uyo/). These matches do not independently verify the postcodes.
+- For Jalingo (`660213`), Wikidata's uncited 2016 population equals the postcode. The canonical result instead uses the linked GeoNames populated-place estimate of 117,757, whose year is unspecified; it is not asserted to be current. The [local-government-area census and projections](https://www.citypopulation.de/en/nigeria/admin/taraba/NGA035007__jalingo/) refer to a different geography.
 
 ## Implementation record
 
