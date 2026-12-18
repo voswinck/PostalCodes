@@ -53,13 +53,19 @@ scan every locality. Observation URLs pointing directly to Wikidata are not
 Wikipedia article links. Country databases with no eligible links still receive
 an empty completed file.
 
+On 18 December 2026, the local linked-article pass completed for 193 country
+databases: 60,067 article links representing 64,404 observations. All article
+responses were retrieved but remain unverified; 47 databases had no eligible
+links. The per-country JSONL files and `country-summary.csv` are in the output
+directory. These figures do not represent all localities or verified matches.
+
 The scanner groups links by country and fetches articles serially in batches,
 with a one-second minimum delay, a descriptive user agent, compression, `maxlag`
 and bounded retries. Each `<country>.jsonl` has a scan header, article records
 and a completion record. A country file is published only after the country
 finishes; completed files are retained and validated on rerun, so use a new
-output directory for a fresh scan. A failed country is reported and retried on
-the next run; other countries continue.
+output directory for a fresh scan. A failed or unavailable country database is
+reported and retried on the next run; other countries continue.
 
 Each article record includes its title, page and revision IDs, revision URL,
 Wikidata item when present, coordinates and simple infobox field values. It

@@ -23,8 +23,9 @@ public sealed class WikipediaArticleReviewScanner(HttpClient httpClient, string 
         await using (var master = new SqlConnection(builder.ConnectionString))
         {
             await master.OpenAsync(cancellationToken);
+            // AUTO_CLOSE databases may briefly report RECOVERING; do not silently omit them.
             await using var command = new SqlCommand(
-                "SELECT name FROM sys.databases WHERE name LIKE N'PostalCodes[_][A-Z][A-Z]' AND state = 0 ORDER BY name",
+                "SELECT name FROM sys.databases WHERE name LIKE N'PostalCodes[_][A-Z][A-Z]' ORDER BY name",
                 master);
             await using var reader = await command.ExecuteReaderAsync(cancellationToken);
             while (await reader.ReadAsync(cancellationToken))
